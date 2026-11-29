@@ -3,6 +3,7 @@
 // needs a Collider2D on the object + Physics 2D Raycaster on the camera to work.
 
 using System.Net.Http;
+using Characters;
 using Clients;
 using UI;
 using UI.ClientScreens;
@@ -34,15 +35,11 @@ public class Client : MonoBehaviour, IPointerClickHandler
 
     public ClientData Data => clientData;
     
-    // Optional: sprite layers for the look. Arrays are indexed by ClientData.Appearance
-    // (x: head, y: torso, z: legs). Leave empty if you set the look some other way.
-    [Header("Appearance (optional)")]
-    [SerializeField] private SpriteRenderer headRenderer;
-    [SerializeField] private SpriteRenderer torsoRenderer;
-    [SerializeField] private SpriteRenderer legsRenderer;
-    [SerializeField] private Sprite[] headSprites;
-    [SerializeField] private Sprite[] torsoSprites;
-    [SerializeField] private Sprite[] legSprites;
+    // the head/torso/legs renderers and sprite arrays are replaced by one NpcAnimator,
+    // which draws the four layers (body, pants, shirt, hair) and plays walk / idle / talk.
+    [Header("Appearance")]
+    [Tooltip("The NpcAnimator on this prefab. Found automatically if left empty.")]
+    [SerializeField] private NpcAnimator npcAnimator;
     
     [Header("Research session (optional)")]
     [Tooltip("Shown while the client is with a researcher (e.g. a \"...\" speech bubble). Make it a child of the client prefab.")]
@@ -82,6 +79,8 @@ public class Client : MonoBehaviour, IPointerClickHandler
         
         rb = GetComponent<Rigidbody2D>();
         rb.bodyType = RigidbodyType2D.Kinematic; //Kinematic makes sure that the object is only moved by code
+
+        if (npcAnimator == null) npcAnimator = GetComponentInChildren<NpcAnimator>();
     }
 
     /// <summary>Makes this object represent the given client. Call right after instantiating.</summary>
@@ -108,6 +107,7 @@ public class Client : MonoBehaviour, IPointerClickHandler
         //  walk to a seat when they're sent to the waiting room, free it when they get up
         clientData.OnStateChanged += OnStateChanged;
 
+        if (npcAnimator) npcAnimator.SetLook(clientData.Appearance);
         UpdateResearchVisuals();
     }
     
@@ -177,23 +177,6 @@ public class Client : MonoBehaviour, IPointerClickHandler
         if (firm) firm.HandleLeftDissatisfied(this);
         else Leave();   // no rules loaded (testing a scene on its own), so at least don't stay in the lab
     }
-    
-    //This sets the sprites to render for the respective parts.
-    //Appearance is a Vector3Int, x = head, y = torso, z = leg
-    private void ApplyAppearance()
-    {
-        Vector3Int look = clientData.Appearance;
-        SetSprite(headRenderer, headSprites, look.x);
-        SetSprite(torsoRenderer, torsoSprites, look.y);
-        SetSprite(legsRenderer, legSprites, look.z);
-    }
-    
-    // Does nothing if the renderer or sprite list isn't set up, so a bare prefab still works.
-    private static void SetSprite(SpriteRenderer target, Sprite[] sprites, int index)
-    {
-        if (target == null || sprites == null || index < 0 || index >= sprites.Length) return;
-        target.sprite = sprites[index];
-    }
 
     /// <summary>
     /// Patience timer update. The patience timer is in ClientData, so this
@@ -203,7 +186,19 @@ public class Client : MonoBehaviour, IPointerClickHandler
     {
         // the patience timer lives in ClientData, this updates that timer
         clientData?.Tick(Time.deltaTime);
-        UpdateResearchVisuals();   // RESEARCH TIMER (new)
+        UpdateResearchVisuals();
+        UpdateAnimation();
+    }
+    
+    // Walking is worked out by the NpcAnimator itself (it sees the object move). This only says when they're
+    // TALKING: while the player has their request / referral screen open, and while they're with a researcher.
+    void UpdateAnimation()
+    {
+        if (!npcAnimator || clientData == null) return;
+
+        bool greeted = clientData.IsBeingGreeted;
+        npcAnimator.SetTalking(greeted || clientData.IsInResearch);
+        if (greeted && player) npcAnimator.FaceTowards(player.transform.position);   // look at who they're talking to
     }
 
     // shows the icons / progress bar for the current state. Does nothing for empty fields.

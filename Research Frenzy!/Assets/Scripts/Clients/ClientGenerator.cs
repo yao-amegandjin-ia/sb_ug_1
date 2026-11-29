@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System;
+using Characters;
 using Clients;
 using GameDataObjects;
 using Researchers;
@@ -45,11 +46,10 @@ public class ClientGenerator : MonoBehaviour
     /// </summary>
     public float ExtraPatience { get; set; }
     
- 
-    [Header("Appearance (number of assets available per slot)")]
-    [SerializeField, Min(1)] private int headCount = 12;
-    [SerializeField, Min(1)] private int bodyCount = 6;
-    [SerializeField, Min(1)] private int legCount = 8;
+    
+    [Header("Appearance")]
+    [Tooltip("The NPC Part Library asset (the same one the Client prefab's NpcAnimator uses). Looks are picked from it.")]
+    [SerializeField] private NpcPartLibrary partLibrary;
  
     private readonly Dictionary<int, RequestData> requestsById = new Dictionary<int, RequestData>();
     private readonly List<int> sortedIds = new List<int>();
@@ -203,10 +203,10 @@ public class ClientGenerator : MonoBehaviour
  
         Random rng = GameSeed.CreateRandom(ClientStreamId, requestId);
  
-        Vector3Int look = new Vector3Int(
-            rng.Next(Mathf.Max(1, headCount)),
-            rng.Next(Mathf.Max(1, bodyCount)),
-            rng.Next(Mathf.Max(1, legCount)));
+        // random parts from the library. Same seed + same request = same look, so a returning
+        // client (or one rebuilt from a save) looks the same as before. No library = everyone wears part 0
+        NpcLook look = partLibrary != null ? partLibrary.RandomLook(rng) : default;
+        if (partLibrary == null) Debug.LogWarning("ClientGenerator: no Part Library set, every client gets look 0.");
  
         ClientData client = new ClientData();
         client.Init(requestId, request, client.Patience + ExtraPatience, look);   // client ID = request ID (unique, needs no saving)

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Characters; 
 using UnityEngine;
 
 namespace Researchers
@@ -25,8 +26,7 @@ namespace Researchers
     [Serializable]
     public class ResearcherData
     {
-        // x:head, y:torso, z:legs
-        [SerializeField] private Vector3Int appearance = Vector3Int.zero;
+        [SerializeField] private NpcLook appearance;
 
         //ID of client being assisted
         [SerializeField] private int currentClientId = 0;
@@ -55,7 +55,7 @@ namespace Researchers
         // Properties 
         public string Name => researcherName;
         public int Id => id;
-        public Vector3Int Appearance => appearance;
+        public NpcLook Appearance => appearance; 
         public int Experience => experience;
         public int Speed => speed;
         public int Quality => quality;
@@ -105,7 +105,7 @@ namespace Researchers
         /// <summary>
         ///     Sets up a researcher's data in code (e.g. when generating from a hiring pool).
         /// </summary>
-        public void Init(int newId, string newName, Vector3Int newAppearance, int newExperience,
+        public void Init(int newId, string newName, NpcLook newAppearance, int newExperience,
             int newSpeed, int newQuality, IEnumerable<int> methodologies = null, int newPosition = 0)
         {
             id = newId;

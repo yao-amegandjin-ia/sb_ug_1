@@ -1,0 +1,656 @@
+fileFormatVersion: 2
+guid: 8810dfc67abe7af418f414f4f9bb7e1f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6838499612305655924
+    second: NPC_WalkFPants_Shoes_fixed_0
+  - first:
+      213: -8913037592557320531
+    second: NPC_WalkFPants_Shoes_fixed_1
+  - first:
+      213: -1531113990057985102
+    second: NPC_WalkFPants_Shoes_fixed_2
+  - first:
+      213: -3467274338171207414
+    second: NPC_WalkFPants_Shoes_fixed_3
+  - first:
+      213: -7102687573150400592
+    second: NPC_WalkFPants_Shoes_fixed_4
+  - first:
+      213: -7234570323838886936
+    second: NPC_WalkFPants_Shoes_fixed_5
+  - first:
+      213: -477229237096356398
+    second: NPC_WalkFPants_Shoes_fixed_6
+  - first:
+      213: -9134285390018470949
+    second: NPC_WalkFPants_Shoes_fixed_7
+  - first:
+      213: 3329790734163301252
+    second: NPC_WalkFPants_Shoes_fixed_8
+  - first:
+      213: -6321078013368380803
+    second: NPC_WalkFPants_Shoes_fixed_9
+  - first:
+      213: -2392086683051899995
+    second: NPC_WalkFPants_Shoes_fixed_10
+  - first:
+      213: 8978507367116891877
+    second: NPC_WalkFPants_Shoes_fixed_11
+  - first:
+      213: -9091635199012697419
+    second: NPC_WalkFPants_Shoes_fixed_12
+  - first:
+      213: 6584116464408973072
+    second: NPC_WalkFPants_Shoes_fixed_13
+  - first:
+      213: 2973912895011624519
+    second: NPC_WalkFPants_Shoes_fixed_14
+  - first:
+      213: 1666886293067249825
+    second: NPC_WalkFPants_Shoes_fixed_15
+  - first:
+      213: -849294891232681918
+    second: NPC_WalkFPants_Shoes_fixed_16
+  - first:
+      213: -8559233292354446031
+    second: NPC_WalkFPants_Shoes_fixed_17
+  - first:
+      213: 5937755363663668293
+    second: NPC_WalkFPants_Shoes_fixed_18
+  - first:
+      213: -2951660302519829965
+    second: NPC_WalkFPants_Shoes_fixed_19
+  - first:
+      213: -2017875629126131232
+    second: NPC_WalkFPants_Shoes_fixed_20
+  - first:
+      213: 3059062974035333345
+    second: NPC_WalkFPants_Shoes_fixed_21
+  - first:
+      213: 6449756011967474380
+    second: NPC_WalkFPants_Shoes_fixed_22
+  - first:
+      213: 6518595205525458517
+    second: NPC_WalkFPants_Shoes_fixed_23
+  - first:
+      213: 823893049150993181
+    second: NPC_WalkFPants_Shoes_fixed_24
+  - first:
+      213: 3731990932899650227
+    second: NPC_WalkFPants_Shoes_fixed_25
+  - first:
+      213: -3038956679473949242
+    second: NPC_WalkFPants_Shoes_fixed_26
+  - first:
+      213: 3512162852098439972
+    second: NPC_WalkFPants_Shoes_fixed_27
+  - first:
+      213: 5267527364393372479
+    second: NPC_WalkFPants_Shoes_fixed_28
+  - first:
+      213: 6859644590555232230
+    second: NPC_WalkFPants_Shoes_fixed_29
+  - first:
+      213: 7655726118884749357
+    second: NPC_WalkFPants_Shoes_fixed_30
+  - first:
+      213: 33892387489920935
+    second: NPC_WalkFPants_Shoes_fixed_31
+  - first:
+      213: 1388909792626263888
+    second: NPC_WalkFPants_Shoes_fixed_32
+  - first:
+      213: 933331372176628820
+    second: NPC_WalkFPants_Shoes_fixed_33
+  - first:
+      213: -3946469021892044562
+    second: NPC_WalkFPants_Shoes_fixed_34
+  - first:
+      213: 9035223721949899693
+    second: NPC_WalkFPants_Shoes_fixed_35
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: NPC_WalkFPants_Shoes_fixed_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 64
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 478002c5a2b37ee50800000000000000
+      internalID: 6838499612305655924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_WalkFPants_Shoes_fixed_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 64
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da60be968878e4480800000000000000
+      internalID: -8913037592557320531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_WalkFPants_Shoes_fixed_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bb76ff20f360cae0800000000000000
+      internalID: -1531113990057985102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_WalkFPants_Shoes_fixed_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a014a7e1c54c1efc0800000000000000
+      internalID: -3467274338171207414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_WalkFPants_Shoes_fixed_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 64
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bff9cba84f2e6d90800000000000000
+      internalID: -7102687573150400592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_WalkFPants_Shoes_fixed_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 64
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8eb1001fe94a99b90800000000000000
+      internalID: -7234570323838886936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_WalkFPants_Shoes_fixed_6
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 64
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d5e07e898a8069f0800000000000000
+      internalID: -477229237096356398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_WalkFPants_Shoes_fixed_7
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 64
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdb98e255df7c3180800000000000000
+      internalID: -9134285390018470949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_WalkFPants_Shoes_fixed_8
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 64
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 483d03ed70bc53e20800000000000000
+      internalID: 3329790734163301252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_WalkFPants_Shoes_fixed_9
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 64
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7255af89050748a0800000000000000
+      internalID: -6321078013368380803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_WalkFPants_Shoes_fixed_10
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 64
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a3cfb8e5d99dced0800000000000000
+      internalID: -2392086683051899995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_WalkFPants_Shoes_fixed_11
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 0
+        width: 64
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e6ea3651e01a9c70800000000000000
+      internalID: 8978507367116891877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_WalkFPants_Shoes_fixed_12
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 64
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ba096fb4f504d180800000000000000
+      internalID: -9091635199012697419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_WalkFPants_Shoes_fixed_13
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 0
+        width: 64
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01fc5ec4a0b7f5b50800000000000000
+      internalID: 6584116464408973072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_WalkFPants_Shoes_fixed_14
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 0
+        width: 64
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7461f148506754920800000000000000
+      internalID: 2973912895011624519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_WalkFPants_Shoes_fixed_15
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 0
+        width: 64
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a8bd338048f12710800000000000000
+      internalID: 1666886293067249825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_WalkFPants_Shoes_fixed_16
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 64
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 240a582dbc2b634f0800000000000000
+      internalID: -849294891232681918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_WalkFPants_Shoes_fixed_17
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 0
+        width: 64
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13d148b5bae773980800000000000000
+      internalID: -8559233292354446031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 06c962313a279cc49acf8cb9ef3782de
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":18.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":96.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.0},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":9,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      NPC_WalkFPants_Shoes_fixed_0: 6838499612305655924
+      NPC_WalkFPants_Shoes_fixed_1: -8913037592557320531
+      NPC_WalkFPants_Shoes_fixed_10: -2392086683051899995
+      NPC_WalkFPants_Shoes_fixed_11: 8978507367116891877
+      NPC_WalkFPants_Shoes_fixed_12: -9091635199012697419
+      NPC_WalkFPants_Shoes_fixed_13: 6584116464408973072
+      NPC_WalkFPants_Shoes_fixed_14: 2973912895011624519
+      NPC_WalkFPants_Shoes_fixed_15: 1666886293067249825
+      NPC_WalkFPants_Shoes_fixed_16: -849294891232681918
+      NPC_WalkFPants_Shoes_fixed_17: -8559233292354446031
+      NPC_WalkFPants_Shoes_fixed_2: -1531113990057985102
+      NPC_WalkFPants_Shoes_fixed_3: -3467274338171207414
+      NPC_WalkFPants_Shoes_fixed_4: -7102687573150400592
+      NPC_WalkFPants_Shoes_fixed_5: -7234570323838886936
+      NPC_WalkFPants_Shoes_fixed_6: -477229237096356398
+      NPC_WalkFPants_Shoes_fixed_7: -9134285390018470949
+      NPC_WalkFPants_Shoes_fixed_8: 3329790734163301252
+      NPC_WalkFPants_Shoes_fixed_9: -6321078013368380803
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

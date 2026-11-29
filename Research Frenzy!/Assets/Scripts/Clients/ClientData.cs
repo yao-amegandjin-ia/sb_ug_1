@@ -3,6 +3,7 @@
 // the panel buttons call the public functions below to change what happens to them.
 
 using System;
+using Characters;
 using GameDataObjects;
 using UnityEngine;
 
@@ -43,7 +44,7 @@ namespace Clients
         [SerializeField] private int requestId;
         [SerializeField] private RequestData request;
         [Header("Skin")]
-        [SerializeField] private Vector3Int appearance = Vector3Int.zero;
+        [SerializeField] private NpcLook appearance;
         [Header("Patience")]
         [SerializeField] private float maxPatience = 30f;
         [SerializeField] private float currentPatience = 30f;
@@ -64,7 +65,9 @@ namespace Clients
         public int Id => id;
         public int RequestId => requestId;
         public RequestData Request => request;
-        public Vector3Int Appearance => appearance;
+        public NpcLook Appearance => appearance; 
+        /// <summary>True while one of this client's screens is open. The Client body plays Talk while it's true.</summary>
+        public bool IsBeingGreeted => beingGreeted;
         public float MaxPatience => maxPatience;
         public float Patience => currentPatience;
         /// <summary>Seconds left before they give up waiting at the entrance and go to the waiting room.</summary>
@@ -138,7 +141,7 @@ namespace Clients
         }
 
         // called when the client is created (by the ClientGenerator). Also stores the Request itself.
-        public void Init(int id, RequestData request, float patience, Vector3Int appearance)
+        public void Init(int id, RequestData request, float patience, NpcLook appearance)   
         {
             Init(id, request?.RequestId ?? 0, appearance, patience);
             this.request = request;
@@ -146,7 +149,7 @@ namespace Clients
 
         // Same as above, when you only have the request's ID (Request stays null). Remember if max patience changes
         //the default value here needs to change as well. 
-        public void Init(int id, int requestId, Vector3Int appearance, float patience = 30f)
+        public void Init(int id, int requestId, NpcLook appearance, float patience = 30f) 
         {
             this.id = id;
             this.requestId = requestId;

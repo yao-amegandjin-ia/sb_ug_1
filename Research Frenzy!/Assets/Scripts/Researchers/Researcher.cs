@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 using UnityEngine.EventSystems;
+using Characters;
 using Researchers;
 using UI;
 using UI.ClientScreens;
@@ -24,15 +25,9 @@ public class Researcher : MonoBehaviour, IPointerClickHandler
     //Points to the same object
     [SerializeField] private ResearcherData data;
     
-    // Optional: sprite layers for the look. Arrays are indexed by ResearcherData.Appearance
-    // (x: head, y: torso, z: legs). Leave empty if you set the look some other way.
-    [Header("Appearance (optional)")]
-    [SerializeField] private SpriteRenderer headRenderer;
-    [SerializeField] private SpriteRenderer torsoRenderer;
-    [SerializeField] private SpriteRenderer legsRenderer;
-    [SerializeField] private Sprite[] headSprites;
-    [SerializeField] private Sprite[] torsoSprites;
-    [SerializeField] private Sprite[] legSprites;
+    [Header("Appearance")]
+    [Tooltip("The NpcAnimator on this prefab. Found automatically if left empty.")]
+    [SerializeField] private NpcAnimator npcAnimator;
     
     public ResearcherData Data => data;
     
@@ -40,8 +35,7 @@ public class Researcher : MonoBehaviour, IPointerClickHandler
     public MethodMatchScreen matchScreen;
     public PlayerMover player;
     public float talkDistance = 1.2f;   // how close the player has to get before the screen opens
-
-    // RESEARCH TIMER (new): optional icon shown while this researcher is working with a client
+    
     [Header("Research session (optional)")]
     [Tooltip("Shown while the researcher is busy with a client (e.g. a \"busy\" bubble). Make it a child of the researcher prefab. Can be left empty.")]
     [SerializeField] private GameObject busyIcon;
@@ -52,6 +46,7 @@ public class Researcher : MonoBehaviour, IPointerClickHandler
         // prefabs can't keep links to scene objects, so find them if they're empty
         if (matchScreen == null) matchScreen = FindAnyObjectByType<MethodMatchScreen>();
         if (player == null) player = FindAnyObjectByType<PlayerMover>();
+        if (npcAnimator == null) npcAnimator = GetComponentInChildren<NpcAnimator>();
     }
 
     /// <summary>Makes this object represent the given researcher. Call right after instantiating.</summary>
@@ -59,15 +54,15 @@ public class Researcher : MonoBehaviour, IPointerClickHandler
     {
         data = researcherData;
         gameObject.name = data.Name;
-        ApplyAppearance();
-        UpdateBusyIcon();   // RESEARCH TIMER (new)
+        if (npcAnimator) npcAnimator.SetLook(data.Appearance); 
+        UpdateBusyIcon(); 
     }
-
-    // RESEARCH TIMER (new): FirmController sets the researcher Busy on MATCH and Available when the timer ends.
-    // This just shows that. Checked every frame because it's one bool, cheaper than wiring up events here.
+    
     void Update()
     {
         UpdateBusyIcon();
+        
+        if (npcAnimator) npcAnimator.SetTalking(data != null && data.CurrentState == ResearcherState.Busy);
     }
 
     void UpdateBusyIcon()
@@ -75,23 +70,6 @@ public class Researcher : MonoBehaviour, IPointerClickHandler
         if (!busyIcon) return;
         bool busy = data != null && data.CurrentState == ResearcherState.Busy;
         if (busyIcon.activeSelf != busy) busyIcon.SetActive(busy);
-    }
-    
-    //This sets the sprites to render for the respective parts.
-    //Appearance is a Vector3Int, x = head, y = torso, z = leg
-    private void ApplyAppearance()
-    {
-        Vector3Int look = data.Appearance;
-        SetSprite(headRenderer, headSprites, look.x);
-        SetSprite(torsoRenderer, torsoSprites, look.y);
-        SetSprite(legsRenderer, legSprites, look.z);
-    }
- 
-    // Does nothing if the renderer or sprite list isn't set up, so a bare prefab still works.
-    private static void SetSprite(SpriteRenderer target, Sprite[] sprites, int index)
-    {
-        if (target == null || sprites == null || index < 0 || index >= sprites.Length) return;
-        target.sprite = sprites[index];
     }
     
     // only does something when you've brought a client over
