@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a76b4c5c8374cd690b90955227a9cbe, type: 3}
+  m_Name: Male_Shirt
+  m_EditorClassIdentifier: NewAssembly::Characters.NpcPartSet
+  displayName: MaleShirt
+  walkFrames:
+  - {fileID: -406386630617486866, guid: 9fd3b283cb2d93c4c8659af13b0a1a4b, type: 3}
+  - {fileID: -8928849047371065863, guid: 9fd3b283cb2d93c4c8659af13b0a1a4b, type: 3}
+  - {fileID: 5855054830243148688, guid: 9fd3b283cb2d93c4c8659af13b0a1a4b, type: 3}
+  - {fileID: 8988204366678502374, guid: 9fd3b283cb2d93c4c8659af13b0a1a4b, type: 3}
+  - {fileID: 3459669626167344883, guid: 9fd3b283cb2d93c4c8659af13b0a1a4b, type: 3}
+  - {fileID: -7050779893653144017, guid: 9fd3b283cb2d93c4c8659af13b0a1a4b, type: 3}
+  - {fileID: -5070269513989507777, guid: 9fd3b283cb2d93c4c8659af13b0a1a4b, type: 3}
+  - {fileID: -9048303572559654640, guid: 9fd3b283cb2d93c4c8659af13b0a1a4b, type: 3}
+  - {fileID: 3560044857693980429, guid: 9fd3b283cb2d93c4c8659af13b0a1a4b, type: 3}
+  - {fileID: 2452716909640839988, guid: 9fd3b283cb2d93c4c8659af13b0a1a4b, type: 3}
+  - {fileID: -122811044948397649, guid: 9fd3b283cb2d93c4c8659af13b0a1a4b, type: 3}
+  - {fileID: -2706385019510334831, guid: 9fd3b283cb2d93c4c8659af13b0a1a4b, type: 3}
+  - {fileID: -3007626984542417247, guid: 9fd3b283cb2d93c4c8659af13b0a1a4b, type: 3}
+  - {fileID: 8074388072039595303, guid: 9fd3b283cb2d93c4c8659af13b0a1a4b, type: 3}
+  - {fileID: 8474640378538417149, guid: 9fd3b283cb2d93c4c8659af13b0a1a4b, type: 3}
+  - {fileID: 2781425289890101695, guid: 9fd3b283cb2d93c4c8659af13b0a1a4b, type: 3}
+  - {fileID: -5385810289468941225, guid: 9fd3b283cb2d93c4c8659af13b0a1a4b, type: 3}
+  - {fileID: 5593598344718369293, guid: 9fd3b283cb2d93c4c8659af13b0a1a4b, type: 3}
+  idleFrames:
+  - {fileID: -5728494227757262319, guid: 46298b232bffddc4bae64f1050601945, type: 3}
+  - {fileID: 7078599959963037349, guid: 46298b232bffddc4bae64f1050601945, type: 3}
+  - {fileID: 5594485779833547265, guid: 46298b232bffddc4bae64f1050601945, type: 3}
+  - {fileID: -5389824138827992196, guid: 46298b232bffddc4bae64f1050601945, type: 3}
+  - {fileID: -6581051519982589546, guid: 46298b232bffddc4bae64f1050601945, type: 3}
+  - {fileID: -3169002918297691845, guid: 46298b232bffddc4bae64f1050601945, type: 3}
+  - {fileID: 3112312431788257568, guid: 46298b232bffddc4bae64f1050601945, type: 3}
+  - {fileID: 2928796000013863076, guid: 46298b232bffddc4bae64f1050601945, type: 3}
+  - {fileID: 3917512717205482740, guid: 46298b232bffddc4bae64f1050601945, type: 3}
+  - {fileID: 678237089780996638, guid: 46298b232bffddc4bae64f1050601945, type: 3}
+  - {fileID: -1823244241819035592, guid: 46298b232bffddc4bae64f1050601945, type: 3}
+  - {fileID: -9025338395336566774, guid: 46298b232bffddc4bae64f1050601945, type: 3}
+  - {fileID: -5571311029450618555, guid: 46298b232bffddc4bae64f1050601945, type: 3}
+  - {fileID: -3673812433231225492, guid: 46298b232bffddc4bae64f1050601945, type: 3}
+  - {fileID: 3096143003395788286, guid: 46298b232bffddc4bae64f1050601945, type: 3}
+  talkFrames:
+  - {fileID: 1907603078977354958, guid: 716da2a129600f74f90c53a6e72c392e, type: 3}
+  - {fileID: -3848280119823702526, guid: 716da2a129600f74f90c53a6e72c392e, type: 3}
+  - {fileID: -4321719298539997027, guid: 716da2a129600f74f90c53a6e72c392e, type: 3}
+  - {fileID: -5380360810961741090, guid: 716da2a129600f74f90c53a6e72c392e, type: 3}
+  - {fileID: -8998151845087741111, guid: 716da2a129600f74f90c53a6e72c392e, type: 3}
+  - {fileID: 7864562343574613857, guid: 716da2a129600f74f90c53a6e72c392e, type: 3}
+  - {fileID: 462612460259660118, guid: 716da2a129600f74f90c53a6e72c392e, type: 3}
+  - {fileID: 5969722186343794137, guid: 716da2a129600f74f90c53a6e72c392e, type: 3}
+  - {fileID: 7677302476008673259, guid: 716da2a129600f74f90c53a6e72c392e, type: 3}
+  tint: {r: 1, g: 1, b: 1, a: 1}
