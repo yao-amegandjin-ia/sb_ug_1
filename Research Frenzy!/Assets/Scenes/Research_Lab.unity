@@ -212,6 +212,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1961961323}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &534640153
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 534640154}
+  m_Layer: 0
+  m_Name: Researchers
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &534640154
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 534640153}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -32.10091, y: 3.77301, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &538360235
 GameObject:
   m_ObjectHideFlags: 0
@@ -59592,7 +59623,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClientSpawner
   clientPrefab: {fileID: 369142416029791450, guid: d2a5697e53fd4f64faec02fd97232477, type: 3}
-  spawnParent: {fileID: 0}
+  spawnParent: {fileID: 1585536928}
   spawnPoint: {fileID: 1070613317}
   spacing: {x: 1.5, y: 0, z: 0}
   waitingSeats:
@@ -59648,7 +59679,7 @@ MonoBehaviour:
   generateOnStart: 0
   researcherCount: 8
   researcherPrefab: {fileID: 0}
-  spawnParent: {fileID: 0}
+  spawnParent: {fileID: 534640154}
   partLibrary: {fileID: 11400000, guid: c29d8afdbb47ef646ae057b674a4c021, type: 2}
   avoidIdenticalLooks: 1
   speedRange: {x: 1, y: 3}
@@ -59829,6 +59860,37 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1961961323}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1585536927
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1585536928}
+  m_Layer: 0
+  m_Name: Clients
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1585536928
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1585536927}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -32.10091, y: 3.77301, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1585593252
 GameObject:
@@ -60173,3 +60235,5 @@ SceneRoots:
   - {fileID: 700046837}
   - {fileID: 5108529142426077786}
   - {fileID: 1961961323}
+  - {fileID: 534640154}
+  - {fileID: 1585536928}

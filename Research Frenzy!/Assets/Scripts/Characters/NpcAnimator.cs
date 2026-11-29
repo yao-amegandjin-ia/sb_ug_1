@@ -54,6 +54,7 @@ namespace Characters
         private NpcPartSet body, hair, shirt, pants;
 
         private bool talking;
+        private bool heldStill;   // STOP TO TALK (new)
         private bool facingRight;
         private bool moving;
         private float stillTime;
@@ -107,6 +108,15 @@ namespace Characters
             talking = isTalking;
         }
 
+        /// <summary>
+        /// True = they've been told to stand still (e.g. clicked to talk), so switch out of
+        /// Walk straight away instead of waiting Stop Delay to notice they stopped moving.
+        /// </summary>
+        public void SetHeldStill(bool isHeld)
+        {
+            heldStill = isHeld;
+        }
+
         /// <summary>Turn to face a point, e.g. the player when they come over to talk.</summary>
         public void FaceTowards(Vector3 worldPoint)
         {
@@ -137,6 +147,14 @@ namespace Characters
             Vector3 position = transform.position;
             Vector3 delta = position - lastPosition;
             lastPosition = position;
+
+            //  told to stand still, so not walking, no matter what the position says
+            if (heldStill)
+            {
+                moving = false;
+                stillTime = stopDelay;
+                return;
+            }
 
             float dt = Mathf.Max(Time.deltaTime, 0.0001f);
             if (delta.magnitude / dt > walkSpeedThreshold)

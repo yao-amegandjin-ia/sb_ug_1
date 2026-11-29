@@ -70,6 +70,13 @@ public class Client : MonoBehaviour, IPointerClickHandler
     // true after "We can help with that", until the client leaves. researchers check this when clicked
     public bool IsFollowing => followTarget != null;
 
+    //  stand still while the player is walking over to us (we were clicked) and while
+    // we're talking (the request / referral screen is open). The seat / follow target is kept, so they
+    // carry on walking once the conversation is over.
+    bool HoldStill =>
+        (clientData != null && clientData.IsBeingGreeted) ||
+        (player != null && player.IsWalkingUpTo(transform));
+
     void Awake()
     {
         // prefabs can't keep links to scene objects, so find them if they're empty
@@ -197,8 +204,10 @@ public class Client : MonoBehaviour, IPointerClickHandler
         if (!npcAnimator || clientData == null) return;
 
         bool greeted = clientData.IsBeingGreeted;
+        bool holdStill = HoldStill;      
+        npcAnimator.SetHeldStill(holdStill);  
         npcAnimator.SetTalking(greeted || clientData.IsInResearch);
-        if (greeted && player) npcAnimator.FaceTowards(player.transform.position);   // look at who they're talking to
+        if (holdStill && player) npcAnimator.FaceTowards(player.transform.position);  
     }
 
     // shows the icons / progress bar for the current state. Does nothing for empty fields.
@@ -266,6 +275,10 @@ public class Client : MonoBehaviour, IPointerClickHandler
     
     void FixedUpdate()
     {
+        // clicked or talking, so don't move. walkTarget / followTarget stay set,
+        // so next FixedUpdate after the conversation they pick up where they left off
+        if (HoldStill) return;
+
         if (!followTarget && walkTarget.HasValue)
         {
             float speed = Spawner != null ? Spawner.WalkSpeed : followSpeed;
