@@ -7,6 +7,9 @@
 //the summary's SAVE & CONTINUE / SAVE & QUIT save the game first. A save is made AT the day summary,
 // so CONTINUE on the start screen carries on from that point: AfterDaySummary below, the same as pressing
 // SAVE & CONTINUE. SAVE & QUIT reloads the game, which brings back the start screen.
+// GAME OVER: a failed day (FirmController.DayFailed) opens the game over screen instead of the shop and summary.
+//   RESTART DAY -> FirmController.RestartDay. RESTART GAME -> the start screen's researcher pick -> a new game.
+//   CONTINUE on the start screen goes back to the game over screen if the save was made there.
 
 using Bootstrap;
 using GameLogic;
@@ -28,6 +31,9 @@ public class UIInitializer : MonoBehaviour, ISceneInitializable
     private DaySummary daySummary;
     private CodexPanel codex;
     private ManageFirmPanel manageFirm;
+    private GameOverScreen gameOver;       
+    private GameSummaryScreen gameSummary;    
+    private FinalScreen finalScreen;         
 
     private QuizScreen quiz;
     public GameObject UI;
@@ -55,6 +61,11 @@ public class UIInitializer : MonoBehaviour, ISceneInitializable
         shop = shopUI.GetComponent<ShopScreen>();
         startScreen = UI.GetComponent<StartScreen>();
         manageFirm = UI.GetComponent<ManageFirmPanel>();
+        gameOver = UI.GetComponent<GameOverScreen>();  
+        gameSummary = UI.GetComponent<GameSummaryScreen>();    
+        finalScreen = UI.GetComponent<FinalScreen>();          
+        if (gameOver == null || gameSummary == null || finalScreen == null)
+            Debug.LogWarning("UIInitializer: add GameOverScreen, GameSummaryScreen and FinalScreen to the GameUI object.");
         //Could probably just send the data manager if that is the only thing they end up needing
         hud.Initialize(gameSystems);
         shop.Initialize(gameSystems);
@@ -83,6 +94,21 @@ public class UIInitializer : MonoBehaviour, ISceneInitializable
         quiz.Finished += OnQuizFinished;
         shop.ClosedAtDayEnd += OnShopClosedAtDayEnd; 
 
+
+        connectedFirm.DayFailed += OnDayFailed;
+        if (gameOver != null)
+        {
+            gameOver.RestartDayClicked += OnRestartDay;
+            gameOver.RestartGameClicked += OnRestartGame;
+        }
+        if (gameSummary != null) gameSummary.Closed += OnGameSummaryClosed;
+        if (finalScreen != null)
+        {
+            finalScreen.LinkClicked += OnFinalLinkClicked;
+            finalScreen.LeaveClicked += OnFinalLeave;
+            finalScreen.PlayAgainClicked += OnPlayAgain;
+        }
+
         // the save loaded before the scenes did, so the start screen can now show CONTINUE
         startScreen.ShowSaveOptions(connectedFirm.HasSavedGame,
             $"Saved after day {connectedFirm.CurrentDay} of {connectedFirm.TotalDays}");
@@ -95,6 +121,12 @@ public class UIInitializer : MonoBehaviour, ISceneInitializable
     {
         if (connectedFirm == null) return;
         connectedFirm.ContinueSavedGame();
+        
+        if (connectedFirm.GameOverPending)
+        {
+            gameOver?.Show(connectedFirm.CurrentDay, null, connectedFirm.GameOverCount);
+            return;
+        }
         AfterDaySummary();
     }
 
@@ -111,6 +143,11 @@ public class UIInitializer : MonoBehaviour, ISceneInitializable
     private async void OnQuizFinished(QuizType type, List<QuizAnswer> answers)
     {
         if (connectedFirm == null) return;
+        int correct = 0;
+        foreach (QuizAnswer answer in answers)
+            if (answer != null && answer.IsCorrect()) correct++;
+        connectedFirm.RecordQuizResults(correct, answers.Count - correct);
+
         if (type == QuizType.MidGame)
         {
             // remembered in the save, so carrying on from the day 4 save doesn't ask the quiz again.
@@ -124,6 +161,10 @@ public class UIInitializer : MonoBehaviour, ISceneInitializable
 
             //End the game
             connectedFirm.DeleteSaveInBackground();
+
+            GameSummary summary = connectedFirm.WinGame();   // DATA LOG: game_won
+            if (gameSummary != null) gameSummary.Show(summary, connectedFirm.TotalDays);
+            else finalScreen?.Show();
         }
     }
 
@@ -154,7 +195,6 @@ public class UIInitializer : MonoBehaviour, ISceneInitializable
         }
         else
         {
-            // TODO: open the upgrades screen here once it's done, then start the next day from there
             connectedFirm.NextDay();
 
         }
@@ -182,6 +222,70 @@ public class UIInitializer : MonoBehaviour, ISceneInitializable
         
     }
     
+
+    // the day failed: close whatever is open (same as a normal day end), but no shop and no day summary
+    private void OnDayFailed(DayResult result)
+    {
+        foreach (var screen in screensToClose)
+        {
+            if (screen != null)
+                screen.Close();
+        }
+        codex?.Close();
+        manageFirm?.Close();
+        quiz?.Cancel();
+        if (shop != null && shop.IsOpen) shop.Close();
+        summaryDay = -1;
+
+        gameOver?.Show(result.Day, result, connectedFirm != null ? connectedFirm.GameOverCount : 0);
+    }
+
+    private void OnRestartDay()
+    {
+        connectedFirm?.RestartDay();
+    }
+
+    // back to the researcher pick. START DAY 1 then runs FirmController.OnGameStarted, like any new game
+    private void OnRestartGame()
+    {
+        if (connectedFirm == null) return;
+        connectedFirm.PrepareRestartGame();
+        startScreen.ShowNewGame();
+    }
+
+    private void OnGameSummaryClosed()
+    {
+        finalScreen?.Show();
+    }
+
+    private void OnFinalLinkClicked(string url)
+    {
+        GameEndLog.FinalScreen(FinalScreenAction.Link, url);   // DATA LOG: final_screen_action (link)
+    }
+
+    // LEAVE: opens the Leave URL if one is set on FinalScreen, then quits (desktop) or goes back to the title
+    // screen (WebGL and the Editor, where the game can't close itself)
+    private void OnFinalLeave()
+    {
+        string url = finalScreen != null ? finalScreen.LeaveUrl : "";
+        GameEndLog.FinalScreen(FinalScreenAction.Leave, url);   // DATA LOG: final_screen_action (leave)
+        GameLog.EndSession(EndReason.GameComplete);              // DATA LOG: session_end (game_complete)
+
+        if (!string.IsNullOrWhiteSpace(url)) Application.OpenURL(url.Trim());
+#if !UNITY_EDITOR && !UNITY_WEBGL
+        Application.Quit();
+#else
+        SceneManager.LoadScene("Bootstrap", LoadSceneMode.Single);
+#endif
+    }
+    
+    private void OnPlayAgain()
+    {
+        GameEndLog.FinalScreen(FinalScreenAction.PlayAgain, null);   // DATA LOG: final_screen_action (play_again)
+        GameLog.EndSession(EndReason.GameComplete);                   // DATA LOG: session_end (game_complete)
+        SceneManager.LoadScene("Bootstrap", LoadSceneMode.Single);
+    }
+
     private void OnShopClosedAtDayEnd()
     {
         if (summaryDay < 0) return;
@@ -211,6 +315,20 @@ public class UIInitializer : MonoBehaviour, ISceneInitializable
 
         if (shop != null)
             shop.ClosedAtDayEnd -= OnShopClosedAtDayEnd;  
+        
+        connectedFirm.DayFailed -= OnDayFailed;
+        if (gameOver != null)
+        {
+            gameOver.RestartDayClicked -= OnRestartDay;
+            gameOver.RestartGameClicked -= OnRestartGame;
+        }
+        if (gameSummary != null) gameSummary.Closed -= OnGameSummaryClosed;
+        if (finalScreen != null)
+        {
+            finalScreen.LinkClicked -= OnFinalLinkClicked;
+            finalScreen.LeaveClicked -= OnFinalLeave;
+            finalScreen.PlayAgainClicked -= OnPlayAgain;
+        }
 
         connectedFirm.DayEnded -= OnDayEnded;
         connectedFirm = null;

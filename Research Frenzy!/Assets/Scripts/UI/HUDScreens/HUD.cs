@@ -62,7 +62,7 @@ namespace UI.HUDScreens
             HookButton(root, "codex-button", ToggleCodex);
             HookButton(root, "manage-button", ToggleFirm);
             HookButton(root, "sound-button", () => Debug.Log("TODO: sound on/off"));
-            HookButton(root, "settings-button", () => Debug.Log("TODO: settings"));
+            HookButton(root, "settings-button", () => GetComponent<TimerOptionsPanel>()?.Toggle("hud"));
             HookButton(root, "help-button", () => Debug.Log("TODO: help"));
 
             Refresh();
@@ -97,9 +97,12 @@ namespace UI.HUDScreens
             if (timerText == null) return;
             float timeLeft = firmRules != null ? firmRules.TimeLeft : 0f;
             int seconds = Mathf.CeilToInt(timeLeft);
+
+            if (firmRules != null && firmRules.IsClosing) seconds = -2;
+            else if (!TimerSettings.TimersRun) seconds = -3;
             if (seconds == shownSeconds) return;   // same text as last frame
             shownSeconds = seconds;
-            timerText.text = FormatTime(timeLeft);
+            timerText.text = seconds == -2 ? "CLOSING" : seconds == -3 ? "NO LIMIT" : FormatTime(timeLeft);
         }
         public void Initialize(GameSystems systems)
         {
@@ -126,6 +129,8 @@ namespace UI.HUDScreens
             firmRules.ClientLost += OnClientLost;
             firmRules.DayStarted += OnDayStarted;
             firmRules.DayEnded += OnDayEnded;
+            firmRules.DayFailed += OnDayFailed;  
+            firmRules.NewGameStarted += OnNewGameStarted;   
             Refresh();
         }
 
@@ -139,6 +144,8 @@ namespace UI.HUDScreens
             firmRules.ClientLost -= OnClientLost;
             firmRules.DayStarted -= OnDayStarted;
             firmRules.DayEnded -= OnDayEnded;
+            firmRules.DayFailed -= OnDayFailed; 
+            firmRules.NewGameStarted -= OnNewGameStarted;   
             firmRules = null;
         }
         // a new day: clear today's counts for the day summary
@@ -156,6 +163,20 @@ namespace UI.HUDScreens
         // the timer label shows 0:00 straight away, even if this frame's Update already ran
         void OnDayEnded(int day)
         {
+            Refresh();
+        }
+        
+        void OnDayFailed(GameLogic.DayResult result)
+        {
+            Refresh();
+        }
+        
+        void OnNewGameStarted()
+        {
+            best = 0;
+            partial = 0;
+            wrong = 0;
+            ongoing = 0;
             Refresh();
         }
 

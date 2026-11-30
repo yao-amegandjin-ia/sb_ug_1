@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a76b4c5c8374cd690b90955227a9cbe, type: 3}
+  m_Name: Female_BlondHair
+  m_EditorClassIdentifier: NewAssembly::Characters.NpcPartSet
+  displayName: BlondeHair
+  walkFrames:
+  - {fileID: -6181905703909283848, guid: ad7e297c11f8c014482f9befb935dc0f, type: 3}
+  - {fileID: -7928576744070113127, guid: ad7e297c11f8c014482f9befb935dc0f, type: 3}
+  - {fileID: -3258463245844758738, guid: ad7e297c11f8c014482f9befb935dc0f, type: 3}
+  - {fileID: 7798316207361396700, guid: ad7e297c11f8c014482f9befb935dc0f, type: 3}
+  - {fileID: 7432685349881528078, guid: ad7e297c11f8c014482f9befb935dc0f, type: 3}
+  - {fileID: 8227978953871825030, guid: ad7e297c11f8c014482f9befb935dc0f, type: 3}
+  - {fileID: 7690204849618462808, guid: ad7e297c11f8c014482f9befb935dc0f, type: 3}
+  - {fileID: -6389506634270064760, guid: ad7e297c11f8c014482f9befb935dc0f, type: 3}
+  - {fileID: -3354321450849478558, guid: ad7e297c11f8c014482f9befb935dc0f, type: 3}
+  - {fileID: 1246107224954369881, guid: ad7e297c11f8c014482f9befb935dc0f, type: 3}
+  - {fileID: 8755537641949326638, guid: ad7e297c11f8c014482f9befb935dc0f, type: 3}
+  - {fileID: -3803726833471732509, guid: ad7e297c11f8c014482f9befb935dc0f, type: 3}
+  - {fileID: 8561358875946688874, guid: ad7e297c11f8c014482f9befb935dc0f, type: 3}
+  - {fileID: -4097248389998383607, guid: ad7e297c11f8c014482f9befb935dc0f, type: 3}
+  - {fileID: -2134363365441463570, guid: ad7e297c11f8c014482f9befb935dc0f, type: 3}
+  - {fileID: 8496620673142754323, guid: ad7e297c11f8c014482f9befb935dc0f, type: 3}
+  - {fileID: 510221213691814086, guid: ad7e297c11f8c014482f9befb935dc0f, type: 3}
+  - {fileID: -6194643379660855652, guid: ad7e297c11f8c014482f9befb935dc0f, type: 3}
+  idleFrames:
+  - {fileID: 3589741048413402834, guid: 2b42984a31036e24e83e3581372c4514, type: 3}
+  - {fileID: 383019873444643847, guid: 2b42984a31036e24e83e3581372c4514, type: 3}
+  - {fileID: 6169310100132239340, guid: 2b42984a31036e24e83e3581372c4514, type: 3}
+  - {fileID: 5408488849266392743, guid: 2b42984a31036e24e83e3581372c4514, type: 3}
+  - {fileID: -883345881884608744, guid: 2b42984a31036e24e83e3581372c4514, type: 3}
+  - {fileID: -4107640961665921097, guid: 2b42984a31036e24e83e3581372c4514, type: 3}
+  - {fileID: -5526135545954578424, guid: 2b42984a31036e24e83e3581372c4514, type: 3}
+  - {fileID: -4870952613393088181, guid: 2b42984a31036e24e83e3581372c4514, type: 3}
+  - {fileID: -173609999930146562, guid: 2b42984a31036e24e83e3581372c4514, type: 3}
+  - {fileID: 744014557449068761, guid: 2b42984a31036e24e83e3581372c4514, type: 3}
+  - {fileID: 3960377891877659701, guid: 2b42984a31036e24e83e3581372c4514, type: 3}
+  - {fileID: 7718287529109757481, guid: 2b42984a31036e24e83e3581372c4514, type: 3}
+  - {fileID: 6067882668031912146, guid: 2b42984a31036e24e83e3581372c4514, type: 3}
+  - {fileID: 4641027823500358824, guid: 2b42984a31036e24e83e3581372c4514, type: 3}
+  - {fileID: 6448968801419855248, guid: 2b42984a31036e24e83e3581372c4514, type: 3}
+  - {fileID: -8758314405245227323, guid: 2b42984a31036e24e83e3581372c4514, type: 3}
+  - {fileID: 3881273511600784723, guid: 2b42984a31036e24e83e3581372c4514, type: 3}
+  - {fileID: -8962656250663039150, guid: 2b42984a31036e24e83e3581372c4514, type: 3}
+  - {fileID: -2691471411214679147, guid: 2b42984a31036e24e83e3581372c4514, type: 3}
+  - {fileID: 2438363318633840512, guid: 2b42984a31036e24e83e3581372c4514, type: 3}
+  talkFrames:
+  - {fileID: -888519161646733406, guid: bb1ec027858f8ba408291edd9476204c, type: 3}
+  - {fileID: -8809435937914357967, guid: bb1ec027858f8ba408291edd9476204c, type: 3}
+  - {fileID: -7366863344166816240, guid: bb1ec027858f8ba408291edd9476204c, type: 3}
+  - {fileID: -7104843376735022121, guid: bb1ec027858f8ba408291edd9476204c, type: 3}
+  - {fileID: 7253220831935988405, guid: bb1ec027858f8ba408291edd9476204c, type: 3}
+  - {fileID: 6935543220123821352, guid: bb1ec027858f8ba408291edd9476204c, type: 3}
+  - {fileID: 8730429978872672570, guid: bb1ec027858f8ba408291edd9476204c, type: 3}
+  - {fileID: -5046469171672076912, guid: bb1ec027858f8ba408291edd9476204c, type: 3}
+  - {fileID: 9180596102627765594, guid: bb1ec027858f8ba408291edd9476204c, type: 3}
+  tint: {r: 1, g: 1, b: 1, a: 1}

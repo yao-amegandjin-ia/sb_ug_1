@@ -140,6 +140,63 @@
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
+        
+        <ui:VisualElement name="game-over-screen" class="modal-bg hidden">
+            <ui:VisualElement class="modal end-modal">
+                <ui:VisualElement class="panel-header end-header game-over-header">
+                    <ui:Label name="game-over-title" text="GAME OVER" class="panel-title" />
+                </ui:VisualElement>
+                <ui:VisualElement class="modal-body end-body">
+                    <ui:Label name="game-over-message" text="Too many requests went wrong today." class="end-text" />
+                    <ui:VisualElement name="game-over-tiles" class="summary-tiles end-tiles" />
+                    <ui:Label name="game-over-hint" text="" class="end-hint" />
+                    <ui:VisualElement class="button-row end-buttons">
+                        <ui:Button name="game-over-restart-game" text="RESTART GAME" class="big-button secondary" />
+                        <ui:Button name="game-over-restart-day" text="RESTART DAY" class="big-button primary" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        
+        <ui:VisualElement name="game-summary-screen" class="modal-bg hidden">
+            <ui:VisualElement class="modal end-modal">
+                <ui:VisualElement class="panel-header end-header">
+                    <ui:Label name="game-summary-title" text="GAME SUMMARY" class="panel-title" />
+                </ui:VisualElement>
+                <ui:VisualElement class="modal-body end-body">
+                    <ui:Label name="game-summary-message" text="You made it through all 7 days!" class="end-text" />
+                    <ui:Label text="CLIENT REQUESTS" class="section-title" />
+                    <ui:VisualElement name="game-summary-requests" class="summary-tiles end-tiles" />
+                    <ui:Label text="QUIZ QUESTIONS" class="section-title" />
+                    <ui:VisualElement name="game-summary-quiz" class="summary-tiles end-tiles" />
+                    <ui:VisualElement class="summary-footer">
+                        <ui:VisualElement class="money-box">
+                            <ui:Label name="game-summary-score-label" text="SCORE: TOTAL MONEY EARNED" class="card-label" />
+                            <ui:Label name="game-summary-score" text="$0" class="money-value" />
+                        </ui:VisualElement>
+                        <ui:Button name="game-summary-continue" text="CONTINUE" class="big-button primary" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        
+        <ui:VisualElement name="final-screen" class="end-full hidden">
+            <ui:VisualElement class="start-page">
+                <ui:VisualElement class="start-card">
+                    <ui:VisualElement class="panel-header start-header">
+                        <ui:Label name="final-title" text="THANKS FOR PLAYING" class="start-title" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="start-body">
+                        <ui:Label name="final-text" text="Placeholder text." class="start-text" />
+                        <ui:Button name="final-link" text="Learn more" class="link-button" />
+                        <ui:VisualElement class="button-row">
+                            <ui:Button name="final-leave" text="LEAVE" class="big-button secondary" />
+                            <ui:Button name="final-play-again" text="PLAY AGAIN" class="big-button primary" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
 
         <!-- start screen (covers everything until the game starts) -->
         <ui:VisualElement name="start-screen">
@@ -151,13 +208,14 @@
                     <ui:VisualElement class="start-body">
                         <ui:Label text="You run the lab. Figure out what kind of research each client needs." class="start-tagline" />
                         <ui:Label class="start-text" text="Clients walk into your research firm with a problem they need solved. Read each request, decide which research method fits, and send them to a researcher who knows that method.&#10;&#10;You have 7 days. Good matches earn money, which you can spend between days to hire researchers and upgrade the lab. Along the way you'll learn what 13 different kinds of research are used for." />
-                        <!-- SAVE GAME (changed): CONTINUE loads the save (hidden when there isn't one), NEW GAME picks a researcher -->
+                        
                         <ui:VisualElement class="button-row">
                             <ui:Button name="leave-button" text="LEAVE" class="big-button secondary" />
                             <ui:Button name="continue-button" text="CONTINUE" class="big-button primary hidden" />
                             <ui:Button name="new-game-button" text="NEW GAME" class="big-button primary" />
                         </ui:VisualElement>
                         <ui:Label name="continue-info" text="" class="continue-info hidden" />
+                        <ui:Button name="timer-options-button" text="TIMER OPTIONS" class="small-button timer-options-button" />
                     </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>
@@ -176,6 +234,19 @@
                             <ui:Button name="start-button" text="START DAY 1" class="big-button primary" />
                         </ui:VisualElement>
                     </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        
+        <ui:VisualElement name="timer-options" class="modal-bg hidden">
+            <ui:VisualElement class="modal timer-options-modal">
+                <ui:VisualElement class="panel-header">
+                    <ui:Label name="timer-options-title" text="TIMER OPTIONS" class="panel-title" />
+                    <ui:Button name="timer-options-close" text="CLOSE" class="close-button" />
+                </ui:VisualElement>
+                <ui:VisualElement class="modal-body">
+                    <ui:VisualElement name="timer-options-list" />
+                    <ui:Label name="timer-options-hint" text="" class="end-hint" />
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>

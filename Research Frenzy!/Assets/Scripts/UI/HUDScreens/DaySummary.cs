@@ -88,20 +88,28 @@ public class DaySummary : MonoBehaviour, IGameUIPart
         firmRules = firm;
         if (firmRules == null) return;
         firmRules.ClientResolved += OnClientResolved;
-        firmRules.ResearcherLeveledUp += OnResearcherLeveledUp;   // RESEARCHER XP (new)
+        firmRules.ResearcherLeveledUp += OnResearcherLeveledUp; 
+        firmRules.DayStarted += OnDayStarted;                     
     }
 
     void Disconnect()
     {
         if (firmRules == null) return;
         firmRules.ClientResolved -= OnClientResolved;
-        firmRules.ResearcherLeveledUp -= OnResearcherLeveledUp;   // RESEARCHER XP (new)
+        firmRules.ResearcherLeveledUp -= OnResearcherLeveledUp;   
+        firmRules.DayStarted -= OnDayStarted;                    
         firmRules = null;
     }
 
     void OnDestroy()
     {
         Disconnect();
+    }
+    
+    void OnDayStarted(int day)
+    {
+        today.Clear();
+        levelUpsToday.Clear();
     }
 
     // every finished client (matched, turned away or lost) comes through here

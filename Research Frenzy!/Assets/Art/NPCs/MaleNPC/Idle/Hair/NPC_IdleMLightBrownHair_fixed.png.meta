@@ -1,0 +1,569 @@
+fileFormatVersion: 2
+guid: 365a66bbc50da0440bd496f23615a97f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4506028364476295865
+    second: NPC_IdleMLightBrownHair_fixed_0
+  - first:
+      213: -5379876286283234879
+    second: NPC_IdleMLightBrownHair_fixed_1
+  - first:
+      213: -7128296307339350573
+    second: NPC_IdleMLightBrownHair_fixed_2
+  - first:
+      213: -166216345294490869
+    second: NPC_IdleMLightBrownHair_fixed_3
+  - first:
+      213: 5311808448631687504
+    second: NPC_IdleMLightBrownHair_fixed_4
+  - first:
+      213: 3926361072228468258
+    second: NPC_IdleMLightBrownHair_fixed_5
+  - first:
+      213: 9064775861243271616
+    second: NPC_IdleMLightBrownHair_fixed_6
+  - first:
+      213: -1896557940541156922
+    second: NPC_IdleMLightBrownHair_fixed_7
+  - first:
+      213: -309365730173669526
+    second: NPC_IdleMLightBrownHair_fixed_8
+  - first:
+      213: 6872853323536129321
+    second: NPC_IdleMLightBrownHair_fixed_9
+  - first:
+      213: -5302131953909495451
+    second: NPC_IdleMLightBrownHair_fixed_10
+  - first:
+      213: -523738798222383791
+    second: NPC_IdleMLightBrownHair_fixed_11
+  - first:
+      213: 6011886499983538811
+    second: NPC_IdleMLightBrownHair_fixed_12
+  - first:
+      213: -1855513913524854047
+    second: NPC_IdleMLightBrownHair_fixed_13
+  - first:
+      213: -7139405779233207643
+    second: NPC_IdleMLightBrownHair_fixed_14
+  - first:
+      213: -8155558748292991361
+    second: NPC_IdleMLightBrownHair_fixed_15
+  - first:
+      213: 1092027331246667715
+    second: NPC_IdleMLightBrownHair_fixed_16
+  - first:
+      213: -6867607247814584004
+    second: NPC_IdleMLightBrownHair_fixed_17
+  - first:
+      213: -2113602050048781697
+    second: NPC_IdleMLightBrownHair_fixed_18
+  - first:
+      213: -2858834996719407675
+    second: NPC_IdleMLightBrownHair_fixed_19
+  - first:
+      213: -2742899456533083476
+    second: NPC_IdleMLightBrownHair_fixed_20
+  - first:
+      213: -8392908557721875131
+    second: NPC_IdleMLightBrownHair_fixed_21
+  - first:
+      213: -6564961540377273723
+    second: NPC_IdleMLightBrownHair_fixed_22
+  - first:
+      213: -3806667672475562782
+    second: NPC_IdleMLightBrownHair_fixed_23
+  - first:
+      213: 7301657285672648860
+    second: NPC_IdleMLightBrownHair_fixed_24
+  - first:
+      213: 8971300133931833413
+    second: NPC_IdleMLightBrownHair_fixed_25
+  - first:
+      213: -5638270353897453331
+    second: NPC_IdleMLightBrownHair_fixed_26
+  - first:
+      213: -3619306000027579601
+    second: NPC_IdleMLightBrownHair_fixed_27
+  - first:
+      213: 3005755006173509329
+    second: NPC_IdleMLightBrownHair_fixed_28
+  - first:
+      213: -9008694581017843320
+    second: NPC_IdleMLightBrownHair_fixed_29
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: NPC_IdleMLightBrownHair_fixed_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 64
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7455e83931f5771c0800000000000000
+      internalID: -4506028364476295865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_IdleMLightBrownHair_fixed_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 64
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c14a8c7507d655b0800000000000000
+      internalID: -5379876286283234879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_IdleMLightBrownHair_fixed_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dd2f4b9644331d90800000000000000
+      internalID: -7128296307339350573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_IdleMLightBrownHair_fixed_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b03bbd65d1b71bdf0800000000000000
+      internalID: -166216345294490869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_IdleMLightBrownHair_fixed_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 64
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0594c9f04a557b940800000000000000
+      internalID: 5311808448631687504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_IdleMLightBrownHair_fixed_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 64
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 226891aa79c3d7630800000000000000
+      internalID: 3926361072228468258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_IdleMLightBrownHair_fixed_6
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 64
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c9d0f95e9d8ccd70800000000000000
+      internalID: 9064775861243271616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_IdleMLightBrownHair_fixed_7
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 64
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c1191af9921ea5e0800000000000000
+      internalID: -1896557940541156922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_IdleMLightBrownHair_fixed_8
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 64
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6fa15be189e4bbf0800000000000000
+      internalID: -309365730173669526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_IdleMLightBrownHair_fixed_9
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 64
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92ddbbe0fa7416f50800000000000000
+      internalID: 6872853323536129321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_IdleMLightBrownHair_fixed_10
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 64
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5690afe641b0b66b0800000000000000
+      internalID: -5302131953909495451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_IdleMLightBrownHair_fixed_11
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 0
+        width: 64
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1556dd0865e4bb8f0800000000000000
+      internalID: -523738798222383791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_IdleMLightBrownHair_fixed_12
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 64
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7a3c7d5be28e6350800000000000000
+      internalID: 6011886499983538811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_IdleMLightBrownHair_fixed_13
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 0
+        width: 64
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e26e843de3ef36e0800000000000000
+      internalID: -1855513913524854047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_IdleMLightBrownHair_fixed_14
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 0
+        width: 64
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5aa0f6d154cbbec90800000000000000
+      internalID: -7139405779233207643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 8b59b6d040074804381cac7cbda8a608
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":18.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":96.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.0},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":9,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      NPC_IdleMLightBrownHair_fixed_0: -4506028364476295865
+      NPC_IdleMLightBrownHair_fixed_1: -5379876286283234879
+      NPC_IdleMLightBrownHair_fixed_10: -5302131953909495451
+      NPC_IdleMLightBrownHair_fixed_11: -523738798222383791
+      NPC_IdleMLightBrownHair_fixed_12: 6011886499983538811
+      NPC_IdleMLightBrownHair_fixed_13: -1855513913524854047
+      NPC_IdleMLightBrownHair_fixed_14: -7139405779233207643
+      NPC_IdleMLightBrownHair_fixed_2: -7128296307339350573
+      NPC_IdleMLightBrownHair_fixed_3: -166216345294490869
+      NPC_IdleMLightBrownHair_fixed_4: 5311808448631687504
+      NPC_IdleMLightBrownHair_fixed_5: 3926361072228468258
+      NPC_IdleMLightBrownHair_fixed_6: 9064775861243271616
+      NPC_IdleMLightBrownHair_fixed_7: -1896557940541156922
+      NPC_IdleMLightBrownHair_fixed_8: -309365730173669526
+      NPC_IdleMLightBrownHair_fixed_9: 6872853323536129321
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

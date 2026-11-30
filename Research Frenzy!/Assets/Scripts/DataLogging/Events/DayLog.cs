@@ -1,5 +1,6 @@
 // DayLog - the DAY events: a day starting, ending (and why), and the end-of-day save.
-// Called from FirmController (StartDay, EndDay, SaveAfterDay).
+// Called from FirmController (StartDay, EndDay, SaveGame).
+// day_result, logged for every day just before day_end (whether it was a game over).
 
 using System.Collections.Generic;
 
@@ -14,7 +15,23 @@ namespace DataLogging
                 ["day"] = day,
                 ["day_length_seconds"] = LogHelpers.Round(dayLength),
                 ["clients_planned"] = clientsPlanned,
+                ["timer_mode"] = GameLogic.TimerSettings.LogName(GameLogic.TimerSettings.Mode),
+                ["time_multiplier"] = GameLogic.TimerSettings.TimersRun ? GameLogic.TimerSettings.LengthMultiplier : 0f,
             }, force: true));
+        }
+        
+        /// <summary>
+        /// The day's timer ran out with clients still in the firm. Nobody new comes in, and the day ends (day_end,
+        /// reason "timer") once the last of them has left.
+        /// </summary>
+        public static void Closing(int day, int clientsInLab, int clientsNeverCameIn)
+        {
+            GameLog.Safe(() => GameLog.Emit("day", "day_closing", new Dictionary<string, object>
+            {
+                ["day"] = day,
+                ["clients_in_lab"] = clientsInLab,
+                ["clients_never_came_in"] = clientsNeverCameIn,
+            }));
         }
 
         /// <summary>
@@ -37,6 +54,37 @@ namespace DataLogging
                 if (reason == DayEndReason.Failed) GameLog.InterruptOpenItems("day_failed");
                 GameLog.Flush(true);
             });
+        }
+        
+        /// <summary>
+        /// How the day went, logged for EVERY day just before day_end: every outcome counted, the share that failed,
+        /// the game over threshold, and whether it was a game over. Failed requests themselves are logged one by one
+        /// already (client_leave, match_answered); this is the day's total and the game over decision.
+        /// </summary>
+        public static void Result(GameLogic.DayResult result, float failShareForGameOver, bool unhelpedCountAsFailed)
+        {
+            if (result == null) return;
+            GameLog.Safe(() => GameLog.Emit("day", "day_result", new Dictionary<string, object>
+            {
+                ["day"] = result.Day,
+                ["end_reason"] = result.EndReason,
+                ["requests_total"] = result.Total,
+                ["requests_failed"] = result.Failed,
+                ["requests_passed"] = result.Passed,
+                ["fail_share"] = System.Math.Round(result.FailShare, 3),
+                ["fail_share_for_game_over"] = failShareForGameOver,
+                ["best"] = result.Best,
+                ["good"] = result.Good,
+                ["wrong_method"] = result.Wrong,
+                ["correct_rejects"] = result.CorrectRejects,
+                ["wrong_rejects"] = result.WrongRejects,
+                ["lost"] = result.Lost,
+                ["unhelped_at_day_end"] = result.Unhelped,
+                ["unhelped_count_as_failed"] = unhelpedCountAsFailed,
+                ["game_over"] = result.IsGameOver,
+                ["overtime_seconds"] = LogHelpers.Round(result.OvertimeSeconds), 
+                ["timer_mode"] = GameLogic.TimerSettings.LogName(GameLogic.TimerSettings.Mode),
+            }, force: true));
         }
 
         /// <summary>The end-of-day save finished (or failed).</summary>

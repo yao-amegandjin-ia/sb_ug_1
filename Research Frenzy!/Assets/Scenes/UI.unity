@@ -486,6 +486,10 @@ GameObject:
   - component: {fileID: 1571892147}
   - component: {fileID: 1571892146}
   - component: {fileID: 1571892148}
+  - component: {fileID: 1571892151}
+  - component: {fileID: 1571892150}
+  - component: {fileID: 1571892149}
+  - component: {fileID: 1571892152}
   m_Layer: 5
   m_Name: GameUI
   m_TagString: Untagged
@@ -578,12 +582,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3075cb0250e5e574f91df9b317736453, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StartScreen
-  starterNames:
-  - Steven
-  - Maya
-  starterMethodNames:
-  - Product R&D
-  - Field Research
   selectedStarter: 0
 --- !u!114 &1571892145
 MonoBehaviour:
@@ -681,6 +679,79 @@ MonoBehaviour:
   m_EditorClassIdentifier: NewAssembly::UI.HUDScreens.QuizScreen
   correctReward: 50
   showDemoButtons: 1
+--- !u!114 &1571892149
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1571892137}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 029dbee989d84afd8c680ea9322c4047, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NewAssembly::UI.HUDScreens.FinalScreen
+  title: THANKS FOR PLAYING
+  bodyText: PLACEHOLDER
+  linkText: Learn more about research methods
+  linkUrl: https://example.com
+  leaveText: LEAVE
+  playAgainText: PLAY AGAIN
+  leaveUrl: 
+--- !u!114 &1571892150
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1571892137}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7bb4c6ffb0494d89855afda2724ec670, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NewAssembly::UI.HUDScreens.GameSummaryScreen
+  title: GAME SUMMARY
+  message: You made it through all {0} days!
+  scoreLabel: 'SCORE: TOTAL MONEY EARNED'
+  continueText: CONTINUE
+--- !u!114 &1571892151
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1571892137}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d6557fc55e048bdae308a68e2161cbd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NewAssembly::UI.HUDScreens.GameOverScreen
+  title: GAME OVER
+  message: '{0} of your {1} requests on day {2} went wrong, so the firm had to close for the day.'
+  messageFromSave: Day {0} ended in a game over last time you played.
+  hint: RESTART DAY plays the day again from the start. RESTART GAME goes back to day 1 with a new researcher.
+  restartDayText: RESTART DAY
+  restartGameText: RESTART GAME
+--- !u!114 &1571892152
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1571892137}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a01b203d3784066a53ada06cbe69b29, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NewAssembly::UI.HUDScreens.TimerOptionsPanel
+  title: TIMER OPTIONS
+  standardName: STANDARD
+  standardText: The normal time limits for client patience and the work day.
+  extendedName: EXTENDED TIME
+  extendedText: Clients wait {0} longer, and each day lasts {0} longer.
+  noLimitName: NO TIME LIMIT
+  noLimitText: Clients never run out of patience and the day has no timer. The day ends once every client has been helped.
+  hint: You can change this at any time from SETTINGS. The game is paused while this is open.
 --- !u!1 &1926409699
 GameObject:
   m_ObjectHideFlags: 0
@@ -717,7 +788,6 @@ MonoBehaviour:
   - {fileID: 1559369284}
   UI: {fileID: 1571892137}
   shopUI: {fileID: 1559369278}
-  startScreen: {fileID: 0}
 --- !u!4 &1926409701
 Transform:
   m_ObjectHideFlags: 0

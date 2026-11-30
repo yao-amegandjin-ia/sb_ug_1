@@ -926,3 +926,122 @@
     margin-bottom: 16px;
     -unity-text-align: middle-center;
 }
+
+/* ---------- GAME OVER / WIN SCREENS (new) ---------- */
+
+.end-modal {
+    width: 960px;
+}
+
+.end-body {
+    padding: 26px 34px 30px 34px;
+}
+
+/* the game over header is red instead of purple */
+.game-over-header {
+    background-color: #D64541;
+}
+
+.end-text {
+    font-size: 22px;
+    color: var(--navy);
+    white-space: normal;
+    -unity-text-align: middle-center;
+    margin-bottom: 18px;
+}
+
+.end-hint {
+    font-size: 16px;
+    color: var(--muted);
+    white-space: normal;
+    -unity-text-align: middle-center;
+    margin-top: 14px;
+}
+
+.end-tiles {
+    margin-bottom: 6px;
+}
+
+.end-buttons {
+    margin-top: 22px;
+}
+
+/* the final screen covers everything, like the start screen */
+.end-full {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--navy);
+}
+
+/* the hyperlink on the final screen: looks like a link, works like a button */
+.link-button, .link-button:hover:active {
+    background-color: rgba(0, 0, 0, 0);
+    color: var(--blue);
+    font-size: 24px;
+    margin-bottom: 30px;
+    padding: 4px 10px;
+}
+
+.link-button:hover {
+    background-color: rgba(0, 0, 0, 0);
+    color: var(--purple);
+}
+
+/* ---------- TIMER OPTIONS (new) ---------- */
+
+.timer-options-button {
+    margin-top: 18px;
+    margin-right: 0;
+}
+
+.timer-options-modal {
+    width: 820px;
+}
+
+/* one big card-like button per option, the same look as the starter researcher cards */
+.timer-option, .timer-option:hover:active {
+    background-color: white;
+    color: var(--navy);
+    border-width: 3px;
+    border-color: var(--line);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    align-items: flex-start;
+}
+
+.timer-option:hover {
+    background-color: white;
+    border-color: var(--lavender);
+}
+
+.timer-option.selected, .timer-option.selected:hover, .timer-option.selected:hover:active {
+    border-color: var(--purple);
+    background-color: var(--tray);
+}
+
+.timer-option-name {
+    font-size: 22px;
+    -unity-font-style: bold;
+    color: var(--purple);
+}
+
+.timer-option-text {
+    font-size: 18px;
+    color: var(--navy);
+    white-space: normal;
+    -unity-font-style: normal;
+    margin-top: 4px;
+}
+
+.timer-option .selected-tag {
+    margin-top: 8px;
+}
+
+.timer-option.selected .selected-tag {
+    visibility: visible;
+}
+
