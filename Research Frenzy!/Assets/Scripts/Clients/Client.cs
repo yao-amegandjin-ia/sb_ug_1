@@ -3,6 +3,7 @@
 // needs a Collider2D on the object + Physics 2D Raycaster on the camera to work.
 
 using System.Net.Http;
+using Characters;
 using Clients;
 using UI;
 using UI.ClientScreens;
@@ -34,15 +35,11 @@ public class Client : MonoBehaviour, IPointerClickHandler
 
     public ClientData Data => clientData;
     
-    // Optional: sprite layers for the look. Arrays are indexed by ClientData.Appearance
-    // (x: head, y: torso, z: legs). Leave empty if you set the look some other way.
-    [Header("Appearance (optional)")]
-    [SerializeField] private SpriteRenderer headRenderer;
-    [SerializeField] private SpriteRenderer torsoRenderer;
-    [SerializeField] private SpriteRenderer legsRenderer;
-    [SerializeField] private Sprite[] headSprites;
-    [SerializeField] private Sprite[] torsoSprites;
-    [SerializeField] private Sprite[] legSprites;
+    // the head/torso/legs renderers and sprite arrays are replaced by one NpcAnimator,
+    // which draws the four layers (body, pants, shirt, hair) and plays walk / idle / talk.
+    [Header("Appearance")]
+    [Tooltip("The NpcAnimator on this prefab. Found automatically if left empty.")]
+    [SerializeField] private NpcAnimator npcAnimator;
     
     [Header("Research session (optional)")]
     [Tooltip("Shown while the client is with a researcher (e.g. a \"...\" speech bubble). Make it a child of the client prefab.")]
@@ -68,10 +65,18 @@ public class Client : MonoBehaviour, IPointerClickHandler
     FirmController firm; 
     Transform followTarget;
     Vector3? walkTarget; 
+    Transform researcherToFace;   // who they're working with, so they face them during research
     ClientSpawner spawner; 
     
     // true after "We can help with that", until the client leaves. researchers check this when clicked
     public bool IsFollowing => followTarget != null;
+
+    //  stand still while the player is walking over to us (we were clicked) and while
+    // we're talking (the request / referral screen is open). The seat / follow target is kept, so they
+    // carry on walking once the conversation is over.
+    bool HoldStill =>
+        (clientData != null && clientData.IsBeingGreeted) ||
+        (player != null && player.IsWalkingUpTo(transform));
 
     void Awake()
     {
@@ -82,6 +87,8 @@ public class Client : MonoBehaviour, IPointerClickHandler
         
         rb = GetComponent<Rigidbody2D>();
         rb.bodyType = RigidbodyType2D.Kinematic; //Kinematic makes sure that the object is only moved by code
+
+        if (npcAnimator == null) npcAnimator = GetComponentInChildren<NpcAnimator>();
     }
 
     /// <summary>Makes this object represent the given client. Call right after instantiating.</summary>
@@ -108,6 +115,7 @@ public class Client : MonoBehaviour, IPointerClickHandler
         //  walk to a seat when they're sent to the waiting room, free it when they get up
         clientData.OnStateChanged += OnStateChanged;
 
+        if (npcAnimator) npcAnimator.SetLook(clientData.Appearance);
         UpdateResearchVisuals();
     }
     
@@ -177,23 +185,6 @@ public class Client : MonoBehaviour, IPointerClickHandler
         if (firm) firm.HandleLeftDissatisfied(this);
         else Leave();   // no rules loaded (testing a scene on its own), so at least don't stay in the lab
     }
-    
-    //This sets the sprites to render for the respective parts.
-    //Appearance is a Vector3Int, x = head, y = torso, z = leg
-    private void ApplyAppearance()
-    {
-        Vector3Int look = clientData.Appearance;
-        SetSprite(headRenderer, headSprites, look.x);
-        SetSprite(torsoRenderer, torsoSprites, look.y);
-        SetSprite(legsRenderer, legSprites, look.z);
-    }
-    
-    // Does nothing if the renderer or sprite list isn't set up, so a bare prefab still works.
-    private static void SetSprite(SpriteRenderer target, Sprite[] sprites, int index)
-    {
-        if (target == null || sprites == null || index < 0 || index >= sprites.Length) return;
-        target.sprite = sprites[index];
-    }
 
     /// <summary>
     /// Patience timer update. The patience timer is in ClientData, so this
@@ -203,7 +194,24 @@ public class Client : MonoBehaviour, IPointerClickHandler
     {
         // the patience timer lives in ClientData, this updates that timer
         clientData?.Tick(Time.deltaTime);
-        UpdateResearchVisuals();   // RESEARCH TIMER (new)
+        UpdateResearchVisuals();
+        UpdateAnimation();
+    }
+    
+    // Walking is worked out by the NpcAnimator itself (it sees the object move). This only says when they're
+    // TALKING: while the player has their request / referral screen open, and while they're with a researcher.
+    void UpdateAnimation()
+    {
+        if (!npcAnimator || clientData == null) return;
+
+        bool greeted = clientData.IsBeingGreeted;
+        bool holdStill = HoldStill;      
+        npcAnimator.SetHeldStill(holdStill);  
+        npcAnimator.SetTalking(greeted || clientData.IsInResearch);
+        if (holdStill && player) npcAnimator.FaceTowards(player.transform.position);  
+        // during research, look at the researcher. While they're still walking over, the
+        // animator's own walk direction wins (it runs after this, in LateUpdate)
+        else if (clientData.IsInResearch && researcherToFace) npcAnimator.FaceTowards(researcherToFace.position);
     }
 
     // shows the icons / progress bar for the current state. Does nothing for empty fields.
@@ -227,7 +235,7 @@ public class Client : MonoBehaviour, IPointerClickHandler
     // waiting at the door (InProcess) or in the waiting room (Waiting)
     void UpdatePatienceVisuals()
     {
-        bool losingPatience = clientData != null && clientData.State == ClientState.Waiting;
+        bool losingPatience = clientData != null && clientData.State == ClientState.Waiting && TimerSettings.TimersRun;
         SetShown(patienceBarRoot ? patienceBarRoot : patienceBar ? patienceBar.gameObject : null, losingPatience);
         if (!patienceBar || !losingPatience) return;
 
@@ -271,6 +279,10 @@ public class Client : MonoBehaviour, IPointerClickHandler
     
     void FixedUpdate()
     {
+        // clicked or talking, so don't move. walkTarget / followTarget stay set,
+        // so next FixedUpdate after the conversation they pick up where they left off
+        if (HoldStill) return;
+
         if (!followTarget && walkTarget.HasValue)
         {
             float speed = Spawner != null ? Spawner.WalkSpeed : followSpeed;
@@ -350,6 +362,18 @@ public class Client : MonoBehaviour, IPointerClickHandler
         if (player != null) followTarget = player.transform;
     }
     
+    /// <summary>
+    /// Walks to the researcher's Client Spot and stays there for the research session.
+    /// FirmController.StartResearch calls this after MATCH.
+    /// </summary>
+    public void WalkToResearcher(Researcher researcher)
+    {
+        if (!researcher) return;
+        followTarget = null;
+        researcherToFace = researcher.transform;
+        walkTarget = researcher.ClientSpot.position;   // FixedUpdate walks there, the same way it walks to a seat
+    }
+
     /// <summary>
     /// Stops following the player and stays where they are. Set the client's state before calling this.
     /// </summary>

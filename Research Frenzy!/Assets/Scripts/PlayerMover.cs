@@ -18,8 +18,7 @@ public class PlayerMover : MonoBehaviour
     bool following;
     float arriveDistance;
     Action onArrive;
-
-    // NEW: animation
+    
     Animator anim;
     float facingAngle;   // remembered so we keep facing the same way when we stop
     static readonly int FacingAngleHash = Animator.StringToHash("FacingAngle");
@@ -30,7 +29,7 @@ public class PlayerMover : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         rb.gravityScale = 0f;
         rb.freezeRotation = true;
-        anim = GetComponentInChildren<Animator>();   // NEW (works if Animator is on a child sprite object too)
+        anim = GetComponentInChildren<Animator>(); 
     }
 
     void Start()
@@ -110,6 +109,16 @@ public class PlayerMover : MonoBehaviour
         stuckTimer = 0f;
     }
 
+    // true while the player is walking over to this thing because it was clicked.
+    // The client checks this so it stands still and waits instead of walking away from the player.
+    public bool IsWalkingUpTo(Transform thing) => moving && following && follow == thing;
+    
+    public void FaceTowards(Vector2 point)
+    {
+        Face(point - rb.position);
+        UpdateAnimator(Vector2.zero);   // pushes the new facing to the Animator, standing still
+    }
+
     void Stop()
     {
         moving = false;
@@ -117,10 +126,9 @@ public class PlayerMover : MonoBehaviour
         follow = null;
         onArrive = null;
         rb.linearVelocity = Vector2.zero;
-        UpdateAnimator(Vector2.zero);       // NEW
+        UpdateAnimator(Vector2.zero);
     }
-
-    // NEW: remember which way we're facing (front = down on screen, clockwise)
+    
     void Face(Vector2 dir)
     {
         if (dir.sqrMagnitude < 0.0001f) return;
@@ -128,7 +136,6 @@ public class PlayerMover : MonoBehaviour
         if (facingAngle < 0f) facingAngle += 360f;
     }
 
-    // NEW: push values to the Animator
     void UpdateAnimator(Vector2 dir)
     {
         if (!anim) return;

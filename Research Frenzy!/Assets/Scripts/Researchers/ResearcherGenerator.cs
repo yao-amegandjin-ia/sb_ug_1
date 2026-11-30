@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Characters;
 using Researchers;
 using GameDataObjects;
 using Unity.U2D.Physics;
@@ -10,7 +11,7 @@ using Random = System.Random;
 /// Generates the starting pool of researchers from the game seed.
 /// This only creates the data object, not game object.
 /// STARTER PICK: the starting researchers are the "Starting Researchers" list in this component's
-/// Inspector (name, description, speed, quality, methodologies in unlock order, look). The start screen shows the same list.
+/// Inspector (name, description, speed, quality, methodologies in unlock order, look = positions in the NPC Part Library). The start screen shows the same list.
 /// They're added after the random pool, so their IDs are researcherCount + 1, + 2, ...
 /// (9 and 10 with the default 8, the same IDs as before).
 /// </summary>
@@ -18,6 +19,7 @@ public class ResearcherGenerator : MonoBehaviour
 {
     // Stream ID for this system's random numbers (see GameSeed.CreateRandom).
     private const int RandomStreamId = 1001;
+    private const int LookStreamId = 1002;
     
 
     [Header("Generation")]
@@ -26,12 +28,13 @@ public class ResearcherGenerator : MonoBehaviour
     [Tooltip("Optional prefab with a Researcher component. If empty, a new GameObject is created.")]
     [SerializeField] private Researcher researcherPrefab;
     [SerializeField] private Transform spawnParent;
-
-    [Header("Appearance (number of assets available per slot)")]
-    [Tooltip("Must be >= Researcher Count so every head is unique.")]
-    [SerializeField, Min(1)] private int headCount = 12;
-    [SerializeField, Min(1)] private int bodyCount = 6;
-    [SerializeField, Min(1)] private int legCount = 8;
+    
+    [Header("Appearance")]
+    [Tooltip("The NPC Part Library asset (the same one the Researcher prefab's NpcAnimator uses). Looks are picked from it.")]
+    [SerializeField] private NpcPartLibrary partLibrary;
+    [Tooltip("Ticked: re-rolls a look that another researcher already has, so there are no identical twins " +
+             "(as long as the library has enough combinations).")]
+    [SerializeField] private bool avoidIdenticalLooks = true;
 
     [Header("Stat ranges (inclusive)")]
     [SerializeField] private Vector2Int speedRange = new Vector2Int(1, 3);
@@ -52,10 +55,10 @@ public class ResearcherGenerator : MonoBehaviour
     [SerializeField] private List<StarterResearcher> startingResearchers = new List<StarterResearcher>
     {
         new StarterResearcher("James Fitzgerald",
-            2, 1, new Vector3Int(0, 0, 0),
+            2, 1, new NpcLook(0, 0, 0, 0), 
             "Product R&D", "Market Research", "Exploratory Research", "Randomized Controlled Trial"),
         new StarterResearcher("Maya Nobel",
-            1, 2, new Vector3Int(1, 1, 1),
+            1, 2, new NpcLook(1, 1, 1, 1), 
             "Field Research", "Exploratory Research", "Longitudinal Research", "Policy Research"),
     };
     
@@ -112,16 +115,14 @@ public class ResearcherGenerator : MonoBehaviour
         if (!ValidateMethodologies()) return null;
 
         var researchers = new List<ResearcherData>();
-
-
-
+        
         Random rng = GameSeed.CreateRandom(RandomStreamId);
         Debug.Log($"ResearcherGenerator: generating with seed {GameSeed.Seed}");
-
-        //Unique heads: shuffle all head indices, then deal one to each researcher.
-        List<int> heads = new List<int>();
-        for (int h = 0; h < headCount; h++) heads.Add(h);
-        Shuffle(heads, rng);
+        
+        Random lookRng = GameSeed.CreateRandom(LookStreamId);
+        HashSet<NpcLook> usedLooks = new HashSet<NpcLook>();
+        foreach (StarterResearcher s in startingResearchers)   // so nobody in the pool is a twin of a starter
+            if (s != null) usedLooks.Add(s.appearance);
 
         //Pool of methodologies not yet handed out in the current cycle.
         List<int> unused = new List<int>();
@@ -132,7 +133,7 @@ public class ResearcherGenerator : MonoBehaviour
         for (int i = 0; i < researcherCount; i++)
         {
             string fullName = GenerateUniqueName(rng, usedNames);
-            Vector3Int look = new Vector3Int(heads[i], rng.Next(bodyCount), rng.Next(legCount));
+            NpcLook look = PickLook(lookRng, usedLooks);
 
             int experience = 0;
             int speed = NextInclusive(rng, speedRange);
@@ -168,20 +169,18 @@ public class ResearcherGenerator : MonoBehaviour
 
         return researchers;
     }
-
-    // STARTER PICK
+    
     // starters come right after the random pool: with 8 researchers, the first starter is 9, the second 10, ...
     private int StarterId(int starterIndex) => researcherCount + 1 + starterIndex;
 
-    // STARTER PICK
+
     /// <summary>The researcher made from a start screen card (0 = the first entry in Starting Researchers), or null.</summary>
     public ResearcherData GetStarter(int starterIndex)
     {
         if (starterIndex < 0 || starterIndex >= startingResearchers.Count) return null;
         return GetById(StarterId(starterIndex));
     }
-
-    // STARTER PICK
+    
     /// <summary>True for researchers made from the Starting Researchers list (their IDs come after the random pool).</summary>
     public bool IsStarter(ResearcherData researcher)
     {
@@ -236,6 +235,27 @@ public class ResearcherGenerator : MonoBehaviour
     }
  
 
+    
+    /// <summary>
+    /// A random look from the part library. With Avoid Identical Looks ticked it tries again (up to 20 times)
+    /// when someone already has that exact look. Gives up quietly if the library is too small to avoid twins.
+    /// </summary>
+    private NpcLook PickLook(Random lookRng, HashSet<NpcLook> used)
+    {
+        if (partLibrary == null)
+        {
+            Debug.LogWarning("ResearcherGenerator: no Part Library set, every researcher gets look 0.");
+            return default;
+        }
+
+        NpcLook look = partLibrary.RandomLook(lookRng);
+        bool canBeUnique = used.Count < partLibrary.CombinationCount;
+        for (int attempt = 0; avoidIdenticalLooks && canBeUnique && used.Contains(look) && attempt < 20; attempt++)
+            look = partLibrary.RandomLook(lookRng);
+
+        used.Add(look);
+        return look;
+    }
 
     // Methodology distribution
 
@@ -269,8 +289,6 @@ public class ResearcherGenerator : MonoBehaviour
             {
                 RefillPool(unused, rng);
                 index = unused.FindIndex(m => !unlocked.Contains(m));
-                // STARTER PICK (new): a starter's Inspector methods can include IDs that aren't in this pool
-                // (when Use All Config Methodologies is unticked), so the pool can run out. Stop instead of crashing
                 if (index < 0) break;
             }
 
@@ -347,11 +365,6 @@ public class ResearcherGenerator : MonoBehaviour
 
     private bool ValidateSettings()
     {
-        if (headCount < researcherCount)
-        {
-            Debug.LogError($"ResearcherGenerator: headCount ({headCount}) must be >= researcherCount ({researcherCount}) so heads are unique.");
-            return false;
-        }
         if (firstNames.Length == 0 || lastNames.Length == 0)
         {
             Debug.LogError("ResearcherGenerator: name pools must not be empty.");

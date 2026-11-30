@@ -40,6 +40,24 @@ namespace GameDataObjects
         
         [JsonProperty("mid_game_quiz_taken")]
         public bool MidGameQuizTaken { get; set; }
+        
+        [JsonProperty("game_over_count")]
+        public int GameOverCount { get; set; }
+
+        [JsonProperty("game_over_pending")]
+        public bool GameOverPending { get; set; }
+
+        [JsonProperty("requests_correct")]
+        public int RequestsCorrect { get; set; }
+
+        [JsonProperty("requests_incorrect")]
+        public int RequestsIncorrect { get; set; }
+
+        [JsonProperty("quiz_correct")]
+        public int QuizCorrect { get; set; }
+
+        [JsonProperty("quiz_incorrect")]
+        public int QuizIncorrect { get; set; }
 
         
     }

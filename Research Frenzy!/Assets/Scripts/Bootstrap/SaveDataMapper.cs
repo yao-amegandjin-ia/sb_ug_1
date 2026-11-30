@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using Characters;
 using Clients;
 using GameDataObjects;
 using Researchers;
@@ -24,7 +25,13 @@ namespace Bootstrap
                 // saves made before approaches were recorded don't have this, so start empty
                 StudyApproaches = api.Player.StudyApproaches ?? new Dictionary<int, int>(),
                 OwnedUpgrades = api.Player.OwnedUpgrades ?? new Dictionary<string, int>(),
-                MidGameQuizTaken = api.Player.MidGameQuizTaken   // SAVE GAME (new)
+                MidGameQuizTaken = api.Player.MidGameQuizTaken,
+                GameOverCount = api.Player.GameOverCount,
+                GameOverPending = api.Player.GameOverPending,
+                RequestsCorrect = api.Player.RequestsCorrect,
+                RequestsIncorrect = api.Player.RequestsIncorrect,
+                QuizCorrect = api.Player.QuizCorrect,
+                QuizIncorrect = api.Player.QuizIncorrect
             },
 
 
@@ -32,10 +39,8 @@ namespace Bootstrap
             {
                 var researcher = new ResearcherData();
                 var skin = r.Skin ?? new List<int>();
-
-                var appearance = skin.Count >= 3
-                    ? new Vector3Int(skin[0], skin[1], skin[2])
-                    : Vector3Int.zero;
+                
+                var appearance = NpcLook.FromList(skin);
 
                 researcher.Init(
                     
@@ -57,10 +62,8 @@ namespace Bootstrap
             {
                 var client = new ClientData();
                 var skin = c.Skin ?? new List<int>();
-
-                var appearance = skin.Count >= 3
-                    ? new Vector3Int(skin[0], skin[1], skin[2])
-                    : Vector3Int.zero;
+                
+                var appearance = NpcLook.FromList(skin);
 
                 //Use default patience
                 client.Init(
@@ -71,10 +74,6 @@ namespace Bootstrap
 
             }).ToList() ?? new List<ClientData>()
         };
-
-
-
-
 
         public static ApiSaveDto ToApiDto(SaveData save) => new ApiSaveDto
         {
@@ -89,12 +88,7 @@ namespace Bootstrap
                 Speed = r.Speed,
                 Quality = r.Quality,
                 Methodologies = r.KnownMethodologyIds?.ToList() ?? new List<int>(),
-                Skin = new List<int>
-                {
-                    r.Appearance.x,
-                    r.Appearance.y,
-                    r.Appearance.z
-                }
+                Skin = r.Appearance.ToList() 
 
             }).ToList(),
 
@@ -102,12 +96,7 @@ namespace Bootstrap
             {
                 ClientId = c.Id,
                 RequestId = c.RequestId,
-                Skin = new List<int>
-                {
-                    c.Appearance.x,
-                    c.Appearance.y,
-                    c.Appearance.z
-                }
+                Skin = c.Appearance.ToList() 
             }).ToList()
         };
         public static ApiPlayerDto ToApiPlayer(PlayerData player) => new ApiPlayerDto
@@ -118,7 +107,13 @@ namespace Bootstrap
             StudyResults = player.StudyResults,
             StudyApproaches = player.StudyApproaches,
             OwnedUpgrades = player.OwnedUpgrades,
-            MidGameQuizTaken = player.MidGameQuizTaken   // SAVE GAME (new)
+            MidGameQuizTaken = player.MidGameQuizTaken,
+            GameOverCount = player.GameOverCount,
+            GameOverPending = player.GameOverPending,
+            RequestsCorrect = player.RequestsCorrect,
+            RequestsIncorrect = player.RequestsIncorrect,
+            QuizCorrect = player.QuizCorrect,
+            QuizIncorrect = player.QuizIncorrect
         };
     }
 }

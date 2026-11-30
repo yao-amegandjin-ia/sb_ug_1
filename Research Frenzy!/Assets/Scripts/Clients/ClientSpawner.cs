@@ -24,6 +24,11 @@ public class ClientSpawner : MonoBehaviour
     [Header("Waiting room")]
     [Tooltip("One empty GameObject per seat in the waiting room. Clients sent to wait walk to the first free one.")]
     [SerializeField] private Transform[] waitingSeats = new Transform[0];
+
+    [Tooltip("Seats on the upgraded waiting area. Used once every Waiting " +
+             "Seat above is taken, before the overflow line. Put them on the couch object so they only matter once " +
+             "the Couch upgrade is bought (FirmController's Waiting Seats still decides how many may sit).")]
+    [SerializeField] private Transform[] upgradedSeats = new Transform[0];
     [Tooltip("Used when every seat above is taken (a Couch upgrade gave more seats than there are spots): extra " +
              "clients line up from here, Spacing apart. If empty, they line up from the last seat.")]
     [SerializeField] private Transform waitingOverflow;
@@ -141,8 +146,14 @@ public class ClientSpawner : MonoBehaviour
         if (waitingSeats != null && seat < waitingSeats.Length && waitingSeats[seat] != null)
             return waitingSeats[seat].position;
 
-        // more people than seat objects: line them up from the overflow spot (or from the last seat)
-        int extra = seat - (waitingSeats != null ? waitingSeats.Length : 0);
+        // then the seats on the upgraded waiting area (couch), in order
+        int baseSeats = waitingSeats != null ? waitingSeats.Length : 0;
+        int couchSeat = seat - baseSeats;
+        if (upgradedSeats != null && couchSeat >= 0 && couchSeat < upgradedSeats.Length && upgradedSeats[couchSeat] != null)
+            return upgradedSeats[couchSeat].position;
+
+        // more people than seat objects
+        int extra = seat - baseSeats - (upgradedSeats != null ? upgradedSeats.Length : 0);
         if (waitingOverflow != null) return waitingOverflow.position + spacing * extra;
         if (waitingSeats != null && waitingSeats.Length > 0 && waitingSeats[waitingSeats.Length - 1] != null)
             return waitingSeats[waitingSeats.Length - 1].position + spacing * (extra + 1);

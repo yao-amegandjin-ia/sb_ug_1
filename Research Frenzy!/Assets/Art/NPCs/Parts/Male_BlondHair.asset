@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a76b4c5c8374cd690b90955227a9cbe, type: 3}
+  m_Name: Male_BlondHair
+  m_EditorClassIdentifier: NewAssembly::Characters.NpcPartSet
+  displayName: MaleBlondHair
+  walkFrames:
+  - {fileID: -7174489507624400056, guid: a448063541b5cab4b832bcdc3b9bfd6d, type: 3}
+  - {fileID: -7556937065533955745, guid: a448063541b5cab4b832bcdc3b9bfd6d, type: 3}
+  - {fileID: -873914373978534939, guid: a448063541b5cab4b832bcdc3b9bfd6d, type: 3}
+  - {fileID: -688266052972899974, guid: a448063541b5cab4b832bcdc3b9bfd6d, type: 3}
+  - {fileID: -6350909360920817643, guid: a448063541b5cab4b832bcdc3b9bfd6d, type: 3}
+  - {fileID: -7105788333005954487, guid: a448063541b5cab4b832bcdc3b9bfd6d, type: 3}
+  - {fileID: 8736422271747866127, guid: a448063541b5cab4b832bcdc3b9bfd6d, type: 3}
+  - {fileID: 4252289296016160823, guid: a448063541b5cab4b832bcdc3b9bfd6d, type: 3}
+  - {fileID: -977083750022900942, guid: a448063541b5cab4b832bcdc3b9bfd6d, type: 3}
+  - {fileID: -2910698389042117384, guid: a448063541b5cab4b832bcdc3b9bfd6d, type: 3}
+  - {fileID: -3611715513576401944, guid: a448063541b5cab4b832bcdc3b9bfd6d, type: 3}
+  - {fileID: -5176779846972223155, guid: a448063541b5cab4b832bcdc3b9bfd6d, type: 3}
+  - {fileID: -606883962584658857, guid: a448063541b5cab4b832bcdc3b9bfd6d, type: 3}
+  - {fileID: -6235702559904435767, guid: a448063541b5cab4b832bcdc3b9bfd6d, type: 3}
+  - {fileID: -2580756194355702096, guid: a448063541b5cab4b832bcdc3b9bfd6d, type: 3}
+  - {fileID: 3556606920947209865, guid: a448063541b5cab4b832bcdc3b9bfd6d, type: 3}
+  - {fileID: 6771467141470142654, guid: a448063541b5cab4b832bcdc3b9bfd6d, type: 3}
+  - {fileID: -1088535168805666988, guid: a448063541b5cab4b832bcdc3b9bfd6d, type: 3}
+  idleFrames:
+  - {fileID: -2634576975101525812, guid: 9116f5d187801c24eb2adb313da8fbe5, type: 3}
+  - {fileID: 5301272678464675404, guid: 9116f5d187801c24eb2adb313da8fbe5, type: 3}
+  - {fileID: 6527021677365624728, guid: 9116f5d187801c24eb2adb313da8fbe5, type: 3}
+  - {fileID: -7887815994973303709, guid: 9116f5d187801c24eb2adb313da8fbe5, type: 3}
+  - {fileID: -4791138681677044797, guid: 9116f5d187801c24eb2adb313da8fbe5, type: 3}
+  - {fileID: 4683668290023577213, guid: 9116f5d187801c24eb2adb313da8fbe5, type: 3}
+  - {fileID: 1914706409104913273, guid: 9116f5d187801c24eb2adb313da8fbe5, type: 3}
+  - {fileID: 4205660348242544421, guid: 9116f5d187801c24eb2adb313da8fbe5, type: 3}
+  - {fileID: -1413368270806662080, guid: 9116f5d187801c24eb2adb313da8fbe5, type: 3}
+  - {fileID: -8979308978255527690, guid: 9116f5d187801c24eb2adb313da8fbe5, type: 3}
+  - {fileID: 7405267420898354988, guid: 9116f5d187801c24eb2adb313da8fbe5, type: 3}
+  - {fileID: -347904771477259814, guid: 9116f5d187801c24eb2adb313da8fbe5, type: 3}
+  - {fileID: 7134681869942203273, guid: 9116f5d187801c24eb2adb313da8fbe5, type: 3}
+  - {fileID: -3269776061465374370, guid: 9116f5d187801c24eb2adb313da8fbe5, type: 3}
+  - {fileID: 4915581791162264341, guid: 9116f5d187801c24eb2adb313da8fbe5, type: 3}
+  talkFrames:
+  - {fileID: -7467390613622407042, guid: 080cfab18da6f48419b0e0244a320238, type: 3}
+  - {fileID: -8737293954661445648, guid: 080cfab18da6f48419b0e0244a320238, type: 3}
+  - {fileID: 6529520530110587813, guid: 080cfab18da6f48419b0e0244a320238, type: 3}
+  - {fileID: 8485310886655492778, guid: 080cfab18da6f48419b0e0244a320238, type: 3}
+  - {fileID: -4478019260487871791, guid: 080cfab18da6f48419b0e0244a320238, type: 3}
+  - {fileID: 2531357169336642159, guid: 080cfab18da6f48419b0e0244a320238, type: 3}
+  - {fileID: -8633430672190651553, guid: 080cfab18da6f48419b0e0244a320238, type: 3}
+  - {fileID: -1036313881995381676, guid: 080cfab18da6f48419b0e0244a320238, type: 3}
+  - {fileID: -8198233453231252361, guid: 080cfab18da6f48419b0e0244a320238, type: 3}
+  tint: {r: 1, g: 1, b: 1, a: 1}

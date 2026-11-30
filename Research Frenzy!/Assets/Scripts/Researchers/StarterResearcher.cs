@@ -9,6 +9,7 @@
 
 using System;
 using System.Collections.Generic;
+using Characters; 
 using GameDataObjects;
 using UnityEngine;
 
@@ -31,14 +32,14 @@ namespace Researchers
                  "Names from ResearchFrenzyMethodologies.csv (other names and ID numbers work too). " +
                  "Fewer than 4: the rest are picked at random when the game starts.")]
         public List<string> methodologies = new List<string>();
-
-        [Tooltip("Which sprites the Researcher prefab shows. x = head, y = body, z = legs.")]
-        public Vector3Int appearance = Vector3Int.zero;
+        
+        [Tooltip("Which parts this starter wears. Each number is a position in the NPC Part Library's list (0 = first).")]
+        public NpcLook appearance;
 
         // a quick way to fill in the defaults in ResearcherGenerator
         public StarterResearcher() { }
 
-        public StarterResearcher(string name,int speed, int quality, Vector3Int appearance, params string[] methodologies)
+        public StarterResearcher(string name,int speed, int quality, NpcLook appearance, params string[] methodologies)
         {
             this.name = name;
             this.speed = speed;

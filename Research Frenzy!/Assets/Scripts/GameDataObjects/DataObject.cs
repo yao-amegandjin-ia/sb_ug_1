@@ -46,6 +46,21 @@ namespace GameDataObjects
         
         public bool MidGameQuizTaken { get; set; }
 
+        // how many days ended in a game over. Never rolled back by Restart Day, and kept by
+        // Restart Game when FirmController's "Keep Game Overs On Restart Game" is ticked.
+        public int GameOverCount { get; set; }
+
+        // true while the player is on the game over screen (a game over was saved, and they
+        // haven't picked Restart Day / Restart Game yet). CONTINUE on the start screen shows the game over screen again.
+        public bool GameOverPending { get; set; }
+
+        // running totals for the game summary. Client requests (DayResult.IsFailure decides
+        // which are incorrect) and quiz questions (mid-game + final)
+        public int RequestsCorrect { get; set; }
+        public int RequestsIncorrect { get; set; }
+        public int QuizCorrect { get; set; }
+        public int QuizIncorrect { get; set; }
+
         
     }
 }
