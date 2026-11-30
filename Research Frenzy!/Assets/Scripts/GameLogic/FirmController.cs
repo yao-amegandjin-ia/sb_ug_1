@@ -602,7 +602,7 @@ namespace GameLogic
                 BaseReward = baseReward,
                 Reward = reward,
                 Duration = duration,
-                Experience = experience   // RESEARCHER XP (new)
+                Experience = experience  
             };
             sessions[client.Data] = session;
 
@@ -618,10 +618,13 @@ namespace GameLogic
             // StopFollowing also frees the "one client at a time" slot, so the player can take on the next client
             StopFollowing(client);
             client.Data.StartResearch(researcherData.Id, methodologyId, duration);   // state -> Assisted, the timer starts
+            // walk over and stand beside the researcher for the session. This has to come AFTER
+            // StartResearch: the state change to Assisted clears the client's walk target (Client.OnStateChanged)
+            client.WalkToResearcher(researcher);
 
             ResearchStarted?.Invoke(session);
 
-            // CLIENT ENTRANCE (changed): the next client used to come in here (SpawnNextClient). Clients now come in on
+            //  the next client used to come in here (SpawnNextClient). Clients now come in on
             // a timer (Update), and the day only ends once nobody is left in the lab, so running sessions are safe
             return grade;
         }

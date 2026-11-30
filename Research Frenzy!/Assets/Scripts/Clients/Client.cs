@@ -65,6 +65,7 @@ public class Client : MonoBehaviour, IPointerClickHandler
     FirmController firm; 
     Transform followTarget;
     Vector3? walkTarget; 
+    Transform researcherToFace;   // who they're working with, so they face them during research
     ClientSpawner spawner; 
     
     // true after "We can help with that", until the client leaves. researchers check this when clicked
@@ -208,6 +209,9 @@ public class Client : MonoBehaviour, IPointerClickHandler
         npcAnimator.SetHeldStill(holdStill);  
         npcAnimator.SetTalking(greeted || clientData.IsInResearch);
         if (holdStill && player) npcAnimator.FaceTowards(player.transform.position);  
+        // during research, look at the researcher. While they're still walking over, the
+        // animator's own walk direction wins (it runs after this, in LateUpdate)
+        else if (clientData.IsInResearch && researcherToFace) npcAnimator.FaceTowards(researcherToFace.position);
     }
 
     // shows the icons / progress bar for the current state. Does nothing for empty fields.
@@ -358,6 +362,18 @@ public class Client : MonoBehaviour, IPointerClickHandler
         if (player != null) followTarget = player.transform;
     }
     
+    /// <summary>
+    /// Walks to the researcher's Client Spot and stays there for the research session.
+    /// FirmController.StartResearch calls this after MATCH.
+    /// </summary>
+    public void WalkToResearcher(Researcher researcher)
+    {
+        if (!researcher) return;
+        followTarget = null;
+        researcherToFace = researcher.transform;
+        walkTarget = researcher.ClientSpot.position;   // FixedUpdate walks there, the same way it walks to a seat
+    }
+
     /// <summary>
     /// Stops following the player and stays where they are. Set the client's state before calling this.
     /// </summary>
