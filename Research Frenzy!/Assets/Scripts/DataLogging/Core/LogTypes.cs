@@ -8,7 +8,7 @@ namespace DataLogging
         public const string SaveAndQuit = "save_and_quit";   // call GameLog.EndSession(EndReason.SaveAndQuit) from a Save & Quit button
         public const string AppQuit = "app_quit";            // Editor Stop button / desktop build closed
         public const string PageClosed = "page_closed";      // WebGL: tab closed, refreshed or navigated away
-        public const string GameComplete = "game_complete";  // finished the last day
+        public const string GameComplete = "game_complete";  // finished the last day (Leave / Play Again on the final screen)
     }
 
     /// <summary>Why a day ended. Used as day_end's "reason".</summary>
@@ -16,7 +16,22 @@ namespace DataLogging
     {
         public const string Timer = "timer";                     // the day timer ran out
         public const string NoClientsLeft = "no_clients_left";   // every client for the day has come in
-        public const string Failed = "failed";                   // not in the game yet. Passing this interrupts open clients
+        public const string Failed = "failed";                   // GAME OVER: at least half of today's requests failed. Interrupts open clients
+    }
+    
+    /// <summary>What the player picked on the game over screen. Used as game_over_choice's "choice".</summary>
+    public static class GameOverChoice
+    {
+        public const string RestartDay = "restart_day";
+        public const string RestartGame = "restart_game";
+    }
+
+    /// <summary>What the player clicked on the final screen. Used as final_screen_action's "action".</summary>
+    public static class FinalScreenAction
+    {
+        public const string Link = "link";
+        public const string Leave = "leave";
+        public const string PlayAgain = "play_again";
     }
 
     /// <summary>What GameInitializer knows about the save when the game starts.</summary>

@@ -18,6 +18,12 @@
 // SaveGame() is called by the day summary's two buttons. OnGameStarted starts a NEW game,
 // ContinueSavedGame carries on from the save (the save is made at the day summary, so it carries on from there).
 
+// every finished client is counted in today's DayResult (TallyResult). EndDay checks it: if at
+// least Fail Share For Game Over (half) of today's requests failed, the game is rolled back to how it was when the
+// day started (DataManager.RestoreDayStart), the game over is counted and saved, and DayFailed fires INSTEAD of
+// DayEnded, so there's no shop and no day summary. The game over screen then calls RestartDay or PrepareRestartGame.
+// GetGameSummary() / WinGame() for the game summary after the final quiz.
+
 
 using System;
 using System.Collections.Generic;
@@ -86,6 +92,24 @@ namespace GameLogic
         [Tooltip("Ticked: day 1 of a new game starts with a request that can't be researched, then two the starter " +
                  "researcher can answer with their BEST method. Untick to get a normal random day 1 (handy for testing).")]
         [SerializeField] private bool scriptedFirstDay = true;
+        
+        [Header("Game over")]
+        [Tooltip("Untick to turn game overs off (handy for testing the later days).")]
+        [SerializeField] private bool enableGameOver = true;
+        [Tooltip("Share of today's requests that must fail for a game over, checked when the day ends. " +
+                 "0.5 = half or more. What counts as failed is DayResult.IsFailure (wrong method, wrong reject, client lost).")]
+        [SerializeField, Range(0.05f, 1f)] private float failShareForGameOver = 0.5f;
+        [Tooltip("Ticked: clients nobody finished helping when the day ended (at the entrance, waiting, following, or " +
+                 "still outside) count as failed requests. Unticked: they don't count at all.")]
+        [SerializeField] private bool countUnhelpedAsFailed = true;
+        [Tooltip("Ticked: Restart Game keeps the game over count, so the game summary at the end shows every game " +
+                 "over. Unticked: Restart Game starts the count again from 0.")]
+        [SerializeField] private bool keepGameOversOnRestartGame = true;
+        
+        [Header("Timer options (accessibility)")]
+        [Tooltip("How much longer patience and the day last when the player picks EXTENDED TIME. 1.5 = 50% longer. " +
+                 "NO TIME LIMIT turns both timers off. The player picks on the start screen or the HUD's SETTINGS button.")]
+        [SerializeField, Range(1f, 4f)] private float extendedTimeMultiplier = 1.5f;
 
         /// <summary>A day began (the timer is running). Gives the day number. The HUD resets its "today" counts here.</summary>
         public event Action<int> DayStarted;
@@ -96,6 +120,15 @@ namespace GameLogic
         /// Fires once per day. DaySummary opens on this.
         /// </summary>
         public event Action<int> DayEnded;
+        
+        /// <summary>
+        /// The day ended in a game over (at least half of its requests failed). Fires INSTEAD of DayEnded, after the
+        /// game was rolled back to the start of the day. UIInitializer opens the game over screen on this.
+        /// </summary>
+        public event Action<DayResult> DayFailed;
+        
+        /// <summary>A new game started (Start Day 1, also after Restart Game). The HUD clears its whole-game counts.</summary>
+        public event Action NewGameStarted;
 
         /// <summary>A study was finished with this result. The HUD counts these.</summary>
         public event Action<StudyOutcome> StudyFinished;
@@ -126,12 +159,20 @@ namespace GameLogic
         private DataManager dataManager;
         //Clients from a save
         private readonly HashSet<ClientData> trackedClients = new();
+        
+        private DayResult today;                 // how today is going, counted by TallyResult
+        private DayStartSnapshot dayStart;       // the game as it was when today started, for Restart Day
+        private bool keepGameOversOnNextNewGame; // set by PrepareRestartGame, used once by OnGameStarted
+
+        //  the timer ran out but clients are still in the firm. No one new comes in, and the day
+        // ends once the last one has left (EndDayIfEveryoneIsDone)
+        private bool closing;
+        private float closingStartedAt;
 
         // the client standing at the entrance (null = free), and the time since the last one came in
         private Client atEntrance;
         private float sinceLastEntry;
-
-        //private GameInitializer game;
+        
 
         [Header("Lab scene components")]
         [SerializeField] private ClientGenerator clientGenerator;
@@ -152,8 +193,6 @@ namespace GameLogic
         private Client following;  // the one client the player is helping right now
         /// <summary>The client following the player, or null. Only one at a time.</summary>
         public Client FollowingClient => following && following.IsFollowing ? following : null;
-
-     
         
         public void InitializeScene(GameSystems gameSystems)
         {
@@ -186,8 +225,10 @@ namespace GameLogic
 
             if (upgrades != null)
                 upgrades.UpgradesChanged += ApplyClientUpgrades;
+            
+            ClientResolved -= TallyResult;   // in case the scene is initialized twice
+            ClientResolved += TallyResult;
 
-            // DATA LOG: every logged event gets the day number and the time left on the day timer
             GameLog.AttachDayClock(() => CurrentDay, () => timeLeft);
         }
         
@@ -280,6 +321,8 @@ namespace GameLogic
         {
             if (upgrades != null)
                 upgrades.UpgradesChanged -= ApplyClientUpgrades;
+            ClientResolved -= TallyResult;
+            TimerSettings.Changed -= OnTimerModeChanged;
             if (clientSpawner != null)
                 clientSpawner.ClientSpawned -= OnClientSpawned;
             foreach (ClientData client in trackedClients)
@@ -320,6 +363,8 @@ namespace GameLogic
         private void Awake()
         {
             ResolveLabComponents();
+            TimerSettings.ExtendedMultiplier = extendedTimeMultiplier;  
+            TimerSettings.Changed += OnTimerModeChanged;                 
 
         }
 
@@ -876,7 +921,9 @@ namespace GameLogic
             bool hadSave = dataManager.HasSavedGame;
             int seed = hadSave ? Environment.TickCount : dataManager.Seed;
             GameSeed.Set(seed);
-            dataManager.StartNewGame(seed);
+            // after Restart Game the game over count can carry over (keepGameOversOnRestartGame)
+            dataManager.StartNewGame(seed, keepGameOversOnNextNewGame);
+            keepGameOversOnNextNewGame = false;
             if (hadSave) DeleteSaveInBackground();
 
             researcherSpawner.Clear();
@@ -888,13 +935,14 @@ namespace GameLogic
             if (starter == null)
                 Debug.LogError($"FirmController: there's no starter number {selectedStarter}. Check ResearcherGenerator's Starting Researchers list.");
             else
-                HireResearcher(starter);   // HIRE COST: the free version, the starter doesn't cost $200
+                HireResearcher(starter); 
 
-            // FIRST DAY (new): day 1's clients depend on who was picked, so they're made here
+            // day 1's clients depend on who was picked, so they're made here
             SetDailyClients(true, starter);
 
-            // DATA LOG: game_start (new_game true)
+            //  game_start (new_game true)
             GameLog.GameStarted(true, starter, researcherGenerator.GetHiredResearchers());
+            NewGameStarted?.Invoke(); 
 
             StartDay();
             SpawnNextClient();
@@ -923,8 +971,7 @@ namespace GameLogic
         // SAVE GAME (new)
         /// <summary>Last error from SaveGame, or null if the last save worked. The day summary shows it.</summary>
         public string LastSaveError { get; private set; }
-
-        // SAVE GAME (new)
+        
         /// <summary>
         /// Saves the game: money, day, answers, researchers (hired, XP, cubicle), upgrades and returning clients.
         /// The day summary calls this from SAVE &amp; CONTINUE and SAVE &amp; QUIT. Returns false if it failed
@@ -984,27 +1031,26 @@ namespace GameLogic
         public void SpawnNextClient()
         {
             //Do not spawn a client if the day is over!
-            if (dayRunning == false || skippingDay)
+            if (dayRunning == false || skippingDay || closing)
             {
                 return;
             }
             if (clientGenerator == null || clientSpawner == null) return;
             if (dataManager.Clients.Count == 0) return;   // everyone for today has come in
-
-            // CLIENT ENTRANCE (new): one at a time at the entrance
+            
             if (EntranceTaken) return;
 
             var client = dataManager.Clients[0];
             dataManager.RemoveDailyClient(0);   // so the next call sends in the next client, not the same one again
 
-            client.StartEntranceWait(entranceWaitSeconds);   // CLIENT ENTRANCE (new): the 15 seconds start now
+            client.StartEntranceWait(entranceWaitSeconds); 
 
             //Track the clients state changes
             Client spawned = clientSpawner.Spawn(client);
-            ClientLog.Entered(client);   // DATA LOG: client_enter (wait starts)
+            ClientLog.Entered(client); 
             OnClientSpawned(spawned);
 
-            atEntrance = spawned;   // CLIENT ENTRANCE (new)
+            atEntrance = spawned; 
             sinceLastEntry = 0f;
         }
 
@@ -1028,10 +1074,12 @@ namespace GameLogic
         /// </summary>
         private void EndDayIfEveryoneIsDone()
         {
-            if (clientSpawner == null || dataManager.Clients.Count > 0 || sessions.Count > 0) return;
+            // CLOSING TIME (changed): after the timer, the clients still outside won't come in, so only the lab counts
+            if (clientSpawner == null || sessions.Count > 0) return;
+            if (!closing && dataManager.Clients.Count > 0) return;
             foreach (Client c in clientSpawner.ActiveClients)
                 if (c) return;   // someone is still here
-            EndDay(DayEndReason.NoClientsLeft);
+            EndDay(closing ? DayEndReason.Timer : DayEndReason.NoClientsLeft);
         }
 
         // ---------- the day ----------
@@ -1041,13 +1089,17 @@ namespace GameLogic
         private bool skippingDay;
 
         /// <summary>Today's length: the base length plus the Clock upgrade. A Clock bought during the day counts from the next day.</summary>
-        public float DayLength => baseDayLength + (upgrades != null ? upgrades.ExtraDaySeconds : 0f);
+        // x1.5 (Extended Time Multiplier) when the player picked EXTENDED TIME
+        public float DayLength => (baseDayLength + (upgrades != null ? upgrades.ExtraDaySeconds : 0f)) * TimerSettings.LengthMultiplier;
 
         /// <summary>Seconds left today. Before the first day starts it's the full length, after the day ends it's 0.</summary>
         public float TimeLeft => timeLeft;
 
         /// <summary>True while the timer is counting down.</summary>
         public bool IsDayRunning => dayRunning;
+        
+        /// <summary>True when the timer has run out but the day carries on until the clients still in the firm have left.</summary>
+        public bool IsClosing => dayRunning && closing;
 
         /// <summary>The day being played, from the save, so it carries over between sessions.</summary>
         public int CurrentDay => dataManager != null ? dataManager.PlayerData.CurrentDay : 1;
@@ -1066,20 +1118,68 @@ namespace GameLogic
         private void Update()
         {
             if (!dayRunning) return;
-
-            timeLeft -= Time.deltaTime;
-            if (timeLeft <= 0f)
+            
+            if (!closing && TimerSettings.TimersRun)
             {
-                EndDay(DayEndReason.Timer);
-                return;
+                timeLeft -= Time.deltaTime;
+                if (timeLeft <= 0f)
+                {
+                    timeLeft = 0f;
+                    //  used to end the day straight away. Now, if anyone is still in the firm,
+                    // the doors close (no new clients) and the day ends once the last one has left
+                    if (!AnyoneInFirm())
+                    {
+                        EndDay(DayEndReason.Timer);
+                        return;
+                    }
+                    StartClosing();
+                }
             }
 
-            // CLIENT ENTRANCE (new): the next client walks in every Seconds Between Clients, once the entrance is free
-            sinceLastEntry += Time.deltaTime;
-            if (sinceLastEntry >= secondsBetweenClients && !EntranceTaken)
-                SpawnNextClient();
+            // the next client walks in every Seconds Between Clients, once the entrance is free
+            if (!closing)
+            {
+                sinceLastEntry += Time.deltaTime;
+                if (sinceLastEntry >= secondsBetweenClients && !EntranceTaken)
+                    SpawnNextClient();
+            }
 
-            EndDayIfEveryoneIsDone();   // CLIENT ENTRANCE (new)
+            EndDayIfEveryoneIsDone(); 
+        }
+
+        // someone with a researcher, waiting, following, at the entrance or waiting to be collected
+        private bool AnyoneInFirm()
+        {
+            if (sessions.Count > 0) return true;
+            if (clientSpawner == null) return false;
+            foreach (Client c in clientSpawner.ActiveClients)
+                if (c) return true;
+            return false;
+        }
+        
+        private void StartClosing()
+        {
+            closing = true;
+            closingStartedAt = Time.time;
+            int inLab = 0;
+            foreach (Client c in clientSpawner.ActiveClients)
+                if (c) inLab++;
+            Debug.Log($"FirmController: day {CurrentDay}'s time is up. Waiting for {inLab} client(s) to leave before the day ends.");
+            DayLog.Closing(CurrentDay, inLab, dataManager.Clients.Count);   // DATA LOG: day_closing
+        }
+        
+        /// <summary>
+        /// The player changed the timer option. Today's clock is stretched or shrunk to match, so switching to
+        /// EXTENDED halfway through a day gives the extra time for the rest of it. Patience follows by itself
+        /// (ClientData.Tick reads the option every frame). Going to NO LIMIT just stops the clock where it is.
+        /// </summary>
+        private void OnTimerModeChanged(TimerMode oldMode, TimerMode newMode)
+        {
+            if (dayRunning && !closing && oldMode != TimerMode.NoLimit && newMode != TimerMode.NoLimit)
+                timeLeft *= TimerSettings.MultiplierFor(newMode) / TimerSettings.MultiplierFor(oldMode);
+            else if (!dayRunning)
+                timeLeft = DayLength;   // the HUD shows the right full day before the next one starts
+            Debug.Log($"FirmController: timer option is now {newMode}.");
         }
 
         /// <summary>Starts the timer for the current day. Called by OnGameStarted and NextDay.</summary>
@@ -1087,8 +1187,12 @@ namespace GameLogic
         {
             timeLeft = DayLength;
             dayRunning = true;
-            atEntrance = null;                        // CLIENT ENTRANCE (new)
+            closing = false;   
+            atEntrance = null;                      
             sinceLastEntry = secondsBetweenClients;   // so the first client comes in straight away
+            
+            today = new DayResult(CurrentDay);
+            dayStart = dataManager.CaptureDayStart(upgrades != null ? upgrades.ToSaveData() : null);
             Debug.Log($"FirmController: day {CurrentDay} started ({DayLength:0}s).");
             DayLog.Started(CurrentDay, DayLength, dataManager.Clients != null ? dataManager.Clients.Count : 0);   // DATA LOG: day_start
             DayStarted?.Invoke(CurrentDay);
@@ -1105,29 +1209,48 @@ namespace GameLogic
             if (!dayRunning) return;
             dayRunning = false;
             timeLeft = 0f;
-
-            // RESEARCH TIMER (new): pay out any research still going before the clean-up below removes the clients,
-            // and before the day_end log and the day summary
+            float overtime = closing ? Time.time - closingStartedAt : 0f;  
+            closing = false;
+            
             WrapUpResearchForDayEnd();
 
             int day = CurrentDay;
             Debug.Log($"FirmController: day {day} ended.");
+            
+            DayResult result = today ?? new DayResult(day);
+            today = null;
+            result.EndReason = reason;
+            result.OvertimeSeconds = overtime;   
+            if (countUnhelpedAsFailed)
+            {
+                result.Unhelped = CountUnhelpedClients();
+                // they count as incorrect in the game summary too (a game over rolls this back with everything else)
+                for (int i = 0; i < result.Unhelped; i++) dataManager.RecordRequestResult(false);
+            }
+            result.IsGameOver = enableGameOver && result.Total > 0 && result.FailShare >= failShareForGameOver;
 
             //Clean up for clients that may remain in the queue or in the firm
             StopFollowing(following);
             following = null;
-            atEntrance = null;   // CLIENT ENTRANCE (new)
+            atEntrance = null;  
             UntrackAllClients();
             trackedClients.Clear();
             clientSpawner.Clear();
             dataManager.ClearDailyClients();
 
-            // DATA LOG: day_end. If a fail rule is added, call EndDay(DayEndReason.Failed): clients still in the lab
-            // are then logged as interrupted by the failed day
-            DayLog.Ended(day, reason, dataManager.PlayerData.CurrentMoney, dataManager.PlayerData.TotalMoneyEarned);
+            // DATA LOG: day_result (new), then day_end. A game over is logged as reason "failed", which also logs the
+            // clients still in the lab as interrupted by the failed day
+            DayLog.Result(result, failShareForGameOver, countUnhelpedAsFailed);
+            DayLog.Ended(day, result.IsGameOver ? DayEndReason.Failed : reason,
+                dataManager.PlayerData.CurrentMoney, dataManager.PlayerData.TotalMoneyEarned);
+
+
+            if (result.IsGameOver)
+            {
+                HandleGameOver(result);
+                return;
+            }
             DayEnded?.Invoke(day);
-            // SAVE GAME (changed): SaveAfterDay() was called here (with the save itself commented out). The game is now
-            // saved from the day summary's buttons, AFTER the shop, so what was bought in the shop is in the save too
         }
 
         private void UntrackAllClients()
@@ -1239,6 +1362,154 @@ namespace GameLogic
             }
         }
 
+        // ---------- GAME OVER----------
+
+        /// <summary>True when the save is waiting on the game over screen (CONTINUE shows it again).</summary>
+        public bool GameOverPending => dataManager != null && dataManager.PlayerData.GameOverPending;
+
+        /// <summary>How many days ended in a game over (saved with the game).</summary>
+        public int GameOverCount => dataManager != null ? dataManager.PlayerData.GameOverCount : 0;
+
+        // every finished client: today's count (for the game over check) and the game summary's totals
+        private void TallyResult(ClientResult result)
+        {
+            if (result == null) return;
+            today?.Add(result.Outcome);
+            dataManager.RecordRequestResult(!DayResult.IsFailure(result.Outcome));
+        }
+
+        // clients nobody finished helping when the day ended: still in the lab (not with a researcher, EndDay already
+        // collected those) or still in today's queue outside
+        private int CountUnhelpedClients()
+        {
+            int count = dataManager.Clients.Count;
+            if (clientSpawner != null)
+            {
+                foreach (Client c in clientSpawner.ActiveClients)
+                {
+                    if (!c || c.Data == null) continue;
+                    ClientState state = c.Data.State;
+                    if (state == ClientState.InProcess || state == ClientState.Waiting || state == ClientState.Following)
+                        count++;
+                }
+            }
+            return count;
+        }
+
+        /// <summary>
+        /// The day failed. Counts the game over, puts the game back to how it was when the day started, saves that
+        /// (with GameOverPending, so closing the game here and pressing CONTINUE brings the game over screen back)
+        /// and fires DayFailed for the game over screen.
+        /// </summary>
+        private void HandleGameOver(DayResult result)
+        {
+            dataManager.RecordGameOver();
+            RollBackToDayStart();
+            dataManager.SetGameOverPending(true);
+            Debug.Log($"FirmController: GAME OVER on day {result.Day} ({result.Failed} of {result.Total} requests failed). " +
+                      $"Game overs so far: {GameOverCount}.");
+
+            GameEndLog.GameOver(result, GameOverCount, dataManager.PlayerData.CurrentMoney);   // DATA LOG: game_over
+            SaveInBackground();
+            DayFailed?.Invoke(result);
+        }
+
+        // the money, answers, XP, hires and upgrades from the failed day are undone. Not the game over count
+        private void RollBackToDayStart()
+        {
+            if (dayStart == null) return;   // no day was started this session (shouldn't happen)
+            dataManager.RestoreDayStart(dayStart);
+
+            // the researchers' data objects were swapped for the copies made at the start of the day,
+            // so their bodies in the cubicles are made again from the new objects
+            researcherSpawner.Clear();
+            researcherSpawner.SpawnHired(researcherGenerator.GetHiredResearchers());
+
+            // fires UpgradesChanged, so the patience bonus and the upgrade sprites follow too
+            if (upgrades != null) upgrades.LoadSaveData(dayStart.OwnedUpgrades);
+        }
+
+        private async void SaveInBackground()
+        {
+            await SaveGame();   // SaveGame catches its own errors and logs game_saved
+        }
+
+        /// <summary>
+        /// RESTART DAY on the game over screen. Plays the same day again with the same clients (the game was
+        /// already rolled back in HandleGameOver). If the game over came from a save (CONTINUE) there are no
+        /// clients remembered, so the day gets a fresh set, the same way NextDay makes one.
+        /// </summary>
+        public void RestartDay()
+        {
+            if (dayRunning) return;
+            GameEndLog.Choice(CurrentDay, GameOverChoice.RestartDay, GameOverCount);   // DATA LOG: game_over_choice
+            dataManager.SetGameOverPending(false);
+
+            if (dayStart != null && dayStart.Day == CurrentDay && dayStart.RequestIds.Count > 0)
+            {
+                List<ClientData> clients = new List<ClientData>();
+                foreach (int requestId in dayStart.RequestIds)
+                {
+                    ClientData client = clientGenerator.CreateClientForRequest(requestId);   // patience bonus included
+                    if (client != null) clients.Add(client);
+                }
+                dataManager.UpdateDailyClients(clients, true);
+            }
+            else
+            {
+                // day 1 is scripted around the starter, who is the only one hired on day 1
+                ResearcherData starter = CurrentDay == 1 ? researcherGenerator.GetHiredResearchers().FirstOrDefault() : null;
+                SetDailyClients(false, starter);
+            }
+
+            StartDay();
+            SpawnNextClient();
+        }
+
+        /// <summary>
+        /// RESTART GAME on the game over screen. UIInitializer then shows the start screen's researcher pick,
+        /// and START DAY 1 runs OnGameStarted as usual (which deletes the save and keeps the game over count).
+        /// </summary>
+        public void PrepareRestartGame()
+        {
+            GameEndLog.Choice(CurrentDay, GameOverChoice.RestartGame, GameOverCount);   // DATA LOG: game_over_choice
+            dataManager.SetGameOverPending(false);
+            keepGameOversOnNextNewGame = keepGameOversOnRestartGame;
+        }
+
+        // ---------- WIN SCREENS----------
+
+        /// <summary>A quiz was finished: its right / wrong answers go into the game summary's totals (saved).</summary>
+        public void RecordQuizResults(int correct, int incorrect)
+        {
+            dataManager.RecordQuizResults(correct, incorrect);
+        }
+
+        /// <summary>Everything the game summary screen shows, from the save data.</summary>
+        public GameSummary GetGameSummary()
+        {
+            PlayerDataReadonly p = dataManager.PlayerData;
+            return new GameSummary
+            {
+                RequestsCorrect = p.RequestsCorrect,
+                RequestsIncorrect = p.RequestsIncorrect,
+                QuizCorrect = p.QuizCorrect,
+                QuizIncorrect = p.QuizIncorrect,
+                GameOvers = p.GameOverCount,
+                TotalMoneyEarned = p.TotalMoneyEarned,
+                MoneyLeft = p.CurrentMoney
+            };
+        }
+
+        /// <summary>The final quiz is done: the game is won. Logs game_won and returns the summary to show.</summary>
+        public GameSummary WinGame()
+        {
+            GameSummary summary = GetGameSummary();
+            Debug.Log($"FirmController: game won. Score ${summary.TotalMoneyEarned}, {summary.GameOvers} game over(s).");
+            GameEndLog.GameWon(summary, totalDays);   // DATA LOG: game_won
+            return summary;
+        }
+
         /// <summary>
         /// Moves to the next day: day number +1 (saved), a fresh set of clients, the timer starts and the
         /// first client comes in. DaySummary calls this when the player presses Continue.
@@ -1258,7 +1529,5 @@ namespace GameLogic
             StartDay();
             SpawnNextClient();
         }
-
-
     }
 }

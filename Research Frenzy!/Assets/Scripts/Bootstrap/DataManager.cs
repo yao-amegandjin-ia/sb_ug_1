@@ -177,7 +177,7 @@ public class DataManager
     /// of these exact lists and dictionaries (ResearcherGenerator.Researchers, PlayerData...). A new object would
     /// leave them looking at the old game. Doesn't touch the save on disk: FirmController deletes that.
     /// </summary>
-    public void StartNewGame(int seed)
+    public void StartNewGame(int seed, bool keepGameOverCount = false)
     {
         state.Seed = seed;
 
@@ -189,6 +189,12 @@ public class DataManager
         p.StudyApproaches.Clear();
         p.OwnedUpgrades.Clear();
         p.MidGameQuizTaken = false;
+        if (!keepGameOverCount) p.GameOverCount = 0;  
+        p.GameOverPending = false;                     
+        p.RequestsCorrect = 0;                         
+        p.RequestsIncorrect = 0;
+        p.QuizCorrect = 0;
+        p.QuizIncorrect = 0;
 
         state.Researchers.Clear();   // FirmController generates a fresh pool next
         state.Clients.Clear();       // no one is returning tomorrow
@@ -209,6 +215,98 @@ public class DataManager
     public void SetMidGameQuizTaken(bool taken)
     {
         state.Player.MidGameQuizTaken = taken;
+    }
+    
+
+    /// <summary>One client request finished. Counted for the game summary (DayResult.IsFailure decides which way).</summary>
+    public void RecordRequestResult(bool correct)
+    {
+        if (correct) state.Player.RequestsCorrect++;
+        else state.Player.RequestsIncorrect++;
+    }
+
+    /// <summary>A quiz was finished: adds its right and wrong answers to the game summary's totals.</summary>
+    public void RecordQuizResults(int correct, int incorrect)
+    {
+        state.Player.QuizCorrect += Mathf.Max(0, correct);
+        state.Player.QuizIncorrect += Mathf.Max(0, incorrect);
+    }
+
+    /// <summary>A day ended in a game over. Adds one to the count (a restore never takes it back).</summary>
+    public void RecordGameOver()
+    {
+        state.Player.GameOverCount++;
+    }
+
+    /// <summary>True while the game over screen is waiting for Restart Day / Restart Game. Saved with the game.</summary>
+    public void SetGameOverPending(bool pending)
+    {
+        state.Player.GameOverPending = pending;
+    }
+
+    /// <summary>
+    /// Remembers everything a day can change, the moment the day starts (FirmController.StartDay calls this).
+    /// Restart Day puts it all back with RestoreDayStart, so the replayed day starts exactly like the failed one did.
+    /// It's in memory only: the save doesn't need it, because a game over is saved AFTER the restore.
+    /// </summary>
+    public DayStartSnapshot CaptureDayStart(Dictionary<string, int> ownedUpgrades)
+    {
+        PlayerData p = state.Player;
+        return new DayStartSnapshot
+        {
+            Day = p.CurrentDay,
+            Money = p.CurrentMoney,
+            TotalMoneyEarned = p.TotalMoneyEarned,
+            MidGameQuizTaken = p.MidGameQuizTaken,
+            RequestsCorrect = p.RequestsCorrect,
+            RequestsIncorrect = p.RequestsIncorrect,
+            QuizCorrect = p.QuizCorrect,
+            QuizIncorrect = p.QuizIncorrect,
+            StudyResults = new Dictionary<int, int>(p.StudyResults),          // copies, not the same dictionaries,
+            StudyApproaches = new Dictionary<int, int>(p.StudyApproaches),    // or the day's answers would change them too
+            OwnedUpgrades = ownedUpgrades != null ? new Dictionary<string, int>(ownedUpgrades) : new Dictionary<string, int>(),
+            Researchers = state.Researchers.Select(r => r.Clone()).ToList(),   // XP and hires change during a day
+            ReturningClients = new List<ClientData>(state.Clients),
+            RequestIds = dailyClients.Where(c => c != null).Select(c => c.RequestId).ToList(),
+        };
+    }
+
+    /// <summary>
+    /// Puts the game back to how it was when the day started (a game over). Everything is copied back IN PLACE,
+    /// for the same reason as StartNewGame: other scripts hold read-only views of these exact lists and dictionaries.
+    /// The game over count and GameOverPending are NOT touched, so the game over itself isn't undone.
+    /// After this, FirmController respawns the researchers (their data objects were swapped for the saved copies)
+    /// and reloads the upgrade levels.
+    /// </summary>
+    public void RestoreDayStart(DayStartSnapshot snapshot)
+    {
+        if (snapshot == null) return;
+        PlayerData p = state.Player;
+        p.CurrentDay = snapshot.Day;
+        p.CurrentMoney = snapshot.Money;
+        p.TotalMoneyEarned = snapshot.TotalMoneyEarned;
+        p.MidGameQuizTaken = snapshot.MidGameQuizTaken;
+        p.RequestsCorrect = snapshot.RequestsCorrect;
+        p.RequestsIncorrect = snapshot.RequestsIncorrect;
+        p.QuizCorrect = snapshot.QuizCorrect;
+        p.QuizIncorrect = snapshot.QuizIncorrect;
+        CopyInto(p.StudyResults, snapshot.StudyResults);
+        CopyInto(p.StudyApproaches, snapshot.StudyApproaches);
+        CopyInto(p.OwnedUpgrades, snapshot.OwnedUpgrades);
+
+        // fresh copies again, so a second game over on the same day can restore from the snapshot one more time
+        UpdateResearchers(snapshot.Researchers.Select(r => r.Clone()).ToList());
+
+        state.Clients.Clear();
+        state.Clients.AddRange(snapshot.ReturningClients);
+        dailyClients.Clear();
+    }
+
+    private static void CopyInto<TKey, TValue>(Dictionary<TKey, TValue> target, Dictionary<TKey, TValue> source)
+    {
+        target.Clear();
+        foreach (KeyValuePair<TKey, TValue> pair in source)
+            target[pair.Key] = pair.Value;
     }
 
     /// <summary>Deletes the save. There's nothing to CONTINUE afterwards.</summary>
@@ -304,7 +402,13 @@ public sealed class PlayerDataReadonly
     public int CurrentMoney => player.CurrentMoney;
     public int TotalMoneyEarned => player.TotalMoneyEarned;
     public int CurrentDay => player.CurrentDay;
-    public bool MidGameQuizTaken => player.MidGameQuizTaken;   // SAVE GAME (new)
+    public bool MidGameQuizTaken => player.MidGameQuizTaken; 
+    public int GameOverCount => player.GameOverCount; 
+    public bool GameOverPending => player.GameOverPending; 
+    public int RequestsCorrect => player.RequestsCorrect;
+    public int RequestsIncorrect => player.RequestsIncorrect;
+    public int QuizCorrect => player.QuizCorrect;
+    public int QuizIncorrect => player.QuizIncorrect;
     public IReadOnlyDictionary<int, int> StudyResults { get; }
     public IReadOnlyDictionary<int, int> StudyApproaches { get; }
     public IReadOnlyDictionary<string, int> OwnedUpgrades { get; }
@@ -316,4 +420,26 @@ public sealed class PlayerDataReadonly
         StudyApproaches = new ReadOnlyDictionary<int, int>(player.StudyApproaches);
         OwnedUpgrades = new ReadOnlyDictionary<string, int>(player.OwnedUpgrades);
     }
+}
+
+/// <summary>
+/// Everything a day can change, copied when the day starts (DataManager.CaptureDayStart).
+/// Restart Day puts it back (DataManager.RestoreDayStart). RequestIds are the day's clients, so the replay has the same ones.
+/// </summary>
+public class DayStartSnapshot
+{
+    public int Day;
+    public int Money;
+    public int TotalMoneyEarned;
+    public bool MidGameQuizTaken;
+    public int RequestsCorrect;
+    public int RequestsIncorrect;
+    public int QuizCorrect;
+    public int QuizIncorrect;
+    public Dictionary<int, int> StudyResults;
+    public Dictionary<int, int> StudyApproaches;
+    public Dictionary<string, int> OwnedUpgrades;
+    public List<ResearcherData> Researchers;
+    public List<ClientData> ReturningClients;
+    public List<int> RequestIds;
 }

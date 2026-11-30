@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2d3d28da1aa14303aeab9b9d5b5eb655, type: 3}
-  m_Name: Couch Upgrade
+  m_Name: Waiting Area Upgrade
   m_EditorClassIdentifier: NewAssembly::GameLogic.Upgrades.UpgradeDefinition
   id: 2
-  displayName: Couch
+  displayName: Waitin Area
   description: Increases amount of clients allowed in waiting area
   icon: {fileID: 0}
   maxLevel: 3

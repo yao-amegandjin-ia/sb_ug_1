@@ -231,7 +231,7 @@ public class Client : MonoBehaviour, IPointerClickHandler
     // waiting at the door (InProcess) or in the waiting room (Waiting)
     void UpdatePatienceVisuals()
     {
-        bool losingPatience = clientData != null && clientData.State == ClientState.Waiting;
+        bool losingPatience = clientData != null && clientData.State == ClientState.Waiting && TimerSettings.TimersRun;
         SetShown(patienceBarRoot ? patienceBarRoot : patienceBar ? patienceBar.gameObject : null, losingPatience);
         if (!patienceBar || !losingPatience) return;
 

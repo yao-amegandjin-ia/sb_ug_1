@@ -51,6 +51,7 @@ public class StartScreen : MonoBehaviour, IGameUIPart
         HookButton(root, "continue-button", ContinueSavedClicked);
         HookButton(root, "new-game-button", NewGameClicked);
         HookButton(root, "start-button", StartClicked);
+        HookButton(root, "timer-options-button", () => GetComponent<TimerOptionsPanel>()?.Open("start_screen"));
         
         continueButton = root.Q<Button>("continue-button");
         continueInfo = root.Q<Label>("continue-info");
@@ -86,6 +87,21 @@ public class StartScreen : MonoBehaviour, IGameUIPart
         pickPage.RemoveFromClassList("hidden");
     }
     
+    /// <summary>
+    /// RESTART GAME on the game over screen: the start screen comes back on the researcher pick page, with no
+    /// CONTINUE and no "deletes your save" warning. START DAY 1 then starts a new game as usual (GameStarted).
+    /// </summary>
+    public void ShowNewGame()
+    {
+        started = false;
+        ShowSaveOptions(false, "");
+        if (screen == null) return;   // the UI hasn't loaded yet: Bind shows the intro page, which also works
+        BuildCards();
+        screen.RemoveFromClassList("hidden");
+        introPage.AddToClassList("hidden");
+        pickPage.RemoveFromClassList("hidden");
+    }
+
     void ContinueSavedClicked()
     {
         if (!hasSave) return;

@@ -25,7 +25,13 @@ namespace Bootstrap
                 // saves made before approaches were recorded don't have this, so start empty
                 StudyApproaches = api.Player.StudyApproaches ?? new Dictionary<int, int>(),
                 OwnedUpgrades = api.Player.OwnedUpgrades ?? new Dictionary<string, int>(),
-                MidGameQuizTaken = api.Player.MidGameQuizTaken
+                MidGameQuizTaken = api.Player.MidGameQuizTaken,
+                GameOverCount = api.Player.GameOverCount,
+                GameOverPending = api.Player.GameOverPending,
+                RequestsCorrect = api.Player.RequestsCorrect,
+                RequestsIncorrect = api.Player.RequestsIncorrect,
+                QuizCorrect = api.Player.QuizCorrect,
+                QuizIncorrect = api.Player.QuizIncorrect
             },
 
 
@@ -101,7 +107,13 @@ namespace Bootstrap
             StudyResults = player.StudyResults,
             StudyApproaches = player.StudyApproaches,
             OwnedUpgrades = player.OwnedUpgrades,
-            MidGameQuizTaken = player.MidGameQuizTaken 
+            MidGameQuizTaken = player.MidGameQuizTaken,
+            GameOverCount = player.GameOverCount,
+            GameOverPending = player.GameOverPending,
+            RequestsCorrect = player.RequestsCorrect,
+            RequestsIncorrect = player.RequestsIncorrect,
+            QuizCorrect = player.QuizCorrect,
+            QuizIncorrect = player.QuizIncorrect
         };
     }
 }

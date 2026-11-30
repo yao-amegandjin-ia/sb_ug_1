@@ -15,7 +15,6 @@ using UI.ClientScreens;
 /// </summary>
 [RequireComponent(typeof(Rigidbody2D))]
 
-//TODO: Is there a cheaper way to find the objects? Including player?
 public class Researcher : MonoBehaviour, IPointerClickHandler
 {
     // Shown in the Inspector so you can watch stats at runtime. It points at the same
@@ -34,7 +33,21 @@ public class Researcher : MonoBehaviour, IPointerClickHandler
     [Header("Talking")]
     public MethodMatchScreen matchScreen;
     public PlayerMover player;
-    public float talkDistance = 1.2f;   // how close the player has to get before the screen opens
+    
+    [Header("Standing spots (move these child objects in the prefab to place them)")]
+    [Tooltip("Where the player stands to talk. An empty child object. Left empty: one is made at Player Spot Offset.")]
+    [SerializeField] private Transform playerSpot;
+    [Tooltip("Where the client stands during the research. An empty child object. Left empty: one is made at Client Spot Offset.")]
+    [SerializeField] private Transform clientSpot;
+    [Tooltip("Only used when Player Spot is empty: where to make it, from the researcher's feet (world units).")]
+    [SerializeField] private Vector2 playerSpotOffset = new Vector2(0.7f, 0f);
+    [Tooltip("Only used when Client Spot is empty: where to make it, from the researcher's feet (world units).")]
+    [SerializeField] private Vector2 clientSpotOffset = new Vector2(-0.7f, 0f);
+    [Tooltip("How close to the Player Spot counts as arrived. Small, so the player stands right on it.")]
+    [SerializeField, Min(0.01f)] private float spotArriveDistance = 0.1f;
+
+    public Transform PlayerSpot => playerSpot;
+    public Transform ClientSpot => clientSpot;
     
     [Header("Research session (optional)")]
     [Tooltip("Shown while the researcher is busy with a client (e.g. a \"busy\" bubble). Make it a child of the researcher prefab. Can be left empty.")]
@@ -47,6 +60,9 @@ public class Researcher : MonoBehaviour, IPointerClickHandler
         if (matchScreen == null) matchScreen = FindAnyObjectByType<MethodMatchScreen>();
         if (player == null) player = FindAnyObjectByType<PlayerMover>();
         if (npcAnimator == null) npcAnimator = GetComponentInChildren<NpcAnimator>();
+        
+        if (playerSpot == null) playerSpot = MakeSpot("Player Spot", playerSpotOffset);
+        if (clientSpot == null) clientSpot = MakeSpot("Client Spot", clientSpotOffset);
     }
 
     /// <summary>Makes this object represent the given researcher. Call right after instantiating.</summary>
@@ -62,7 +78,9 @@ public class Researcher : MonoBehaviour, IPointerClickHandler
     {
         UpdateBusyIcon();
         
-        if (npcAnimator) npcAnimator.SetTalking(data != null && data.CurrentState == ResearcherState.Busy);
+        bool busy = data != null && data.CurrentState == ResearcherState.Busy;
+        if (npcAnimator) npcAnimator.SetTalking(busy);
+        if (npcAnimator && busy) npcAnimator.FaceTowards(clientSpot.position); 
     }
 
     void UpdateBusyIcon()
@@ -97,18 +115,37 @@ public class Researcher : MonoBehaviour, IPointerClickHandler
             OpenMatch(client);
             return;
         }
- 
-        player.WalkUpTo(transform, talkDistance, () => OpenMatch(client));
+        
+        player.WalkUpTo(playerSpot, spotArriveDistance, () => OpenMatch(client));
     }
  
     void OpenMatch(Client client)
     {
         // the client might have left while the player was walking over
         if (!this || !client || !client.IsFollowing) return;
- 
+        
+        if (player) player.FaceTowards(transform.position);
+        if (npcAnimator) npcAnimator.FaceTowards(player ? player.transform.position : playerSpot.position);
+
         matchScreen.Open(client, this);
     }
- 
+    
+    Transform MakeSpot(string spotName, Vector2 offset)
+    {
+        Transform spot = new GameObject(spotName).transform;
+        spot.SetParent(transform, false);
+        spot.position = transform.position + (Vector3)offset;
+        return spot;
+    }
+    
+    void OnDrawGizmosSelected()
+    {
+        Vector3 p = playerSpot ? playerSpot.position : transform.position + (Vector3)playerSpotOffset;
+        Vector3 c = clientSpot ? clientSpot.position : transform.position + (Vector3)clientSpotOffset;
+        Gizmos.color = Color.green; Gizmos.DrawWireSphere(p, 0.15f);
+        Gizmos.color = Color.cyan;  Gizmos.DrawWireSphere(c, 0.15f);
+    }
+
     // the client tagging along behind the player, or null
     static Client FindFollowingClient()
     {

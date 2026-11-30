@@ -112,6 +112,12 @@ public class PlayerMover : MonoBehaviour
     // true while the player is walking over to this thing because it was clicked.
     // The client checks this so it stands still and waits instead of walking away from the player.
     public bool IsWalkingUpTo(Transform thing) => moving && following && follow == thing;
+    
+    public void FaceTowards(Vector2 point)
+    {
+        Face(point - rb.position);
+        UpdateAnimator(Vector2.zero);   // pushes the new facing to the Animator, standing still
+    }
 
     void Stop()
     {

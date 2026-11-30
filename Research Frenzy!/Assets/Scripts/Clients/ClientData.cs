@@ -122,7 +122,10 @@ namespace Clients
             //patience only drops when in the waiting room
             else if (state == ClientState.Waiting)
             {
-                currentPatience -= deltaTime;
+                // Extended drains patience slower (1.5x longer by default),
+                // No Limit doesn't drain it at all. Standard is the same as before (multiplier 1)
+                if (GameLogic.TimerSettings.TimersRun)
+                    currentPatience -= deltaTime / GameLogic.TimerSettings.LengthMultiplier;
 
                 if (currentPatience <= 0f)
                 {
