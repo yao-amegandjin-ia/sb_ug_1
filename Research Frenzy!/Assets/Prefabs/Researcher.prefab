@@ -138,6 +138,7 @@ GameObject:
   - component: {fileID: 7114848342965718574}
   - component: {fileID: 3102002191635575078}
   - component: {fileID: 7432002428234858665}
+  - component: {fileID: 4614178829027534175}
   m_Layer: 0
   m_Name: Researcher
   m_TagString: Untagged
@@ -296,6 +297,7 @@ MonoBehaviour:
   playerSpotOffset: {x: 0.7, y: 0}
   clientSpotOffset: {x: -0.7, y: 0}
   spotArriveDistance: 0.1
+  cubicleMatchDistance: 0.5
   busyIcon: {fileID: 0}
 --- !u!50 &7114848342965718574
 Rigidbody2D:
@@ -367,6 +369,24 @@ MonoBehaviour:
   applyLookOnStart: 0
   state: 0
   frame: 0
+--- !u!114 &4614178829027534175
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1043103957585007733}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 860cd1006dca47fc8c416785c2c36bae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NewAssembly::Characters.RoleIcon
+  icon: {fileID: 21300000, guid: 5b09c5b9c1e7cbb4a967ed79146ec1e0, type: 3}
+  height: 1.8
+  bobAmount: 0.06
+  bobSpeed: 1.5
+  sortingOrder: 100
+  startHidden: 0
 --- !u!1 &2548995229079713350
 GameObject:
   m_ObjectHideFlags: 0
