@@ -61,6 +61,7 @@ namespace UI.ClientScreens
                 approachButtons[i] = Find<Button>(ApproachButtonNames[i]);
                 ResearchApproach a = Approaches[i];   // copy for the lambda, same reason as in MethodologyTray
                 if (approachButtons[i] != null) approachButtons[i].clicked += () => SelectApproach(a);
+                if (approachButtons[i] != null) approachButtons[i].text = ApproachLibrary.Label(a);
             }
 
             // the four buttons inside the ResearcherMethodologyComponent template
@@ -151,7 +152,7 @@ namespace UI.ClientScreens
             SetVisible(matchButton, true);
             SetText(promptSpeaker, "YOUR LAB - STEP 2 OF 2");
             SetText(promptQuestion, "WHICH METHOD FITS?");
-            SetText(pickedApproachText, approach.ToString());
+            SetText(pickedApproachText, ApproachLibrary.Label(approach));  
             SelectMethod(selected);
         }
 
@@ -179,43 +180,18 @@ namespace UI.ClientScreens
         private void MatchClicked()
         {
             if (approach == ResearchApproach.None || selected < 0) return;
-            // RESEARCH TIMER (changed): was Firm.CompleteStudy. Same arguments, but the client now stays with the
-            // researcher until the timer ends, and the player collects the money afterwards by clicking the client
             if (Firm) Firm.StartResearch(Current, researcher, approach, tray.GetId(selected));
             Close();
         }
 
-        // ---------- text for the approaches ----------
-        // only three approaches and they're part of the game's rules (an enum), so their text lives here
-        // instead of in a spreadsheet. New methodologies still go in the methodologies spreadsheet.
-
         private static string ApproachTitle(ResearchApproach a)
         {
-            switch (a)
-            {
-                case ResearchApproach.Quantitative: return "QUANTITATIVE RESEARCH: COUNT AND MEASURE";
-                case ResearchApproach.Qualitative: return "QUALITATIVE RESEARCH: LEARN THE WHY";
-                case ResearchApproach.Mixed: return "MIXED METHODS: NUMBERS AND REASONS";
-                default: return "PICK AN APPROACH";
-            }
+            return ApproachLibrary.Get(a).title;
         }
 
         private static string ApproachDescription(ResearchApproach a)
         {
-            switch (a)
-            {
-                case ResearchApproach.Quantitative:
-                    return "Want to know how many or how much? Quantitative research collects numbers from many people, " +
-                           "like surveys, measurements and experiments, so results can be counted and compared.";
-                case ResearchApproach.Qualitative:
-                    return "Want to know why? Qualitative research explores people's reasons, feelings, and experiences " +
-                           "through interviews and open-ended questions, in their own words.";
-                case ResearchApproach.Mixed:
-                    return "Need both? Mixed methods combine numbers with people's own explanations, " +
-                           "to measure what is happening and understand why.";
-                default:
-                    return "Is this a question about numbers, about reasons, or both? Choose an approach above.";
-            }
+            return ApproachLibrary.Get(a).description;
         }
 
         // ---------- helpers ----------
