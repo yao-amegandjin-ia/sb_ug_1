@@ -215,7 +215,10 @@
                             <ui:Button name="new-game-button" text="NEW GAME" class="big-button primary" />
                         </ui:VisualElement>
                         <ui:Label name="continue-info" text="" class="continue-info hidden" />
-                        <ui:Button name="timer-options-button" text="TIMER OPTIONS" class="small-button timer-options-button" />
+                        <ui:VisualElement class="start-small-row">
+                            <ui:Button name="help-start-button" text="HELP" class="small-button timer-options-button" />
+                            <ui:Button name="timer-options-button" text="TIMER OPTIONS" class="small-button timer-options-button" />
+                        </ui:VisualElement>
                     </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>
@@ -247,6 +250,26 @@
                 <ui:VisualElement class="modal-body">
                     <ui:VisualElement name="timer-options-list" />
                     <ui:Label name="timer-options-hint" text="" class="end-hint" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- help (new): pages you click through. HelpPanel.cs fills the title, text and picture, the text is on its Inspector -->
+        <ui:VisualElement name="help-screen" class="modal-bg hidden">
+            <ui:VisualElement class="modal help-modal">
+                <ui:VisualElement class="panel-header">
+                    <ui:Label name="help-title" text="HOW TO PLAY" class="panel-title" />
+                    <ui:Button name="help-close" text="CLOSE" class="close-button" />
+                </ui:VisualElement>
+                <ui:VisualElement class="modal-body">
+                    <ui:Label name="help-page-title" text="" class="help-page-title" />
+                    <ui:Image name="help-image" scale-mode="ScaleToFit" class="help-image hidden" />
+                    <ui:Label name="help-page-text" text="" class="help-page-text" />
+                    <ui:VisualElement class="help-nav">
+                        <ui:Button name="help-back" text="BACK" class="big-button secondary" />
+                        <ui:Label name="help-page-count" text="1 / 1" class="help-page-count" />
+                        <ui:Button name="help-next" text="NEXT" class="big-button primary" />
+                    </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>

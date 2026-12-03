@@ -52,6 +52,7 @@ public class StartScreen : MonoBehaviour, IGameUIPart
         HookButton(root, "new-game-button", NewGameClicked);
         HookButton(root, "start-button", StartClicked);
         HookButton(root, "timer-options-button", () => GetComponent<TimerOptionsPanel>()?.Open("start_screen"));
+        HookButton(root, "help-start-button", () => GetComponent<HelpPanel>()?.Open());
         
         continueButton = root.Q<Button>("continue-button");
         continueInfo = root.Q<Label>("continue-info");

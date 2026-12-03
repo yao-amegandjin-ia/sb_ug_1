@@ -490,6 +490,7 @@ GameObject:
   - component: {fileID: 1571892150}
   - component: {fileID: 1571892149}
   - component: {fileID: 1571892152}
+  - component: {fileID: 1571892153}
   m_Layer: 5
   m_Name: GameUI
   m_TagString: Untagged
@@ -752,6 +753,43 @@ MonoBehaviour:
   noLimitName: NO TIME LIMIT
   noLimitText: Clients never run out of patience and the day has no timer. The day ends once every client has been helped.
   hint: You can change this at any time from SETTINGS. The game is paused while this is open.
+--- !u!114 &1571892153
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1571892137}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06566a4f65f92ed4c898bc25541e13ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NewAssembly::UI.HUDScreens.HelpPanel
+  title: HOW TO PLAY
+  backText: BACK
+  nextText: NEXT
+  doneText: DONE
+  pages:
+  - title: 1. Welcome a client
+    text: 'Clients walk in and wait in the waiting area. Click a client to read their request. Watch their patience bar: if it runs out before you help them, they leave unhappy.'
+    frames: []
+    secondsPerFrame: 0.4
+  - title: 2. Read the request
+    text: Each request describes a problem but never says which research method fits. Work out the best method yourself. Open the CODEX any time to look up what each method is for.
+    frames: []
+    secondsPerFrame: 0.4
+  - title: 3. Pick a researcher and a method
+    text: Choose a researcher, then one of the methods they know, and assign the client. The researcher is busy until the study finishes. You can also ask the client to wait, come back tomorrow, or say you can't help.
+    frames: []
+    secondsPerFrame: 0.4
+  - title: 4. Check the result
+    text: A study is a best, good or wrong answer. Better answers earn more money. The STUDIES box at the bottom keeps count.
+    frames: []
+    secondsPerFrame: 0.4
+  - title: 5. End of the day
+    text: When the day ends you see a summary of every client. Spend your money between days to hire researchers and upgrade the lab. You have 7 days.
+    frames: []
+    secondsPerFrame: 0.4
 --- !u!1 &1926409699
 GameObject:
   m_ObjectHideFlags: 0

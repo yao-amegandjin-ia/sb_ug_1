@@ -63,7 +63,7 @@ namespace UI.HUDScreens
             HookButton(root, "manage-button", ToggleFirm);
             HookButton(root, "sound-button", () => Debug.Log("TODO: sound on/off"));
             HookButton(root, "settings-button", () => GetComponent<TimerOptionsPanel>()?.Toggle("hud"));
-            HookButton(root, "help-button", () => Debug.Log("TODO: help"));
+            HookButton(root, "help-button", () => GetComponent<HelpPanel>()?.Open());
 
             Refresh();
         }
