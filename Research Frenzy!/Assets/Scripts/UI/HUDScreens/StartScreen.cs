@@ -15,6 +15,28 @@ using UnityEngine.UIElements;
 
 public class StartScreen : MonoBehaviour, IGameUIPart
 {
+    [Header("Start screen text - intro page")]
+    [SerializeField] private string introTitle = "RESEARCH FRENZY";
+    [SerializeField, TextArea(1, 3)] private string introTagline =
+        "You run the lab. Figure out what kind of research each client needs.";
+    [SerializeField, TextArea(4, 12)] private string introText =
+        "Clients walk into your research firm with a problem they need solved. Read each request, decide which research " +
+        "method fits, and send them to a researcher who knows that method.\n\nYou have 7 days. Good matches earn money, " +
+        "which you can spend between days to hire researchers and upgrade the lab. Along the way you'll learn what " +
+        "13 different kinds of research are used for.";
+    [SerializeField] private string leaveButtonText = "LEAVE";
+    [SerializeField] private string continueButtonText = "CONTINUE";
+    [SerializeField] private string newGameButtonText = "NEW GAME";
+    [SerializeField] private string timerOptionsButtonText = "TIMER OPTIONS";
+
+    [Header("Start screen text - researcher pick page")]
+    [SerializeField] private string pickTitle = "CHOOSE YOUR FIRST RESEARCHER";
+    [SerializeField, TextArea(1, 3)] private string pickTagline =
+        "One is picked for you already. You can hire more between days.";
+    [SerializeField, TextArea(1, 3)] private string newGameWarningText =
+        "Starting a new game deletes your saved game.";
+    [SerializeField] private string startButtonText = "START DAY 1";
+
     public int selectedStarter = 0;   // which card is picked, 0 = the first entry in Starting Researchers
 
     // the HUD (and later the client spawner / day system) listen to this
@@ -39,6 +61,7 @@ public class StartScreen : MonoBehaviour, IGameUIPart
     Button continueButton;
     Label continueInfo;
     Label newGameWarning;
+    VisualElement boundRoot;  
 
     // called by GameUIPanel once the UI has loaded (and again if it reloads)
     public void Bind(VisualElement root)
@@ -59,6 +82,9 @@ public class StartScreen : MonoBehaviour, IGameUIPart
         newGameWarning = root.Q<Label>("new-game-warning");
         ApplySaveOptions();
 
+        boundRoot = root;
+        ApplyText(); 
+
         // build the researcher cards
         cardRow = root.Q("starter-cards");
         BuildCards();
@@ -71,6 +97,39 @@ public class StartScreen : MonoBehaviour, IGameUIPart
         screen.RemoveFromClassList("hidden");
         introPage.RemoveFromClassList("hidden");
         pickPage.AddToClassList("hidden");
+    }
+    
+    void ApplyText()
+    {
+        if (boundRoot == null) return;
+        SetLabel(introPage, "start-title", introTitle);
+        SetLabel(introPage, "start-tagline", introTagline);
+        SetLabel(introPage, "start-text", introText);
+        SetLabel(pickPage, "start-title", pickTitle);
+        SetLabel(pickPage, "start-tagline", pickTagline);
+
+        SetText(boundRoot.Q<Button>("leave-button"), leaveButtonText);
+        SetText(boundRoot.Q<Button>("continue-button"), continueButtonText);
+        SetText(boundRoot.Q<Button>("new-game-button"), newGameButtonText);
+        SetText(boundRoot.Q<Button>("timer-options-button"), timerOptionsButtonText);
+        SetText(boundRoot.Q<Button>("start-button"), startButtonText);
+        SetText(newGameWarning, newGameWarningText);
+    }
+
+    static void SetLabel(VisualElement page, string className, string text)
+    {
+        SetText(page?.Q<Label>(className: className), text);
+    }
+    
+    static void SetText(TextElement element, string text)
+    {
+        if (element == null || string.IsNullOrEmpty(text)) return;
+        element.text = text.Replace("\\n", "\n");
+    }
+    
+    void OnValidate()
+    {
+        if (Application.isPlaying) ApplyText();
     }
 
     void HookButton(VisualElement root, string buttonName, Action onClick)

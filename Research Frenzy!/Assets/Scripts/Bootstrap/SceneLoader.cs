@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Interfaces;
+using UI.HUDScreens;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -13,48 +14,64 @@ namespace Bootstrap
     {
         //Loading the unity scene takes time so we use async to let thread work on other things while waiting. 
         //Add logging to this
-
-        //Note will need to figure out fix for the no camera rendering later. 
+        
+        private const int MaxFramesToWaitForUI = 300;
 
         /// <summary>
         /// Add scenes primary job is to Load scenes additively and initialize those scenes. 
+        /// Returns (lab, UI) in that order, the same as before, so GameInitializer doesn't change.
         /// </summary>
         /// <returns></returns>
         public async Awaitable<(ISceneInitializable first, ISceneInitializable second)> AddScenes()
         {
-            var componentList = new List<ISceneInitializable>();
-            string name = "Research_Lab";
-            Scene labScene;
-            Scene uiScene;
-            await SceneManager.LoadSceneAsync
-            (
-                name,
-                LoadSceneMode.Additive
-            );
-            labScene = SceneManager.GetSceneByName(name);
-            if (labScene.IsValid())
-            {
-                componentList.Add(findInterfaceInScene(labScene));
 
-            
-            }
+            string name = "UI";
+            await SceneManager.LoadSceneAsync(name, LoadSceneMode.Additive);
+            Scene uiScene = SceneManager.GetSceneByName(name);
+            ISceneInitializable ui = uiScene.IsValid() ? findInterfaceInScene(uiScene) : null;
 
-            name = "UI";
-            await SceneManager.LoadSceneAsync
-            (
-                name,
-                LoadSceneMode.Additive
-            );
+            //  wait until the start screen has actually been built and drawn
+            await WaitForGameUI(uiScene);
 
-            uiScene = SceneManager.GetSceneByName(name);
+            // then the lab, hidden behind the start screen
+            name = "Research_Lab";
+            await SceneManager.LoadSceneAsync(name, LoadSceneMode.Additive);
+            Scene labScene = SceneManager.GetSceneByName(name);
+            ISceneInitializable lab = labScene.IsValid() ? findInterfaceInScene(labScene) : null;
+
+            if (labScene.IsValid()) SceneManager.SetActiveScene(labScene);
+            return (lab, ui);
+        }
+        
+        private async Awaitable WaitForGameUI(Scene uiScene)
+        {
+            GameUIPanel panel = null;
             if (uiScene.IsValid())
             {
-                componentList.Add(findInterfaceInScene(uiScene));
+                foreach (GameObject root in uiScene.GetRootGameObjects())
+                {
+                    panel = root.GetComponentInChildren<GameUIPanel>(true);
+                    if (panel != null) break;
+                }
             }
-        
 
-            SceneManager.SetActiveScene(labScene);
-            return (componentList[0], componentList[1]);
+            if (panel == null)
+            {
+                Debug.LogWarning("SceneLoader: no GameUIPanel in the UI scene, so the lab loads without waiting for the start screen.");
+                return;
+            }
+
+            int frames = 0;
+            while (!panel.IsReady && frames < MaxFramesToWaitForUI)
+            {
+                await Awaitable.NextFrameAsync();
+                frames++;
+            }
+            if (!panel.IsReady)
+                Debug.LogWarning("SceneLoader: the GameUI wasn't ready in time. Loading the lab anyway.");
+
+            // one more frame so the start screen is drawn at least once before the lab appears behind it
+            await Awaitable.NextFrameAsync();
         }
 
         private ISceneInitializable findInterfaceInScene(Scene scene)

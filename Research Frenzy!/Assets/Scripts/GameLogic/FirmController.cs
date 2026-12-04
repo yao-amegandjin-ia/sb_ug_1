@@ -8,16 +8,12 @@
 // MATCH starts a research session (StartResearch), the researcher
 // and client are busy until the timer ends (HandleResearchFinished), then the player clicks the client to collect
 // the money and they leave (CollectResearch).
-
 // clients come in on a timer (Seconds Between Clients), one at a time at the entrance. Nobody greets
 // them for Entrance Wait seconds -> they go to the waiting room by themselves, and the next one can come in.
-
 // day 1 of a new game is scripted around the starter: an unresearchable request first, then two the
 // starter can answer with their best method.
-
 // SaveGame() is called by the day summary's two buttons. OnGameStarted starts a NEW game,
 // ContinueSavedGame carries on from the save (the save is made at the day summary, so it carries on from there).
-
 // every finished client is counted in today's DayResult (TallyResult). EndDay checks it: if at
 // least Fail Share For Game Over (half) of today's requests failed, the game is rolled back to how it was when the
 // day started (DataManager.RestoreDayStart), the game over is counted and saved, and DayFailed fires INSTEAD of
@@ -40,8 +36,6 @@ using DataLogging;
 namespace GameLogic
 {
     // RequestData lives here
-
-
     /// <summary>
     /// FirmController has the game logic for the game
     /// Goes on bootstrap scene with GameInitializer
@@ -72,6 +66,9 @@ namespace GameLogic
         [Header("Day")]
         [Tooltip("Seconds in a day before Clock upgrades.")]
         [SerializeField, Min(1f)] private float baseDayLength = 180f;
+        [Tooltip("DAY TIMER GROWTH: seconds added to the day for every day after day 1. 30 = day 1 is Base Day Length, " +
+                 "day 2 is +30s, day 3 is +60s... The Clock upgrade is added on top, and EXTENDED TIME multiplies the total.")]
+        [SerializeField, Min(0f)] private float extraSecondsPerDay = 30f;
         [Tooltip("Days in a full game. The day summary after the last one is the end of the game.")]
         [SerializeField, Min(1)] private int totalDays = 7;
 
@@ -1085,15 +1082,20 @@ namespace GameLogic
             EndDay(closing ? DayEndReason.Timer : DayEndReason.NoClientsLeft);
         }
 
-        // ---------- the day ----------
+        //the day 
 
         private float timeLeft;
         private bool dayRunning;
         private bool skippingDay;
 
-        /// <summary>Today's length: the base length plus the Clock upgrade. A Clock bought during the day counts from the next day.</summary>
-        // x1.5 (Extended Time Multiplier) when the player picked EXTENDED TIME
-        public float DayLength => (baseDayLength + (upgrades != null ? upgrades.ExtraDaySeconds : 0f)) * TimerSettings.LengthMultiplier;
+        /// <summary>
+        /// Today's length: the base length, plus Extra Seconds Per Day for each day after day 1, plus the Clock upgrade.
+        /// A Clock bought during the day counts from the next day.
+        /// </summary>
+        public float DayLength => (baseDayLength + DayGrowthSeconds + (upgrades != null ? upgrades.ExtraDaySeconds : 0f)) * TimerSettings.LengthMultiplier;
+
+        /// <summary>DAY TIMER GROWTH: the seconds today gets for being a later day. 0 on day 1.</summary>
+        public float DayGrowthSeconds => Mathf.Max(0, CurrentDay - 1) * extraSecondsPerDay;
 
         /// <summary>Seconds left today. Before the first day starts it's the full length, after the day ends it's 0.</summary>
         public float TimeLeft => timeLeft;

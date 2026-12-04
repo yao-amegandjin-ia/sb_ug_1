@@ -3,8 +3,8 @@
     flex-direction: column;
     justify-content: flex-start;
     width: 90%;
-    min-height: 85%;
-    padding-bottom: 24px;
+    height: 85%;            
+    padding-bottom: 28px;
     border-radius: 10px;
 }
 
@@ -15,13 +15,13 @@
     align-items: center;
     flex-shrink: 0;
     background-color: #7300FF;
-    padding: 12px 24px;
+    padding: 16px 32px;
     border-top-left-radius: 10px;
     border-top-right-radius: 10px;
 }
 
 #client-name {
-    font-size: 20px;
+    font-size: 32px;       
     color: #FFFFFF;
     -unity-font-style: bold;
 }
@@ -31,6 +31,8 @@
     color: #FFFFFF;
     border-width: 0;
     border-radius: 10px;
+    font-size: 22px;
+    padding: 8px 20px;
     -unity-font-style: bold;
 }
 
@@ -38,75 +40,96 @@
     background-color: #9C99DB;
 }
 
+
 #problem-statement {
-    flex-shrink: 0;
-    padding: 24px 24px 16px 24px;
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 120px;
+    justify-content: center;
+    margin: 24px 32px 20px 32px;
+    padding: 24px 32px;
+    background-color: #FFFFFF;
+    border-radius: 10px;
 }
 
 #problem-text {
     color: #2A1B4D;
-    font-size: 16px;
+    font-size: 30px;         
     white-space: normal;
-}
-
-#method-tray-slot {
-    background-color: #E4E2F5;
-    padding: 10px;
-    border-radius: 10px;
 }
 
 #method-prompt {
     flex-shrink: 0;
-    padding: 0 24px 8px 24px;
+    padding: 0 32px 12px 32px;
 }
 
 #prompt-speaker {
     color: #8683CC;
-    font-size: 13px;
+    font-size: 20px;        
     -unity-font-style: bold;
 }
 
 #prompt-question {
     color: #2A1B4D;
-    font-size: 18px;
+    font-size: 32px;       
     -unity-font-style: bold;
 }
 
 #method-tray-slot {
     flex-shrink: 0;
-    margin: 0 24px 16px 24px;
+    margin: 0 32px 20px 32px;
+    padding: 12px;
+    background-color: #E4E2F5;
+    border-radius: 10px;
     flex-wrap: wrap;
 }
 
+
+#method-tray-slot #methodologies Button {
+    flex-grow: 1;
+    flex-basis: 40%;          
+    height: 64px;            
+    margin: 6px;
+    font-size: 24px;
+}
+
 #method-detail {
-    flex-shrink: 0;
+    flex-grow: 1;  
+    flex-shrink: 1;
+    margin: 0 32px;
+    background-color: #FFFFFF;
+    border-radius: 10px;
+    overflow: hidden;
 }
 
 #method-banner {
+    flex-shrink: 0;
     background-color: #8683CC;
-    padding: 8px 24px;
+    padding: 14px 28px;
 }
 
 #method-banner-text {
     color: #FFFFFF;
-    font-size: 15px;
+    font-size: 26px;     
     -unity-font-style: bold;
 }
 
 #method-info {
-    flex-shrink: 0;
-    padding: 14px 24px 0 24px;
+    flex-grow: 1;
+    padding: 20px 28px 20px 28px;
 }
 
 #method-description {
+    flex-grow: 1;         
     color: #2A1B4D;
-    font-size: 16px;
+    font-size: 26px;        
     white-space: normal;
     -unity-font-style: normal;
-    margin-bottom: 14px;
+    margin-bottom: 20px;
 }
 
 #decision-buttons {
+    flex-shrink: 0;
     flex-direction: row;
     justify-content: center;
 }
@@ -114,11 +137,11 @@
 #decision-buttons Button {
     flex-grow: 1;
     flex-basis: 15%;
-    min-height: 48px;
-    margin: 0 6px;
+    min-height: 72px;        
+    margin: 0 8px;
     border-width: 0;
     border-radius: 12px;
-    font-size: 17px;
+    font-size: 28px;          
     -unity-font-style: bold;
 }
 
@@ -140,7 +163,6 @@
     background-color: #33ADFF;
 }
 
-/* NEXT looks like MATCH: it's the "go on" button of step 1 */
 #next-btn {
     background-color: #0099FF;
     color: #FFFFFF;
@@ -160,14 +182,13 @@
 }
 
 
-/* ---------- two-step matching ---------- */
+/*  two-step matching  */
 
-/* step 1: three approach buttons in a row, same lavender tray as the methods */
 #approach-step {
     flex-direction: row;
     flex-shrink: 0;
-    margin: 0 24px 16px 24px;
-    padding: 10px;
+    margin: 0 32px 20px 32px;
+    padding: 12px;
     background-color: #E4E2F5;
     border-radius: 10px;
 }
@@ -175,14 +196,14 @@
 #approach-step Button {
     flex-grow: 1;
     flex-basis: 0;
-    height: 40px;
-    margin: 4px;
+    height: 72px;           
+    margin: 6px;
     border-radius: 15px;
     border-width: 3px;
     border-color: #8683CC;
     background-color: #8683CC;
     color: #FFFFFF;
-    font-size: 16px;
+    font-size: 26px;          
     -unity-font-style: bold;
 }
 
@@ -193,7 +214,6 @@
     color: #7300FF;
 }
 
-/* step 2: "APPROACH  Qualitative  [CHANGE]" above the researcher's methods */
 #method-step {
     flex-shrink: 0;
 }
@@ -201,21 +221,21 @@
 #picked-approach-row {
     flex-direction: row;
     align-items: center;
-    margin: 0 24px 8px 24px;
+    margin: 0 32px 12px 32px;
 }
 
 #picked-approach-label {
     color: #8683CC;
-    font-size: 13px;
+    font-size: 20px;       
     -unity-font-style: bold;
-    margin-right: 8px;
+    margin-right: 12px;
 }
 
 #picked-approach {
     color: #7300FF;
-    font-size: 16px;
+    font-size: 26px;        
     -unity-font-style: bold;
-    margin-right: 8px;
+    margin-right: 12px;
 }
 
 #back-btn {
@@ -223,7 +243,8 @@
     color: #FFFFFF;
     border-width: 0;
     border-radius: 10px;
-    font-size: 12px;
+    font-size: 20px;     
+    padding: 6px 16px;
     -unity-font-style: bold;
 }
 

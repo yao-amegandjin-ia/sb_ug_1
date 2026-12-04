@@ -583,6 +583,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3075cb0250e5e574f91df9b317736453, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StartScreen
+  introTitle: RESEARCH FRENZY
+  introTagline: 'Learn about different research types while making as much money as you can! '
+  introText: "You will be running a research firm, assisting potential clients by figuring out the research they need conducted. The researchers you have at your disposal are experts in various types of research, but are not the greatest outside their field. Clients will enter your firm requesting assistance, where you must determine what research is needed, then assigning them to the appropriate researcher that will fit their situation. But be quick! Clients may grow impatient if they\u2019re left waiting for too long! You have 7 days, try to make as much money as possible!\r\n \r\nIf you need a refresher on the various types of research, feel free to use the codex at the bottom-left of the screen, which will provide you with all the information you\u2019ll need to help you succeed!"
+  leaveButtonText: LEAVE
+  continueButtonText: CONTINUE
+  newGameButtonText: NEW GAME
+  timerOptionsButtonText: TIMER OPTIONS
+  pickTitle: CHOOSE YOUR FIRST RESEARCHER
+  pickTagline: Pick a starting researcher that will help you succeed on your researching journey!
+  newGameWarningText: Starting a new game deletes your saved game.
+  startButtonText: START DAY 1
   selectedStarter: 0
 --- !u!114 &1571892145
 MonoBehaviour:
@@ -693,9 +704,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: NewAssembly::UI.HUDScreens.FinalScreen
   title: THANKS FOR PLAYING
-  bodyText: PLACEHOLDER
-  linkText: Learn more about research methods
-  linkUrl: https://example.com
+  bodyText: "Congratulations on completing Research Frenzy! Hopefully, you now have a better idea of what different types of research can be conducted, in case you have a question you\u2019d like to ask someday. You can try to work the same week at the firm again, if you want to try for a higher score at the end. Otherwise, you are now more well-prepared to start performing research in real-world situations."
+  linkText: 'If you would like to learn more about research at Iowa State University, go to '
+  linkUrl: https://www.undergradresearch.iastate.edu/
   leaveText: LEAVE
   playAgainText: PLAY AGAIN
   leaveUrl: 

@@ -60146,6 +60146,7 @@ MonoBehaviour:
   baseResearchSeconds: 20
   qualityBonusPerLevel: 0.25
   baseDayLength: 180
+  extraSecondsPerDay: 30
   totalDays: 7
   baseWaitingSeats: 3
   secondsBetweenClients: 12
@@ -60276,7 +60277,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8695850788575053745, guid: 1b0549611e576064492890102ef293b1, type: 3}
   m_PrefabInstance: {fileID: 5108529142426077786}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 5108529142426077787}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b04d6ac45003ada4eb5953c6afd8bbb8, type: 3}
@@ -60676,8 +60677,34 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5797490833142330903, guid: 1b0549611e576064492890102ef293b1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5108529142426077788}
   m_SourcePrefab: {fileID: 100100000, guid: 1b0549611e576064492890102ef293b1, type: 3}
+--- !u!1 &5108529142426077787 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5797490833142330903, guid: 1b0549611e576064492890102ef293b1, type: 3}
+  m_PrefabInstance: {fileID: 5108529142426077786}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5108529142426077788
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5108529142426077787}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 860cd1006dca47fc8c416785c2c36bae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NewAssembly::Characters.RoleIcon
+  icon: {fileID: 21300000, guid: 731ce7d8a3afa6a44a8d15dde7621f07, type: 3}
+  height: 5.07
+  bobAmount: 0.06
+  bobSpeed: 1.5
+  sortingOrder: 100
+  startHidden: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
