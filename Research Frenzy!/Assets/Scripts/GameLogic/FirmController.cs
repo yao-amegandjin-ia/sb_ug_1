@@ -190,6 +190,13 @@ namespace GameLogic
         private Client following;  // the one client the player is helping right now
         /// <summary>The client following the player, or null. Only one at a time.</summary>
         public Client FollowingClient => following && following.IsFollowing ? following : null;
+
+        [Header("Sounds")]
+        [SerializeField] private AudioSource audioSource;
+        [SerializeField] private AudioClip earnSound;
+        [SerializeField] private AudioClip gameOverSound;
+        [SerializeField] private AudioClip gameWonSound;
+        private bool earnedWhileEndingDay;   // money was paid out during the end-of-day wrap-up
         
         public void InitializeScene(GameSystems gameSystems)
         {
@@ -359,6 +366,7 @@ namespace GameLogic
 
         private void Awake()
         {
+            if (audioSource == null) audioSource = GetComponent<AudioSource>();
             ResolveLabComponents();
             TimerSettings.ExtendedMultiplier = extendedTimeMultiplier;  
             TimerSettings.Changed += OnTimerModeChanged;                 
@@ -845,7 +853,13 @@ namespace GameLogic
             // the HUD's "earned today" (shown in DaySummary) listens to MoneyEarned, so it has to fire here.
             // TryRecordStudy returns false when this request was already paid for, and then nothing was earned
             if (dataManager.TryRecordStudy(requestId, approach, methodologyId, reward) && reward > 0)
+            {
                 MoneyEarned?.Invoke(reward);
+
+                // during the end-of-day wrap-up, don't play per-client sounds. EndDay plays one afterwards if it wasn't a game over
+                if (endingDay) earnedWhileEndingDay = true;
+                else if (audioSource && earnSound) audioSource.PlayOneShot(earnSound);
+            }
         }
    
 
@@ -1234,6 +1248,11 @@ namespace GameLogic
             }
             result.IsGameOver = enableGameOver && result.Total > 0 && result.FailShare >= failShareForGameOver;
 
+            // one earn sound for everything collected at closing, but not when the day is a game over
+            if (earnedWhileEndingDay && !result.IsGameOver && audioSource && earnSound)
+                audioSource.PlayOneShot(earnSound);
+            earnedWhileEndingDay = false;
+            
             //Clean up for clients that may remain in the queue or in the firm
             StopFollowing(following);
             following = null;
@@ -1408,6 +1427,7 @@ namespace GameLogic
         /// </summary>
         private void HandleGameOver(DayResult result)
         {
+            if (audioSource && gameOverSound) audioSource.PlayOneShot(gameOverSound);
             dataManager.RecordGameOver();
             RollBackToDayStart();
             dataManager.SetGameOverPending(true);
@@ -1509,6 +1529,8 @@ namespace GameLogic
         /// <summary>The final quiz is done: the game is won. Logs game_won and returns the summary to show.</summary>
         public GameSummary WinGame()
         {
+            if (audioSource && gameWonSound) audioSource.PlayOneShot(gameWonSound);
+
             GameSummary summary = GetGameSummary();
             Debug.Log($"FirmController: game won. Score ${summary.TotalMoneyEarned}, {summary.GameOvers} game over(s).");
             GameEndLog.GameWon(summary, totalDays);   // DATA LOG: game_won

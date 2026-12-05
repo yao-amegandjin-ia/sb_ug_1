@@ -78,6 +78,11 @@ public class Client : MonoBehaviour, IPointerClickHandler
         (clientData != null && clientData.IsBeingGreeted) ||
         (player != null && player.IsWalkingUpTo(transform));
 
+    [Header("Sounds")]
+    [SerializeField] private AudioClip spawnSound;
+    private AudioSource source;
+    [SerializeField] private AudioClip researchDoneSound;
+
     void Awake()
     {
         // prefabs can't keep links to scene objects, so find them if they're empty
@@ -86,6 +91,7 @@ public class Client : MonoBehaviour, IPointerClickHandler
         if (player == null) player = FindAnyObjectByType<PlayerMover>();
         
         rb = GetComponent<Rigidbody2D>();
+        source = GetComponent<AudioSource>();
         rb.bodyType = RigidbodyType2D.Kinematic; //Kinematic makes sure that the object is only moved by code
 
         if (npcAnimator == null) npcAnimator = GetComponentInChildren<NpcAnimator>();
@@ -117,6 +123,8 @@ public class Client : MonoBehaviour, IPointerClickHandler
 
         if (npcAnimator) npcAnimator.SetLook(clientData.Appearance);
         UpdateResearchVisuals();
+
+        if (spawnSound && source) source.PlayOneShot(spawnSound);
     }
     
     void OnDestroy()
@@ -175,17 +183,37 @@ public class Client : MonoBehaviour, IPointerClickHandler
     // the FirmController decides what that means (the researcher is free again, the log is written)
     void OnResearchFinished(ClientData data)
     {
+        // don't play it when EndDay is wrapping up the sessions (the day isn't running anymore)
+        if (researchDoneSound && source && Firm && Firm.IsDayRunning)
+            source.PlayOneShot(researchDoneSound);
         if (Firm) Firm.HandleResearchFinished(this);
     }
 
     // the data only knows its state changed. the body passes it to the game rules, which score it and remove us
     void OnLeftDissatisfied(ClientData data)
     {
+        PlayLeaveSound();
         FirmController firm = FindAnyObjectByType<FirmController>();
         if (firm) firm.HandleLeftDissatisfied(this);
         else Leave();   // no rules loaded (testing a scene on its own), so at least don't stay in the lab
     }
 
+
+    // plays the AudioSource's clip from a temporary object, because this client is destroyed right after
+    void PlayLeaveSound()
+    {
+        if (source == null || source.clip == null) return;
+
+        GameObject go = new GameObject("LeaveSound");
+        AudioSource temp = go.AddComponent<AudioSource>();
+        temp.clip = source.clip;
+        temp.volume = source.volume;
+        temp.pitch = source.pitch;
+        temp.outputAudioMixerGroup = source.outputAudioMixerGroup;
+        temp.spatialBlend = 0f;   // 2D, so camera distance doesn't matter
+        temp.Play();
+        Destroy(go, source.clip.length / Mathf.Max(0.01f, Mathf.Abs(temp.pitch)) + 0.1f);
+    }
     /// <summary>
     /// Patience timer update. The patience timer is in ClientData, so this
     /// updates the pateince timer there.
