@@ -169,7 +169,7 @@ namespace Clients
             this.appearance = appearance;
 
             // Always starts at the door, even if the object was reused.
-            state = ClientState.InProcess;
+            state = ClientState.InProcess; 
         }
         
         /// <summary>
