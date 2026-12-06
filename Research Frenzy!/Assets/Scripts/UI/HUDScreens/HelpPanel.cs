@@ -2,7 +2,7 @@
 // Opened by the HELP button on the start screen and the HUD. Pages you click through with BACK and NEXT.
 // The game is paused while it's open (Time.timeScale = 0), like TimerOptionsPanel.
 // The text is on the Inspector (Pages). A page can also have Frames: cut a GIF into frames and they loop.
-// The pictures (GIF frames) come later.
+// Frames are in Assets/UI/HelpFrames (one folder per page).
 
 using System;
 using System.Collections.Generic;

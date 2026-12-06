@@ -263,8 +263,10 @@
                 </ui:VisualElement>
                 <ui:VisualElement class="modal-body">
                     <ui:Label name="help-page-title" text="" class="help-page-title" />
-                    <ui:Image name="help-image" scale-mode="ScaleToFit" class="help-image hidden" />
-                    <ui:Label name="help-page-text" text="" class="help-page-text" />
+                    <ui:VisualElement class="help-content">
+                        <ui:Image name="help-image" scale-mode="ScaleToFit" class="help-image hidden" />
+                        <ui:Label name="help-page-text" text="" class="help-page-text" />
+                    </ui:VisualElement>
                     <ui:VisualElement class="help-nav">
                         <ui:Button name="help-back" text="BACK" class="big-button secondary" />
                         <ui:Label name="help-page-count" text="1 / 1" class="help-page-count" />

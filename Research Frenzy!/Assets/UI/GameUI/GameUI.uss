@@ -1060,7 +1060,7 @@
 }
 
 .help-modal {
-    width: 900px;
+    width: 1100px;
 }
 
 .help-page-title {
@@ -1071,17 +1071,26 @@
 }
 
 /* the picture (or looping frames) for the page. hidden when the page has none */
+.help-content {
+    flex-direction: row;
+    align-items: flex-start;
+}
+
 .help-image {
-    height: 260px;
+    width: 640px;
+    height: 360px;
+    flex-shrink: 0;
+    margin-right: 24px;
     background-color: var(--tray);
     border-radius: 10px;
-    margin-bottom: 14px;
 }
 
 .help-page-text {
     font-size: 20px;
     color: var(--navy);
     white-space: normal;
+    flex-grow: 1;
+    flex-basis: 0;
     min-height: 120px;
 }
 
