@@ -3,32 +3,27 @@ using System.Collections.Generic;
 using Characters;
 using Researchers;
 using GameDataObjects;
-using Unity.U2D.Physics;
 using UnityEngine;
 using Random = System.Random;
 
 /// <summary>
 /// Generates the starting pool of researchers from the game seed.
 /// This only creates the data object, not game object.
-/// STARTER PICK: the starting researchers are the "Starting Researchers" list in this component's
+/// The starting researchers are the "Starting Researchers" list in this component's
 /// Inspector (name, description, speed, quality, methodologies in unlock order, look = positions in the NPC Part Library). The start screen shows the same list.
 /// They're added after the random pool, so their IDs are researcherCount + 1, + 2, ...
-/// (9 and 10 with the default 8, the same IDs as before).
+/// (9 and 10 with the default 8).
 /// </summary>
 public class ResearcherGenerator : MonoBehaviour
 {
     // Stream ID for this system's random numbers (see GameSeed.CreateRandom).
     private const int RandomStreamId = 1001;
     private const int LookStreamId = 1002;
-    
 
     [Header("Generation")]
     [SerializeField] private bool generateOnStart = false;
     [SerializeField, Min(1)] private int researcherCount = 8;
-    [Tooltip("Optional prefab with a Researcher component. If empty, a new GameObject is created.")]
-    [SerializeField] private Researcher researcherPrefab;
-    [SerializeField] private Transform spawnParent;
-    
+
     [Header("Appearance")]
     [Tooltip("The NPC Part Library asset (the same one the Researcher prefab's NpcAnimator uses). Looks are picked from it.")]
     [SerializeField] private NpcPartLibrary partLibrary;
@@ -74,9 +69,7 @@ public class ResearcherGenerator : MonoBehaviour
     public IReadOnlyList<StarterResearcher> StartingResearchers => startingResearchers;
 
     /// <summary>XP the starters begin with (Starter Experience in the Inspector). The start screen cards use it.</summary>
-    public int StarterExperience => starterExperience; 
-
-
+    public int StarterExperience => starterExperience;
 
     [Header("Name pools")]
     [SerializeField] private string[] firstNames =
@@ -88,28 +81,27 @@ public class ResearcherGenerator : MonoBehaviour
         "Lathrop", "Gilbert", "D'Costa","Amegandjin", "Kim", "Finders","King", "Flynn", "Smith", "Johnson", "Anderson", "Gonzalez", "Garcia"
     };
 
-    [Header("Researcher List")]
     private IReadOnlyList<ResearcherData> researchers = Array.Empty<ResearcherData>();
     public IReadOnlyList<ResearcherData> Researchers => researchers;
 
-    //Give the researcher generator read only reference to the datamanager's researchers!
+    /// <summary>Gives the generator a read-only view of DataManager's researchers.</summary>
     public void Initialize(IReadOnlyList<ResearcherData> researchers)
     {
         this.researchers = researchers;
     }
+
     private void Start()
     {
         if (generateOnStart)
             Generate();
-
     }
 
-    /// <summary>Destroys any existing generated researchers and creates a fresh set from the seed.</summary>
+    /// <summary>Creates a fresh set of researcher data from the seed (random pool, then the starters).</summary>
     public List<ResearcherData> Generate()
     {
         if (!ValidateSettings()) return null;
 
-        // the methodologies come from the config file now, so new ones show up without touching this script
+        // the methodologies come from the config file, so new ones show up without touching this script
         if (useAllConfigMethodologies)
             methodologyIds = MethodLibrary.GetAllIds();
         if (!ValidateMethodologies()) return null;
@@ -147,12 +139,10 @@ public class ResearcherGenerator : MonoBehaviour
             ResearcherData r = new ResearcherData();
             r.Init(id, fullName, look, experience, speed, quality,methods);
             researchers.Add(r);
-            
-            Debug.Log($"ResearcherGenerator: Researcher generated: " + r.Name);
-            
         }
-        //  one researcher per entry in the Starting Researchers list, after the random pool.
-        // Made after the pool so the pool's random numbers (and so its names, looks and methods) are the same as before
+
+        // One researcher per entry in the Starting Researchers list, after the random pool,
+        // so adding or editing starters doesn't change the pool's random names, looks and methods.
         for (int i = 0; i < startingResearchers.Count; i++)
         {
             StarterResearcher s = startingResearchers[i];
@@ -173,7 +163,6 @@ public class ResearcherGenerator : MonoBehaviour
     // starters come right after the random pool: with 8 researchers, the first starter is 9, the second 10, ...
     private int StarterId(int starterIndex) => researcherCount + 1 + starterIndex;
 
-
     /// <summary>The researcher made from a start screen card (0 = the first entry in Starting Researchers), or null.</summary>
     public ResearcherData GetStarter(int starterIndex)
     {
@@ -187,7 +176,7 @@ public class ResearcherGenerator : MonoBehaviour
         return researcher != null && researcher.Id > researcherCount;
     }
     
-    /// <summary>Finds a researcher by ID (1-10), or null.</summary>
+    /// <summary>Finds a researcher by ID, or null.</summary>
     public ResearcherData GetById(int id)
     {
         foreach (ResearcherData r in researchers)
@@ -220,22 +209,7 @@ public class ResearcherGenerator : MonoBehaviour
         }
         return result;
     }
-    
-    
-    /// <summary>
-    /// Snapshots of all researchers for saving. These are copies, so the game does not change them.
-    /// We save the whole list, since stats may change.
-    /// </summary>
-    public ResearcherList GetState()
-    {
-        ResearcherList researcherList = new ResearcherList();
-        foreach (ResearcherData r in researchers)
-            researcherList.researchers.Add(r.Clone());
-        return researcherList;
-    }
- 
 
-    
     /// <summary>
     /// A random look from the part library. With Avoid Identical Looks ticked it tries again (up to 20 times)
     /// when someone already has that exact look. Gives up quietly if the library is too small to avoid twins.
@@ -267,7 +241,6 @@ public class ResearcherGenerator : MonoBehaviour
     /// </summary>
     private List<int> DrawMethodologies(List<int> unused, Random rng, IEnumerable<int> alreadyKnown = null)
     {
-
         List<int> unlocked = alreadyKnown != null ? new List<int>(alreadyKnown) : new List<int>();
 
         // can't know more methods than exist (with 3 methods and 4 wanted, this loop would never end)
@@ -281,7 +254,6 @@ public class ResearcherGenerator : MonoBehaviour
             if (unused.Count == 0)
                 RefillPool(unused, rng);
             
-            //finds the first index in unused, where it also is not in unlocked
             int index = unused.FindIndex(m => !unlocked.Contains(m));
 
             // Only duplicates of this researcher's methodologies are left; start a new cycle.
@@ -323,9 +295,6 @@ public class ResearcherGenerator : MonoBehaviour
         used.Add(fallback);
         return fallback;
     }
-
-
-    
 
     //Inclusive min/max; tolerates a reversed range.
     private static int NextInclusive(Random rng, Vector2Int range)

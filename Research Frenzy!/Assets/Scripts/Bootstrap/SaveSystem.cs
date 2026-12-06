@@ -22,65 +22,52 @@ namespace Bootstrap
 
         public abstract Awaitable EndGame(PlayerData finalPlayerState);
         public abstract Awaitable<SaveData> LoadGame();
-
         public abstract Awaitable SaveGame(SaveData saveData);
         public abstract Awaitable SaveQuizData(QuizType quizType, Dictionary<int, int> responses);
-        
+
         public virtual async Awaitable DeleteSave()
         {
             Debug.Log($"{GetType().Name}: deleting a save isn't supported here. The next save will replace it.");
             await Awaitable.NextFrameAsync();
         }
     }
+
     /// <summary>
     /// This is the concrete adapter implementation for the SaveSystem. Implement a seperate concrete class and inject the new dependency to switch this out. 
     /// </summary>
     public class SaveSystem : BaseSaveSystem
     {
-        //Populated by the Cyclones commons API very easily!
-        //
         private string _playerId;
         private string _sessionId;
 
         private int _seed;
         private DateTime _lastPlayed;
 
-        /// <summary>
-        /// Constructor for the savesystem class.
-        /// 
-        /// </summary>
-        /// <param name="apiBaseUrl"></param>
-        /// <param name="playerId">Set to NULL if no playerid</param>
-        /// <param name="seed">Set to NUll if no seed</param>
-        public SaveSystem(string apiBaseUrl, string playerId, int seed) : base(apiBaseUrl) 
+        /// <param name="playerId">Null if there's no player id yet: the API makes one.</param>
+        /// <param name="seed">Seed for a new session.</param>
+        public SaveSystem(string apiBaseUrl, string playerId, int seed) : base(apiBaseUrl)
         {
             _playerId = playerId;
             _seed = seed;
         }
 
-        //Default Constructor
-        public SaveSystem(string apiBaseUrl): base(apiBaseUrl) 
+        public SaveSystem(string apiBaseUrl) : base(apiBaseUrl)
         {
-
         }
-        
-       
-        //For now just calling createOrResume endpoint on every load. I presume load will only be called on game start up. 
+
+        // Calls the create-or-resume endpoint on every load. Load is only called on game start up.
         public override async Awaitable<SaveData> LoadGame()
         {
             await CheckServerHealth();
 
-            //Note if the body for create or resume is empty/filled with no data a seed and player id will be created. 
+            // An empty create-or-resume body makes the API create a seed and player id.
             string responseString = await CreateOrResume(_playerId, _seed);
             JObject response = JObject.Parse(responseString);
 
-            //Update all of the database specific fields based upon what session create or resume returns. 
-             _sessionId = response["session_id"].Value<string>();
+            _sessionId = response["session_id"].Value<string>();
             _playerId = response["player_uuid"].Value<string>();
-            _lastPlayed = response["last_played"]?.Value<DateTime>()
-              ?? DateTime.Now;
+            _lastPlayed = response["last_played"]?.Value<DateTime>() ?? DateTime.Now;
             _seed = response["seed"].Value<int>();
-            
 
             string endpointURL = apiBaseUrl + $"/sessions/{_sessionId}/save";
 
@@ -88,216 +75,107 @@ namespace Bootstrap
             {
                 await webRequest.SendWebRequest();
 
-                //Try to load before first save = Day one!
+                // No save yet = day one
                 if (webRequest.responseCode == 404)
                 {
-
-                    return new SaveData()
+                    return new SaveData
                     {
-
                         Seed = _seed,
-                        Player = new PlayerData
-                        {
-
-                            CurrentDay = 1,
-                            CurrentMoney = 0,
-                            TotalMoneyEarned = 0
-
-                        },
+                        Player = new PlayerData { CurrentDay = 1, CurrentMoney = 0, TotalMoneyEarned = 0 },
                     };
                 }
-                if (webRequest.result != UnityWebRequest.Result.Success)
-                {
-                    
-                    throw new Exception(
-                   $"{webRequest.responseCode}: {webRequest.error}\n" +
-                   $"{webRequest.downloadHandler?.text}");
-                }
+                ThrowIfFailed(webRequest);
 
-                //Convert the response to the api object
                 ApiSaveDto apiSave = JsonConvert.DeserializeObject<ApiSaveDto>(webRequest.downloadHandler.text);
-                if (apiSave == null)
-                {
-                    throw new Exception("The API returned an empty save response.");
-
-                }
-
+                if (apiSave == null) throw new Exception("The API returned an empty save response.");
 
                 return SaveDataMapper.FromApiDto(apiSave, _seed);
-                
             }
         }
 
         public override async Awaitable SaveGame(SaveData saveData)
         {
-            if (saveData == null)
-            {
-                throw new ArgumentNullException(nameof(saveData));
-            }
-            if (string.IsNullOrEmpty(_sessionId))
-            {
-                throw new InvalidOperationException("Call LoadGame() to create or resume a session before saving.");
-            }
+            if (saveData == null) throw new ArgumentNullException(nameof(saveData));
+            RequireSession();
 
             await CheckServerHealth();
             string endpointURL = apiBaseUrl + $"/sessions/{_sessionId}/save";
-
-            ApiSaveDto apiSave = SaveDataMapper.ToApiDto(saveData);
-            string body = JsonConvert.SerializeObject(apiSave);
-            
-            using (UnityWebRequest webRequest = UnityWebRequest.Put(endpointURL, body))
-            {
-                webRequest.SetRequestHeader("Content-Type", "application/json");
-
-                await webRequest.SendWebRequest();
-
-                if (webRequest.result != UnityWebRequest.Result.Success)
-                {
-                    throw new Exception(
-                   $"{webRequest.responseCode}: {webRequest.error}\n" +
-                   $"{webRequest.downloadHandler?.text}");
-                }
-               
-            }
-
+            string body = JsonConvert.SerializeObject(SaveDataMapper.ToApiDto(saveData));
+            await PutJson(endpointURL, body);
         }
-
 
         private async Awaitable<string> CreateOrResume(string playerId, int seed)
         {
             string endpointURL = apiBaseUrl + "/sessions";
-            string body;
-            //For now seed should not ever be null
-            if (playerId == null)
-            {
-                body = "{}";
-
-            }
-            else
-            {
-                body = JsonConvert.SerializeObject(new
-                {
-                    player_uuid = playerId,
-                    seed = seed
-                });
-            }
-            
+            string body = playerId == null
+                ? "{}"
+                : JsonConvert.SerializeObject(new { player_uuid = playerId, seed = seed });
 
             using (UnityWebRequest webRequest = UnityWebRequest.Post(endpointURL, body, "application/json"))
             {
                 await webRequest.SendWebRequest();
-
-                if (webRequest.result != UnityWebRequest.Result.Success)
-                {
-                    throw new Exception(
-                   $"{webRequest.responseCode}: {webRequest.error}\n" +
-                   $"{webRequest.downloadHandler?.text}");
-                }
-
+                ThrowIfFailed(webRequest);
                 return webRequest.downloadHandler.text;
-
-
             }
         }
 
-       //Returns true if the server's status is good. 
+        // Throws if the server isn't healthy (or can't be reached).
         private async Awaitable CheckServerHealth()
         {
-            string endpointURL = apiBaseUrl+ "/health";
-            using (UnityWebRequest webRequest = UnityWebRequest.Get(endpointURL))
+            using (UnityWebRequest webRequest = UnityWebRequest.Get(apiBaseUrl + "/health"))
             {
                 await webRequest.SendWebRequest();
-
-                if (webRequest.result != UnityWebRequest.Result.Success)
-                {
-                    throw new Exception(
-                    $"{webRequest.responseCode}: {webRequest.error}\n" +
-                    $"{webRequest.downloadHandler?.text}");
-                }
-
-        
-
+                ThrowIfFailed(webRequest);
             }
         }
-       //Provide a null PlayerData if not sending back a finalPlayerState
-        public async override Awaitable EndGame(PlayerData finalPlayerState)
+
+        // Pass a null PlayerData if not sending back a final player state
+        public override async Awaitable EndGame(PlayerData finalPlayerState)
         {
-            if (string.IsNullOrEmpty(_sessionId))
-            {
-                throw new InvalidOperationException("Call LoadGame() to create or resume a session before saving.");
-            }
+            RequireSession();
             await CheckServerHealth();
             string endpointURL = apiBaseUrl + $"/sessions/{_sessionId}/end";
-            string body;
-            if (finalPlayerState == null)
-            {
-                body = JsonConvert.SerializeObject(new
-                {
-                    player = "{}"
-                });
-            }
-            else
-            {
-                body = JsonConvert.SerializeObject(new
-                {
-                    player = SaveDataMapper.ToApiPlayer(finalPlayerState)
-                });
-            }
-            
+            string body = finalPlayerState == null
+                ? JsonConvert.SerializeObject(new { player = "{}" })
+                : JsonConvert.SerializeObject(new { player = SaveDataMapper.ToApiPlayer(finalPlayerState) });
 
             using (UnityWebRequest webRequest = UnityWebRequest.Post(endpointURL, body, "application/json"))
             {
                 await webRequest.SendWebRequest();
-
-                if (webRequest.result != UnityWebRequest.Result.Success)
-                {
-                    throw new Exception(
-                   $"{webRequest.responseCode}: {webRequest.error}\n" +
-                   $"{webRequest.downloadHandler?.text}");
-                }
+                ThrowIfFailed(webRequest);
             }
         }
 
-        public async override Awaitable SaveQuizData(QuizType quizType, Dictionary<int, int> responses)
+        public override async Awaitable SaveQuizData(QuizType quizType, Dictionary<int, int> responses)
+        {
+            RequireSession();
+            await CheckServerHealth();
+            string quiz = quizType == QuizType.MidGame ? "mid-game" : "post-game";
+            string endpointURL = apiBaseUrl + $"/sessions/{_sessionId}/quizzes/{quiz}";
+            string body = JsonConvert.SerializeObject(new { responses });
+            await PutJson(endpointURL, body);
+        }
+
+        private void RequireSession()
         {
             if (string.IsNullOrEmpty(_sessionId))
-            {
                 throw new InvalidOperationException("Call LoadGame() to create or resume a session before saving.");
-            }
-            await CheckServerHealth();
-            string quiz;
-            if (quizType == QuizType.MidGame)
-            {
-                quiz = "mid-game";
-            }
-            else
-            {
-                quiz = "post-game";
-            }
+        }
 
-            string endpointURL = apiBaseUrl + $"/sessions/{_sessionId}/quizzes/{quiz}";
-
-            string body = JsonConvert.SerializeObject(
-                new
-                {
-                    responses = responses
-                }
-                );
-
+        private static async Awaitable PutJson(string endpointURL, string body)
+        {
             using (UnityWebRequest webRequest = UnityWebRequest.Put(endpointURL, body))
             {
                 webRequest.SetRequestHeader("Content-Type", "application/json");
-
                 await webRequest.SendWebRequest();
-
-                if (webRequest.result != UnityWebRequest.Result.Success)
-                {
-                    throw new Exception(
-                   $"{webRequest.responseCode}: {webRequest.error}\n" +
-                   $"{webRequest.downloadHandler?.text}");
-                }
-
+                ThrowIfFailed(webRequest);
             }
+        }
+
+        private static void ThrowIfFailed(UnityWebRequest webRequest)
+        {
+            if (webRequest.result != UnityWebRequest.Result.Success)
+                throw new Exception($"{webRequest.responseCode}: {webRequest.error}\n{webRequest.downloadHandler?.text}");
         }
     }
 }

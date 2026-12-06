@@ -1,6 +1,6 @@
 // CodexPanel - left side panel that lists every research method.
 // clicking a method opens its description under it. only one can be open at a time.
-//  the three approaches (QN / QL / MM) are listed first, under their own heading, then the methods.
+// the three approaches (QN / QL / MM) are listed first, under their own heading, then the methods.
 // Their text comes from ApproachLibrary, the same place the match screen gets it.
 
 using System.Collections.Generic;
@@ -29,7 +29,7 @@ namespace UI.HUDScreens
             rows.Clear();
             texts.Clear();
             openIndex = -1;
-            
+
             list.Add(SectionTitle("APPROACHES"));
             foreach (ApproachEntry approach in ApproachLibrary.GetAll())
             {
@@ -44,7 +44,7 @@ namespace UI.HUDScreens
             foreach (MethodEntry method in MethodLibrary.GetAll())
                 AddRow(list, method.id.ToString(), method.name, method.description, out _);
         }
-        
+
         void AddRow(ScrollView list, string badgeText, string nameText, string description, out Label badge)
         {
             int index = rows.Count;   // this row's place in rows/texts, for ToggleMethod
@@ -67,7 +67,7 @@ namespace UI.HUDScreens
             rows.Add(row);
             texts.Add(text);
         }
-        
+
         static Label SectionTitle(string text)
         {
             Label title = new Label(text);

@@ -6,32 +6,13 @@ using GameLogic;
 using GameLogic.Upgrades;
 using Researchers;
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 using DataLogging;
-using System.IO;
-
-
-/// <summary>One finished study: which methodology the player matched a request with.</summary>
-[Serializable]
-public class StudyResult
-{
-    public int RequestId;
-    public int MethodologyId;
-}
- 
-/// <summary>Wrapper so JsonUtility can save the list (it can't save a list or dictionary on its own).</summary>
-[Serializable]
-public class StudyResultList
-{
-    public List<StudyResult> Results = new List<StudyResult>();
-}
 
 /// <summary>
 /// Runs at the start of the game
 /// Acts as a controller for the game
 /// </summary>
-
 public class GameInitializer : MonoBehaviour
 {
     public enum SaveBackend
@@ -45,39 +26,29 @@ public class GameInitializer : MonoBehaviour
              "Api: the save server at the URL in this script, falling back to Local if it's not running.")]
     [SerializeField] private SaveBackend saveBackend = SaveBackend.Local;
 
-    public int day = 1;   // placeholder until the day system exists
-    
     [Header("Seed")]
     [Tooltip("If ticked, uses the seed below as the game seed. Otherwise a random seed is made at startup.")]
     [SerializeField] private bool overrideSeed = false;
     [SerializeField] private int seedOverride = 12345;
-    
 
     private GameSystems systems;
-    
+
     private readonly string _apiUrl = "http://localhost:8080";
-    private string saveSource = "local";   // "api", or "local" (SAVE GAME: was "offline"). Only used by the data log
-    //Going to get overwritten anyway
+    private string saveSource = "local";   // "api" or "local". Only used by the data log
 
     private void Awake()
     {
-
 #if UNITY_EDITOR
         // Editor-only code. UnityEditor doesn't exist in a WebGL (or any) build, so without the #if the build fails
         UnityEditor.SceneManagement.EditorSceneManager.playModeStartScene = null;
 #endif
-        
-        
-        //if (upgrades == null) Debug.LogWarning("GameInitializer: no UpgradeController on this object, so upgrades won't do anything.");
-        //Remember to fix upgradeController
-        
+
         // set the seed before any generator uses it (clients and researchers both draw from it)
         if (overrideSeed)
             GameSeed.Set(seedOverride);
         else
             GameSeed.EnsureInitialized();
         Debug.Log($"GameInitializer: game seed {GameSeed.Seed} (override {(overrideSeed ? "ON" : "OFF")})");
-        //Note: Do not move this above the GameSeed.Set
     }
 
     // Unity runs this when the Bootstrap scene starts. The lab and UI scenes are only added at the end, after the
@@ -104,9 +75,9 @@ public class GameInitializer : MonoBehaviour
                 TotalMoneyEarned = dataManager.PlayerData.TotalMoneyEarned,
                 RequestsAnswered = dataManager.PlayerData.StudyResults.Count,
                 UpgradesOwned = dataManager.PlayerData.OwnedUpgrades.Count,
-                ResearchersHired = dataManager.Researchers?.Count ?? 0,
+                ResearchersHired = dataManager.Researchers.Count,
             });
-            
+
             Debug.Log("GameInitializer: loading the Research_Lab and UI scenes");
             var components = await systems.SceneLoader.AddScenes();
 
@@ -131,8 +102,7 @@ public class GameInitializer : MonoBehaviour
         }
     }
 
-    // picks the save system from Save Backend. It used to always try the API first and fall back to
-    // JsonFileSaveSystem, which writes files, so it couldn't work in WebGL. LocalSaveSystem works in both.
+    // picks the save system from Save Backend. LocalSaveSystem works in the Editor and in WebGL.
     // If there's no save yet, the save system hands back a fresh day 1 and the start screen has no CONTINUE.
     private async Awaitable<DataManager> CreateDataManager(string playerId)
     {

@@ -19,7 +19,7 @@ namespace UI.HUDScreens
     [RequireComponent(typeof(CodexPanel), typeof(ManageFirmPanel))]
     public class HUD : MonoBehaviour, IGameUIPart
     {
-        // read straight from GameInitializer, so there is only one money value. DaySummary and ManageFirmPanel still use hud.money
+        // read straight from DataManager, so there is only one money value. DaySummary and ManageFirmPanel still use hud.money
         public int money => dataManager != null ? dataManager.PlayerData.CurrentMoney : 0;
         // read from FirmController, which owns the day. ManageFirmPanel still uses hud.day / hud.totalDays
         public int day => firmRules != null ? firmRules.CurrentDay : 1;
@@ -38,8 +38,7 @@ namespace UI.HUDScreens
         Label moneyText, dayText, timerText;
         Label bestText, partialText, wrongText, ongoingText;
         CodexPanel codex;
-        //GameInitializer game;
-        FirmController firmRules;   // game rules, in the Bootstrap scene. not the ManageFirmPanel below
+        FirmController firmRules;   // game rules, in the Research_Lab scene. not the ManageFirmPanel below
         private ManageFirmPanel firm;
 
         void Awake()
@@ -70,7 +69,6 @@ namespace UI.HUDScreens
 
         void Start()
         {
-        
             // the lab scene may not be loaded yet. if it isn't, UIInitializer.SendFirm calls Initialize(firm) later
             if (firmRules == null) Connect(FindAnyObjectByType<FirmController>());
             Refresh();
@@ -104,10 +102,12 @@ namespace UI.HUDScreens
             shownSeconds = seconds;
             timerText.text = seconds == -2 ? "CLOSING" : seconds == -3 ? "NO LIMIT" : FormatTime(timeLeft);
         }
+
         public void Initialize(GameSystems systems)
         {
             dataManager = systems.DataManager;
         }
+
         public void Initialize(FirmController firm)
         {
             Connect(firm);
@@ -129,8 +129,8 @@ namespace UI.HUDScreens
             firmRules.ClientLost += OnClientLost;
             firmRules.DayStarted += OnDayStarted;
             firmRules.DayEnded += OnDayEnded;
-            firmRules.DayFailed += OnDayFailed;  
-            firmRules.NewGameStarted += OnNewGameStarted;   
+            firmRules.DayFailed += OnDayFailed;
+            firmRules.NewGameStarted += OnNewGameStarted;
             Refresh();
         }
 
@@ -144,10 +144,11 @@ namespace UI.HUDScreens
             firmRules.ClientLost -= OnClientLost;
             firmRules.DayStarted -= OnDayStarted;
             firmRules.DayEnded -= OnDayEnded;
-            firmRules.DayFailed -= OnDayFailed; 
-            firmRules.NewGameStarted -= OnNewGameStarted;   
+            firmRules.DayFailed -= OnDayFailed;
+            firmRules.NewGameStarted -= OnNewGameStarted;
             firmRules = null;
         }
+
         // a new day: clear today's counts for the day summary
         void OnDayStarted(int day)
         {
@@ -165,12 +166,12 @@ namespace UI.HUDScreens
         {
             Refresh();
         }
-        
-        void OnDayFailed(GameLogic.DayResult result)
+
+        void OnDayFailed(DayResult result)
         {
             Refresh();
         }
-        
+
         void OnNewGameStarted()
         {
             best = 0;
@@ -197,21 +198,21 @@ namespace UI.HUDScreens
             else AddStudyResult(2);
         }
 
-        // GameInitializer already added the money, this just counts it for today and updates the label
+        // FirmController already added the money, this just counts it for today and updates the label
         void OnMoneyEarned(int amount)
         {
             if (amount > 0)
                 earnedToday += amount;
             Refresh();
         }
- 
+
         // a client left dissatisfied (no seat in the waiting area). shows in the day summary's "lost" row
         void OnClientLost(Client client)
         {
             AddLostClient();
         }
 
-        // GameInitializer already took the money (an upgrade was bought), this just updates the label
+        // FirmController already took the money (an upgrade or a hire), this just updates the label
         void OnMoneySpent(int amount)
         {
             Refresh();
@@ -225,6 +226,7 @@ namespace UI.HUDScreens
             else { wrong++; wrongToday++; }
             Refresh();
         }
+
         public void AddLostClient()
         {
             lostToday++;

@@ -5,22 +5,13 @@
     /// </summary>
     public class GameSystems
     {
-        
-        //...
-        public DataManager DataManager { get;  } 
-        public  SceneLoader SceneLoader { get; }
-        
-
-        
+        public DataManager DataManager { get; }
+        public SceneLoader SceneLoader { get; }
 
         public GameSystems(DataManager dataManager)
         {
             DataManager = dataManager;
             SceneLoader = new SceneLoader();
-            
-            
         }
-
-
     }
 }

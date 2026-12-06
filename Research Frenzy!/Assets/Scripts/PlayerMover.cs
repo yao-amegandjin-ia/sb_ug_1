@@ -18,7 +18,7 @@ public class PlayerMover : MonoBehaviour
     bool following;
     float arriveDistance;
     Action onArrive;
-    
+
     Animator anim;
     float facingAngle;   // remembered so we keep facing the same way when we stop
     static readonly int FacingAngleHash = Animator.StringToHash("FacingAngle");
@@ -29,7 +29,7 @@ public class PlayerMover : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         rb.gravityScale = 0f;
         rb.freezeRotation = true;
-        anim = GetComponentInChildren<Animator>(); 
+        anim = GetComponentInChildren<Animator>();
     }
 
     void Start()
@@ -42,9 +42,8 @@ public class PlayerMover : MonoBehaviour
     {
         if (!moving)
         {
-            Debug.Log($"moving pos={rb.position} target={target}", this);
             rb.linearVelocity = Vector2.zero;
-            UpdateAnimator(Vector2.zero);   // NEW
+            UpdateAnimator(Vector2.zero);
             return;
         }
 
@@ -59,7 +58,7 @@ public class PlayerMover : MonoBehaviour
         if (toTarget.magnitude <= arriveDistance)
         {
             Action done = onArrive;
-            Face(toTarget);                 // NEW: turn toward what we walked up to
+            Face(toTarget);   // turn toward what we walked up to
             Stop();
             done?.Invoke();
             return;
@@ -68,9 +67,8 @@ public class PlayerMover : MonoBehaviour
         float step = Mathf.Min(speed, toTarget.magnitude / Time.fixedDeltaTime);
         Vector2 dir = toTarget.normalized;
         rb.linearVelocity = dir * step;
-        Debug.Log($"vel {rb.linearVelocity} moving {moving}");
 
-        UpdateAnimator(dir);                // NEW
+        UpdateAnimator(dir);
 
         if ((rb.position - lastPos).sqrMagnitude < 0.00001f)
         {
@@ -87,7 +85,6 @@ public class PlayerMover : MonoBehaviour
 
     public void MoveTo(Vector2 point)
     {
-        Debug.Log("MoveTo called: " + point, this);
         following = false;
         follow = null;
         onArrive = null;
@@ -112,7 +109,7 @@ public class PlayerMover : MonoBehaviour
     // true while the player is walking over to this thing because it was clicked.
     // The client checks this so it stands still and waits instead of walking away from the player.
     public bool IsWalkingUpTo(Transform thing) => moving && following && follow == thing;
-    
+
     public void FaceTowards(Vector2 point)
     {
         Face(point - rb.position);
@@ -128,7 +125,7 @@ public class PlayerMover : MonoBehaviour
         rb.linearVelocity = Vector2.zero;
         UpdateAnimator(Vector2.zero);
     }
-    
+
     void Face(Vector2 dir)
     {
         if (dir.sqrMagnitude < 0.0001f) return;

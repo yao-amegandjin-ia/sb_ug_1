@@ -8,29 +8,25 @@ using UnityEngine.SceneManagement;
 namespace Bootstrap
 {
     /// <summary>
-    /// This gameobject handles additively loading scenes on startup. 
+    /// Loads the game scenes additively on startup.
     /// </summary>
-    public class SceneLoader 
+    public class SceneLoader
     {
-        //Loading the unity scene takes time so we use async to let thread work on other things while waiting. 
-        //Add logging to this
-        
+        // Loading a scene takes time, so it's async: the game keeps running frames while it waits.
         private const int MaxFramesToWaitForUI = 300;
 
         /// <summary>
-        /// Add scenes primary job is to Load scenes additively and initialize those scenes. 
-        /// Returns (lab, UI) in that order, the same as before, so GameInitializer doesn't change.
+        /// Loads the UI scene, waits for the start screen, then loads the lab behind it.
+        /// Returns (lab, UI) in that order.
         /// </summary>
-        /// <returns></returns>
         public async Awaitable<(ISceneInitializable first, ISceneInitializable second)> AddScenes()
         {
-
             string name = "UI";
             await SceneManager.LoadSceneAsync(name, LoadSceneMode.Additive);
             Scene uiScene = SceneManager.GetSceneByName(name);
             ISceneInitializable ui = uiScene.IsValid() ? findInterfaceInScene(uiScene) : null;
 
-            //  wait until the start screen has actually been built and drawn
+            // wait until the start screen has actually been built and drawn
             await WaitForGameUI(uiScene);
 
             // then the lab, hidden behind the start screen
@@ -79,11 +75,6 @@ namespace Bootstrap
             GameObject[] rootObjects = scene.GetRootGameObjects();
             return rootObjects.Select(root => root.GetComponentInChildren<ISceneInitializable>(true))
                 .FirstOrDefault(found => found != null);
-
         }
-
-
-
-
     }
 }

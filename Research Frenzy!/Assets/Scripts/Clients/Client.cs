@@ -1,15 +1,13 @@
-// ClickableClient - goes on the client object.
+// Client - goes on the client prefab.
 // clicking the client makes the player walk over, and the assign panel opens once they're close enough.
 // needs a Collider2D on the object + Physics 2D Raycaster on the camera to work.
 
-using System.Net.Http;
 using Characters;
 using Clients;
 using UI;
 using UI.ClientScreens;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.Serialization;
 using GameLogic;
 
 /// <summary>
@@ -34,13 +32,12 @@ public class Client : MonoBehaviour, IPointerClickHandler
     [SerializeField] ClientData clientData;
 
     public ClientData Data => clientData;
-    
-    // the head/torso/legs renderers and sprite arrays are replaced by one NpcAnimator,
-    // which draws the four layers (body, pants, shirt, hair) and plays walk / idle / talk.
+
+    // draws the four layers (body, pants, shirt, hair) and plays walk / idle / talk
     [Header("Appearance")]
     [Tooltip("The NpcAnimator on this prefab. Found automatically if left empty.")]
     [SerializeField] private NpcAnimator npcAnimator;
-    
+
     [Header("Research session (optional)")]
     [Tooltip("Shown while the client is with a researcher (e.g. a \"...\" speech bubble). Make it a child of the client prefab.")]
     [SerializeField] private GameObject researchingIcon;
@@ -51,7 +48,6 @@ public class Client : MonoBehaviour, IPointerClickHandler
     [Tooltip("Optional. The parent of the research bar (frame + fill). Shown while researching. If empty, only Research Bar is shown/hidden.")]
     [SerializeField] private GameObject researchBarRoot;
 
-
     [Header("Patience timer (optional)")]
     [Tooltip("The parent of the patience bar (clock + frame + fill). Shown while patience is going down (in the waiting room).")]
     [SerializeField] private GameObject patienceBarRoot;
@@ -60,18 +56,18 @@ public class Client : MonoBehaviour, IPointerClickHandler
     [Tooltip("Colour of the patience fill from empty (left) to full (right). Needs a SpriteRenderer on Patience Bar.")]
     [SerializeField] private Gradient patienceColors = DefaultPatienceColors();
     private SpriteRenderer patienceBarRenderer;   // found once, on the Patience Bar object
-    
+
     Rigidbody2D rb;
-    FirmController firm; 
+    FirmController firm;
     Transform followTarget;
-    Vector3? walkTarget; 
+    Vector3? walkTarget;
     Transform researcherToFace;   // who they're working with, so they face them during research
-    ClientSpawner spawner; 
-    
+    ClientSpawner spawner;
+
     // true after "We can help with that", until the client leaves. researchers check this when clicked
     public bool IsFollowing => followTarget != null;
 
-    //  stand still while the player is walking over to us (we were clicked) and while
+    // stand still while the player is walking over to us (we were clicked) and while
     // we're talking (the request / referral screen is open). The seat / follow target is kept, so they
     // carry on walking once the conversation is over.
     bool HoldStill =>
@@ -89,7 +85,7 @@ public class Client : MonoBehaviour, IPointerClickHandler
         if (requestScreen == null) requestScreen = FindAnyObjectByType<RequestScreen>();
         if (referralScreen == null) referralScreen = FindAnyObjectByType<ReferralScreen>();
         if (player == null) player = FindAnyObjectByType<PlayerMover>();
-        
+
         rb = GetComponent<Rigidbody2D>();
         source = GetComponent<AudioSource>();
         rb.bodyType = RigidbodyType2D.Kinematic; //Kinematic makes sure that the object is only moved by code
@@ -100,13 +96,7 @@ public class Client : MonoBehaviour, IPointerClickHandler
     /// <summary>Makes this object represent the given client. Call right after instantiating.</summary>
     public void Bind(ClientData clientData)
     {
-        if (this.clientData != null)   // re-bound to a new client
-        {
-            this.clientData.OnLeftDissatisfied -= OnLeftDissatisfied;
-            this.clientData.OnResearchFinished -= OnResearchFinished;   
-            this.clientData.OnEntranceWaitOver -= OnEntranceWaitOver;  
-            this.clientData.OnStateChanged -= OnStateChanged;  
-        }
+        Unsubscribe();   // in case this object is re-bound to a new client
         this.clientData = clientData;
         gameObject.name = $"Client {clientData.Id} - {clientData.Name}";
 
@@ -116,9 +106,9 @@ public class Client : MonoBehaviour, IPointerClickHandler
         // the research timer ran out. the FirmController frees the researcher
         clientData.OnResearchFinished += OnResearchFinished;
 
-        //  nobody greeted them at the entrance in time. the FirmController sends them to wait
+        // nobody greeted them at the entrance in time. the FirmController sends them to wait
         clientData.OnEntranceWaitOver += OnEntranceWaitOver;
-        //  walk to a seat when they're sent to the waiting room, free it when they get up
+        // walk to a seat when they're sent to the waiting room, free it when they get up
         clientData.OnStateChanged += OnStateChanged;
 
         if (npcAnimator) npcAnimator.SetLook(clientData.Appearance);
@@ -126,18 +116,17 @@ public class Client : MonoBehaviour, IPointerClickHandler
 
         if (spawnSound && source) source.PlayOneShot(spawnSound);
     }
-    
-    void OnDestroy()
-    {
-        if (clientData != null)
-        {
-            clientData.OnLeftDissatisfied -= OnLeftDissatisfied;
-            clientData.OnResearchFinished -= OnResearchFinished;  
-            clientData.OnEntranceWaitOver -= OnEntranceWaitOver;  
-            clientData.OnStateChanged -= OnStateChanged;  
-        }
-    }
 
+    void OnDestroy() => Unsubscribe();
+
+    void Unsubscribe()
+    {
+        if (clientData == null) return;
+        clientData.OnLeftDissatisfied -= OnLeftDissatisfied;
+        clientData.OnResearchFinished -= OnResearchFinished;
+        clientData.OnEntranceWaitOver -= OnEntranceWaitOver;
+        clientData.OnStateChanged -= OnStateChanged;
+    }
 
     ClientSpawner Spawner
     {
@@ -148,7 +137,7 @@ public class Client : MonoBehaviour, IPointerClickHandler
         }
     }
 
-    //  same idea as OnResearchFinished, the FirmController decides what happens
+    // same idea as OnResearchFinished, the FirmController decides what happens
     void OnEntranceWaitOver(ClientData data)
     {
         if (Firm) Firm.HandleEntranceWaitOver(this);
@@ -169,7 +158,7 @@ public class Client : MonoBehaviour, IPointerClickHandler
         }
     }
 
-    //  finds the game rules once and remembers them (FindAnyObjectByType searches the whole scene)
+    // finds the game rules once and remembers them (FindAnyObjectByType searches the whole scene)
     FirmController Firm
     {
         get
@@ -193,11 +182,9 @@ public class Client : MonoBehaviour, IPointerClickHandler
     void OnLeftDissatisfied(ClientData data)
     {
         PlayLeaveSound();
-        FirmController firm = FindAnyObjectByType<FirmController>();
-        if (firm) firm.HandleLeftDissatisfied(this);
+        if (Firm) Firm.HandleLeftDissatisfied(this);
         else Leave();   // no rules loaded (testing a scene on its own), so at least don't stay in the lab
     }
-
 
     // plays the AudioSource's clip from a temporary object, because this client is destroyed right after
     void PlayLeaveSound()
@@ -214,10 +201,7 @@ public class Client : MonoBehaviour, IPointerClickHandler
         temp.Play();
         Destroy(go, source.clip.length / Mathf.Max(0.01f, Mathf.Abs(temp.pitch)) + 0.1f);
     }
-    /// <summary>
-    /// Patience timer update. The patience timer is in ClientData, so this
-    /// updates the pateince timer there.
-    /// </summary>
+
     void Update()
     {
         // the patience timer lives in ClientData, this updates that timer
@@ -225,18 +209,17 @@ public class Client : MonoBehaviour, IPointerClickHandler
         UpdateResearchVisuals();
         UpdateAnimation();
     }
-    
+
     // Walking is worked out by the NpcAnimator itself (it sees the object move). This only says when they're
     // TALKING: while the player has their request / referral screen open, and while they're with a researcher.
     void UpdateAnimation()
     {
         if (!npcAnimator || clientData == null) return;
 
-        bool greeted = clientData.IsBeingGreeted;
-        bool holdStill = HoldStill;      
-        npcAnimator.SetHeldStill(holdStill);  
-        npcAnimator.SetTalking(greeted || clientData.IsInResearch);
-        if (holdStill && player) npcAnimator.FaceTowards(player.transform.position);  
+        bool holdStill = HoldStill;
+        npcAnimator.SetHeldStill(holdStill);
+        npcAnimator.SetTalking(clientData.IsBeingGreeted || clientData.IsInResearch);
+        if (holdStill && player) npcAnimator.FaceTowards(player.transform.position);
         // during research, look at the researcher. While they're still walking over, the
         // animator's own walk direction wins (it runs after this, in LateUpdate)
         else if (clientData.IsInResearch && researcherToFace) npcAnimator.FaceTowards(researcherToFace.position);
@@ -248,19 +231,17 @@ public class Client : MonoBehaviour, IPointerClickHandler
         bool researching = clientData != null && clientData.IsInResearch;
         bool ready = clientData != null && clientData.IsReadyToCollect;
 
-        // only call SetActive when it changes, so it isn't done every frame for nothing
-        if (researchingIcon && researchingIcon.activeSelf != researching) researchingIcon.SetActive(researching);
-        if (readyIcon && readyIcon.activeSelf != ready) readyIcon.SetActive(ready);
+        SetShown(researchingIcon, researching);
+        SetShown(readyIcon, ready);
 
-        // ICONS (changed, Nov 21): shows the whole bar (frame + fill) when Research Bar Root is set
+        // shows the whole bar (frame + fill) when Research Bar Root is set
         SetShown(researchBarRoot ? researchBarRoot : researchBar ? researchBar.gameObject : null, researching);
         if (researchBar && researching) SetWidth(researchBar, clientData.ResearchProgress);
 
-        UpdatePatienceVisuals();   // ICONS (new, Nov 21)
+        UpdatePatienceVisuals();
     }
 
-    // the patience bar. Only shown while patience actually goes down (ClientData.Tick):
-    // waiting at the door (InProcess) or in the waiting room (Waiting)
+    // the patience bar. Only shown while patience actually goes down: in the waiting room, with timers on
     void UpdatePatienceVisuals()
     {
         bool losingPatience = clientData != null && clientData.State == ClientState.Waiting && TimerSettings.TimersRun;
@@ -273,8 +254,7 @@ public class Client : MonoBehaviour, IPointerClickHandler
         if (patienceBarRenderer == null) patienceBarRenderer = patienceBar.GetComponent<SpriteRenderer>();
         if (patienceBarRenderer != null && patienceColors != null) patienceBarRenderer.color = patienceColors.Evaluate(percent);
     }
-    
-    
+
     static void SetShown(GameObject target, bool shown)
     {
         // only call SetActive when it changes, so it isn't done every frame for nothing
@@ -287,7 +267,7 @@ public class Client : MonoBehaviour, IPointerClickHandler
         scale.x = amount;
         bar.localScale = scale;
     }
-    
+
     static Gradient DefaultPatienceColors()
     {
         Gradient g = new Gradient();
@@ -301,10 +281,7 @@ public class Client : MonoBehaviour, IPointerClickHandler
             new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(1f, 1f) });
         return g;
     }
-    /// <summary>
-    /// This is what is updated every tick. 
-    /// </summary>
-    
+
     void FixedUpdate()
     {
         // clicked or talking, so don't move. walkTarget / followTarget stay set,
@@ -329,7 +306,6 @@ public class Client : MonoBehaviour, IPointerClickHandler
         rb.MovePosition(next);
     }
 
-
     public void OnPointerClick(PointerEventData eventData)
     {
         // busy with a researcher, so clicking does nothing until the timer is done
@@ -339,7 +315,7 @@ public class Client : MonoBehaviour, IPointerClickHandler
             return;
         }
 
-        //  the research is done. walk over and collect the result, then they leave
+        // the research is done. walk over and collect the result, then they leave
         if (clientData != null && clientData.IsReadyToCollect)
         {
             if (player == null) CollectResult();
@@ -386,7 +362,7 @@ public class Client : MonoBehaviour, IPointerClickHandler
     public void FollowPlayer()
     {
         if (clientData != null) clientData.StartFollowing();
-        walkTarget = null; 
+        walkTarget = null;
         if (player != null) followTarget = player.transform;
     }
     
@@ -409,7 +385,7 @@ public class Client : MonoBehaviour, IPointerClickHandler
     {
         followTarget = null;
     }
-    
+
     /// <summary>
     /// Removes the client game object from the scene. This does not affect client state, so set before calling this.
     /// </summary>
@@ -418,8 +394,7 @@ public class Client : MonoBehaviour, IPointerClickHandler
         followTarget = null;
 
         // go through the spawner so its ActiveClients list stays right
-        ClientSpawner spawner = FindAnyObjectByType<ClientSpawner>();
-        if (spawner != null) spawner.Remove(this);
+        if (Spawner != null) Spawner.Remove(this);
         else Destroy(gameObject);
     }
 
@@ -427,6 +402,6 @@ public class Client : MonoBehaviour, IPointerClickHandler
     bool CanTalk()
     {
         if (clientData == null) return true;
-        return clientData.State == ClientState.InProcess || clientData.State == ClientState.Waiting || clientData.State== ClientState.Following;
+        return clientData.State == ClientState.InProcess || clientData.State == ClientState.Waiting || clientData.State == ClientState.Following;
     }
 }

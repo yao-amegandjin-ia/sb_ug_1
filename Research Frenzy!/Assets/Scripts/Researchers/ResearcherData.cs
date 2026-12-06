@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using Characters; 
+using Characters;
 using UnityEngine;
 
 namespace Researchers
@@ -36,7 +36,6 @@ namespace Researchers
         [Header("Stats")] [SerializeField] [Min(0)]
         private int experience = 0;
 
-        //we will go from 1-10, so starter id will be 0
         [SerializeField] private int id = 0;
 
         [Header("Knowledge")] [SerializeField] private  List<int> knownMethodologyIds = new List<int>();
@@ -55,7 +54,7 @@ namespace Researchers
         // Properties 
         public string Name => researcherName;
         public int Id => id;
-        public NpcLook Appearance => appearance; 
+        public NpcLook Appearance => appearance;
         public int Experience => experience;
         public int Speed => speed;
         public int Quality => quality;
@@ -67,7 +66,6 @@ namespace Researchers
         public bool IsPurchased => position != 0;
         public bool IsAvailable => IsPurchased && currentState == ResearcherState.Available;
 
-        //levels come from XP
         /// <summary>1 to 4, worked out from Experience (ResearcherLevels: 2 XP = level 2, 5 = 3, 10 = 4).</summary>
         public int Level => ResearcherLevels.LevelFor(experience);
 
@@ -125,8 +123,6 @@ namespace Researchers
             currentClientId = 0;
         }
 
-      
-
         /// <summary>Buys the researcher and places them in the given cubicle (must be >= 1).</summary>
         public bool Purchase(int cubicle)
         {
@@ -151,9 +147,7 @@ namespace Researchers
             return true;
         }
 
-        // Experience
-        // RESEARCHER XP: this already existed but nothing called it. FinishAssignment (below) calls it now,
-        // with the XP FirmController worked out at MATCH. Levels go up by themselves because Level reads experience
+        // Experience. Level reads experience, so adding XP is all it takes to level up.
         public void AddExperience(int amount)
         {
             if (amount > 0) experience += amount;
@@ -171,7 +165,6 @@ namespace Researchers
         }
 
         /// <summary>Finishes the current assignment, adds the XP it earned and returns the researcher to Available.</summary>
-        // RESEARCHER XP: the experienceGained parameter was already here. FirmController.CollectResearch now passes it
         public void FinishAssignment(int experienceGained = 0)
         {
             if (currentState != ResearcherState.Busy) return;
@@ -194,12 +187,6 @@ namespace Researchers
             return baseDuration / Mathf.Max(1, speed);
         }
 
-        /// <summary>Money payout after applying this researcher's quality multiplier.</summary>
-        public float GetAdjustedPayout(float basePayout)
-        {
-            return basePayout * quality;
-        }
-        
         /// <summary>
         /// Independent copy (own methodology list, no event subscribers). Used so saved
         /// snapshots can't be changed by later gameplay, and loaded data isn't shared with the save.
@@ -213,15 +200,5 @@ namespace Researchers
             copy.Purchased = null;
             return copy;
         }
-
     }
-    
-    
-    /// <summary>The whole researcher pool (hired and unhired) for a save file.</summary>
-    [Serializable]
-    public class ResearcherList
-    {
-        public List<ResearcherData> researchers = new List<ResearcherData>();
-    }
-
 }

@@ -6,7 +6,7 @@ using UnityEngine;
 /// <summary>
 /// Puts clients into the world. Client data comes from the ClientGenerator; this creates the
 /// GameObject for each one (new clients each morning, returning clients, or clients restored from a save).
-///  Also knows where the entrance and the waiting room seats are. Clients appear at the
+/// Also knows where the entrance and the waiting room seats are. Clients appear at the
 /// entrance one at a time, and TakeSeat / FreeSeat hand out waiting room seats so two clients never sit on the same one.
 /// </summary>
 public class ClientSpawner : MonoBehaviour
@@ -20,7 +20,7 @@ public class ClientSpawner : MonoBehaviour
     [SerializeField] private Transform spawnPoint;
     [Tooltip("Gap between waiting room spots when there are more people waiting than Waiting Seats below.")]
     [SerializeField] private Vector3 spacing = new Vector3(1.5f, 0f, 0f);
-    
+
     [Header("Waiting room")]
     [Tooltip("One empty GameObject per seat in the waiting room. Clients sent to wait walk to the first free one.")]
     [SerializeField] private Transform[] waitingSeats = new Transform[0];
@@ -36,10 +36,10 @@ public class ClientSpawner : MonoBehaviour
     [SerializeField, Min(0.1f)] private float walkSpeed = 4f;
 
     private readonly List<Client> activeClients = new List<Client>();
-    private readonly Dictionary<Client, int> seatOf = new Dictionary<Client, int>();  
+    private readonly Dictionary<Client, int> seatOf = new Dictionary<Client, int>();
 
     /// <summary>How fast clients walk to their seat (Client reads this).</summary>
-    public float WalkSpeed => walkSpeed; 
+    public float WalkSpeed => walkSpeed;
 
     /// <summary>Client bodies currently in the world.</summary>
     public IReadOnlyList<Client> ActiveClients => activeClients;
@@ -67,7 +67,7 @@ public class ClientSpawner : MonoBehaviour
         if (data == null) return null;
 
         activeClients.RemoveAll(c => c == null); // drop bodies destroyed elsewhere
-        
+
         Transform origin = spawnPoint != null ? spawnPoint : transform;
         Vector3 position = origin.position;
 
@@ -103,7 +103,7 @@ public class ClientSpawner : MonoBehaviour
     public void Remove(Client client)
     {
         if (client == null) return;
-        FreeSeat(client); 
+        FreeSeat(client);
         activeClients.Remove(client);
         Destroy(client.gameObject);
     }
@@ -114,9 +114,8 @@ public class ClientSpawner : MonoBehaviour
         foreach (Client c in activeClients)
             if (c != null) Destroy(c.gameObject);
         activeClients.Clear();
-        seatOf.Clear();  
+        seatOf.Clear();
     }
-    
 
     /// <summary>
     /// Gives this client the first free seat and returns where it is. A client who already has a seat keeps it.

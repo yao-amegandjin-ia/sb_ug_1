@@ -2,7 +2,7 @@
 // hired researchers, upgrades, and stats for this session. it rebuilds every time it opens.
 // upgrades come from the UpgradeController (buying them is in the shop screen, this only shows them).
 
-
+using System.Collections.Generic;
 using GameDataObjects;
 using GameLogic.Upgrades;
 using Researchers;
@@ -26,10 +26,12 @@ namespace UI.HUDScreens
             hud = GetComponent<HUD>();
             startScreen = GetComponent<StartScreen>();
         }
+
         public void Initialize(DataManager dataManager)
         {
             this.dataManager = dataManager;
         }
+
         // called by GameUIPanel once the UI has loaded (and again if it reloads)
         public void Bind(VisualElement root)
         {
@@ -65,7 +67,6 @@ namespace UI.HUDScreens
             researcherList.Clear();
             int count = 0;
 
-            
             if (dataManager != null)
             {
                 foreach (ResearcherData r in dataManager.Researchers)
@@ -80,7 +81,7 @@ namespace UI.HUDScreens
                     count++;
                 }
             }
-            
+
             // nobody is hired through the generator yet, so show the starter from the start screen
             if (count == 0)
             {
@@ -88,7 +89,7 @@ namespace UI.HUDScreens
             }
         }
 
-        void AddResearcherCard(string name, string detail, System.Collections.Generic.IEnumerable<int> methods, int unlocked = int.MaxValue)
+        void AddResearcherCard(string name, string detail, IEnumerable<int> methods, int unlocked = int.MaxValue)
         {
             VisualElement card = new VisualElement();
             card.AddToClassList("firm-card");

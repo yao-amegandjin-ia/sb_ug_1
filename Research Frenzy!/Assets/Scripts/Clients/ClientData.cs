@@ -1,4 +1,4 @@
-// Client - one customer that walks into the lab.
+// ClientData - one customer that walks into the lab.
 // keeps their request info, patience timer and current state.
 // the panel buttons call the public functions below to change what happens to them.
 
@@ -12,7 +12,7 @@ namespace Clients
     /// <summary>
     /// These are the possible states a client may be in
     /// InProcess: just walked in, waiting at the door (the entrance) for the player to click them
-    /// Waiting : sitting in the waiting area. The only state where patience goes down 
+    /// Waiting : sitting in the waiting area. The only state where patience goes down
     /// Assisted: in a consultation with a researcher
     /// Returning: told to come back tomorrow
     /// Completed: done (consultation finished or request rejected)
@@ -26,8 +26,8 @@ namespace Clients
         Assisted,         // in a consultation with a researcher
         Returning,        // told to come back tomorrow
         Completed,        // done (consultation finished or request rejected)
-        LeftDissatisfied,  // patience ran out
-        Following, // following the player
+        LeftDissatisfied, // patience ran out
+        Following,        // following the player
         ResearchDone
     }
 
@@ -65,7 +65,7 @@ namespace Clients
         public int Id => id;
         public int RequestId => requestId;
         public RequestData Request => request;
-        public NpcLook Appearance => appearance; 
+        public NpcLook Appearance => appearance;
         /// <summary>True while one of this client's screens is open. The Client body plays Talk while it's true.</summary>
         public bool IsBeingGreeted => beingGreeted;
         public float MaxPatience => maxPatience;
@@ -78,7 +78,6 @@ namespace Clients
         public int AssignedMethodologyId => assignedMethodologyId;
         public ClientState State => state;
 
-        // RESEARCH TIMER (new)
         /// <summary>Seconds left in the research session (0 when there's no session or it's over).</summary>
         public float ResearchTimeLeft => researchTimeLeft;
         /// <summary>Length of the research session, after the researcher's speed was applied.</summary>
@@ -101,11 +100,10 @@ namespace Clients
         public event Action<ClientData> OnResearchFinished;
         public event Action<ClientData> OnEntranceWaitOver;
 
-        // Replaces the old Update(). The Client component calls this every frame with Time.deltaTime.
+        // The Client component calls this every frame with Time.deltaTime.
         public void Tick(float deltaTime)
         {
-            
-            //client waits at entrance first, so entrance timer goes first
+            // client waits at entrance first, so entrance timer goes first
             if (state == ClientState.InProcess)
             {
                 if (entranceTimeLeft > 0f && !beingGreeted)
@@ -118,12 +116,11 @@ namespace Clients
                     }
                 }
             }
-            
-            //patience only drops when in the waiting room
+            // patience only drops when in the waiting room
             else if (state == ClientState.Waiting)
             {
                 // Extended drains patience slower (1.5x longer by default),
-                // No Limit doesn't drain it at all. Standard is the same as before (multiplier 1)
+                // No Limit doesn't drain it at all. Standard uses multiplier 1
                 if (GameLogic.TimerSettings.TimersRun)
                     currentPatience -= deltaTime / GameLogic.TimerSettings.LengthMultiplier;
 
@@ -132,9 +129,8 @@ namespace Clients
                     RunOutOfPatience();
                 }
             }
-
-            //  the research session counts down only while the client is with the researcher.
-            // Patience doesn't drop during this time (the check above only runs for InProcess / Waiting).
+            // the research session counts down only while the client is with the researcher.
+            // Patience doesn't drop during this time (it only drops while Waiting).
             else if (state == ClientState.Assisted && researchTimeLeft > 0f)
             {
                 researchTimeLeft -= deltaTime;
@@ -144,15 +140,15 @@ namespace Clients
         }
 
         // called when the client is created (by the ClientGenerator). Also stores the Request itself.
-        public void Init(int id, RequestData request, float patience, NpcLook appearance)   
+        public void Init(int id, RequestData request, float patience, NpcLook appearance)
         {
             Init(id, request?.RequestId ?? 0, appearance, patience);
             this.request = request;
         }
 
         // Same as above, when you only have the request's ID (Request stays null). Remember if max patience changes
-        //the default value here needs to change as well. 
-        public void Init(int id, int requestId, NpcLook appearance, float patience = 30f) 
+        // the default value here needs to change as well.
+        public void Init(int id, int requestId, NpcLook appearance, float patience = 30f)
         {
             this.id = id;
             this.requestId = requestId;
@@ -161,17 +157,17 @@ namespace Clients
             currentPatience = patience;
             assignedResearcherId = -1;
             assignedMethodologyId = -1;
-            researchDuration = 0f; 
+            researchDuration = 0f;
             researchTimeLeft = 0f;
-            entranceWait = 0f;  
+            entranceWait = 0f;
             entranceTimeLeft = 0f;
             beingGreeted = false;
             this.appearance = appearance;
 
             // Always starts at the door, even if the object was reused.
-            state = ClientState.InProcess; 
+            state = ClientState.InProcess;
         }
-        
+
         /// <summary>
         /// The client gives up and leaves dissatisfied. Called when the patience timer hits 0,
         /// and by FirmController when they're asked to wait but there's no free seat.
@@ -183,8 +179,7 @@ namespace Clients
             SetState(ClientState.LeftDissatisfied);
             OnLeftDissatisfied?.Invoke(this);
         }
-        
-        
+
         /// <summary>Starts the entrance timer. FirmController calls this when the client walks in.</summary>
         public void StartEntranceWait(float seconds)
         {
@@ -207,14 +202,14 @@ namespace Clients
             if (maxPatience <= 0f) return 0f;
             return currentPatience / maxPatience;
         }
-        
+
         // "Ask them to wait". also works on a client who was following, if the player changes their mind
         public void SendToWaitingRoom()
         {
             if (state == ClientState.InProcess || state == ClientState.Waiting || state == ClientState.Following)
                 SetState(ClientState.Waiting);
         }
-        
+
         // "We can help with that" - follows the player for now
         public void StartFollowing()
         {
@@ -229,7 +224,7 @@ namespace Clients
             assignedMethodologyId = methodologyId;
             SetState(ClientState.Assisted);
         }
-        
+
         /// <summary>
         /// Starts the research session: same as AssignTo, plus a timer of the given length (already shortened
         /// by the researcher's speed). FirmController.StartResearch calls this when MATCH is pressed.
@@ -241,7 +236,7 @@ namespace Clients
             AssignTo(researcherId, methodologyId);   // state -> Assisted, so Tick starts counting down
             if (researchTimeLeft <= 0f) FinishResearch();   // a 0 second session finishes straight away
         }
-        
+
         /// <summary>
         /// Ends the session: the timer ran out, or FirmController ends it early (the day ended).
         /// The client now waits for the player to collect the result.
@@ -264,7 +259,7 @@ namespace Clients
         public void Reenter()
         {
             currentPatience = maxPatience;
-            entranceWait = 0f; 
+            entranceWait = 0f;
             entranceTimeLeft = 0f;
             beingGreeted = false;
             assignedResearcherId = -1;

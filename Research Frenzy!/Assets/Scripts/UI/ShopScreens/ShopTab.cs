@@ -10,11 +10,6 @@ using GameLogic.Upgrades;
 
 namespace UI
 {
-    /// <summary>
-    /// Base abstract class for a tab on the shop screen
-    /// Tab components are on the same object as ShopScreen. One tab per coponent
-    /// To add new tabs, make a class that extends ShopTab and add to ShopUI
-    /// </summary>
     [RequireComponent(typeof(ShopScreen))]
     public abstract class ShopTab : MonoBehaviour
     {
@@ -40,13 +35,13 @@ namespace UI
             shop.Refresh();
         }
 
-        // the game rules are in the Bootstrap scene, so they're found at runtime (once)
+        // the game rules are on Lab Systems in the Research_Lab scene, so they're found at runtime (once)
         protected FirmController Firm
         {
             get
             {
                 if (firm == null) firm = FindAnyObjectByType<FirmController>();
-                if (firm == null) Debug.LogWarning($"{GetType().Name}: no FirmController found. Is it on the GameInitializer object?");
+                if (firm == null) Debug.LogWarning($"{GetType().Name}: no FirmController found. Is it on the Lab Systems object?");
                 return firm;
             }
         }
@@ -56,7 +51,7 @@ namespace UI
             get
             {
                 if (upgrades == null) upgrades = FindAnyObjectByType<UpgradeController>();
-                if (upgrades == null) Debug.LogWarning($"{GetType().Name}: no UpgradeController found. Is it on the GameInitializer object?");
+                if (upgrades == null) Debug.LogWarning($"{GetType().Name}: no UpgradeController found. Is it on the Lab Systems object?");
                 return upgrades;
             }
         }

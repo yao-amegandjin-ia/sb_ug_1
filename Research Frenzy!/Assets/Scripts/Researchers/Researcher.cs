@@ -6,7 +6,6 @@ using UI;
 using UI.ClientScreens;
 
 /// <summary>
-///
 /// Prefab component for researcher.
 /// This holds no data or logic, ResearcherData.cs holds all of that.
 /// This component displays what is in ResearcherData.cs.
@@ -14,14 +13,10 @@ using UI.ClientScreens;
 /// Bind() applies the ResearcherData to this object, making each Researcher different.
 /// </summary>
 [RequireComponent(typeof(Rigidbody2D))]
-
 public class Researcher : MonoBehaviour, IPointerClickHandler
 {
     // Shown in the Inspector so you can watch stats at runtime. It points at the same
     // object the hiring UI and save system use, so changes made in code show up here.
-    
-    //This is shown in the Inspector so we can see stats during runtime.
-    //Points to the same object
     [SerializeField] private ResearcherData data;
     
     [Header("Appearance")]
@@ -50,7 +45,7 @@ public class Researcher : MonoBehaviour, IPointerClickHandler
     public Transform PlayerSpot => Cubicle != null && Cubicle.PlayerSpot ? Cubicle.PlayerSpot : playerSpot;
     public Transform ClientSpot => Cubicle != null && Cubicle.ClientSpot ? Cubicle.ClientSpot : clientSpot;
 
-    [Tooltip("CUBICLE SPOTS: how close a Cubicle has to be to this researcher's feet to count as theirs. The spawner " +
+    [Tooltip("How close a Cubicle has to be to this researcher's feet to count as theirs. The spawner " +
              "puts researchers exactly on the cubicle, so this can stay small.")]
     [SerializeField, Min(0.01f)] private float cubicleMatchDistance = 0.5f;
 
@@ -91,8 +86,8 @@ public class Researcher : MonoBehaviour, IPointerClickHandler
     {
         data = researcherData;
         gameObject.name = data.Name;
-        if (npcAnimator) npcAnimator.SetLook(data.Appearance); 
-        UpdateBusyIcon(); 
+        if (npcAnimator) npcAnimator.SetLook(data.Appearance);
+        UpdateBusyIcon();
     }
     
     void Update()
@@ -101,7 +96,7 @@ public class Researcher : MonoBehaviour, IPointerClickHandler
         
         bool busy = data != null && data.CurrentState == ResearcherState.Busy;
         if (npcAnimator) npcAnimator.SetTalking(busy);
-        if (npcAnimator && busy) npcAnimator.FaceTowards(ClientSpot.position); 
+        if (npcAnimator && busy) npcAnimator.FaceTowards(ClientSpot.position);
     }
 
     void UpdateBusyIcon()
@@ -119,8 +114,7 @@ public class Researcher : MonoBehaviour, IPointerClickHandler
         
         if (matchScreen == null) { Debug.LogWarning("Researcher: no MethodMatchScreen found. Is MatchUI set up in the UI scene?"); return; }
         if (data == null) { Debug.LogWarning("Researcher: no data. Was it spawned through the ResearcherSpawner?"); return; }
-        // RESEARCH TIMER: this check already existed. Researchers are now Busy during a research session,
-        // so this is what stops the player from bringing a second client to them
+        // researchers are Busy during a research session, so this stops a second client being brought over
         if (!data.IsAvailable) { Debug.Log($"{data.Name} isn't available (hired: {data.IsPurchased}, state: {data.CurrentState})."); return; }
  
         Client client = FindFollowingClient();
@@ -137,8 +131,8 @@ public class Researcher : MonoBehaviour, IPointerClickHandler
             return;
         }
  
-        // STANDING SPOTS (changed): walk to the spot beside the researcher, not just "1.2 units from them"
-        player.WalkUpTo(PlayerSpot, spotArriveDistance, () => OpenMatch(client));   // CUBICLE SPOTS: PlayerSpot (property)
+        // walk to the spot beside the researcher, then open the match screen
+        player.WalkUpTo(PlayerSpot, spotArriveDistance, () => OpenMatch(client));
     }
  
     void OpenMatch(Client client)
@@ -146,14 +140,14 @@ public class Researcher : MonoBehaviour, IPointerClickHandler
         // the client might have left while the player was walking over
         if (!this || !client || !client.IsFollowing) return;
 
-        // STANDING SPOTS (new): the player and the researcher turn to each other
+        // the player and the researcher turn to each other
         if (player) player.FaceTowards(transform.position);
         if (npcAnimator) npcAnimator.FaceTowards(player ? player.transform.position : PlayerSpot.position);
 
         matchScreen.Open(client, this);
     }
  
-    // STANDING SPOTS (new): an empty child object at this offset from the researcher
+    // an empty child object at this offset from the researcher
     Transform MakeSpot(string spotName, Vector2 offset)
     {
         Transform spot = new GameObject(spotName).transform;

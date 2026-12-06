@@ -1,14 +1,13 @@
-// DaySummary - shows up when the day ends (FirmController.DayEnded), or when something calls Show(day).
-// Continue asks FirmController for the next day.
+// DaySummary - UIInitializer shows it when the day ends, after the end-of-day shop (Show(day)).
+// SAVE & CONTINUE fires Closed, and UIInitializer asks FirmController for the next day.
 // top: how many of each result today. middle: every client from today, what the player answered
 // (approach + methodology), what it paid, the best answer and why (the Rationale column of the requests
 // spreadsheet). bottom: money and Continue.
 // it keeps its own list of today's clients from FirmController.ClientResolved. that event carries the request,
 // the methodology picked and the outcome, so nothing has to be looked up in the saved study results.
-// the Continue button is now SAVE & CONTINUE, next to a new SAVE & QUIT. Both save first
+// SAVE & CONTINUE and SAVE & QUIT both save first
 // (FirmController.SaveGame). If saving fails the error shows above the buttons, and the continue button turns into
 // CONTINUE WITHOUT SAVING so the player is never stuck.
-
 
 using System;
 using System.Collections.Generic;
@@ -20,15 +19,14 @@ using UnityEngine.UIElements;
 
 public class DaySummary : MonoBehaviour, IGameUIPart
 {
-    // fires when the player presses Continue, before the next day starts. the upgrades screen can hook in here
+    /// <summary>SAVE & CONTINUE was pressed (and saved, or the player chose to skip saving). UIInitializer starts the next day.</summary>
     public event Action<int> Closed;
-
 
     /// <summary>SAVE & QUIT was pressed and the save worked. UIInitializer goes back to the start screen.</summary>
     public event Action<int> QuitRequested;
 
     readonly List<ClientResult> today = new List<ClientResult>();
-    readonly List<ResearcherLevelUp> levelUpsToday = new List<ResearcherLevelUp>();   // RESEARCHER XP (new)
+    readonly List<ResearcherLevelUp> levelUpsToday = new List<ResearcherLevelUp>();
 
     VisualElement panel;
     VisualElement tiles;
@@ -39,7 +37,6 @@ public class DaySummary : MonoBehaviour, IGameUIPart
     HUD hud;
     FirmController firmRules;
     int shownDay = -1;    // the day on screen, -1 when it's closed
-
 
     Button continueButton;
     Button quitButton;
@@ -64,7 +61,7 @@ public class DaySummary : MonoBehaviour, IGameUIPart
         continueButton = root.Q<Button>("summary-continue");
         if (continueButton != null) continueButton.clicked += ContinueClicked;
         else Debug.LogWarning("DaySummary: no Button named 'summary-continue' in the GameUI UXML.");
-        
+
         quitButton = root.Q<Button>("summary-save-quit");
         if (quitButton != null) quitButton.clicked += SaveAndQuitClicked;
         else Debug.LogWarning("DaySummary: no Button named 'summary-save-quit' in the GameUI UXML.");
@@ -88,16 +85,16 @@ public class DaySummary : MonoBehaviour, IGameUIPart
         firmRules = firm;
         if (firmRules == null) return;
         firmRules.ClientResolved += OnClientResolved;
-        firmRules.ResearcherLeveledUp += OnResearcherLeveledUp; 
-        firmRules.DayStarted += OnDayStarted;                     
+        firmRules.ResearcherLeveledUp += OnResearcherLeveledUp;
+        firmRules.DayStarted += OnDayStarted;
     }
 
     void Disconnect()
     {
         if (firmRules == null) return;
         firmRules.ClientResolved -= OnClientResolved;
-        firmRules.ResearcherLeveledUp -= OnResearcherLeveledUp;   
-        firmRules.DayStarted -= OnDayStarted;                    
+        firmRules.ResearcherLeveledUp -= OnResearcherLeveledUp;
+        firmRules.DayStarted -= OnDayStarted;
         firmRules = null;
     }
 
@@ -105,7 +102,7 @@ public class DaySummary : MonoBehaviour, IGameUIPart
     {
         Disconnect();
     }
-    
+
     void OnDayStarted(int day)
     {
         today.Clear();
@@ -117,7 +114,7 @@ public class DaySummary : MonoBehaviour, IGameUIPart
     {
         if (result != null) today.Add(result);
     }
-    
+
     void OnResearcherLeveledUp(ResearcherLevelUp levelUp)
     {
         if (levelUp != null) levelUpsToday.Add(levelUp);
@@ -141,7 +138,7 @@ public class DaySummary : MonoBehaviour, IGameUIPart
         AddTile("CLIENTS LOST", Count(ClientOutcome.Lost), "lost");
 
         list.Clear();
-        
+
         foreach (ResearcherLevelUp levelUp in levelUpsToday)
             list.Add(BuildLevelUpCard(levelUp));
 
@@ -254,7 +251,7 @@ public class DaySummary : MonoBehaviour, IGameUIPart
 
         return card;
     }
-    
+
     VisualElement BuildLevelUpCard(ResearcherLevelUp levelUp)
     {
         VisualElement card = new VisualElement();
@@ -358,38 +355,36 @@ public class DaySummary : MonoBehaviour, IGameUIPart
         }
     }
 
-    //  SAVE & CONTINUE. Saves, then does what Continue always did
+    // SAVE & CONTINUE. After a failed save the button reads CONTINUE WITHOUT SAVING and skips the save
     async void ContinueClicked()
     {
         if (shownDay < 0 || saving) return;
-
-        // the save failed and the player chose to carry on anyway
         if (!saveFailed && !await Save()) return;
 
-        int day = shownDay;
-        shownDay = -1; // Consume this Continue action immediately.
-
-        if (panel != null) panel.AddToClassList("hidden");
-        today.Clear();
-        levelUpsToday.Clear();
-        Closed?.Invoke(day);
-
+        Closed?.Invoke(Hide());
     }
 
-    //SAVE & QUIT. Only quits if the save worked, so progress is never lost by quitting
+    // SAVE & QUIT. Only quits if the save worked, so progress is never lost by quitting
     async void SaveAndQuitClicked()
     {
         if (shownDay < 0 || saving) return;
         if (!await Save()) return;
 
+        QuitRequested?.Invoke(Hide());
+    }
+
+    // closes the summary and forgets today. Returns the day that was shown.
+    // shownDay goes to -1 first, so a second click can't fire the event twice
+    int Hide()
+    {
         int day = shownDay;
         shownDay = -1;
         if (panel != null) panel.AddToClassList("hidden");
         today.Clear();
         levelUpsToday.Clear();
-        QuitRequested?.Invoke(day);
+        return day;
     }
-    
+
     // "async" + "await": the function pauses at the await until the save is done, without freezing the game,
     // then carries on. The buttons are greyed out in between so they can't be pressed twice.
     async Awaitable<bool> Save()
@@ -418,7 +413,7 @@ public class DaySummary : MonoBehaviour, IGameUIPart
         return ok;
     }
 
-    //back to normal each time the summary opens
+    // back to normal each time the summary opens
     void ResetSaveButtons()
     {
         saving = false;

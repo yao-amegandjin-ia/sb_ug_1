@@ -1,4 +1,3 @@
-// RESEARCHER XP 
 // ResearcherLevels - turns a researcher's experience points (XP) into a level, and a level into how many of
 // their methodologies they can use. Plain C#, no Unity objects, so anything can ask (FirmController, the match
 // screen, the hire tab, the manage firm panel, the data log).

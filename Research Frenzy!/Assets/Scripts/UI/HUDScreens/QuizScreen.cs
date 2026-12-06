@@ -43,7 +43,7 @@ namespace UI.HUDScreens
         public bool showDemoButtons = true;
 
         // fires when the player presses Continue on the results (which quiz, every answer in the order they saw them).
-        // the money and the backend save can hook in here
+        // UIInitializer records the results, saves and moves the game on
         public event Action<QuizType, List<QuizAnswer>> Finished;
 
         // the results of the last quiz, in the order the player saw them
@@ -307,8 +307,7 @@ namespace UI.HUDScreens
         void FinishQuiz()
         {
             if (showingResults) return;
-            
-            
+
             showingResults = true;
             current = -1;
             Debug.Log(type + " quiz done: " + CorrectCount() + "/" + answers.Count + " right in " + FormatTime(TotalTime()));
@@ -427,7 +426,7 @@ namespace UI.HUDScreens
 
         void ContinueClicked()
         {
-            if (!showingResults) return; // No results to continue from.
+            if (!showingResults) return;
 
             showingResults = false;
             current = -1;
@@ -437,6 +436,17 @@ namespace UI.HUDScreens
 
             Finished?.Invoke(type, answers);
         }
+
+        // closes the quiz without finishing it (the day ended while it was open)
+        public void Cancel()
+        {
+            current = -1;
+            showingResults = false;
+
+            if (panel != null)
+                panel.AddToClassList("hidden");
+        }
+
         // --- helpers ---
 
         public int CorrectCount()
@@ -454,14 +464,7 @@ namespace UI.HUDScreens
                 total += a.seconds;
             return total;
         }
-        public void Cancel()
-        {
-            current = -1;
-            showingResults = false;
 
-            if (panel != null)
-                panel.AddToClassList("hidden");
-        }
         string Letter(int index)
         {
             return ((char)('A' + index)).ToString();

@@ -19,16 +19,15 @@ public class PanelController : MonoBehaviour
     [FormerlySerializedAs("companyText")] [Header("Assign panel text (optional)")]
     public TMP_Text nameText;
     public TMP_Text requestText;
-    
+
     public RequestList reqList;
-    
 
     // client whose request is open right now
     ClientData _currentClientData;
 
     void Update()
     {
-        // temporary: press U to open upgrades until the day system exists
+        // press U to open the upgrades panel
         if (Keyboard.current != null && Keyboard.current.uKey.wasPressedThisFrame)
             OpenUpgrades();
 
@@ -47,14 +46,12 @@ public class PanelController : MonoBehaviour
     public void OpenAssignFor(ClientData clientData)
     {
         _currentClientData = clientData;
-        
-        int requestId = _currentClientData.RequestId;
 
+        int requestId = _currentClientData.RequestId;
         RequestData req = reqList.Requests.Find(x => x.RequestId == requestId);
 
         if (nameText) nameText.text = req.Name;
         if (requestText) requestText.text = "\"" + req.ProblemText + "\"";
-
 
         OpenAssign();
     }

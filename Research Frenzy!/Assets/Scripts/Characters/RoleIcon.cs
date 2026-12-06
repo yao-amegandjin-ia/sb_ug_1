@@ -67,7 +67,6 @@ namespace Characters
 
         private void LateUpdate()
         {
-            if (iconRenderer == null) return;
             float bob = bobAmount > 0f ? Mathf.Sin(Time.time * bobSpeed * Mathf.PI * 2f + bobOffset) * bobAmount : 0f;
             iconRenderer.transform.localPosition = new Vector3(0f, height + bob, 0f);
         }

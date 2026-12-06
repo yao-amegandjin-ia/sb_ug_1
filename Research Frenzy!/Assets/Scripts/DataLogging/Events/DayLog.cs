@@ -1,6 +1,6 @@
 // DayLog - the DAY events: a day starting, ending (and why), and the end-of-day save.
 // Called from FirmController (StartDay, EndDay, SaveGame).
-// day_result, logged for every day just before day_end (whether it was a game over).
+// day_result is logged for every day just before day_end (whether it was a game over).
 
 using System.Collections.Generic;
 
@@ -19,7 +19,7 @@ namespace DataLogging
                 ["time_multiplier"] = GameLogic.TimerSettings.TimersRun ? GameLogic.TimerSettings.LengthMultiplier : 0f,
             }, force: true));
         }
-        
+
         /// <summary>
         /// The day's timer ran out with clients still in the firm. Nobody new comes in, and the day ends (day_end,
         /// reason "timer") once the last of them has left.
@@ -55,7 +55,7 @@ namespace DataLogging
                 GameLog.Flush(true);
             });
         }
-        
+
         /// <summary>
         /// How the day went, logged for EVERY day just before day_end: every outcome counted, the share that failed,
         /// the game over threshold, and whether it was a game over. Failed requests themselves are logged one by one
@@ -82,7 +82,7 @@ namespace DataLogging
                 ["unhelped_at_day_end"] = result.Unhelped,
                 ["unhelped_count_as_failed"] = unhelpedCountAsFailed,
                 ["game_over"] = result.IsGameOver,
-                ["overtime_seconds"] = LogHelpers.Round(result.OvertimeSeconds), 
+                ["overtime_seconds"] = LogHelpers.Round(result.OvertimeSeconds),
                 ["timer_mode"] = GameLogic.TimerSettings.LogName(GameLogic.TimerSettings.Mode),
             }, force: true));
         }

@@ -4,10 +4,9 @@
 // what was already decided. The timer itself lives in ClientData (like the patience timer) and is ticked by Client.
 //   speed   -> Duration: higher speed = shorter session
 //   quality -> Reward:   higher quality = more money
-// Speed uses the helper that was already in ResearcherData (GetAdjustedDuration).
+// Speed uses ResearcherData.GetAdjustedDuration.
 // Quality is NOT a straight multiplier: each level above 1 adds a bonus,
 // set on FirmController as "Quality Bonus Per Level" (0.25): quality 1 = x1, 2 = x1.25, 3 = x1.5.
-// ResearcherData.GetAdjustedPayout (base x quality) is no longer used for this.
 
 using GameDataObjects;
 using Researchers;

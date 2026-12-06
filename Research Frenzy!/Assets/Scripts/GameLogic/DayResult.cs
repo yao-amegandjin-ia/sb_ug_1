@@ -27,7 +27,7 @@ namespace GameLogic
         /// Clients sent home with "come back tomorrow" are not today's requests any more, so they aren't counted.
         /// </summary>
         public int Unhelped;
-        
+
         /// <summary>Seconds the day went on after the timer ran out, waiting for the last clients to leave (0 if it didn't).</summary>
         public float OvertimeSeconds;
 

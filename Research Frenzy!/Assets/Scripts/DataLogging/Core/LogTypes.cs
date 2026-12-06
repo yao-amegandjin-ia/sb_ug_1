@@ -18,7 +18,7 @@ namespace DataLogging
         public const string NoClientsLeft = "no_clients_left";   // every client for the day has come in
         public const string Failed = "failed";                   // GAME OVER: at least half of today's requests failed. Interrupts open clients
     }
-    
+
     /// <summary>What the player picked on the game over screen. Used as game_over_choice's "choice".</summary>
     public static class GameOverChoice
     {
@@ -38,7 +38,7 @@ namespace DataLogging
     public class SessionInfo
     {
         public int Seed;
-        public string SaveSource;          // "api" or "offline"
+        public string SaveSource;          // "api" or "local"
         public int Day;
         public int Money;
         public int TotalMoneyEarned;

@@ -6,8 +6,6 @@
 //   Finishes with researcher (researcher stop / post-research wait start) -> ResearchFinished (research_finished)
 //   Re-engaged by player (post-research wait stop / walkout start)       -> Reengaged        (client_reengaged)
 //   Client leaves (walkout stop)                        -> StudyCollected / TurnedAway / SentHome / Lost (client_leave)
-// RESEARCH TIMER: research_finished and client_reengaged used to be placeholders logged at the moment of the
-// match. They now have their own functions, called at the real moments (search "RESEARCH TIMER" below).
 //
 // Plus the steps in between: following the player, the waiting room, opening and closing the match screen.
 // The player's answers (right or wrong) are in AnswerLog. Stage tracking is in ClientVisits.
@@ -66,7 +64,7 @@ namespace DataLogging
         }
 
         /// <summary>"Please wait". seatFound false means every seat was taken, and the client is about to leave.</summary>
-        // sent by: ""player" = the player picked "Please wait",
+        // sentBy: "player" = the player picked "Please wait",
         // "entrance_timeout" = nobody greeted them at the entrance in time, so they went by themselves
         public static void SentToWaiting(ClientData client, bool seatFound, int seatsUsed, int seatsTotal, string sentBy = "player")
         {
@@ -111,8 +109,6 @@ namespace DataLogging
             });
         }
 
-        // RESEARCH TIMER (changed): this used to log client_matched, both placeholders and client_leave all at once.
-        // Now it only logs client_matched, and the research session starts. The other three have their own functions below.
         /// <summary>
         /// MATCH pressed (FirmController.StartResearch, after AnswerLog.MatchAnswered). Logs client_matched
         /// (greeting stops / researcher starts). reward is what collecting will pay (after quality),
@@ -128,7 +124,6 @@ namespace DataLogging
                 Dictionary<string, object> matched = ClientVisits.Fields(client, v);
                 ClientVisits.ChangeStage(matched, v, ClientVisits.WithResearcher);
                 matched["researcher_id"] = researcher?.Id;
-                // RESEARCH TIMER (new fields)
                 matched["researcher_speed"] = researcher?.Speed;
                 matched["researcher_quality"] = researcher?.Quality;
                 matched["research_seconds"] = LogHelpers.Round(researchSeconds);
@@ -137,7 +132,6 @@ namespace DataLogging
             });
         }
 
-        // RESEARCH TIMER (new): was a placeholder inside Matched
         /// <summary>
         /// The researcher finished (researcher stops / post-research wait starts). FirmController.HandleResearchFinished.
         /// endedBy: "timer" (the session ran its full length) or "day_end" (the day ended first, so it was cut short).
@@ -157,7 +151,6 @@ namespace DataLogging
             });
         }
 
-        // RESEARCH TIMER (new): was a placeholder inside Matched
         /// <summary>
         /// The player clicked the client to collect the result (post-research wait stops / walkout starts).
         /// FirmController.CollectResearch. autoCollected is true when the day ended and the game collected it instead.
@@ -175,7 +168,6 @@ namespace DataLogging
             });
         }
 
-        // RESEARCH TIMER (new): the client_leave part of the old Matched
         /// <summary>The client leaves with their result (walkout stops). FirmController.CollectResearch, right after Reengaged.</summary>
         public static void StudyCollected(ClientData client, MatchGrade grade, int reward)
         {

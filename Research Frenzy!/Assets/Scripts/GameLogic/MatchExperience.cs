@@ -1,4 +1,3 @@
-// RESEARCHER XP (new file)
 // MatchExperience - how many experience points (XP) a researcher gets for a study, by how the player matched it.
 // The same shape as MatchRewards (in StudyScoring.cs): [Serializable], so it shows up as a foldout on
 // FirmController in the Inspector ("Match Experience") and the numbers can be tuned there without code.

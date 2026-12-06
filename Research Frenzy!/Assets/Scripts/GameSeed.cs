@@ -7,14 +7,13 @@ public static class GameSeed
 {
     public static bool IsSet { get; private set; }
     public static int Seed { get; private set; }
-    
+
     [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStaticState()
     {
         IsSet = false;
         Seed = 0;
     }
-
 
     /// <summary>Sets the seed explicitly (new game with a chosen seed, or loading a save).</summary>
     public static void Set(int seed)
@@ -38,11 +37,11 @@ public static class GameSeed
     public static System.Random CreateRandom(int streamId)
     {
         EnsureInitialized();
-        //Unchecked exists for overflows. Instead of overflowing, it just wraps around
-        //Using a streamId helps maintain consistency and keeps everything deterministic.
+        // unchecked: instead of overflowing, the multiplication just wraps around.
+        // Using a streamId helps maintain consistency and keeps everything deterministic.
         return new System.Random(unchecked(Seed * 397) ^ streamId);
     }
-    
+
     /// <summary>
     /// A stream for one item out of many, e.g. CreateRandom(clientStreamId, requestId) or
     /// CreateRandom(dayStreamId, day). Use this when the key is a counter or ID (1, 2, 3...).
@@ -60,7 +59,7 @@ public static class GameSeed
             return new System.Random((int)h);
         }
     }
- 
+
     // MurmurHash3 finaliser: a small change in the input flips about half of the output bits.
     private static uint Mix(uint h)
     {
@@ -74,5 +73,4 @@ public static class GameSeed
             return h;
         }
     }
-
 }

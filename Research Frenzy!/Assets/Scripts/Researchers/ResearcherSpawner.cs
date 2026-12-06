@@ -2,15 +2,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-
 namespace Researchers
 {
     /// <summary>
     /// Puts hired researchers into the world. A researcher's data exists from the start of the game;
     /// this creates the GameObject only when they're hired (or restored from a save).
-    ///
-    /// Spawns hired researchers and instantiates them.
-    /// This only focuses on creating the objects when hired/loading a save.
     /// </summary>
     public class ResearcherSpawner : MonoBehaviour
     {
@@ -43,7 +39,7 @@ namespace Researchers
 
         /// <summary>
         /// Hires a researcher and spawns them at their cubicle.
-        /// Null if cubicle is invalid,taken, or if researcher is already hired.
+        /// Null if the cubicle is invalid or taken, or if the researcher is already hired.
         /// data.Purchase triggers the purchase event, so it is not needed here.
         /// </summary>
         public Researcher Hire(ResearcherData data, int cubicle)

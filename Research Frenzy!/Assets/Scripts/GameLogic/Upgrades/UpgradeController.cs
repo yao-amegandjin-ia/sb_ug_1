@@ -1,5 +1,5 @@
 // UpgradeController - the rules for buying upgrades and the bonuses they give.
-// goes on the same GameObject as GameInitializer and FirmController in the Bootstrap scene.
+// goes on the same GameObject as FirmController (Lab Systems, in the Research_Lab scene).
 // it only knows the upgrade assets in its list and how many levels of each the player owns.
 // the scripts that use a bonus ask for it (HUD for day time, ClientGenerator for patience, ...),
 // so this script never has to change when a new upgrade asset is added.
@@ -18,14 +18,13 @@ namespace GameLogic.Upgrades
         public string Id;
         public int Level;
     }
-    
-    /// <summary>
-    /// UpgradeController has the rules for buying upgrades and their effects
-    /// Same object as GameInitializer and FirmController
-    /// Knows the upgrade assets in the list, and how many levels the player has for each
-    /// The scripts that have the effect call here, so this doesn't change when new upgrade assets are added
-    /// </summary>
 
+    /// <summary>
+    /// UpgradeController has the rules for buying upgrades and their effects.
+    /// Same object as FirmController.
+    /// Knows the upgrade assets in the list, and how many levels the player has for each.
+    /// The scripts that have the effect call here, so this doesn't change when new upgrade assets are added.
+    /// </summary>
     public class UpgradeController : MonoBehaviour
     {
         [Tooltip("Every upgrade in the shop, in the order the cards appear. Drag the Upgrade assets in here.")]
@@ -48,10 +47,11 @@ namespace GameLogic.Upgrades
         private void Awake()
         {
             if (firmController == null) firmController = FindAnyObjectByType<FirmController>();
-            if (firmController == null) Debug.LogError("UpgradeController: no GameInitializer found. Put this on the GameInitializer object.");
+            if (firmController == null) Debug.LogError("UpgradeController: no FirmController found. Put this on the FirmController object.");
 
             CheckList();
         }
+
         public void Initialize(GameSystems systems, FirmController controller)
         {
             dataManager = systems.DataManager;
@@ -127,8 +127,6 @@ namespace GameLogic.Upgrades
         public float ExtraPatienceSeconds => Total(UpgradeEffect.PatienceUpgrade);
 
         // --- saving ---
-        
-        //TODO: Not sure if these will work for the save data? 
 
         /// <summary>For the save file: upgrade id -> level. Matches PlayerData.OwnedUpgrades.</summary>
         public Dictionary<string, int> ToSaveData()

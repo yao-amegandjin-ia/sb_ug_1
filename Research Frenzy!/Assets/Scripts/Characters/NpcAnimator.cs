@@ -54,7 +54,7 @@ namespace Characters
         private NpcPartSet body, hair, shirt, pants;
 
         private bool talking;
-        private bool heldStill;   // STOP TO TALK (new)
+        private bool heldStill;
         private bool facingRight;
         private bool moving;
         private float stillTime;
@@ -148,7 +148,7 @@ namespace Characters
             Vector3 delta = position - lastPosition;
             lastPosition = position;
 
-            //  told to stand still, so not walking, no matter what the position says
+            // told to stand still, so not walking, no matter what the position says
             if (heldStill)
             {
                 moving = false;

@@ -15,12 +15,6 @@ using UnityEngine.UIElements;
 
 namespace UI
 {
-    /// <summary>
-    /// ShopScreen goes on the ShopUI object in the UI scene
-    /// One screen with a tab button for all shop tabs
-    /// Opens on the first tab, and reloads when purchases are done
-    /// Player leaves with close button
-    /// </summary>
     public class ShopScreen : ModalScreen
     {
         private readonly List<Button> tabButtons = new List<Button>();
@@ -33,7 +27,7 @@ namespace UI
 
         private DataManager dataManager;
         private FirmController firmController;
-        
+
         /// <summary>
         /// The shop that opened at the end of a day was closed (DAY SUMMARY / close). UIInitializer opens the day summary on this.
         /// Not fired when the shop is opened and closed in the middle of a day.
@@ -55,10 +49,12 @@ namespace UI
                 Debug.LogWarning("ShopScreen: no tabs. Add UpgradesTab and HireTab to this GameObject.");
             base.Awake();
         }
+
         public void Initialize(GameSystems systems)
         {
             dataManager = systems.DataManager;
         }
+
         public void Initialize(FirmController firm)
         {
             firmController = firm;
@@ -67,7 +63,6 @@ namespace UI
         private void Start()
         {
             // money changes while the shop is open (studies finishing in the lab), so the buttons and label follow it
-            
             if (firmController != null)
             {
                 firmController.MoneyEarned += OnMoneyChanged;
@@ -92,7 +87,7 @@ namespace UI
             moneyText = Find<Label>("shop-money");
             HookButton("close-button", Close);
             BuildTabButtons();
-            
+
             closeButton = Root.Q<Button>("close-button");
             closeButtonText = closeButton != null ? closeButton.text : "CLOSE";
             titleText = Root.Q<Label>("shop-title");
@@ -122,7 +117,7 @@ namespace UI
 
         /// <summary>Opens on the first tab (Upgrades).</summary>
         public void Open() => Open(0);
-        
+
         /// <summary>
         /// Opens the shop as the first screen after a day ends (before the day summary). It opens on the Upgrades tab,
         /// the close button says "DAY SUMMARY", and closing it fires ClosedAtDayEnd.
@@ -134,6 +129,7 @@ namespace UI
             ApplyDayEndText();
             Open<UpgradesTab>();
         }
+
         protected override void OnHidden()
         {
             base.OnHidden();
@@ -143,7 +139,7 @@ namespace UI
             ApplyDayEndText();
             ClosedAtDayEnd?.Invoke();
         }
-        
+
         private void ApplyDayEndText()
         {
             if (closeButton != null)
@@ -162,7 +158,7 @@ namespace UI
         /// <summary>Opens on the first tab of this type</summary>
         public void Open<T>() where T : ShopTab
         {
-            int index = System.Array.FindIndex(tabs, t => t is T);
+            int index = Array.FindIndex(tabs, t => t is T);
             Open(index < 0 ? 0 : index);
         }
 

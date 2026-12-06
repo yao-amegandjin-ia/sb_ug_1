@@ -8,7 +8,7 @@ namespace Interfaces
     public interface ISceneInitializable
     {
         /// <summary>
-        /// This method should handle the initialization of dependencies for any systems you create on the scene level. Provided is the GameSystems object for accessing persisten systems. 
+        /// This method should handle the initialization of dependencies for any systems you create on the scene level. Provided is the GameSystems object for accessing persistent systems.
         /// </summary>
         public void InitializeScene(GameSystems gameSystems);
     }

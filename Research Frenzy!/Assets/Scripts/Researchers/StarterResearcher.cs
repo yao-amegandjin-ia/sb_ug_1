@@ -9,7 +9,7 @@
 
 using System;
 using System.Collections.Generic;
-using Characters; 
+using Characters;
 using GameDataObjects;
 using UnityEngine;
 
@@ -20,7 +20,6 @@ namespace Researchers
     {
         [Tooltip("Shown on the start screen card, in the lab, everywhere.")]
         public string name = "New Starter";
-        
 
         [Tooltip("Higher = research sessions finish quicker (20 s / speed).")]
         [Range(1, 3)] public int speed = 1;
@@ -36,10 +35,11 @@ namespace Researchers
         [Tooltip("Which parts this starter wears. Each number is a position in the NPC Part Library's list (0 = first).")]
         public NpcLook appearance;
 
-        // a quick way to fill in the defaults in ResearcherGenerator
+        // Unity needs a parameterless constructor to make new entries when you press + in the Inspector
         public StarterResearcher() { }
 
-        public StarterResearcher(string name,int speed, int quality, NpcLook appearance, params string[] methodologies)
+        // a quick way to fill in the defaults in ResearcherGenerator
+        public StarterResearcher(string name, int speed, int quality, NpcLook appearance, params string[] methodologies)
         {
             this.name = name;
             this.speed = speed;

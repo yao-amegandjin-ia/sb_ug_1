@@ -3,8 +3,8 @@ using Newtonsoft.Json;
 
 namespace GameDataObjects
 {
-    // These classes define the current json structure of the API. They define the JSON serializations so that they are seperate from 
-    //the data objects the game will use, this is to seperate for the adapter pattern. 
+    // These classes define the current JSON structure of the API. They keep the JSON serialization separate from
+    // the data objects the game uses (the adapter pattern: SaveDataMapper converts between them).
     public class ApiSaveDto
     {
         [JsonProperty("player")]
@@ -37,10 +37,10 @@ namespace GameDataObjects
 
         [JsonProperty("owned_upgrades")]
         public Dictionary<string, int> OwnedUpgrades { get; set; }
-        
+
         [JsonProperty("mid_game_quiz_taken")]
         public bool MidGameQuizTaken { get; set; }
-        
+
         [JsonProperty("game_over_count")]
         public int GameOverCount { get; set; }
 
@@ -58,15 +58,12 @@ namespace GameDataObjects
 
         [JsonProperty("quiz_incorrect")]
         public int QuizIncorrect { get; set; }
-
-        
     }
 
     public class ApiResearcherDto
     {
         [JsonProperty("researcher_id")]
         public int ResearcherId { get; set; }
-        
 
         [JsonProperty("name")]
         public string Name { get; set; }

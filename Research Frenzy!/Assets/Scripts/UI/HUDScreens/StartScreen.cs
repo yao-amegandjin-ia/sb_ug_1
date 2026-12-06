@@ -1,9 +1,8 @@
 // StartScreen - goes on the GameUI object (the one with the PanelRenderer and GameUIPanel).
 // page 1 is the research link (intro), page 2 is picking the starting researcher.
 // when the player hits Start Day 1 the start screen hides and GameStarted fires.
-//  page 1 now has LEAVE, CONTINUE (only when there's a save: loads it, ContinueRequested fires)
-// and NEW GAME (goes to page 2, like the old CONTINUE button did).
-
+// page 1 has LEAVE, CONTINUE (only when there's a save: loads it, ContinueRequested fires)
+// and NEW GAME (goes to page 2).
 
 using System;
 using System.Collections.Generic;
@@ -39,8 +38,7 @@ public class StartScreen : MonoBehaviour, IGameUIPart
 
     public int selectedStarter = 0;   // which card is picked, 0 = the first entry in Starting Researchers
 
-    // the HUD (and later the client spawner / day system) listen to this
-    /// <summary>START DAY 1 on the pick page: a NEW game with this starter (0 = first card).</summary>
+    /// <summary>START DAY 1 on the pick page: a NEW game with this starter (0 = first card). FirmController listens.</summary>
     public event Action<int> GameStarted;
 
     /// <summary>CONTINUE on page 1: carry on the saved game. UIInitializer listens.</summary>
@@ -50,8 +48,8 @@ public class StartScreen : MonoBehaviour, IGameUIPart
     VisualElement introPage;
     VisualElement pickPage;
     VisualElement[] cards = new VisualElement[0];
-    VisualElement cardRow;               
-    ResearcherGenerator generator;     
+    VisualElement cardRow;
+    ResearcherGenerator generator;
     bool started = false;   // so a UI reload in the middle of the game doesn't bring the start screen back
 
     // set by UIInitializer once the save has loaded (ShowSaveOptions). The UI can load before that,
@@ -61,7 +59,7 @@ public class StartScreen : MonoBehaviour, IGameUIPart
     Button continueButton;
     Label continueInfo;
     Label newGameWarning;
-    VisualElement boundRoot;  
+    VisualElement boundRoot;
 
     // called by GameUIPanel once the UI has loaded (and again if it reloads)
     public void Bind(VisualElement root)
@@ -76,14 +74,14 @@ public class StartScreen : MonoBehaviour, IGameUIPart
         HookButton(root, "start-button", StartClicked);
         HookButton(root, "timer-options-button", () => GetComponent<TimerOptionsPanel>()?.Open("start_screen"));
         HookButton(root, "help-start-button", () => GetComponent<HelpPanel>()?.Open());
-        
+
         continueButton = root.Q<Button>("continue-button");
         continueInfo = root.Q<Label>("continue-info");
         newGameWarning = root.Q<Label>("new-game-warning");
         ApplySaveOptions();
 
         boundRoot = root;
-        ApplyText(); 
+        ApplyText();
 
         // build the researcher cards
         cardRow = root.Q("starter-cards");
@@ -98,7 +96,7 @@ public class StartScreen : MonoBehaviour, IGameUIPart
         introPage.RemoveFromClassList("hidden");
         pickPage.AddToClassList("hidden");
     }
-    
+
     void ApplyText()
     {
         if (boundRoot == null) return;
@@ -120,13 +118,13 @@ public class StartScreen : MonoBehaviour, IGameUIPart
     {
         SetText(page?.Q<Label>(className: className), text);
     }
-    
+
     static void SetText(TextElement element, string text)
     {
         if (element == null || string.IsNullOrEmpty(text)) return;
         element.text = text.Replace("\\n", "\n");
     }
-    
+
     void OnValidate()
     {
         if (Application.isPlaying) ApplyText();
@@ -139,14 +137,13 @@ public class StartScreen : MonoBehaviour, IGameUIPart
         else Debug.LogWarning($"StartScreen: no Button named '{buttonName}' in the GameUI UXML.");
     }
 
-
     void NewGameClicked()
     {
-        BuildCards();  
+        BuildCards();
         introPage.AddToClassList("hidden");
         pickPage.RemoveFromClassList("hidden");
     }
-    
+
     /// <summary>
     /// RESTART GAME on the game over screen: the start screen comes back on the researcher pick page, with no
     /// CONTINUE and no "deletes your save" warning. START DAY 1 then starts a new game as usual (GameStarted).
@@ -211,13 +208,13 @@ public class StartScreen : MonoBehaviour, IGameUIPart
                 cards[i].RemoveFromClassList("selected");
         }
     }
-    
+
     IReadOnlyList<StarterResearcher> Starters()
     {
         if (generator == null) generator = FindAnyObjectByType<ResearcherGenerator>();
         return generator != null ? generator.StartingResearchers : Array.Empty<StarterResearcher>();
     }
-    
+
     void BuildCards()
     {
         if (cardRow == null) return;
@@ -236,7 +233,7 @@ public class StartScreen : MonoBehaviour, IGameUIPart
 
         SelectStarter(Mathf.Clamp(selectedStarter, 0, Mathf.Max(0, starters.Count - 1)));
     }
-    
+
     void BuildCard(VisualElement card, StarterResearcher starter)
     {
         List<int> methodIds = starter.GetMethodologyIds();
@@ -247,13 +244,12 @@ public class StartScreen : MonoBehaviour, IGameUIPart
         level.AddToClassList("starter-level");
         card.Add(name);
         card.Add(level);
-        
 
         Label stats = new Label($"SPEED {starter.speed}/3  ·  QUALITY {starter.quality}/3");
         stats.AddToClassList("starter-stats");
         card.Add(stats);
 
-        // level 1's method: the one they can use from day 1 (the same row as the old card)
+        // level 1's method: the one they can use from day 1
         card.Add(MethodRow(methodIds.Count > 0 ? methodIds[0] : MethodLibrary.NoneId, null));
 
         // levels 2-4: greyed out with the level they unlock at. Only the ones typed in the Inspector;
@@ -265,7 +261,6 @@ public class StartScreen : MonoBehaviour, IGameUIPart
         tag.AddToClassList("selected-tag");
         card.Add(tag);
     }
-
 
     VisualElement MethodRow(int methodId, string lockedLabel)
     {
@@ -299,13 +294,13 @@ public class StartScreen : MonoBehaviour, IGameUIPart
         screen.AddToClassList("hidden");
         GameStarted?.Invoke(selectedStarter);
     }
-    
+
     public string GetStarterName()
     {
         StarterResearcher starter = StarterAt(selectedStarter);
         return starter != null ? starter.name : "Unknown";
     }
-    
+
     StarterResearcher StarterAt(int index)
     {
         IReadOnlyList<StarterResearcher> starters = Starters();
@@ -316,7 +311,6 @@ public class StartScreen : MonoBehaviour, IGameUIPart
     {
         return StarterMethodId(selectedStarter);
     }
-
 
     int StarterMethodId(int index)
     {

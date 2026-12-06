@@ -2,35 +2,8 @@
 
 namespace GameDataObjects
 {
-    public class ResearcherDataObject
-    {
-        public int ResearcherId { get; set; }
-
-        public int ClientId { get; set; }
-        public string Name { get; set; }
-        public int Postion { get; set; }
-        public int Experience { get; set; }
-        public int Speed { get; set; }
-        public int Quality { get; set; }
-
-        // methodology IDs from methodologies.csv (the old MethodologiesEnum is gone)
-        public List<int> Methodologies
-        { get; set; } = new();
-
-        public List<int> Skin { get; set; } = new();
-
-    }
-    public class ClientDataObject
-    {
-    
-        public int ClientId { get; set; }
-       
-        public int RequestId { get; set; }
-        public List<int> Skin { get; set; } = new();
-    }
     public class PlayerData
     {
-        
         public int CurrentMoney { get; set; }
 
         public int TotalMoneyEarned { get; set; }
@@ -42,8 +15,8 @@ namespace GameDataObjects
         // (0 None, 1 Quantitative, 2 Qualitative, 3 Mixed). Rejected and lost clients are saved as 0.
         public Dictionary<int, int> StudyApproaches { get; set; } = new();
 
-        public Dictionary<string, int> OwnedUpgrades{ get; set; } = new();
-        
+        public Dictionary<string, int> OwnedUpgrades { get; set; } = new();
+
         public bool MidGameQuizTaken { get; set; }
 
         // how many days ended in a game over. Never rolled back by Restart Day, and kept by
@@ -60,7 +33,5 @@ namespace GameDataObjects
         public int RequestsIncorrect { get; set; }
         public int QuizCorrect { get; set; }
         public int QuizIncorrect { get; set; }
-
-        
     }
 }

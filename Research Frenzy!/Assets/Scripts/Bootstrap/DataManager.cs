@@ -8,13 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Text;
-using System.Threading.Tasks;
-using Unity.VisualScripting;
 using UnityEngine;
-
-
 
 /// <summary>
 /// This class handles the creation of data objects on game startup.
@@ -25,7 +19,7 @@ public class DataManager
     private SaveData state = new SaveData();
     private List<ClientData> dailyClients = new List<ClientData>();
 
-    private  IReadOnlyList<ResearcherData> researchers;
+    private IReadOnlyList<ResearcherData> researchers;
 
     private IReadOnlyList<ClientData> returningClients;
 
@@ -50,27 +44,22 @@ public class DataManager
     public bool HasSavedGame { get; private set; }
 
     /// <summary>Where saves go, for the Console and the data log ("browser localStorage", a folder, the API...).</summary>
-    public string SaveLocation => saveSystem is LocalSaveSystem local ? local.Describe() : saveSystem.apiBaseUrl; 
+    public string SaveLocation => saveSystem is LocalSaveSystem local ? local.Describe() : saveSystem.apiBaseUrl;
 
     /// <summary>
     /// Includes request ids of study results and ids of any returning clients!
     /// </summary>
-    /// <returns></returns>
     public List<int> GetUsedRequestIds()
     {
-        //Return both the study results requests and the 
         var returningids = returningClients.Select(c => c.RequestId).ToList();
-        returningids.AddRange(PlayerData.StudyResults.Keys.ToList());
+        returningids.AddRange(PlayerData.StudyResults.Keys);
         return returningids;
     }
-    
-    
+
     private DataManager(BaseSaveSystem saveSystem)
     {
-        
         this.saveSystem = saveSystem;
         Requests = InitializeRequestData();   // the config spreadsheets, packed in the build, so this is instant
-        
     }
 
     private void BindData()
@@ -78,8 +67,8 @@ public class DataManager
         PlayerData = new PlayerDataReadonly(state.Player);
         researchers = state.Researchers.AsReadOnly();
         returningClients = state.Clients.AsReadOnly();
-
     }
+
     public static async Awaitable<DataManager> CreateAsync(BaseSaveSystem saveSystem)
     {
         var instance = new DataManager(saveSystem);
@@ -107,9 +96,8 @@ public class DataManager
     }
 
     /// <summary>
-    /// Clears and updates the researchers from the new list. 
+    /// Clears and updates the researchers from the new list.
     /// </summary>
-    /// <param name="researchers"></param>
     public void UpdateResearchers(List<ResearcherData> researchers)
     {
         state.Researchers.Clear();
@@ -122,9 +110,8 @@ public class DataManager
         }
     }
     /// <summary>
-    /// Clears and updates the daily clients from the new list. 
+    /// Clears and updates the daily clients from the new list.
     /// </summary>
-    /// <param name="clients"></param>
     public void UpdateDailyClients(List<ClientData> clients, bool includesReturning)
     {
         dailyClients.Clear();
@@ -141,10 +128,8 @@ public class DataManager
                 throw new ArgumentException("Client ID already exists.", nameof(c));
             dailyClients.Add(c);
         }
-
     }
 
-  
     public void ClearDailyClients()
     {
         dailyClients.Clear();
@@ -162,13 +147,10 @@ public class DataManager
     /// <summary>
     /// Saves the DataManager's SaveData object.
     /// </summary>
-    /// <returns></returns>
     public async Awaitable SaveGame()
     {
-        
         await saveSystem.SaveGame(state);
-        HasSavedGame = true;  
-        
+        HasSavedGame = true;
     }
 
     /// <summary>
@@ -189,9 +171,9 @@ public class DataManager
         p.StudyApproaches.Clear();
         p.OwnedUpgrades.Clear();
         p.MidGameQuizTaken = false;
-        if (!keepGameOverCount) p.GameOverCount = 0;  
-        p.GameOverPending = false;                     
-        p.RequestsCorrect = 0;                         
+        if (!keepGameOverCount) p.GameOverCount = 0;
+        p.GameOverPending = false;
+        p.RequestsCorrect = 0;
         p.RequestsIncorrect = 0;
         p.QuizCorrect = 0;
         p.QuizIncorrect = 0;
@@ -216,7 +198,6 @@ public class DataManager
     {
         state.Player.MidGameQuizTaken = taken;
     }
-    
 
     /// <summary>One client request finished. Counted for the game summary (DayResult.IsFailure decides which way).</summary>
     public void RecordRequestResult(bool correct)
@@ -318,7 +299,6 @@ public class DataManager
     
     public IReadOnlyList<RequestData> GetRequests() => Requests.Requests;
 
-
     public void DecreaseMoney(int byValue)
     {
         state.Player.CurrentMoney -= byValue;
@@ -337,7 +317,7 @@ public class DataManager
     /// Saves the player's answer for a request: the methodology (step two) and the approach (step one),
     /// and pays the reward the first time the request is answered.
     /// </summary>
-    // TEMP REPEATS : payAgain is new. True = pay even if this request was answered before (a repeat)
+    // TEMP REPEATS: payAgain true = pay even if this request was answered before (a repeat)
     public bool TryRecordStudy(int requestId, ResearchApproach approach, int methodologyId, int reward, bool payAgain = false)
     {
         if (reward < 0) throw new ArgumentOutOfRangeException(nameof(reward));
@@ -362,10 +342,6 @@ public class DataManager
         MoneyEarned?.Invoke(reward);
         return true;
     }
-
-
-
-
 
     /// <summary>Everything that was wrong in the config spreadsheets this time (empty if all good).</summary>
     public ConfigReport ConfigReport { get; private set; }
@@ -392,7 +368,6 @@ public class DataManager
         ConfigFiles.Log(ConfigReport);   // one warning listing every problem, with file and row
         return requests;
     }
-
 }
 
 /// <summary>Live read-only player data. </summary>
@@ -402,9 +377,9 @@ public sealed class PlayerDataReadonly
     public int CurrentMoney => player.CurrentMoney;
     public int TotalMoneyEarned => player.TotalMoneyEarned;
     public int CurrentDay => player.CurrentDay;
-    public bool MidGameQuizTaken => player.MidGameQuizTaken; 
-    public int GameOverCount => player.GameOverCount; 
-    public bool GameOverPending => player.GameOverPending; 
+    public bool MidGameQuizTaken => player.MidGameQuizTaken;
+    public int GameOverCount => player.GameOverCount;
+    public bool GameOverPending => player.GameOverPending;
     public int RequestsCorrect => player.RequestsCorrect;
     public int RequestsIncorrect => player.RequestsIncorrect;
     public int QuizCorrect => player.QuizCorrect;
