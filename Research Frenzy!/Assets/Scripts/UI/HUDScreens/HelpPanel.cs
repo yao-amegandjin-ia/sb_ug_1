@@ -2,7 +2,7 @@
 // Opened by the HELP button on the start screen and the HUD. Pages you click through with BACK and NEXT.
 // The game is paused while it's open (Time.timeScale = 0), like TimerOptionsPanel.
 // The text is on the Inspector (Pages). A page can also have Frames: cut a GIF into frames and they loop.
-// Just the basic frame for now, the real text and pictures come later.
+// The pictures (GIF frames) come later.
 
 using System;
 using System.Collections.Generic;
@@ -189,35 +189,40 @@ namespace UI.HUDScreens
             shownFrames = null;
         }
 
-        // placeholder pages so there's something to click through. the real text is on the Inspector
+        // the default pages. the text is on the Inspector (Pages), change it there. if the Inspector has old pages, Reset on the component loads these again
         static List<HelpPage> DefaultPages()
         {
             return new List<HelpPage>
             {
                 new HelpPage
                 {
-                    title = "1. Welcome a client",
-                    text = "Clients walk in and wait in the waiting area. Click a client to read their request. Watch their patience bar: if it runs out before you help them, they leave unhappy."
+                    title = "1. Greet a client",
+                    text = "Clients walk in one at a time. Click a client to read their request. Watch their patience bar. When it runs out, they leave unhappy."
                 },
                 new HelpPage
                 {
                     title = "2. Read the request",
-                    text = "Each request describes a problem but never says which research method fits. Work out the best method yourself. Open the CODEX any time to look up what each method is for."
+                    text = "Each request describes a problem but doesn't say which research to use. Decide what kind of research fits. If no research can solve it, choose We can't help. Turning away a request that could be researched counts as a wrong answer."
                 },
                 new HelpPage
                 {
-                    title = "3. Pick a researcher and a method",
-                    text = "Choose a researcher, then one of the methods they know, and assign the client. The researcher is busy until the study finishes. You can also ask the client to wait, come back tomorrow, or say you can't help."
+                    title = "3. Decide what to do",
+                    text = "After We can help, choose what to do with the client. Take them with you, ask them to wait in the waiting area, or ask them to come back tomorrow. Seats are limited, and only one client can follow you at a time."
                 },
                 new HelpPage
                 {
-                    title = "4. Check the result",
-                    text = "A study is a best, good or wrong answer. Better answers earn more money. The STUDIES box at the bottom keeps count."
+                    title = "4. Pick a researcher",
+                    text = "Click a researcher while a client is following you. First pick an approach (Quantitative, Qualitative or Mixed) and press NEXT. Then pick one of the researcher's methods and press MATCH. Not sure what a method is? Open the CODEX."
                 },
                 new HelpPage
                 {
-                    title = "5. End of the day",
-                    text = "When the day ends you see a summary of every client. Spend your money between days to hire researchers and upgrade the lab. You have 7 days."
+                    title = "5. Check the result",
+                    text = "The researcher is busy until the study finishes. Each study is graded best, good or wrong. You earn the most when the approach is right and the method is the best one. The STUDIES box at the bottom keeps count."
+                },
+                new HelpPage
+                {
+                    title = "6. End of the day",
+                    text = "When the day ends, you see every client's result and why the best answer was best. Spend your money to hire researchers and upgrade the lab. The game saves at the end of each day. You have 7 days."
                 }
             };
         }

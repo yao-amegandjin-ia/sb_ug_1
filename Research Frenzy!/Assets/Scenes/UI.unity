@@ -781,24 +781,28 @@ MonoBehaviour:
   nextText: NEXT
   doneText: DONE
   pages:
-  - title: 1. Welcome a client
-    text: 'Clients walk in and wait in the waiting area. Click a client to read their request. Watch their patience bar: if it runs out before you help them, they leave unhappy.'
+  - title: 1. Greet a client
+    text: Clients walk in one at a time. Click a client to read their request. Watch their patience bar. When it runs out, they leave unhappy.
     frames: []
     secondsPerFrame: 0.4
   - title: 2. Read the request
-    text: Each request describes a problem but never says which research method fits. Work out the best method yourself. Open the CODEX any time to look up what each method is for.
+    text: Each request describes a problem but doesn't say which research to use. Decide what kind of research fits. If no research can solve it, choose We can't help. Turning away a request that could be researched counts as a wrong answer.
     frames: []
     secondsPerFrame: 0.4
-  - title: 3. Pick a researcher and a method
-    text: Choose a researcher, then one of the methods they know, and assign the client. The researcher is busy until the study finishes. You can also ask the client to wait, come back tomorrow, or say you can't help.
+  - title: 3. Decide what to do
+    text: After We can help, choose what to do with the client. Take them with you, ask them to wait in the waiting area, or ask them to come back tomorrow. Seats are limited, and only one client can follow you at a time.
     frames: []
     secondsPerFrame: 0.4
-  - title: 4. Check the result
-    text: A study is a best, good or wrong answer. Better answers earn more money. The STUDIES box at the bottom keeps count.
+  - title: 4. Pick a researcher
+    text: Click a researcher while a client is following you. First pick an approach (Quantitative, Qualitative or Mixed) and press NEXT. Then pick one of the researcher's methods and press MATCH. Not sure what a method is? Open the CODEX.
     frames: []
     secondsPerFrame: 0.4
-  - title: 5. End of the day
-    text: When the day ends you see a summary of every client. Spend your money between days to hire researchers and upgrade the lab. You have 7 days.
+  - title: 5. Check the result
+    text: The researcher is busy until the study finishes. Each study is graded best, good or wrong. You earn the most when the approach is right and the method is the best one. The STUDIES box at the bottom keeps count.
+    frames: []
+    secondsPerFrame: 0.4
+  - title: 6. End of the day
+    text: When the day ends, you see every client's result and why the best answer was best. Spend your money to hire researchers and upgrade the lab. The game saves at the end of each day. You have 7 days.
     frames: []
     secondsPerFrame: 0.4
 --- !u!1 &1926409699
