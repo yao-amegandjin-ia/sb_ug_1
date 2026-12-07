@@ -51,13 +51,17 @@ namespace Config
             return list;
         }
 
-        // forgiving, like the methodology names: "Quantitative", "quant", "QN", "Mixed Methods", "MM"...
-        static ResearchApproach ToApproach(string typed)
+        /// <summary>
+        /// The one way the game reads an approach someone typed, in this file AND in the requests file. Forgiving,
+        /// like the methodology names: "Quantitative", "quant", "QN", "Mixed Methods", "MM", "both"...
+        /// None if it isn't one (or the cell is blank).
+        /// </summary>
+        public static ResearchApproach ToApproach(string typed)
         {
             string key = CsvTable.Normalize(typed);
             if (key.StartsWith("quan") || key == "qn") return ResearchApproach.Quantitative;
             if (key.StartsWith("qual") || key == "ql") return ResearchApproach.Qualitative;
-            if (key.StartsWith("mix") || key == "mm") return ResearchApproach.Mixed;
+            if (key.StartsWith("mix") || key == "mm" || key == "both") return ResearchApproach.Mixed;
             return ResearchApproach.None;
         }
     }

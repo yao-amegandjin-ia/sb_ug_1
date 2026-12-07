@@ -1,7 +1,7 @@
 // StarterResearcher - one starting researcher the player can pick on the start screen.
 // You edit these in the Inspector: ResearcherGenerator component -> "Starting Researchers" list.
 // [Serializable] is what makes a plain class like this show up there as a foldout with its fields,
-// the same trick as MatchRewards / MatchExperience on FirmController.
+// the same trick as the Match Rewards / Match Experience tables (MatchTable) on FirmController.
 //
 // Two scripts read the same list, so they can't disagree:
 //   StartScreen         - draws one card per entry

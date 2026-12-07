@@ -9,13 +9,34 @@
 // summary's "incorrect" count and the data log always agree. Change it there if the design changes.
 
 using System.Collections.Generic;
+using Researchers;
 
 namespace GameLogic
 {
+    /// <summary>Why a day ended. FirmController.EndDay is given one; the data log writes it as day_end's "reason".</summary>
+    public enum DayEndReason
+    {
+        Other,           // anything else (EndDay called without a reason)
+        Timer,           // the day timer ran out
+        NoClientsLeft,   // every client for the day has come in and left
+        Failed           // GAME OVER: at least half of today's requests failed. Interrupts open clients in the log
+    }
+
+    /// <summary>
+    /// One level up. FirmController adds it to Today (a DayResult), and DaySummary lists these at the end of the day.
+    /// If a researcher jumps two levels at once, one of these is added for each level.
+    /// </summary>
+    public class ResearcherLevelUp
+    {
+        public ResearcherData Researcher;
+        public int NewLevel;
+        public int UnlockedMethodologyId;   // the methodology this level unlocked, 0 if they don't know one for this slot
+    }
+
     public class DayResult
     {
         public int Day;
-        public string EndReason;   // why the day ended (DayEndReason.Timer / NoClientsLeft), for the log
+        public DayEndReason EndReason;   // why the day ended (Timer or NoClientsLeft), for the log
 
         private readonly List<ClientResult> results = new List<ClientResult>();
         private readonly List<ResearcherLevelUp> levelUps = new List<ResearcherLevelUp>();

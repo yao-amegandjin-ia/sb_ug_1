@@ -1,4 +1,5 @@
 using UnityEngine.UIElements;
+using Clients;
 
 namespace UI.ClientScreens
 {
@@ -89,4 +90,4 @@ namespace UI.ClientScreens
             Close();
         }
     }
-}
+}

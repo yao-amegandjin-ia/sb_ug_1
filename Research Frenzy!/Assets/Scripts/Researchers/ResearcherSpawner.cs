@@ -12,7 +12,8 @@ namespace Researchers
         [Tooltip("Prefab with a Researcher component. If empty, a bare GameObject is created (handy for testing).")]
         [SerializeField]
         private Researcher researcherPrefab;
-        [Tooltip("One spot per cubicle. Element 0 = cubicle 1, element 1 = cubicle 2, and so on.")] [SerializeField]
+        [Tooltip("One spot per cubicle. Element 0 = cubicle 1, element 1 = cubicle 2, and so on. Each one should have a " +
+                 "Cubicle component (its Player Spot and Client Spot); one with the default spots is added if it doesn't.")] [SerializeField]
         private Transform[] cubicleSpots;
         [SerializeField] private Transform spawnParent;
 
@@ -105,9 +106,17 @@ namespace Researchers
                 instance = go.AddComponent<Researcher>();
             }
 
-            instance.Bind(data);
+            instance.Bind(data, CubicleAt(spot));
             byCubicle[data.Position] = instance;
             return instance;
         }
+
+        // the Cubicle on a cubicle spot (or a child of it). Missing: one is added, which makes the spots at its
+        // default offsets, so a scene without Cubicle components still works
+        private static Cubicle CubicleAt(Transform spot)
+        {
+            Cubicle cubicle = spot.GetComponentInChildren<Cubicle>();
+            return cubicle != null ? cubicle : spot.gameObject.AddComponent<Cubicle>();
+        }
     }
-}
+}

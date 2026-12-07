@@ -8,6 +8,7 @@ using DataLogging;
 using GameLogic.Controllers;
 using Researchers;
 using UnityEngine;
+using Clients;
 
 namespace GameLogic
 {

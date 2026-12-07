@@ -1106,3 +1106,48 @@
     color: var(--muted);
     -unity-font-style: bold;
 }
+
+
+/* ---------- SOUND (the HUD's SOUND button) ---------- */
+
+.sound-modal {
+    width: 680px;
+}
+
+/* one row per volume: name | slider | 80% */
+.sound-row {
+    flex-direction: row;
+    align-items: center;
+    background-color: white;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+}
+
+.sound-name {
+    width: 200px;
+    font-size: 20px;
+    color: var(--purple);
+}
+
+.sound-slider {
+    flex-grow: 1;
+    margin: 0 16px;
+}
+
+.sound-slider .unity-base-slider__tracker {
+    background-color: var(--tray);
+    border-color: var(--line);
+}
+
+.sound-slider .unity-base-slider__dragger {
+    background-color: var(--purple);
+    border-color: var(--purple);
+}
+
+.sound-value {
+    width: 64px;
+    font-size: 20px;
+    color: var(--navy);
+    -unity-text-align: middle-right;
+}

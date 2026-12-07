@@ -9,7 +9,7 @@
 //
 // To change the numbers, edit XpToReach below. To add a level 5, add a fifth number AND make sure
 // researchers know 5 methodologies (ResearcherGenerator's "Methodologies Per Researcher").
-// How much XP a study gives is NOT here, it's the "Match Experience" table on FirmController (MatchExperience.cs).
+// How much XP a study gives is NOT here, it's the "Match Experience" table on FirmController (MatchTable in StudyScoring.cs).
 
 using UnityEngine;
 

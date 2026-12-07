@@ -23,8 +23,8 @@ namespace GameLogic.Controllers
         /// <summary>The numbers ResearchController needs from FirmController's Inspector.</summary>
         public struct Settings
         {
-            public MatchRewards Rewards;
-            public MatchExperience Experience;
+            public MatchTable Rewards;
+            public MatchTable Experience;
             public float BaseResearchSeconds;
             public float QualityBonusPerLevel;
         }

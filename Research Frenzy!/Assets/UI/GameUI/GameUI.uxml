@@ -254,6 +254,34 @@
             </ui:VisualElement>
         </ui:VisualElement>
 
+        <!-- sound: the HUD's SOUND button opens it. SoundPanel.cs sets the sliders and the % labels -->
+        <ui:VisualElement name="sound-panel" class="modal-bg hidden">
+            <ui:VisualElement class="modal sound-modal">
+                <ui:VisualElement class="panel-header">
+                    <ui:Label name="sound-title" text="SOUND" class="panel-title" />
+                    <ui:Button name="sound-close" text="CLOSE" class="close-button" />
+                </ui:VisualElement>
+                <ui:VisualElement class="modal-body">
+                    <ui:VisualElement name="sound-master" class="sound-row">
+                        <ui:Label text="MASTER" class="sound-name" />
+                        <ui:Slider low-value="0" high-value="1" value="0.8" class="sound-slider" />
+                        <ui:Label text="80%" class="sound-value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="sound-effects" class="sound-row">
+                        <ui:Label text="GAME SOUNDS" class="sound-name" />
+                        <ui:Slider low-value="0" high-value="1" value="0.8" class="sound-slider" />
+                        <ui:Label text="80%" class="sound-value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="sound-clicks" class="sound-row">
+                        <ui:Label text="BUTTON CLICKS" class="sound-name" />
+                        <ui:Slider low-value="0" high-value="1" value="0.8" class="sound-slider" />
+                        <ui:Label text="80%" class="sound-value" />
+                    </ui:VisualElement>
+                    <ui:Label name="sound-hint" text="The game is paused while this is open." class="end-hint" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
         <!-- help (new): pages you click through. HelpPanel.cs fills the title, text and picture, the text is on its Inspector -->
         <ui:VisualElement name="help-screen" class="modal-bg hidden">
             <ui:VisualElement class="modal help-modal">

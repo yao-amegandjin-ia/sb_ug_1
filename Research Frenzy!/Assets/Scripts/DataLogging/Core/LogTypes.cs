@@ -11,14 +11,6 @@ namespace DataLogging
         public const string GameComplete = "game_complete";  // finished the last day (Leave / Play Again on the final screen)
     }
 
-    /// <summary>Why a day ended. Used as day_end's "reason".</summary>
-    public static class DayEndReason
-    {
-        public const string Timer = "timer";                     // the day timer ran out
-        public const string NoClientsLeft = "no_clients_left";   // every client for the day has come in
-        public const string Failed = "failed";                   // GAME OVER: at least half of today's requests failed. Interrupts open clients
-    }
-
     /// <summary>What the player picked on the game over screen. Used as game_over_choice's "choice".</summary>
     public static class GameOverChoice
     {

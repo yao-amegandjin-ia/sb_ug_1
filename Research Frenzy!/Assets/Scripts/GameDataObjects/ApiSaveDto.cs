@@ -85,6 +85,10 @@ namespace GameDataObjects
 
         [JsonProperty("skin")]
         public List<int> Skin { get; set; }
+
+        // true for researchers from the Starting Researchers list. Missing in older saves (reads as false)
+        [JsonProperty("is_starter")]
+        public bool IsStarter { get; set; }
     }
 
     public class ApiClientDto

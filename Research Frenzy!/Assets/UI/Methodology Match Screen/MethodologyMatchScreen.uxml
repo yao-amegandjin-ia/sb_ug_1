@@ -49,15 +49,18 @@
                 <ui:TextElement name="method-banner-text" text="QUALITATIVE RESEARCH: LEARN THE WHY"/>
             </ui:VisualElement>
 
-            <ui:VisualElement name="method-info">
+            <!-- a ScrollView: a long description scrolls inside the box instead of pushing the buttons off the screen -->
+            <ui:ScrollView name="method-info" mode="Vertical" horizontal-scroller-visibility="Hidden">
                 <ui:Label name="method-description" text="Want to know why? Qualitative research explores people's reasons, feelings, and experiences through interviews and open-ended questions, in their own words."/>
-                <ui:VisualElement name="decision-buttons">
-                    <!-- step 1 shows NEXT, step 2 shows MATCH. NO MATCH is there in both -->
-                    <ui:Button name="next-btn" text="NEXT"/>
-                    <ui:Button name="match-btn" text="MATCH"/>
-                    <ui:Button name="no-match-btn" text="NO MATCH"/>
-                </ui:VisualElement>
-            </ui:VisualElement>
+            </ui:ScrollView>
+        </ui:VisualElement>
+
+        <!-- outside method-detail and never shrinks, so the buttons always stay on screen -->
+        <ui:VisualElement name="decision-buttons">
+            <!-- step 1 shows NEXT, step 2 shows MATCH. NO MATCH is there in both -->
+            <ui:Button name="next-btn" text="NEXT"/>
+            <ui:Button name="match-btn" text="MATCH"/>
+            <ui:Button name="no-match-btn" text="NO MATCH"/>
         </ui:VisualElement>
 
     </ui:VisualElement>

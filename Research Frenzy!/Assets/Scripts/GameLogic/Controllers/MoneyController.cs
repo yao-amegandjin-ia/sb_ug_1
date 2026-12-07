@@ -4,6 +4,7 @@
 // everyone when it did. The HUD and the shop listen to MoneyChanged to update their money labels.
 
 using System;
+using Bootstrap;
 
 namespace GameLogic.Controllers
 {

@@ -50,7 +50,7 @@ namespace Bootstrap
 #endif
         }
 
-        public string Describe() => storage.Describe();
+        public override string Describe() => storage.Describe();
 
         // These methods do all their work straight away (no web request to wait for), but they still return Awaitable
         // so they fit the same ISaveSystem as the API version. "async without await" makes the compiler warn (CS1998),

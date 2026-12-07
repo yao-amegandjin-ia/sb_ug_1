@@ -6,7 +6,6 @@
 // the labels are looked up in Bind (called by GameUIPanel when the PanelRenderer has built the UI),
 // the FirmController is handed in by UIInitializer.SendFirm. either one can come first.
 
-using System;
 using Bootstrap;
 using GameLogic;
 using GameLogic.Controllers;
@@ -16,8 +15,8 @@ using UnityEngine.UIElements;
 namespace UI.HUDScreens
 {
     [RequireComponent(typeof(GameUIPanel), typeof(StartScreen), typeof(DaySummary))]
-    [RequireComponent(typeof(CodexPanel), typeof(ManageFirmPanel))]
-    public class HUD : MonoBehaviour, IGameUIPart
+    [RequireComponent(typeof(CodexPanel), typeof(ManageFirmPanel), typeof(SoundPanel))]
+    public class HUD : GameUIPart
     {
         // read straight from DataManager, so there is only one money value. DaySummary and ManageFirmPanel still use hud.money
         public int money => dataManager != null ? dataManager.PlayerData.CurrentMoney : 0;
@@ -37,7 +36,7 @@ namespace UI.HUDScreens
 
         private DataManager dataManager;
 
-        int shownSeconds = -1;   // the whole seconds on the timer label, so it's only rewritten when it changes
+        string shownTime;   // what the timer label says, so it's only rewritten when it changes
 
         Label moneyText, dayText, timerText;
         Label bestText, partialText, wrongText, ongoingText;
@@ -51,33 +50,23 @@ namespace UI.HUDScreens
             firm = GetComponent<ManageFirmPanel>();
         }
 
-        // called by GameUIPanel once the UI has loaded (and again if it reloads)
-        public void Bind(VisualElement root)
+        protected override void OnBind(VisualElement root)
         {
-            moneyText = root.Q<Label>("money-text");
-            dayText = root.Q<Label>("day-text");
-            timerText = root.Q<Label>("timer-text");
-            bestText = root.Q<Label>("best-count");
-            partialText = root.Q<Label>("partial-count");
-            wrongText = root.Q<Label>("wrong-count");
-            ongoingText = root.Q<Label>("ongoing-count");
+            moneyText = Find<Label>("money-text");
+            dayText = Find<Label>("day-text");
+            timerText = Find<Label>("timer-text");
+            bestText = Find<Label>("best-count");
+            partialText = Find<Label>("partial-count");
+            wrongText = Find<Label>("wrong-count");
+            ongoingText = Find<Label>("ongoing-count");
 
-            HookButton(root, "codex-button", ToggleCodex);
-            HookButton(root, "manage-button", ToggleFirm);
-            HookButton(root, "sound-button", () => Debug.Log("TODO: sound on/off"));
-            HookButton(root, "settings-button", () => GetComponent<TimerOptionsPanel>()?.Toggle("hud"));
-            HookButton(root, "help-button", () => GetComponent<HelpPanel>()?.Open());
+            HookButton("codex-button", ToggleCodex);
+            HookButton("manage-button", ToggleFirm);
+            HookButton("sound-button", ToggleSound);
+            HookButton("settings-button", () => GetComponent<TimerOptionsPanel>()?.Toggle("hud"));
+            HookButton("help-button", () => GetComponent<HelpPanel>()?.Open());
 
             Refresh();
-        }
-
-        // Q<Button>(name).clicked += ... throws a NullReferenceException if the UXML has no button with that name.
-        // this says which name is missing instead
-        void HookButton(VisualElement root, string buttonName, Action onClick)
-        {
-            Button button = root.Q<Button>(buttonName);
-            if (button != null) button.clicked += onClick;
-            else Debug.LogWarning($"HUD: no Button named '{buttonName}' in the GameUI UXML.");
         }
 
         // FirmController counts the time down. this just shows it.
@@ -91,14 +80,14 @@ namespace UI.HUDScreens
         {
             if (timerText == null) return;
             DayClock clock = firmRules != null ? firmRules.Clock : null;
-            float timeLeft = clock != null ? clock.TimeLeft : 0f;
-            int seconds = Mathf.CeilToInt(timeLeft);
+            string text;
+            if (clock != null && clock.IsClosing) text = "CLOSING";
+            else if (!TimerSettings.TimersRun) text = "NO LIMIT";
+            else text = SummaryUI.FormatTime(Mathf.CeilToInt(clock != null ? clock.TimeLeft : 0f));   // up: 0:00 only at the very end
 
-            if (clock != null && clock.IsClosing) seconds = -2;
-            else if (!TimerSettings.TimersRun) seconds = -3;
-            if (seconds == shownSeconds) return;   // same text as last frame
-            shownSeconds = seconds;
-            timerText.text = seconds == -2 ? "CLOSING" : seconds == -3 ? "NO LIMIT" : FormatTime(timeLeft);
+            if (text == shownTime) return;   // same text as last frame
+            shownTime = text;
+            timerText.text = text;
         }
 
         public void Initialize(GameSystems systems)
@@ -178,7 +167,7 @@ namespace UI.HUDScreens
 
         void ToggleCodex()
         {
-            if (codex.IsOpen())
+            if (codex.IsOpen)
             {
                 codex.Close();
             }
@@ -189,9 +178,18 @@ namespace UI.HUDScreens
             }
         }
 
+        // the volume sliders. SoundPanel has to be on this GameUI object too (HUD asks for it with RequireComponent,
+        // but Unity only adds that automatically when the HUD itself is added)
+        void ToggleSound()
+        {
+            SoundPanel sound = GetComponent<SoundPanel>();
+            if (sound) sound.Toggle();
+            else Debug.LogWarning("HUD: add the SoundPanel component to the GameUI object for the SOUND button.");
+        }
+
         void ToggleFirm()
         {
-            if (firm.IsOpen())
+            if (firm.IsOpen)
             {
                 firm.Close();
             }
@@ -205,20 +203,14 @@ namespace UI.HUDScreens
         void Refresh()
         {
             if (moneyText == null) return;   // the UI hasn't loaded yet
-            moneyText.text = "$" + money.ToString("N0");
+            moneyText.text = SummaryUI.Money(money);
             dayText.text = day + "/" + totalDays;
-            shownSeconds = -1;   // force the timer label to be rewritten
+            shownTime = null;   // force the timer label to be rewritten
             ShowTime();
             bestText.text = best.ToString();
             partialText.text = good.ToString();
             wrongText.text = wrong.ToString();
             ongoingText.text = ongoing.ToString();
-        }
-
-        string FormatTime(float seconds)
-        {
-            int s = Mathf.CeilToInt(seconds);
-            return (s / 60) + ":" + (s % 60).ToString("00");
         }
     }
 }

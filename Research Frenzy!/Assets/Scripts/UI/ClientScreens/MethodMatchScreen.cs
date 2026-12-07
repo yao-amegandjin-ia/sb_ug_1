@@ -1,6 +1,8 @@
 using DataLogging;
 using GameDataObjects;
 using UnityEngine.UIElements;
+using Clients;
+using Researchers;
 
 namespace UI.ClientScreens
 {

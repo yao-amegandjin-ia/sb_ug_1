@@ -20,6 +20,9 @@ namespace Bootstrap
             this.apiBaseUrl = apiBaseUrl;
         }
 
+        /// <summary>Where the saves go, for the Console and the data log. The API address unless a save system says otherwise.</summary>
+        public virtual string Describe() => apiBaseUrl;
+
         public abstract Awaitable EndGame(PlayerData finalPlayerState);
         public abstract Awaitable<SaveData> LoadGame();
         public abstract Awaitable SaveGame(SaveData saveData);

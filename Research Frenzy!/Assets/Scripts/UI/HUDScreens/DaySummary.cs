@@ -13,367 +13,281 @@ using System;
 using GameDataObjects;
 using GameLogic;
 using GameLogic.Controllers;
-using UI.HUDScreens;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-public class DaySummary : MonoBehaviour, IGameUIPart
+namespace UI.HUDScreens
 {
-    /// <summary>SAVE & CONTINUE was pressed (and saved, or the player chose to skip saving). UIInitializer starts the next day.</summary>
-    public event Action<int> Closed;
-
-    /// <summary>SAVE & QUIT was pressed and the save worked. UIInitializer goes back to the start screen.</summary>
-    public event Action<int> QuitRequested;
-
-
-    VisualElement panel;
-    VisualElement tiles;
-    ScrollView list;
-    Label title;
-    Label earnedText;
-    Label totalText;
-    HUD hud;
-    FirmController firmRules;
-    int shownDay = -1;    // the day on screen, -1 when it's closed
-
-    Button continueButton;
-    Button quitButton;
-    Label saveStatus;
-    bool saving;        // true while a save is running, so a double click doesn't save twice
-    bool saveFailed;    // the last save failed: continue without saving is allowed
-
-    void Awake()
+    public class DaySummary : GamePanel
     {
-        hud = GetComponent<HUD>();
-    }
+        /// <summary>SAVE & CONTINUE was pressed (and saved, or the player chose to skip saving). UIInitializer starts the next day.</summary>
+        public event Action<int> Closed;
 
-    // called by GameUIPanel once the UI has loaded (and again if it reloads)
-    public void Bind(VisualElement root)
-    {
-        panel = root.Q("day-summary");
-        tiles = root.Q("summary-tiles");
-        list = root.Q<ScrollView>("summary-list");
-        title = root.Q<Label>("summary-title");
-        earnedText = root.Q<Label>("summary-earned");
-        totalText = root.Q<Label>("summary-total");
-        continueButton = root.Q<Button>("summary-continue");
-        if (continueButton != null) continueButton.clicked += ContinueClicked;
-        else Debug.LogWarning("DaySummary: no Button named 'summary-continue' in the GameUI UXML.");
+        /// <summary>SAVE & QUIT was pressed and the save worked. UIInitializer goes back to the start screen.</summary>
+        public event Action<int> QuitRequested;
 
-        quitButton = root.Q<Button>("summary-save-quit");
-        if (quitButton != null) quitButton.clicked += SaveAndQuitClicked;
-        else Debug.LogWarning("DaySummary: no Button named 'summary-save-quit' in the GameUI UXML.");
-        saveStatus = root.Q<Label>("summary-save-status");
-        ResetSaveButtons();
+        VisualElement tiles;
+        ScrollView list;
+        Label title;
+        Label earnedText;
+        Label totalText;
+        HUD hud;
+        FirmController firmRules;
+        int shownDay = -1;    // the day on screen, -1 when it's closed
 
-        if (shownDay >= 0) Show(shownDay);   // the UI reloaded while the summary was open
-    }
+        Button continueButton;
+        Button quitButton;
+        Label saveStatus;
+        bool saving;        // true while a save is running, so a double click doesn't save twice
+        bool saveFailed;    // the last save failed: continue without saving is allowed
 
-    /// <summary>Remembers the FirmController (for Today and saving). Called by HUD.Initialize(firm) once the lab scene is up.</summary>
-    public void Initialize(FirmController firm)
-    {
-        firmRules = firm;
-    }
+        protected override string PanelName => "day-summary";
 
-    // --- the screen ---
-
-    public void Show(int day)
-    {
-        shownDay = day;
-        if (panel == null) return;   // the UI hasn't loaded yet, Bind shows it once it does
-
-        title.text = "DAY " + day + " COMPLETE";
-
-        // the day that just ended. Empty if there's no lab (testing the UI on its own)
-        DayResult today = firmRules != null && firmRules.Today != null ? firmRules.Today : new DayResult(day);
-
-        tiles.Clear();
-        AddTile("BEST", today.Best, "best");
-        AddTile("GOOD", today.Good, "good");
-        AddTile("INCORRECT", today.Wrong + today.WrongRejects, "wrong");
-        AddTile("RIGHT APPROACH", today.RightApproach, "good");
-        AddTile("CORRECT REJECTS", today.CorrectRejects, "best");
-        AddTile("CLIENTS LOST", today.Lost, "lost");
-
-        list.Clear();
-
-        foreach (ResearcherLevelUp levelUp in today.LevelUps)
-            list.Add(BuildLevelUpCard(levelUp));
-
-        if (today.Results.Count == 0)
+        void Awake()
         {
-            Label empty = new Label("No clients today.");
-            empty.AddToClassList("summary-empty");
-            list.Add(empty);
-        }
-        foreach (ClientResult entry in today.Results)
-            list.Add(BuildCard(entry));
-
-        earnedText.text = "$" + today.Earned.ToString("N0");
-        totalText.text = "$" + hud.money.ToString("N0");
-
-        GetComponent<CodexPanel>().Close();
-        GetComponent<ManageFirmPanel>().Close();
-        ResetSaveButtons();
-        panel.RemoveFromClassList("hidden");
-    }
-
-    void AddTile(string label, int value, string colorClass)
-    {
-        VisualElement tile = new VisualElement();
-        tile.AddToClassList("summary-tile");
-        tile.AddToClassList(colorClass);
-        Label v = new Label(value.ToString());
-        v.AddToClassList("tile-value");
-        Label l = new Label(label);
-        l.AddToClassList("tile-label");
-        tile.Add(v);
-        tile.Add(l);
-        tiles.Add(tile);
-    }
-
-    // one client: name + result tags + money, the request, what the player answered, the best answer, and why
-    VisualElement BuildCard(ClientResult entry)
-    {
-        RequestData request = entry.Request;
-
-        VisualElement card = new VisualElement();
-        card.AddToClassList("study-card");
-
-        VisualElement top = new VisualElement();
-        top.AddToClassList("study-card-top");
-        Label name = new Label(request != null && !string.IsNullOrEmpty(request.Name) ? request.Name : "Client");
-        name.AddToClassList("study-client");
-        top.Add(name);
-
-        // right side of the top row: [APPROACH RIGHT/WRONG] [BEST/GOOD/...] +$50
-        VisualElement tags = new VisualElement();
-        tags.AddToClassList("study-tags");
-        if (entry.IsMatch)
-            tags.Add(Tag(entry.ApproachCorrect ? "RIGHT APPROACH" : "WRONG APPROACH", entry.ApproachCorrect ? "best" : "wrong"));
-        tags.Add(Tag(TagText(entry.Outcome), TagClass(entry.Outcome)));
-        Label reward = new Label("+$" + entry.Reward.ToString("N0"));
-        reward.AddToClassList("study-reward");
-        tags.Add(reward);
-        if (entry.IsMatch)
-        {
-            Label xp = new Label("+" + entry.ExperienceGained + " XP" +
-                                 (string.IsNullOrEmpty(entry.ResearcherName) ? "" : "  ·  " + entry.ResearcherName));
-            xp.AddToClassList("study-xp");
-            if (entry.ExperienceGained == 0) xp.AddToClassList("none");
-            tags.Add(xp);
-        }
-        top.Add(tags);
-        card.Add(top);
-
-        if (request != null)
-        {
-            Label problem = new Label(request.ProblemText);
-            problem.AddToClassList("study-problem");
-            card.Add(problem);
+            hud = GetComponent<HUD>();
         }
 
-        card.Add(AnswerRow("YOUR ANSWER", YourAnswer(entry), entry.MethodologyId));
-
-        // when both steps were right, the best answer is the same as theirs, so it's not repeated
-        bool gotItRight = (entry.Outcome == ClientOutcome.Best && entry.ApproachCorrect) || entry.Outcome == ClientOutcome.CorrectReject;
-        if (!gotItRight && request != null)
+        protected override void BindPanel(VisualElement root)
         {
-            int bestId = request.IsResearchable ? request.BestMethodologyId : MethodLibrary.NoneId;
-            card.Add(AnswerRow("BEST ANSWER", BestAnswer(request), bestId));
+            tiles = Find<VisualElement>("summary-tiles");
+            list = Find<ScrollView>("summary-list");
+            title = Find<Label>("summary-title");
+            earnedText = Find<Label>("summary-earned");
+            totalText = Find<Label>("summary-total");
+            continueButton = HookButton("summary-continue", ContinueClicked);
+            quitButton = HookButton("summary-save-quit", SaveAndQuitClicked);
+            saveStatus = Find<Label>("summary-save-status");
+            ResetSaveButtons();
         }
 
-        if (request != null && !string.IsNullOrEmpty(request.Rationale))
+        /// <summary>Remembers the FirmController (for Today and saving). Called by HUD.Initialize(firm) once the lab scene is up.</summary>
+        public void Initialize(FirmController firm)
         {
-            Label why = new Label("WHY: " + request.Rationale);
-            why.AddToClassList("study-why");
-            card.Add(why);
+            firmRules = firm;
         }
 
-        return card;
-    }
+        // --- the screen ---
 
-    VisualElement BuildLevelUpCard(ResearcherLevelUp levelUp)
-    {
-        VisualElement card = new VisualElement();
-        card.AddToClassList("study-card");
-        card.AddToClassList("levelup-card");
-
-        VisualElement top = new VisualElement();
-        top.AddToClassList("study-card-top");
-        Label name = new Label(levelUp.Researcher != null ? levelUp.Researcher.Name : "Researcher");
-        name.AddToClassList("study-client");
-        top.Add(name);
-        VisualElement tags = new VisualElement();
-        tags.AddToClassList("study-tags");
-        tags.Add(Tag("LEVEL " + levelUp.NewLevel, "best"));
-        top.Add(tags);
-        card.Add(top);
-
-        string text = levelUp.UnlockedMethodologyId > 0
-            ? "Can now use " + MethodLibrary.GetName(levelUp.UnlockedMethodologyId)
-            : "Reached level " + levelUp.NewLevel;
-        card.Add(AnswerRow("LEVEL UP", text, levelUp.UnlockedMethodologyId));
-        return card;
-    }
-
-    VisualElement AnswerRow(string label, string text, int methodId)
-    {
-        VisualElement row = new VisualElement();
-        row.AddToClassList("answer-row");
-
-        Label l = new Label(label);
-        l.AddToClassList("answer-label");
-        row.Add(l);
-
-        if (methodId > 0)
+        public void Show(int day)
         {
-            Label badge = new Label(methodId.ToString());
-            badge.AddToClassList("method-badge");
-            badge.AddToClassList("small-badge");
-            row.Add(badge);
+            shownDay = day;
+            GetComponent<CodexPanel>()?.Close();
+            GetComponent<ManageFirmPanel>()?.Close();
+            ResetSaveButtons();
+            Show();
         }
 
-        Label t = new Label(text);
-        t.AddToClassList("answer-text");
-        row.Add(t);
-        return row;
-    }
-
-    string YourAnswer(ClientResult entry)
-    {
-        switch (entry.Outcome)
+        protected override void OnShown()
         {
-            case ClientOutcome.Lost: return "They left before you helped them";
-            case ClientOutcome.CorrectReject:
-            case ClientOutcome.WrongReject: return "We can't help";
-            default:
-                // e.g. "Qualitative: Field Research", the same shape as the best answer below
-                string method = MethodLibrary.GetName(entry.MethodologyId);
-                return entry.Approach != ResearchApproach.None ? entry.Approach + ": " + method : method;
+            title.text = "DAY " + shownDay + " COMPLETE";
+
+            // the day that just ended. Empty if there's no lab (testing the UI on its own)
+            DayResult today = firmRules != null && firmRules.Today != null ? firmRules.Today : new DayResult(shownDay);
+
+            tiles.Clear();
+            tiles.Add(SummaryUI.Tile("BEST", today.Best.ToString(), "best"));
+            tiles.Add(SummaryUI.Tile("GOOD", today.Good.ToString(), "good"));
+            tiles.Add(SummaryUI.Tile("INCORRECT", (today.Wrong + today.WrongRejects).ToString(), "wrong"));
+            tiles.Add(SummaryUI.Tile("RIGHT APPROACH", today.RightApproach.ToString(), "good"));
+            tiles.Add(SummaryUI.Tile("CORRECT REJECTS", today.CorrectRejects.ToString(), "best"));
+            tiles.Add(SummaryUI.Tile("CLIENTS LOST", today.Lost.ToString(), "lost"));
+
+            list.Clear();
+
+            foreach (ResearcherLevelUp levelUp in today.LevelUps)
+                list.Add(BuildLevelUpCard(levelUp));
+
+            if (today.Results.Count == 0)
+                list.Add(SummaryUI.Text("No clients today.", "summary-empty"));
+            foreach (ClientResult entry in today.Results)
+                list.Add(BuildCard(entry));
+
+            earnedText.text = SummaryUI.Money(today.Earned);
+            totalText.text = SummaryUI.Money(hud.money);
         }
-    }
 
-    Label Tag(string text, string colorClass)
-    {
-        Label tag = new Label(text);
-        tag.AddToClassList("result-tag");
-        tag.AddToClassList(colorClass);
-        return tag;
-    }
-
-    // e.g. "Qualitative: Field Research". the approach (step one of matching) comes first
-    string BestAnswer(RequestData request)
-    {
-        if (!request.IsResearchable) return "We can't help, this can't be researched";
-
-        string method = MethodLibrary.GetName(request.BestMethodologyId);
-        return request.Approach != ResearchApproach.None ? request.Approach + ": " + method : method;
-    }
-
-    string TagText(ClientOutcome outcome)
-    {
-        switch (outcome)
+        // closed (by a button, or by UIInitializer): forget the day, so a late click can't fire Closed
+        protected override void OnHidden()
         {
-            case ClientOutcome.Best: return "BEST METHOD";
-            case ClientOutcome.Good: return "GOOD METHOD";
-            case ClientOutcome.Wrong: return "WRONG METHOD";
-            case ClientOutcome.CorrectReject: return "CORRECT REJECT";
-            case ClientOutcome.Lost: return "LEFT";
-            default: return "INCORRECT";
+            shownDay = -1;
         }
-    }
 
-    string TagClass(ClientOutcome outcome)
-    {
-        switch (outcome)
+        // one client: name + result tags + money, the request, what the player answered, the best answer, and why
+        VisualElement BuildCard(ClientResult entry)
         {
-            case ClientOutcome.Best:
-            case ClientOutcome.CorrectReject: return "best";
-            case ClientOutcome.Good: return "good";
-            case ClientOutcome.Lost: return "lost";
-            default: return "wrong";
+            RequestData request = entry.Request;
+
+            string clientName = request != null && !string.IsNullOrEmpty(request.Name) ? request.Name : "Client";
+
+            // right side of the top row: [APPROACH RIGHT/WRONG] [BEST/GOOD/...] +$50
+            VisualElement card = SummaryUI.Card(clientName, "study-tags", out VisualElement tags);
+            if (entry.IsMatch)
+                tags.Add(SummaryUI.Tag(entry.ApproachCorrect ? "RIGHT APPROACH" : "WRONG APPROACH", entry.ApproachCorrect ? "best" : "wrong"));
+            tags.Add(SummaryUI.Tag(TagText(entry.Outcome), TagClass(entry.Outcome)));
+            tags.Add(SummaryUI.Text("+" + SummaryUI.Money(entry.Reward), "study-reward"));
+            if (entry.IsMatch)
+            {
+                Label xp = SummaryUI.Text("+" + entry.ExperienceGained + " XP" +
+                                          (string.IsNullOrEmpty(entry.ResearcherName) ? "" : "  ·  " + entry.ResearcherName), "study-xp");
+                if (entry.ExperienceGained == 0) xp.AddToClassList("none");
+                tags.Add(xp);
+            }
+
+            if (request != null)
+                card.Add(SummaryUI.Text(request.ProblemText, "study-problem"));
+
+            card.Add(SummaryUI.AnswerRow("YOUR ANSWER", YourAnswer(entry), entry.MethodologyId));
+
+            // when both steps were right, the best answer is the same as theirs, so it's not repeated
+            bool gotItRight = (entry.Outcome == ClientOutcome.Best && entry.ApproachCorrect) || entry.Outcome == ClientOutcome.CorrectReject;
+            if (!gotItRight && request != null)
+            {
+                int bestId = request.IsResearchable ? request.BestMethodologyId : MethodLibrary.NoneId;
+                card.Add(SummaryUI.AnswerRow("BEST ANSWER", BestAnswer(request), bestId));
+            }
+
+            if (request != null && !string.IsNullOrEmpty(request.Rationale))
+                card.Add(SummaryUI.Text("WHY: " + request.Rationale, "study-why"));
+
+            return card;
         }
-    }
 
-    // SAVE & CONTINUE. After a failed save the button reads CONTINUE WITHOUT SAVING and skips the save
-    async void ContinueClicked()
-    {
-        if (shownDay < 0 || saving) return;
-        if (!saveFailed && !await Save()) return;
-
-        Closed?.Invoke(Hide());
-    }
-
-    // SAVE & QUIT. Only quits if the save worked, so progress is never lost by quitting
-    async void SaveAndQuitClicked()
-    {
-        if (shownDay < 0 || saving) return;
-        if (!await Save()) return;
-
-        QuitRequested?.Invoke(Hide());
-    }
-
-    // closes the summary. Returns the day that was shown.
-    // shownDay goes to -1 first, so a second click can't fire the event twice
-    int Hide()
-    {
-        int day = shownDay;
-        shownDay = -1;
-        if (panel != null) panel.AddToClassList("hidden");
-        return day;
-    }
-
-    // "async" + "await": the function pauses at the await until the save is done, without freezing the game,
-    // then carries on. The buttons are greyed out in between so they can't be pressed twice.
-    async Awaitable<bool> Save()
-    {
-        if (firmRules == null) return true;   // no lab loaded (testing the UI on its own): nothing to save
-
-        saving = true;
-        SetButtonsEnabled(false);
-        SetStatus("Saving...", false);
-
-        bool ok = await firmRules.SaveGame();
-
-        saving = false;
-        SetButtonsEnabled(true);
-        if (ok)
+        VisualElement BuildLevelUpCard(ResearcherLevelUp levelUp)
         {
+            string name = levelUp.Researcher != null ? levelUp.Researcher.Name : "Researcher";
+            VisualElement card = SummaryUI.Card(name, "study-tags", out VisualElement tags);
+            card.AddToClassList("levelup-card");
+            tags.Add(SummaryUI.Tag("LEVEL " + levelUp.NewLevel, "best"));
+
+            string text = levelUp.UnlockedMethodologyId > 0
+                ? "Can now use " + MethodLibrary.GetName(levelUp.UnlockedMethodologyId)
+                : "Reached level " + levelUp.NewLevel;
+            card.Add(SummaryUI.AnswerRow("LEVEL UP", text, levelUp.UnlockedMethodologyId));
+            return card;
+        }
+
+        string YourAnswer(ClientResult entry)
+        {
+            switch (entry.Outcome)
+            {
+                case ClientOutcome.Lost: return "They left before you helped them";
+                case ClientOutcome.CorrectReject:
+                case ClientOutcome.WrongReject: return "We can't help";
+                default:
+                    // e.g. "Qualitative: Field Research", the same shape as the best answer below
+                    string method = MethodLibrary.GetName(entry.MethodologyId);
+                    return entry.Approach != ResearchApproach.None ? entry.Approach + ": " + method : method;
+            }
+        }
+
+        // e.g. "Qualitative: Field Research". the approach (step one of matching) comes first
+        string BestAnswer(RequestData request)
+        {
+            if (!request.IsResearchable) return "We can't help, this can't be researched";
+
+            string method = MethodLibrary.GetName(request.BestMethodologyId);
+            return request.Approach != ResearchApproach.None ? request.Approach + ": " + method : method;
+        }
+
+        string TagText(ClientOutcome outcome)
+        {
+            switch (outcome)
+            {
+                case ClientOutcome.Best: return "BEST METHOD";
+                case ClientOutcome.Good: return "GOOD METHOD";
+                case ClientOutcome.Wrong: return "WRONG METHOD";
+                case ClientOutcome.CorrectReject: return "CORRECT REJECT";
+                case ClientOutcome.Lost: return "LEFT";
+                default: return "INCORRECT";
+            }
+        }
+
+        string TagClass(ClientOutcome outcome)
+        {
+            switch (outcome)
+            {
+                case ClientOutcome.Best:
+                case ClientOutcome.CorrectReject: return "best";
+                case ClientOutcome.Good: return "good";
+                case ClientOutcome.Lost: return "lost";
+                default: return "wrong";
+            }
+        }
+
+        // SAVE & CONTINUE. After a failed save the button reads CONTINUE WITHOUT SAVING and skips the save
+        async void ContinueClicked()
+        {
+            if (shownDay < 0 || saving) return;
+            if (!saveFailed && !await Save()) return;
+
+            int day = shownDay;
+            Close();
+            Closed?.Invoke(day);
+        }
+
+        // SAVE & QUIT. Only quits if the save worked, so progress is never lost by quitting
+        async void SaveAndQuitClicked()
+        {
+            if (shownDay < 0 || saving) return;
+            if (!await Save()) return;
+
+            int day = shownDay;
+            Close();
+            QuitRequested?.Invoke(day);
+        }
+
+        // "async" + "await": the function pauses at the await until the save is done, without freezing the game,
+        // then carries on. The buttons are greyed out in between so they can't be pressed twice.
+        async Awaitable<bool> Save()
+        {
+            if (firmRules == null) return true;   // no lab loaded (testing the UI on its own): nothing to save
+
+            saving = true;
+            SetButtonsEnabled(false);
+            SetStatus("Saving...", false);
+
+            bool ok = await firmRules.SaveGame();
+
+            saving = false;
+            SetButtonsEnabled(true);
+            if (ok)
+            {
+                saveFailed = false;
+                SetStatus("", false);
+            }
+            else
+            {
+                saveFailed = true;
+                SetStatus("Couldn't save: " + firmRules.LastSaveError, true);
+                if (continueButton != null) continueButton.text = "CONTINUE WITHOUT SAVING";
+            }
+            return ok;
+        }
+
+        // back to normal each time the summary opens
+        void ResetSaveButtons()
+        {
+            saving = false;
             saveFailed = false;
+            SetButtonsEnabled(true);
             SetStatus("", false);
+            if (continueButton != null) continueButton.text = "SAVE & CONTINUE";
+            if (quitButton != null) quitButton.text = "SAVE & QUIT";
         }
-        else
+
+        void SetButtonsEnabled(bool enabled)
         {
-            saveFailed = true;
-            SetStatus("Couldn't save: " + firmRules.LastSaveError, true);
-            if (continueButton != null) continueButton.text = "CONTINUE WITHOUT SAVING";
+            continueButton?.SetEnabled(enabled);
+            quitButton?.SetEnabled(enabled);
         }
-        return ok;
-    }
 
-    // back to normal each time the summary opens
-    void ResetSaveButtons()
-    {
-        saving = false;
-        saveFailed = false;
-        SetButtonsEnabled(true);
-        SetStatus("", false);
-        if (continueButton != null) continueButton.text = "SAVE & CONTINUE";
-        if (quitButton != null) quitButton.text = "SAVE & QUIT";
-    }
-
-    void SetButtonsEnabled(bool enabled)
-    {
-        continueButton?.SetEnabled(enabled);
-        quitButton?.SetEnabled(enabled);
-    }
-
-    void SetStatus(string text, bool isError)
-    {
-        if (saveStatus == null) return;
-        saveStatus.text = text;
-        saveStatus.EnableInClassList("hidden", string.IsNullOrEmpty(text));
-        saveStatus.EnableInClassList("error", isError);
+        void SetStatus(string text, bool isError)
+        {
+            if (saveStatus == null) return;
+            saveStatus.text = text;
+            saveStatus.EnableInClassList("hidden", string.IsNullOrEmpty(text));
+            saveStatus.EnableInClassList("error", isError);
+        }
     }
 }

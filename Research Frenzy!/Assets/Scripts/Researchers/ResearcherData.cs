@@ -48,12 +48,16 @@ namespace Researchers
 
         [Header("Identity")] [SerializeField] private string researcherName = "Unnamed";
 
+        [Tooltip("Made from the Starting Researchers list (a start screen card), not the random pool.")] [SerializeField]
+        private bool isStarter;
+
         [Tooltip("Higher speed = research finishes quicker.")] [SerializeField] [Min(1)]
         private int speed = 1;
 
         // Properties 
         public string Name => researcherName;
         public int Id => id;
+        public bool IsStarter => isStarter;
         public NpcLook Appearance => appearance;
         public int Experience => experience;
         public int Speed => speed;
@@ -99,9 +103,10 @@ namespace Researchers
         ///     Sets up a researcher's data in code (e.g. when generating from a hiring pool).
         /// </summary>
         public void Init(int newId, string newName, NpcLook newAppearance, int newExperience,
-            int newSpeed, int newQuality, IEnumerable<int> methodologies = null, int newPosition = 0)
+            int newSpeed, int newQuality, IEnumerable<int> methodologies = null, int newPosition = 0, bool starter = false)
         {
             id = newId;
+            isStarter = starter;
 
             researcherName = newName;
             appearance = newAppearance;

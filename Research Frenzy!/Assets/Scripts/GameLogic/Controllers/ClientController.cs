@@ -18,6 +18,7 @@ using Clients;
 using DataLogging;
 using GameDataObjects;
 using UnityEngine;
+using Bootstrap;
 
 namespace GameLogic.Controllers
 {

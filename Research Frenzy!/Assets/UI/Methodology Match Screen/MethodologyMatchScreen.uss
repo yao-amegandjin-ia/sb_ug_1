@@ -41,9 +41,10 @@
 }
 
 
+/* sized to its text: the spare height goes to the method description below instead */
 #problem-statement {
-    flex-grow: 1;
-    flex-shrink: 1;
+    flex-grow: 0;
+    flex-shrink: 0;
     min-height: 120px;
     justify-content: center;
     margin: 24px 32px 20px 32px;
@@ -85,17 +86,20 @@
 }
 
 
+/* three per row (12 methods = 4 rows), so the tray leaves room for the description and buttons */
 #method-tray-slot #methodologies Button {
     flex-grow: 1;
-    flex-basis: 40%;          
-    height: 64px;            
+    flex-basis: 30%;
+    height: 56px;
     margin: 6px;
     font-size: 24px;
 }
 
+/* takes whatever height is left, and is the only part that gives way when the screen is short */
 #method-detail {
-    flex-grow: 1;  
+    flex-grow: 1;
     flex-shrink: 1;
+    min-height: 100px;
     margin: 0 32px;
     background-color: #FFFFFF;
     border-radius: 10px;
@@ -114,24 +118,29 @@
     -unity-font-style: bold;
 }
 
+/* the ScrollView around the description: shrinks to fit (min-height 0) and scrolls what doesn't */
 #method-info {
     flex-grow: 1;
-    padding: 20px 28px 20px 28px;
+    flex-shrink: 1;
+    min-height: 0;
+}
+
+#method-info .unity-scroll-view__content-container {
+    padding: 20px 28px;
 }
 
 #method-description {
-    flex-grow: 1;         
     color: #2A1B4D;
-    font-size: 26px;        
+    font-size: 26px;
     white-space: normal;
     -unity-font-style: normal;
-    margin-bottom: 20px;
 }
 
 #decision-buttons {
     flex-shrink: 0;
     flex-direction: row;
     justify-content: center;
+    margin: 20px 32px 0 32px;
 }
 
 #decision-buttons Button {

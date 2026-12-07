@@ -19,9 +19,7 @@ namespace Bootstrap
                 CurrentMoney = api.Player.CurrentMoney,
                 TotalMoneyEarned = api.Player.TotalMoneyEarned,
                 CurrentDay = api.Player.CurrentDay,
-                StudyResults = api.Player.StudyResults ?? new Dictionary<int, int>(),
-                // saves made before approaches were recorded don't have this, so start empty
-                StudyApproaches = api.Player.StudyApproaches ?? new Dictionary<int, int>(),
+                Studies = JoinStudies(api.Player.StudyResults, api.Player.StudyApproaches),
                 OwnedUpgrades = api.Player.OwnedUpgrades ?? new Dictionary<string, int>(),
                 MidGameQuizTaken = api.Player.MidGameQuizTaken,
                 GameOverCount = api.Player.GameOverCount,
@@ -43,7 +41,8 @@ namespace Bootstrap
                     r.Speed,
                     r.Quality,
                     r.Methodologies,
-                    r.Position
+                    r.Position,
+                    r.IsStarter
                 );
                 return researcher;
             }).ToList() ?? new List<ResearcherData>(),
@@ -68,7 +67,8 @@ namespace Bootstrap
                 Speed = r.Speed,
                 Quality = r.Quality,
                 Methodologies = r.KnownMethodologyIds?.ToList() ?? new List<int>(),
-                Skin = r.Appearance.ToList()
+                Skin = r.Appearance.ToList(),
+                IsStarter = r.IsStarter
             }).ToList(),
 
             Clients = save.Clients?.Select(c => new ApiClientDto
@@ -84,8 +84,8 @@ namespace Bootstrap
             CurrentMoney = player.CurrentMoney,
             TotalMoneyEarned = player.TotalMoneyEarned,
             CurrentDay = player.CurrentDay,
-            StudyResults = player.StudyResults,
-            StudyApproaches = player.StudyApproaches,
+            StudyResults = player.Studies.ToDictionary(s => s.Key, s => s.Value.MethodId),
+            StudyApproaches = player.Studies.ToDictionary(s => s.Key, s => (int)s.Value.Approach),
             OwnedUpgrades = player.OwnedUpgrades,
             MidGameQuizTaken = player.MidGameQuizTaken,
             GameOverCount = player.GameOverCount,
@@ -95,5 +95,20 @@ namespace Bootstrap
             QuizCorrect = player.QuizCorrect,
             QuizIncorrect = player.QuizIncorrect
         };
+
+        // the save's two lists (request -> methodology, request -> approach number) back into one StudyRecord each.
+        // Saves made before approaches were recorded have no approach list: those answers get approach None
+        private static Dictionary<int, StudyRecord> JoinStudies(Dictionary<int, int> methods, Dictionary<int, int> approaches)
+        {
+            Dictionary<int, StudyRecord> studies = new Dictionary<int, StudyRecord>();
+            if (methods == null) return studies;
+            foreach (KeyValuePair<int, int> study in methods)
+            {
+                int approach = 0;
+                if (approaches != null) approaches.TryGetValue(study.Key, out approach);
+                studies[study.Key] = new StudyRecord(study.Value, (ResearchApproach)approach);
+            }
+            return studies;
+        }
     }
 }

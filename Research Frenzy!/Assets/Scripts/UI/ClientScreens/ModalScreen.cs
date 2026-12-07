@@ -126,6 +126,7 @@ namespace UI.ClientScreens
             boundVersion = version;
 
             SetUpOverlay(root);
+            ButtonClicks.Watch(root);   // the click sound for every button on this screen
             BindUI(root);
 
             ApplyVisibility();

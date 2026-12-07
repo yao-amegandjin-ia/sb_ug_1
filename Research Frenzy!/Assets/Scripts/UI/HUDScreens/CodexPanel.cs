@@ -10,27 +10,28 @@ using UnityEngine.UIElements;
 
 namespace UI.HUDScreens
 {
-    public class CodexPanel : MonoBehaviour, IGameUIPart
+    public class CodexPanel : GamePanel
     {
-        VisualElement panel;
         List<Button> rows = new List<Button>();
         List<Label> texts = new List<Label>();
         int openIndex = -1;
 
-        // called by GameUIPanel once the UI has loaded (and again if it reloads)
-        public void Bind(VisualElement root)
-        {
-            panel = root.Q("codex");
-            Button close = root.Q<Button>("codex-close");
-            if (close != null) close.clicked += Close;
+        protected override string PanelName => "codex";
 
-            ScrollView list = root.Q<ScrollView>("codex-list");
+        public void Open() => Show();
+
+        protected override void BindPanel(VisualElement root)
+        {
+            HookButton("codex-close", Close);
+
+            ScrollView list = Find<ScrollView>("codex-list");
+            if (list == null) return;
             list.Clear();
             rows.Clear();
             texts.Clear();
             openIndex = -1;
 
-            list.Add(SectionTitle("APPROACHES"));
+            list.Add(SummaryUI.Text("APPROACHES", "section-title"));
             foreach (ApproachEntry approach in ApproachLibrary.GetAll())
             {
                 AddRow(list, approach.shortName, approach.name, approach.description, out Label badge);
@@ -40,7 +41,7 @@ namespace UI.HUDScreens
                 badge.style.backgroundColor = new Color(0x86 / 255f, 0x83 / 255f, 0xCC / 255f);   // #8683CC
             }
 
-            list.Add(SectionTitle("METHODS"));
+            list.Add(SummaryUI.Text("METHODS", "section-title"));
             foreach (MethodEntry method in MethodLibrary.GetAll())
                 AddRow(list, method.id.ToString(), method.name, method.description, out _);
         }
@@ -51,15 +52,11 @@ namespace UI.HUDScreens
             Button row = new Button(() => ToggleMethod(index));
             row.AddToClassList("method-row");
 
-            badge = new Label(badgeText);
-            badge.AddToClassList("method-badge");
-            Label name = new Label(nameText);
-            name.AddToClassList("method-name");
+            badge = SummaryUI.Text(badgeText, "method-badge");
             row.Add(badge);
-            row.Add(name);
+            row.Add(SummaryUI.Text(nameText, "method-name"));
 
-            Label text = new Label(description);
-            text.AddToClassList("method-text");
+            Label text = SummaryUI.Text(description, "method-text");
             text.AddToClassList("hidden");
 
             list.Add(row);
@@ -67,13 +64,7 @@ namespace UI.HUDScreens
             rows.Add(row);
             texts.Add(text);
         }
-
-        static Label SectionTitle(string text)
-        {
-            Label title = new Label(text);
-            title.AddToClassList("section-title");
-            return title;
-        }
+        
 
         void ToggleMethod(int index)
         {
@@ -93,21 +84,6 @@ namespace UI.HUDScreens
             openIndex = index;
             rows[index].AddToClassList("open");
             texts[index].RemoveFromClassList("hidden");
-        }
-
-        public void Open()
-        {
-            if (panel != null) panel.RemoveFromClassList("hidden");
-        }
-
-        public void Close()
-        {
-            if (panel != null) panel.AddToClassList("hidden");
-        }
-
-        public bool IsOpen()
-        {
-            return panel != null && !panel.ClassListContains("hidden");
         }
     }
 }

@@ -38,14 +38,14 @@ namespace GameLogic.Controllers
     {
         [Header("Rewards")]
         [Tooltip("Money for a match, by whether step one (approach) was right and how good step two (methodology) was.")]
-        [SerializeField] private MatchRewards matchRewards = new MatchRewards();
+        [SerializeField] private MatchTable matchRewards = new MatchTable(100, 50, 25, 50, 25, 0);
         [Tooltip("\"We can't help\" on a request that can't be researched. Turning away a researchable one pays 0.")]
         [SerializeField] private int correctRejectReward = 50;
 
         [Header("Researchers")]
         [Tooltip("XP a researcher gets when the player collects a study, by how it was matched. " +
                  "2 XP = level 2, 5 = level 3, 10 = level 4 (ResearcherLevels.cs).")]
-        [SerializeField] private MatchExperience matchExperience = new MatchExperience();
+        [SerializeField] private MatchTable matchExperience = new MatchTable(2, 1, 0, 1, 1, 0);
 
         [Tooltip("Money taken when a researcher is hired in the shop. The starting researcher picked on the start screen is free.")]
         [SerializeField, Min(0)] private int hireCost = 200;
@@ -77,6 +77,10 @@ namespace GameLogic.Controllers
                  "(and leave dissatisfied if every seat is taken). Their patience only starts in the waiting room.")]
         [SerializeField, Min(0f)] private float entranceWaitSeconds = 15f;
 
+
+        [Header("Quiz")]
+        [Tooltip("The mid-game quiz opens after this day's summary (once per game).")]
+        [SerializeField, Min(1)] private int midGameQuizDay = 4;
 
         [Header("First day")]
         [Tooltip("Ticked: day 1 of a new game starts with a request that can't be researched, then two the starter " +
@@ -279,9 +283,10 @@ namespace GameLogic.Controllers
             ClientResolved?.Invoke(result);
         }
 
+        // the second number is the volume: the Game Sounds slider in the sound panel (the Master slider is on top of it)
         private void PlaySound(AudioClip clip)
         {
-            if (audioSource && clip) audioSource.PlayOneShot(clip);
+            if (audioSource && clip) audioSource.PlayOneShot(clip, SoundSettings.Effects);
         }
 
         // ---------- hire screen ----------
@@ -486,26 +491,21 @@ namespace GameLogic.Controllers
 
         public int TotalDays => totalDays;
 
-        public bool IsMidDay => CurrentDay == 4;
+        /// <summary>True on the day the mid-game quiz comes after (Mid Game Quiz Day in the Inspector).</summary>
+        public bool IsMidDay => CurrentDay == midGameQuizDay;
         public bool IsLastDay => CurrentDay >= totalDays;
 
         // today's clients: the scripted day 1 when there's a starter, otherwise the normal shuffled deck,
         // plus yesterday's "come back tomorrow" clients (there are none on day 1)
+        // who comes in today. The ClientGenerator decides; this hands it what it needs and stores the result
         private void SetDailyClients(ResearcherData starter = null)
         {
-            var returningClients = dataManager.ReturningClients;
-            var day = dataManager.PlayerData.CurrentDay;
-            List<ClientData> clients;
-
-            if (day == 1 && scriptedFirstDay && starter != null)
-                clients = clientGenerator.GenerateFirstDay(starter, upgrades.ExtraDailyClients, dataManager.GetUsedRequestIds());
-            else
-                clients = clientGenerator.GenerateDay(day, upgrades.ExtraDailyClients, dataManager.GetUsedRequestIds());
-
-            // returning clients are rebuilt from their request
-            if (returningClients.Count > 0 && day > 1)
-                clients.AddRange(returningClients.Select(c => clientGenerator.CreateClientForRequest(c.RequestId)));
-
+            List<ClientData> clients = clientGenerator.PlanDay(
+                dataManager.PlayerData.CurrentDay,
+                upgrades.ExtraDailyClients,
+                dataManager.GetUsedRequestIds(),
+                dataManager.ReturningClients,
+                scriptedFirstDay ? starter : null);
             dataManager.UpdateDailyClients(clients, true);
         }
 
@@ -586,7 +586,7 @@ namespace GameLogic.Controllers
         /// day already ended, so both happening doesn't open the day summary twice.
         /// reason is only for the data log (DayEndReason.Timer or NoClientsLeft; a game over is logged as Failed).
         /// </summary>
-        public void EndDay(string reason = "other")
+        public void EndDay(DayEndReason reason = DayEndReason.Other)
         {
             if (!Clock.IsDayRunning) return;
             float overtime = Clock.StartWrapUp();

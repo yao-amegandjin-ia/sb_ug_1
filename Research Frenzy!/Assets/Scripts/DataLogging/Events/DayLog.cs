@@ -38,20 +38,20 @@ namespace DataLogging
         /// The day ended. reason is one of DayEndReason. Clients still in the lab are listed (they stay for tomorrow).
         /// With DayEndReason.Failed they're logged as interrupted instead, since a failed day throws them out.
         /// </summary>
-        public static void Ended(int day, string reason, int money, int totalMoneyEarned)
+        public static void Ended(int day, GameLogic.DayEndReason reason, int money, int totalMoneyEarned)
         {
             GameLog.Safe(() =>
             {
                 GameLog.Emit("day", "day_end", new Dictionary<string, object>
                 {
                     ["day"] = day,
-                    ["reason"] = reason,
+                    ["reason"] = ReasonText(reason),
                     ["money"] = money,
                     ["total_money_earned"] = totalMoneyEarned,
                     ["clients_still_in_lab"] = ClientVisits.Snapshot(),
                 });
 
-                if (reason == DayEndReason.Failed) GameLog.InterruptOpenItems("day_failed");
+                if (reason == GameLogic.DayEndReason.Failed) GameLog.InterruptOpenItems("day_failed");
                 GameLog.Flush(true);
             });
         }
@@ -67,7 +67,7 @@ namespace DataLogging
             GameLog.Safe(() => GameLog.Emit("day", "day_result", new Dictionary<string, object>
             {
                 ["day"] = result.Day,
-                ["end_reason"] = result.EndReason,
+                ["end_reason"] = ReasonText(result.EndReason),
                 ["requests_total"] = result.Total,
                 ["requests_failed"] = result.Failed,
                 ["requests_passed"] = result.Passed,
@@ -96,6 +96,18 @@ namespace DataLogging
                 ["success"] = success,
                 ["error"] = error,
             }));
+        }
+
+        // the text the log has always used for each reason, so the data stays comparable
+        private static string ReasonText(GameLogic.DayEndReason reason)
+        {
+            switch (reason)
+            {
+                case GameLogic.DayEndReason.Timer: return "timer";
+                case GameLogic.DayEndReason.NoClientsLeft: return "no_clients_left";
+                case GameLogic.DayEndReason.Failed: return "failed";
+                default: return "other";
+            }
         }
     }
 }

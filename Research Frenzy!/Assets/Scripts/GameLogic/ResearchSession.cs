@@ -11,6 +11,7 @@
 using GameDataObjects;
 using Researchers;
 using UnityEngine;
+using Clients;
 
 namespace GameLogic
 {
@@ -26,7 +27,7 @@ namespace GameLogic
         public ResearchApproach Approach;     // step one pick
         public int MethodologyId;             // step two pick
         public MatchGrade Grade;              // graded at MATCH time
-        public int BaseReward;                // from the MatchRewards table, before quality
+        public int BaseReward;                // from the Match Rewards table, before quality
         public int Reward;                    // after quality. 0 stays 0, so a wrong match still pays nothing
         public float Duration;                // seconds, after speed
         public int Experience;

@@ -2,6 +2,24 @@
 
 namespace GameDataObjects
 {
+    /// <summary>
+    /// The player's answer to one request: the methodology (step two) and the approach (step one).
+    /// MethodId 0 = turned away or lost (no methodology). A save can also hold -1: reserved, not answered yet.
+    /// </summary>
+    public readonly struct StudyRecord
+    {
+        public readonly int MethodId;
+        public readonly ResearchApproach Approach;
+
+        public StudyRecord(int methodId, ResearchApproach approach)
+        {
+            MethodId = methodId;
+            Approach = approach;
+        }
+
+        public bool IsAnswered => MethodId != -1;
+    }
+
     public class PlayerData
     {
         public int CurrentMoney { get; set; }
@@ -9,11 +27,10 @@ namespace GameDataObjects
         public int TotalMoneyEarned { get; set; }
         public int CurrentDay { get; set; }
 
-        public Dictionary<int, int> StudyResults { get; set; } = new();
-
-        // request ID -> the approach picked in step one of the match, as the ResearchApproach number
-        // (0 None, 1 Quantitative, 2 Qualitative, 3 Mixed). Rejected and lost clients are saved as 0.
-        public Dictionary<int, int> StudyApproaches { get; set; } = new();
+        // request ID -> what the player answered. One dictionary, so the methodology and the approach of a request
+        // can't get out of step. The save file still has them as two lists ("study_results" and "study_approaches"),
+        // SaveDataMapper splits and joins them
+        public Dictionary<int, StudyRecord> Studies { get; set; } = new();
 
         public Dictionary<string, int> OwnedUpgrades { get; set; } = new();
 
