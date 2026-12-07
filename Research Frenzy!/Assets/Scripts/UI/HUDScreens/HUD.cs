@@ -1,9 +1,8 @@
 // HUD - goes on the GameUI object. bottom bar: codex, manage firm, studies, money, day, timer.
 // adding this script also adds the other UI scripts it needs (RequireComponent).
-// other scripts should call AddMoney / AddStudyResult / SetOngoing instead of touching the labels.
-// study results and correct rejects come from FirmController's events, so the screens don't have to tell the HUD.
-// the day timer lives in FirmController. the HUD only shows it: Update reads FirmController.TimeLeft,
-// and DayStarted resets the "today" counts.
+// the HUD keeps no counts of its own. best / good / wrong are read from FirmController.Today (the one record of the
+// day), and ongoing from FirmController.ActiveResearchCount. FirmController's events only say WHEN to re-read them.
+// the day timer lives in FirmController too. the HUD only shows it: Update reads FirmController.TimeLeft.
 // the labels are looked up in Bind (called by GameUIPanel when the PanelRenderer has built the UI),
 // the game systems are found in Start. either one can run first.
 
@@ -25,11 +24,15 @@ namespace UI.HUDScreens
         public int day => firmRules != null ? firmRules.CurrentDay : 1;
         public int totalDays => firmRules != null ? firmRules.TotalDays : 7;
 
-        // whole game
-        public int best, partial, wrong, ongoing;
+        // today's studies, read from FirmController.Today. ManageFirmPanel shows these too.
+        // wrong counts a wrong methodology and turning away a request that could be researched (like the day summary)
+        public int best => Today != null ? Today.Best : 0;
+        public int good => Today != null ? Today.Good : 0;
+        public int wrong => Today != null ? Today.Wrong + Today.WrongRejects : 0;
+        // clients with a researcher right now, or waiting to be collected
+        public int ongoing => firmRules != null ? firmRules.ActiveResearchCount : 0;
 
-        // just today, for the day summary
-        public int bestToday, partialToday, wrongToday, lostToday, rejectsToday, earnedToday;
+        DayResult Today => firmRules != null ? firmRules.Today : null;
 
         private DataManager dataManager;
 
@@ -122,47 +125,32 @@ namespace UI.HUDScreens
             firmRules = firm;
             if (firmRules == null) return;
 
-            firmRules.MoneyEarned += OnMoneyEarned;
-            firmRules.MoneySpent += OnMoneySpent;
-            firmRules.StudyFinished += OnStudyFinished;
-            firmRules.RequestRejected += OnRequestRejected;
-            firmRules.ClientLost += OnClientLost;
-            firmRules.DayStarted += OnDayStarted;
-            firmRules.DayEnded += OnDayEnded;
+            firmRules.MoneyEarned += OnMoneyChanged;
+            firmRules.MoneySpent += OnMoneyChanged;
+            firmRules.ClientResolved += OnClientResolved;
+            firmRules.ResearchStarted += OnResearchStarted;
+            firmRules.DayStarted += OnDayChanged;
+            firmRules.DayEnded += OnDayChanged;
             firmRules.DayFailed += OnDayFailed;
-            firmRules.NewGameStarted += OnNewGameStarted;
             Refresh();
         }
 
         void Disconnect()
         {
             if (firmRules == null) return;
-            firmRules.MoneyEarned -= OnMoneyEarned;
-            firmRules.MoneySpent -= OnMoneySpent;
-            firmRules.StudyFinished -= OnStudyFinished;
-            firmRules.RequestRejected -= OnRequestRejected;
-            firmRules.ClientLost -= OnClientLost;
-            firmRules.DayStarted -= OnDayStarted;
-            firmRules.DayEnded -= OnDayEnded;
+            firmRules.MoneyEarned -= OnMoneyChanged;
+            firmRules.MoneySpent -= OnMoneyChanged;
+            firmRules.ClientResolved -= OnClientResolved;
+            firmRules.ResearchStarted -= OnResearchStarted;
+            firmRules.DayStarted -= OnDayChanged;
+            firmRules.DayEnded -= OnDayChanged;
             firmRules.DayFailed -= OnDayFailed;
-            firmRules.NewGameStarted -= OnNewGameStarted;
             firmRules = null;
         }
 
-        // a new day: clear today's counts for the day summary
-        void OnDayStarted(int day)
-        {
-            bestToday = 0;
-            partialToday = 0;
-            wrongToday = 0;
-            lostToday = 0;
-            rejectsToday = 0;
-            earnedToday = 0;
-            Refresh();
-        }
-
-        // the timer label shows 0:00 straight away, even if this frame's Update already ran
-        void OnDayEnded(int day)
+        // a new day (Today is a fresh DayResult, so the counts go back to 0), or the day ended
+        // (the timer label shows 0:00 straight away, even if this frame's Update already ran)
+        void OnDayChanged(int day)
         {
             Refresh();
         }
@@ -172,74 +160,26 @@ namespace UI.HUDScreens
             Refresh();
         }
 
-        void OnNewGameStarted()
-        {
-            best = 0;
-            partial = 0;
-            wrong = 0;
-            ongoing = 0;
-            Refresh();
-        }
-
         void OnDestroy()
         {
             Disconnect();
         }
 
-        void OnStudyFinished(StudyOutcome outcome)
-        {
-            AddStudyResult((int)outcome);
-        }
-
-        // the design doc counts turning away a request that could be researched as an incorrect answer
-        void OnRequestRejected(bool correct)
-        {
-            if (correct) AddCorrectReject();
-            else AddStudyResult(2);
-        }
-
-        // FirmController already added the money, this just counts it for today and updates the label
-        void OnMoneyEarned(int amount)
-        {
-            if (amount > 0)
-                earnedToday += amount;
-            Refresh();
-        }
-
-        // a client left dissatisfied (no seat in the waiting area). shows in the day summary's "lost" row
-        void OnClientLost(Client client)
-        {
-            AddLostClient();
-        }
-
-        // FirmController already took the money (an upgrade or a hire), this just updates the label
-        void OnMoneySpent(int amount)
+        // FirmController already changed the money (a study, the quiz, an upgrade or a hire), this just updates the label
+        void OnMoneyChanged(int amount)
         {
             Refresh();
         }
 
-        // 0 = best, 1 = partial (good), 2 = wrong
-        public void AddStudyResult(int result)
+        // a client finished (matched, turned away or lost). It's already in Today, so this just re-reads the counts
+        void OnClientResolved(ClientResult result)
         {
-            if (result == 0) { best++; bestToday++; }
-            else if (result == 1) { partial++; partialToday++; }
-            else { wrong++; wrongToday++; }
             Refresh();
         }
 
-        public void AddLostClient()
+        // MATCH was pressed: one more ongoing study
+        void OnResearchStarted(ResearchSession session)
         {
-            lostToday++;
-        }
-
-        public void AddCorrectReject()
-        {
-            rejectsToday++;
-        }
-
-        public void SetOngoing(int count)
-        {
-            ongoing = count;
             Refresh();
         }
 
@@ -277,7 +217,7 @@ namespace UI.HUDScreens
             shownSeconds = -1;   // force the timer label to be rewritten
             ShowTime();
             bestText.text = best.ToString();
-            partialText.text = partial.ToString();
+            partialText.text = good.ToString();
             wrongText.text = wrong.ToString();
             ongoingText.text = ongoing.ToString();
         }

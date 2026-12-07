@@ -95,11 +95,6 @@ namespace Researchers
             return index >= 0 && index < knownMethodologyIds.Count ? knownMethodologyIds[index] : 0;
         }
 
-        // Events
-        public event Action<ResearcherData, int> AssignmentStarted; // (researcher, clientId)
-        public event Action<ResearcherData, int> AssignmentFinished; // (researcher, clientId)
-        public event Action<ResearcherData, int> Purchased; // (researcher, cubicle)
-
         /// <summary>
         ///     Sets up a researcher's data in code (e.g. when generating from a hiring pool).
         /// </summary>
@@ -129,21 +124,6 @@ namespace Researchers
             if (IsPurchased || cubicle <= 0) return false;
 
             position = cubicle;
-            Purchased?.Invoke(this, cubicle);
-            return true;
-        }
-
-        //Methodologies
-
-        public bool KnowsMethodology(int methodologyId)
-        {
-            return knownMethodologyIds.Contains(methodologyId);
-        }
-
-        public bool LearnMethodology(int methodologyId)
-        {
-            if (methodologyId == 0 || KnowsMethodology(methodologyId)) return false;
-            knownMethodologyIds.Add(methodologyId);
             return true;
         }
 
@@ -160,7 +140,6 @@ namespace Researchers
             if (!IsAvailable || clientId == 0) return false;
             currentClientId = clientId;
             currentState = ResearcherState.Busy;
-            AssignmentStarted?.Invoke(this, clientId);
             return true;
         }
 
@@ -169,11 +148,9 @@ namespace Researchers
         {
             if (currentState != ResearcherState.Busy) return;
 
-            var finishedClient = currentClientId;
             currentClientId = 0;
             currentState = ResearcherState.Available;
             AddExperience(experienceGained);
-            AssignmentFinished?.Invoke(this, finishedClient);
         }
 
         //Helpers for attributes
@@ -185,20 +162,6 @@ namespace Researchers
         public float GetAdjustedDuration(float baseDuration)
         {
             return baseDuration / Mathf.Max(1, speed);
-        }
-
-        /// <summary>
-        /// Independent copy (own methodology list, no event subscribers). Used so saved
-        /// snapshots can't be changed by later gameplay, and loaded data isn't shared with the save.
-        /// </summary>
-        public ResearcherData Clone()
-        {
-            ResearcherData copy = (ResearcherData)MemberwiseClone();
-            copy.knownMethodologyIds = new List<int>(knownMethodologyIds);
-            copy.AssignmentStarted = null;
-            copy.AssignmentFinished = null;
-            copy.Purchased = null;
-            return copy;
         }
     }
 }

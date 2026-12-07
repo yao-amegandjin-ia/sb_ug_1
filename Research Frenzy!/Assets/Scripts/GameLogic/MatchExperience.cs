@@ -46,8 +46,8 @@ namespace GameLogic
     }
 
     /// <summary>
-    /// One level up, sent by FirmController.ResearcherLeveledUp. DaySummary lists these at the end of the day.
-    /// If a researcher jumps two levels at once, one of these is sent for each level.
+    /// One level up. FirmController adds it to Today (a DayResult), and DaySummary lists these at the end of the day.
+    /// If a researcher jumps two levels at once, one of these is added for each level.
     /// </summary>
     public class ResearcherLevelUp
     {

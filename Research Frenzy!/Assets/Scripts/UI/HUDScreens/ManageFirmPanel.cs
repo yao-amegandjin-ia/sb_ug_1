@@ -156,9 +156,16 @@ namespace UI.HUDScreens
             AddStat("DAY", hud.day + "/" + hud.totalDays);
             AddStat("MONEY", "$" + hud.money.ToString("N0"));
             AddStat("ONGOING", hud.ongoing.ToString());
-            AddStat("BEST", hud.best.ToString());
-            AddStat("GOOD", hud.partial.ToString());
-            AddStat("WRONG", hud.wrong.ToString());
+            // today, from FirmController.Today (the same numbers as the HUD and the day summary)
+            AddStat("BEST TODAY", hud.best.ToString());
+            AddStat("GOOD TODAY", hud.good.ToString());
+            AddStat("WRONG TODAY", hud.wrong.ToString());
+            // the whole game, from the save data, so they're right after CONTINUE too
+            if (dataManager != null)
+            {
+                AddStat("RIGHT (GAME)", dataManager.PlayerData.RequestsCorrect.ToString());
+                AddStat("WRONG (GAME)", dataManager.PlayerData.RequestsIncorrect.ToString());
+            }
         }
 
         void AddStat(string label, string value)

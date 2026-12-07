@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Clients;
 using UnityEngine;
 
@@ -44,23 +43,6 @@ public class ClientSpawner : MonoBehaviour
     /// <summary>Client bodies currently in the world.</summary>
     public IReadOnlyList<Client> ActiveClients => activeClients;
 
-    /// <summary>Raised for every client that appears in the world.</summary>
-    public event Action<Client> ClientSpawned;
-
-    /// <summary>Creates a body for each client. Null entries are skipped.</summary>
-    public List<Client> Spawn(IEnumerable<ClientData> clients)
-    {
-        List<Client> spawned = new List<Client>();
-        if (clients == null) return spawned;
-
-        foreach (ClientData data in clients)
-        {
-            Client client = Spawn(data);
-            if (client != null) spawned.Add(client);
-        }
-        return spawned;
-    }
-
     /// <summary>Creates a body for one client (null if the data is null).</summary>
     public Client Spawn(ClientData data)
     {
@@ -87,16 +69,7 @@ public class ClientSpawner : MonoBehaviour
 
         instance.Bind(data);
         activeClients.Add(instance);
-        ClientSpawned?.Invoke(instance);
         return instance;
-    }
-
-    /// <summary>Finds the body of a client by client ID, or null.</summary>
-    public Client GetById(int clientId)
-    {
-        foreach (Client c in activeClients)
-            if (c != null && c.Data != null && c.Data.Id == clientId) return c;
-        return null;
     }
 
     /// <summary>Removes one client's body (their data is untouched).</summary>

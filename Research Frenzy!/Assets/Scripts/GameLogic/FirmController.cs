@@ -2,7 +2,8 @@
 // goes on the Lab Systems object in the Research_Lab scene (it's the scene's ISceneInitializable).
 // the screens only show things and pass on clicks. every click that changes the game calls one function here,
 // so the rules can be read (and changed) in one place without any UI code around them.
-// money and study results live in the DataManager. the HUD and DaySummary hear what happened through the events below.
+// money and study results live in the DataManager. the HUD and DaySummary hear what happened through the events below,
+// and read how today went from Today (a DayResult, the one record of the day).
 // it also owns the day: the timer, which day it is, starting the next one and ending this one.
 // the HUD only shows TimeLeft / CurrentDay, and DaySummary opens on DayEnded and calls NextDay.
 // MATCH starts a research session (StartResearch), the researcher
@@ -14,7 +15,7 @@
 // starter can answer with their best method.
 // SaveGame() is called by the day summary's two buttons. OnGameStarted starts a NEW game,
 // ContinueSavedGame carries on from the save (the save is made at the day summary, so it carries on from there).
-// every finished client is counted in today's DayResult (TallyResult). EndDay checks it: if at
+// every finished client and level-up is added to Today (TallyResult, GiveExperience). EndDay checks it: if at
 // least Fail Share For Game Over (half) of today's requests failed, the game is rolled back to how it was when the
 // day started (DataManager.RestoreDayStart), the game over is counted and saved, and DayFailed fires INSTEAD of
 // DayEnded, so there's no shop and no day summary. The game over screen then calls RestartDay or PrepareRestartGame.
@@ -105,7 +106,7 @@ namespace GameLogic
                  "NO TIME LIMIT turns both timers off. The player picks on the start screen or the HUD's SETTINGS button.")]
         [SerializeField, Range(1f, 4f)] private float extendedTimeMultiplier = 1.5f;
 
-        /// <summary>A day began (the timer is running). Gives the day number. The HUD resets its "today" counts here.</summary>
+        /// <summary>A day began (the timer is running). Gives the day number. Today is a fresh DayResult from here.</summary>
         public event Action<int> DayStarted;
 
         /// <summary>
@@ -120,26 +121,11 @@ namespace GameLogic
         /// </summary>
         public event Action<DayResult> DayFailed;
 
-        /// <summary>A new game started (Start Day 1, also after Restart Game). The HUD clears its whole-game counts.</summary>
-        public event Action NewGameStarted;
-
-        /// <summary>A study was finished with this result. The HUD counts these.</summary>
-        public event Action<StudyOutcome> StudyFinished;
-
-        /// <summary>A request was turned down. True when that was the right call (the request can't be researched).</summary>
-        public event Action<bool> RequestRejected;
-
-        /// <summary>A client left dissatisfied (patience ran out, or no seat to wait in). The HUD counts these.</summary>
-        public event Action<Client> ClientLost;
-
         /// <summary>
         /// Any client finished (matched, turned away or lost), with their request and the methodology picked.
-        /// DaySummary builds its list of today's clients from this.
+        /// It's already in Today when this fires, so listeners (the HUD) can just re-read Today.
         /// </summary>
         public event Action<ClientResult> ClientResolved;
-
-        /// <summary>A researcher reached a new level (once per level). DaySummary lists these at the end of the day.</summary>
-        public event Action<ResearcherLevelUp> ResearcherLeveledUp;
 
         /// <summary>MATCH was pressed and a research session started.</summary>
         public event Action<ResearchSession> ResearchStarted;
@@ -150,10 +136,20 @@ namespace GameLogic
         private readonly Dictionary<ClientData, ResearchSession> sessions = new();
         private bool endingDay;   // true while EndDay wraps up the sessions, so the log can say why they ended early
         private DataManager dataManager;
+
+        /// <summary>
+        /// How the current day is going (or how the last one went, until the next day starts): every finished client
+        /// and level-up, the money they paid, and the counts. Null before the first day of this session.
+        /// The HUD, Manage Firm and the day summary all read this, so they always show the same numbers.
+        /// </summary>
+        public DayResult Today { get; private set; }
+
+        /// <summary>Clients with a researcher right now, or waiting to be collected (the HUD's ONGOING).</summary>
+        public int ActiveResearchCount => sessions.Count;
+
         // clients whose state changes are watched (for "come back tomorrow")
         private readonly HashSet<ClientData> trackedClients = new();
 
-        private DayResult today;                 // how today is going, counted by TallyResult
         private DayStartSnapshot dayStart;       // the game as it was when today started, for Restart Day
         private bool keepGameOversOnNextNewGame; // set by PrepareRestartGame, used once by OnGameStarted
 
@@ -219,9 +215,6 @@ namespace GameLogic
             ApplyClientUpgrades();
             upgrades.UpgradesChanged += ApplyClientUpgrades;
 
-            ClientResolved -= TallyResult;   // in case the scene is initialized twice
-            ClientResolved += TallyResult;
-
             GameLog.AttachDayClock(() => CurrentDay, () => timeLeft);
         }
 
@@ -241,33 +234,7 @@ namespace GameLogic
             if (returningClients.Count > 0 && day > 1)
                 clients.AddRange(returningClients.Select(c => clientGenerator.CreateClientForRequest(c.RequestId)));
 
-            // TEMP REPEATS: not enough new requests left for today, so answered ones come back (wrong answers first).
-            // Remove this block (and ClientGenerator.GenerateRepeats) once the spreadsheet has enough requests
-            int wanted = clientGenerator.CalculateClientCount(day, upgrades.ExtraDailyClients);
-            int newClients = clients.Count - (returningClients.Count > 0 && day > 1 ? returningClients.Count : 0);
-            if (clientGenerator.RepeatRequestsWhenOutOfNew && newClients < wanted)
-            {
-                List<int> alreadyToday = clients.Where(c => c != null).Select(c => c.RequestId).ToList();
-                List<ClientData> repeats = clientGenerator.GenerateRepeats(wanted - newClients,
-                    dataManager.PlayerData.StudyResults.Keys, alreadyToday, WasAnsweredRight);
-                if (repeats.Count > 0)
-                    Debug.Log($"FirmController: only {newClients} new requests left for day {day}, so {repeats.Count} answered ones come back.");
-                clients.AddRange(repeats);
-            }
-
             dataManager.UpdateDailyClients(clients, true);
-        }
-
-        // TEMP REPEATS: was the saved answer for this request the right one? Right = the best methodology with the
-        // right approach, or "We can't help" on a request that can't be researched. Used to put wrong answers first
-        private bool WasAnsweredRight(int requestId)
-        {
-            RequestData request = dataManager.GetRequests().FirstOrDefault(r => r.RequestId == requestId);
-            if (request == null || !dataManager.PlayerData.StudyResults.TryGetValue(requestId, out int methodId)) return false;
-            if (!request.IsResearchable) return methodId == MethodLibrary.NoneId;
-            ResearchApproach approach = GetStudyApproach(requestId);
-            return StudyScoring.Grade(request, approach, methodId).Method == StudyOutcome.Best &&
-                   StudyScoring.IsCorrectApproach(request, approach);
         }
 
         private void ResolveLabComponents()
@@ -295,10 +262,7 @@ namespace GameLogic
         {
             if (upgrades != null)
                 upgrades.UpgradesChanged -= ApplyClientUpgrades;
-            ClientResolved -= TallyResult;
             TimerSettings.Changed -= OnTimerModeChanged;
-            if (clientSpawner != null)
-                clientSpawner.ClientSpawned -= OnClientSpawned;
             foreach (ClientData client in trackedClients)
                 client.OnStateChanged -= OnClientStateChanged;
             trackedClients.Clear();
@@ -362,8 +326,7 @@ namespace GameLogic
             UntrackClient(client.Data);
             client.Leave();
 
-            RequestRejected?.Invoke(correct);
-            ClientResolved?.Invoke(new ClientResult
+            Resolve(new ClientResult
             {
                 Request = request,
                 MethodologyId = MethodLibrary.NoneId,
@@ -486,8 +449,7 @@ namespace GameLogic
             StopFollowing(client);
             UntrackClient(client.Data);
             client.Leave();
-            ClientLost?.Invoke(client);
-            ClientResolved?.Invoke(new ClientResult { Request = request, MethodologyId = MethodLibrary.NoneId, Outcome = ClientOutcome.Lost });
+            Resolve(new ClientResult { Request = request, MethodologyId = MethodLibrary.NoneId, Outcome = ClientOutcome.Lost });
         }
 
         /// <summary>"Come back tomorrow". The client leaves and returns the next day.</summary>
@@ -637,8 +599,7 @@ namespace GameLogic
             UntrackClient(client.Data);
             client.Leave();
 
-            StudyFinished?.Invoke(session.Grade.Method);
-            ClientResolved?.Invoke(new ClientResult
+            Resolve(new ClientResult
             {
                 Request = request,
                 Approach = session.Approach,
@@ -653,7 +614,7 @@ namespace GameLogic
 
         /// <summary>
         /// Frees the researcher (Busy -> Available) and gives them the XP worked out at MATCH, in one call
-        /// (ResearcherData.FinishAssignment). Then, if the XP pushed them past 2 / 5 / 10, logs and announces each new level.
+        /// (ResearcherData.FinishAssignment). Then, if the XP pushed them past 2 / 5 / 10, logs each new level and adds it to Today.
         /// </summary>
         private void GiveExperience(ResearchSession session, ClientData client)
         {
@@ -670,7 +631,7 @@ namespace GameLogic
                 int unlocked = researcher.MethodologyUnlockedAt(level);
                 Debug.Log($"{researcher.Name} reached level {level} and can now use {MethodLibrary.GetName(unlocked)}.");
                 ResearcherLog.LeveledUp(researcher, level, unlocked);   // DATA LOG: researcher_level_up
-                ResearcherLeveledUp?.Invoke(new ResearcherLevelUp
+                Today?.Add(new ResearcherLevelUp   // the day summary lists these
                 {
                     Researcher = researcher,
                     NewLevel = level,
@@ -787,7 +748,7 @@ namespace GameLogic
         /// </summary>
         public void RecordStudy(int requestId, ResearchApproach approach, int methodologyId, int reward)
         {
-            // the HUD's "earned today" (shown in DaySummary) listens to MoneyEarned, so it has to fire here.
+            // MoneyEarned updates the money on the HUD and in the shop.
             // TryRecordStudy returns false when this request was already paid for, and then nothing was earned
             if (dataManager.TryRecordStudy(requestId, approach, methodologyId, reward) && reward > 0)
             {
@@ -864,7 +825,7 @@ namespace GameLogic
             researcherSpawner.Clear();
             List<ResearcherData> pool = researcherGenerator.Generate();
             if (pool != null) dataManager.UpdateResearchers(pool);
-            if (upgrades != null) upgrades.LoadSaveData(new Dictionary<string, int>());   // no upgrades in a new game
+            if (upgrades != null) upgrades.Refresh();   // StartNewGame emptied the owned upgrades
 
             ResearcherData starter = researcherGenerator.GetStarter(selectedStarter);
             if (starter == null)
@@ -877,7 +838,6 @@ namespace GameLogic
 
             // DATA LOG: game_start (new_game true)
             GameLog.GameStarted(true, starter, researcherGenerator.GetHiredResearchers());
-            NewGameStarted?.Invoke();
 
             StartDay();
             SpawnNextClient();
@@ -891,8 +851,7 @@ namespace GameLogic
         /// </summary>
         public void ContinueSavedGame()
         {
-            if (upgrades != null)
-                upgrades.LoadSaveData(dataManager.PlayerData.OwnedUpgrades.ToDictionary(p => p.Key, p => p.Value));
+            if (upgrades != null) upgrades.Refresh();   // the levels came in with the save, this shows them
 
             researcherSpawner.Clear();
             researcherSpawner.SpawnHired(researcherGenerator.GetHiredResearchers());
@@ -915,8 +874,6 @@ namespace GameLogic
             int day = CurrentDay;
             try
             {
-                // the upgrades live in the UpgradeController, so they're copied into the save first
-                if (upgrades != null) dataManager.SetOwnedUpgrades(upgrades.ToSaveData());
                 await dataManager.SaveGame();
                 LastSaveError = null;
                 DayLog.Saved(day, true, null);   // DATA LOG: game_saved
@@ -1116,8 +1073,8 @@ namespace GameLogic
             atEntrance = null;
             sinceLastEntry = secondsBetweenClients;   // so the first client comes in straight away
 
-            today = new DayResult(CurrentDay);
-            dayStart = dataManager.CaptureDayStart(upgrades != null ? upgrades.ToSaveData() : null);
+            Today = new DayResult(CurrentDay);
+            dayStart = dataManager.CaptureDayStart();
             Debug.Log($"FirmController: day {CurrentDay} started ({DayLength:0}s).");
             DayLog.Started(CurrentDay, DayLength, dataManager.Clients.Count);   // DATA LOG: day_start
             DayStarted?.Invoke(CurrentDay);
@@ -1142,8 +1099,7 @@ namespace GameLogic
             int day = CurrentDay;
             Debug.Log($"FirmController: day {day} ended.");
 
-            DayResult result = today ?? new DayResult(day);
-            today = null;
+            DayResult result = Today ?? (Today = new DayResult(day));   // stays as Today for the day summary
             result.EndReason = reason;
             result.OvertimeSeconds = overtime;
             if (countUnhelpedAsFailed)
@@ -1293,11 +1249,18 @@ namespace GameLogic
         /// <summary>How many days ended in a game over (saved with the game).</summary>
         public int GameOverCount => dataManager != null ? dataManager.PlayerData.GameOverCount : 0;
 
-        // every finished client: today's count (for the game over check) and the game summary's totals
+        // every finished client: added to Today first, then announced, so a listener re-reading Today sees it
+        private void Resolve(ClientResult result)
+        {
+            TallyResult(result);
+            ClientResolved?.Invoke(result);
+        }
+
+        // every finished client: Today (for the day summary and the game over check) and the game summary's totals
         private void TallyResult(ClientResult result)
         {
             if (result == null) return;
-            today?.Add(result.Outcome);
+            Today?.Add(result);
             dataManager.RecordRequestResult(!DayResult.IsFailure(result.Outcome));
         }
 
@@ -1344,13 +1307,14 @@ namespace GameLogic
             if (dayStart == null) return;   // no day was started this session (shouldn't happen)
             dataManager.RestoreDayStart(dayStart);
 
-            // the researchers' data objects were swapped for the copies made at the start of the day,
+            // the researchers' data objects were rebuilt from the start-of-day snapshot,
             // so their bodies in the cubicles are made again from the new objects
             researcherSpawner.Clear();
             researcherSpawner.SpawnHired(researcherGenerator.GetHiredResearchers());
 
-            // fires UpgradesChanged, so the patience bonus and the upgrade sprites follow too
-            if (upgrades != null) upgrades.LoadSaveData(dayStart.OwnedUpgrades);
+            // the levels were restored with the rest of the snapshot. Refresh fires UpgradesChanged,
+            // so the patience bonus and the upgrade sprites follow too
+            if (upgrades != null) upgrades.Refresh();
         }
 
         private async void SaveInBackground()

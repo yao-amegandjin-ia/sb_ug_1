@@ -3,14 +3,13 @@
 // top: how many of each result today. middle: every client from today, what the player answered
 // (approach + methodology), what it paid, the best answer and why (the Rationale column of the requests
 // spreadsheet). bottom: money and Continue.
-// it keeps its own list of today's clients from FirmController.ClientResolved. that event carries the request,
-// the methodology picked and the outcome, so nothing has to be looked up in the saved study results.
+// it keeps no list of its own: everything comes from FirmController.Today (a DayResult), which holds every client
+// from today (request, methodology picked, outcome, reward), the level-ups, and the money earned.
 // SAVE & CONTINUE and SAVE & QUIT both save first
 // (FirmController.SaveGame). If saving fails the error shows above the buttons, and the continue button turns into
 // CONTINUE WITHOUT SAVING so the player is never stuck.
 
 using System;
-using System.Collections.Generic;
 using GameDataObjects;
 using GameLogic;
 using UI.HUDScreens;
@@ -25,8 +24,6 @@ public class DaySummary : MonoBehaviour, IGameUIPart
     /// <summary>SAVE & QUIT was pressed and the save worked. UIInitializer goes back to the start screen.</summary>
     public event Action<int> QuitRequested;
 
-    readonly List<ClientResult> today = new List<ClientResult>();
-    readonly List<ResearcherLevelUp> levelUpsToday = new List<ResearcherLevelUp>();
 
     VisualElement panel;
     VisualElement tiles;
@@ -77,47 +74,10 @@ public class DaySummary : MonoBehaviour, IGameUIPart
         if (firmRules == null) Initialize(FindAnyObjectByType<FirmController>());
     }
 
-    /// <summary>Starts listening to the FirmController. Called by HUD.Initialize(firm) once the lab scene is up.</summary>
+    /// <summary>Remembers the FirmController (for Today and saving). Called by HUD.Initialize(firm) once the lab scene is up.</summary>
     public void Initialize(FirmController firm)
     {
-        if (firm == firmRules) return;
-        Disconnect();
         firmRules = firm;
-        if (firmRules == null) return;
-        firmRules.ClientResolved += OnClientResolved;
-        firmRules.ResearcherLeveledUp += OnResearcherLeveledUp;
-        firmRules.DayStarted += OnDayStarted;
-    }
-
-    void Disconnect()
-    {
-        if (firmRules == null) return;
-        firmRules.ClientResolved -= OnClientResolved;
-        firmRules.ResearcherLeveledUp -= OnResearcherLeveledUp;
-        firmRules.DayStarted -= OnDayStarted;
-        firmRules = null;
-    }
-
-    void OnDestroy()
-    {
-        Disconnect();
-    }
-
-    void OnDayStarted(int day)
-    {
-        today.Clear();
-        levelUpsToday.Clear();
-    }
-
-    // every finished client (matched, turned away or lost) comes through here
-    void OnClientResolved(ClientResult result)
-    {
-        if (result != null) today.Add(result);
-    }
-
-    void OnResearcherLeveledUp(ResearcherLevelUp levelUp)
-    {
-        if (levelUp != null) levelUpsToday.Add(levelUp);
     }
 
     // --- the screen ---
@@ -129,52 +89,38 @@ public class DaySummary : MonoBehaviour, IGameUIPart
 
         title.text = "DAY " + day + " COMPLETE";
 
+        // the day that just ended. Empty if there's no lab (testing the UI on its own)
+        DayResult today = firmRules != null && firmRules.Today != null ? firmRules.Today : new DayResult(day);
+
         tiles.Clear();
-        AddTile("BEST", Count(ClientOutcome.Best), "best");
-        AddTile("GOOD", Count(ClientOutcome.Good), "good");
-        AddTile("INCORRECT", Count(ClientOutcome.Wrong) + Count(ClientOutcome.WrongReject), "wrong");
-        AddTile("RIGHT APPROACH", CountRightApproach(), "good");
-        AddTile("CORRECT REJECTS", Count(ClientOutcome.CorrectReject), "best");
-        AddTile("CLIENTS LOST", Count(ClientOutcome.Lost), "lost");
+        AddTile("BEST", today.Best, "best");
+        AddTile("GOOD", today.Good, "good");
+        AddTile("INCORRECT", today.Wrong + today.WrongRejects, "wrong");
+        AddTile("RIGHT APPROACH", today.RightApproach, "good");
+        AddTile("CORRECT REJECTS", today.CorrectRejects, "best");
+        AddTile("CLIENTS LOST", today.Lost, "lost");
 
         list.Clear();
 
-        foreach (ResearcherLevelUp levelUp in levelUpsToday)
+        foreach (ResearcherLevelUp levelUp in today.LevelUps)
             list.Add(BuildLevelUpCard(levelUp));
 
-        if (today.Count == 0)
+        if (today.Results.Count == 0)
         {
             Label empty = new Label("No clients today.");
             empty.AddToClassList("summary-empty");
             list.Add(empty);
         }
-        foreach (ClientResult entry in today)
+        foreach (ClientResult entry in today.Results)
             list.Add(BuildCard(entry));
 
-        earnedText.text = "$" + hud.earnedToday.ToString("N0");
+        earnedText.text = "$" + today.Earned.ToString("N0");
         totalText.text = "$" + hud.money.ToString("N0");
 
         GetComponent<CodexPanel>().Close();
         GetComponent<ManageFirmPanel>().Close();
         ResetSaveButtons();
         panel.RemoveFromClassList("hidden");
-    }
-
-    int Count(ClientOutcome outcome)
-    {
-        int n = 0;
-        foreach (ClientResult entry in today)
-            if (entry.Outcome == outcome) n++;
-        return n;
-    }
-
-    // matches where step one (the approach) was right
-    int CountRightApproach()
-    {
-        int n = 0;
-        foreach (ClientResult entry in today)
-            if (entry.IsMatch && entry.ApproachCorrect) n++;
-        return n;
     }
 
     void AddTile(string label, int value, string colorClass)
@@ -373,15 +319,13 @@ public class DaySummary : MonoBehaviour, IGameUIPart
         QuitRequested?.Invoke(Hide());
     }
 
-    // closes the summary and forgets today. Returns the day that was shown.
+    // closes the summary. Returns the day that was shown.
     // shownDay goes to -1 first, so a second click can't fire the event twice
     int Hide()
     {
         int day = shownDay;
         shownDay = -1;
         if (panel != null) panel.AddToClassList("hidden");
-        today.Clear();
-        levelUpsToday.Clear();
         return day;
     }
 

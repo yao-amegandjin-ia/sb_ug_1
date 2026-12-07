@@ -1,6 +1,6 @@
 // UpgradeController - the rules for buying upgrades and the bonuses they give.
 // goes on the same GameObject as FirmController (Lab Systems, in the Research_Lab scene).
-// it only knows the upgrade assets in its list and how many levels of each the player owns.
+// it knows the upgrade assets in its list. The levels the player owns are kept in the save data (DataManager).
 // the scripts that use a bonus ask for it (HUD for day time, ClientGenerator for patience, ...),
 // so this script never has to change when a new upgrade asset is added.
 
@@ -11,18 +11,11 @@ using UnityEngine;
 
 namespace GameLogic.Upgrades
 {
-    /// <summary>One owned upgrade: asset id + level. A list of these shows in the Inspector and is what gets saved.</summary>
-    [Serializable]
-    public class UpgradeLevel
-    {
-        public string Id;
-        public int Level;
-    }
-
     /// <summary>
     /// UpgradeController has the rules for buying upgrades and their effects.
     /// Same object as FirmController.
-    /// Knows the upgrade assets in the list, and how many levels the player has for each.
+    /// Knows the upgrade assets in the list. How many levels the player has for each is kept in the save data
+    /// (PlayerData.OwnedUpgrades, through the DataManager), so there is only one copy of it.
     /// The scripts that have the effect call here, so this doesn't change when new upgrade assets are added.
     /// </summary>
     public class UpgradeController : MonoBehaviour
@@ -30,13 +23,10 @@ namespace GameLogic.Upgrades
         [Tooltip("Every upgrade in the shop, in the order the cards appear. Drag the Upgrade assets in here.")]
         [SerializeField] private List<UpgradeDefinition> upgrades = new List<UpgradeDefinition>();
 
-        [Tooltip("Levels the player owns. Shown so you can watch it (or set it for testing) in Play mode.")]
-        [SerializeField] private List<UpgradeLevel> owned = new List<UpgradeLevel>();
-
         /// <summary>An upgrade was bought. Gives the upgrade and its new level.</summary>
         public event Action<UpgradeDefinition, int> UpgradePurchased;
 
-        /// <summary>Any level changed (bought, or loaded from a save). Listen to this to re-read a bonus.</summary>
+        /// <summary>Any level changed (bought, new game, continue, Restart Day). Listen to this to re-read a bonus.</summary>
         public event Action UpgradesChanged;
 
         private FirmController firmController;
@@ -60,10 +50,12 @@ namespace GameLogic.Upgrades
 
         // --- levels and prices ---
 
+        /// <summary>The level owned, read from the save data. 0 if it isn't owned (or the game hasn't loaded yet).</summary>
         public int GetLevel(UpgradeDefinition upgrade)
         {
-            UpgradeLevel entry = Find(upgrade);
-            return entry != null ? entry.Level : 0;
+            if (upgrade == null || dataManager == null) return 0;
+            int level = dataManager.PlayerData.OwnedUpgrades.GetValueOrDefault(upgrade.Id, 0);
+            return Mathf.Clamp(level, 0, upgrade.MaxLevel);   // a save from before a MaxLevel change can't go over it
         }
 
         public bool IsMaxed(UpgradeDefinition upgrade)
@@ -95,7 +87,7 @@ namespace GameLogic.Upgrades
             if (!firmController.TrySpend(cost)) return false;
 
             int newLevel = GetLevel(upgrade) + 1;
-            SetLevel(upgrade.Id, newLevel);
+            dataManager.SetUpgradeLevel(upgrade.Id, newLevel);
             Debug.Log($"Bought {upgrade.DisplayName} level {newLevel}/{upgrade.MaxLevel} for ${cost} (${dataManager.PlayerData.CurrentMoney} left)");
 
             UpgradePurchased?.Invoke(upgrade, newLevel);
@@ -126,55 +118,26 @@ namespace GameLogic.Upgrades
         public int ExtraWaitingSeats => Mathf.RoundToInt(Total(UpgradeEffect.WaitingRoomSeatsUpgrade));
         public float ExtraPatienceSeconds => Total(UpgradeEffect.PatienceUpgrade);
 
-        // --- saving ---
+        // --- after the save data changes ---
 
-        /// <summary>For the save file: upgrade id -> level. Matches PlayerData.OwnedUpgrades.</summary>
-        public Dictionary<string, int> ToSaveData()
+        /// <summary>
+        /// Call after the levels in the save data were replaced all at once (new game, continue, Restart Day),
+        /// so everything that shows or uses a bonus re-reads it. Also warns about saved ids that match no asset.
+        /// </summary>
+        public void Refresh()
         {
-            Dictionary<string, int> data = new Dictionary<string, int>();
-            foreach (UpgradeLevel entry in owned)
-                if (entry.Level > 0) data[entry.Id] = entry.Level;
-            return data;
-        }
-
-        /// <summary>From a save file. Ids that no longer match an asset are skipped.</summary>
-        public void LoadSaveData(Dictionary<string, int> data)
-        {
-            owned.Clear();
-            if (data != null)
+            if (dataManager != null)
             {
-                foreach (KeyValuePair<string, int> pair in data)
-                {
-                    UpgradeDefinition upgrade = FindDefinition(pair.Key);
-                    if (upgrade == null)
-                    {
-                        Debug.LogWarning($"UpgradeController: save has upgrade '{pair.Key}', but no asset in the list has that id. Skipped.");
-                        continue;
-                    }
-                    SetLevel(upgrade.Id, Mathf.Clamp(pair.Value, 0, upgrade.MaxLevel));
-                }
+                foreach (string id in dataManager.PlayerData.OwnedUpgrades.Keys)
+                    if (FindDefinition(id) == null)
+                        Debug.LogWarning($"UpgradeController: save has upgrade '{id}', but no asset in the list has that id. Ignored.");
             }
             UpgradesChanged?.Invoke();
-        }
-
-        // --- internals ---
-
-        private UpgradeLevel Find(UpgradeDefinition upgrade)
-        {
-            if (upgrade == null) return null;
-            return owned.Find(e => e.Id == upgrade.Id);
         }
 
         private UpgradeDefinition FindDefinition(string id)
         {
             return upgrades.Find(u => u != null && u.Id == id);
-        }
-
-        private void SetLevel(string id, int level)
-        {
-            UpgradeLevel entry = owned.Find(e => e.Id == id);
-            if (entry == null) owned.Add(new UpgradeLevel { Id = id, Level = level });
-            else entry.Level = level;
         }
 
         // two assets with the same id would share one level, so warn about it early

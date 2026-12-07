@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace GameLogic
 {
-    /// <summary>How well a methodology fits a request (step two). The numbers match HUD.AddStudyResult (0 best, 1 partial, 2 wrong).</summary>
+    /// <summary>How well a methodology fits a request (step two): 0 best, 1 good (partial), 2 wrong.</summary>
     public enum StudyOutcome
     {
         Best = 0,

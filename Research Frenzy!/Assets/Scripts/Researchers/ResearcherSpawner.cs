@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 namespace Researchers
@@ -19,9 +18,6 @@ namespace Researchers
 
         // cubicle number -> the researcher standing in it
         private readonly Dictionary<int, Researcher> byCubicle = new Dictionary<int, Researcher>();
-
-        /// <summary>Raised whenever a researcher appears in the world (hired, or restored from a save).</summary>
-        public event Action<Researcher> ResearcherSpawned;
 
         public int CubicleCount => cubicleSpots == null ? 0 : cubicleSpots.Length;
 
@@ -111,8 +107,7 @@ namespace Researchers
 
             instance.Bind(data);
             byCubicle[data.Position] = instance;
-            ResearcherSpawned?.Invoke(instance);
             return instance;
         }
     }
-}
+}
