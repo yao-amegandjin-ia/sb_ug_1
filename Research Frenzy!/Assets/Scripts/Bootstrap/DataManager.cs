@@ -271,45 +271,41 @@ public class DataManager
     
     public IReadOnlyList<RequestData> GetRequests() => Requests.Requests;
 
-    public void DecreaseMoney(int byValue)
+    // --- money. Only GameLogic.MoneyController calls these, so every change goes through one place and fires one event ---
+
+    /// <summary>Adds earned money. It counts toward the total earned (the score) too.</summary>
+    public void AddMoney(int amount)
     {
-        state.Player.CurrentMoney -= byValue;
+        if (amount < 0) throw new ArgumentOutOfRangeException(nameof(amount));
+        state.Player.CurrentMoney = checked(state.Player.CurrentMoney + amount);
+        state.Player.TotalMoneyEarned = checked(state.Player.TotalMoneyEarned + amount);
     }
 
-    // money that isn't from a study, like the quiz rewards. counts toward the total (the score) too
-    public void IncreaseMoney(int byValue)
+    /// <summary>Takes money for a purchase. MoneyController.TrySpend has already checked there's enough.</summary>
+    public void SpendMoney(int amount)
     {
-        if (byValue < 0) throw new ArgumentOutOfRangeException(nameof(byValue));
-        state.Player.CurrentMoney = checked(state.Player.CurrentMoney + byValue);
-        state.Player.TotalMoneyEarned = checked(state.Player.TotalMoneyEarned + byValue);
+        if (amount < 0) throw new ArgumentOutOfRangeException(nameof(amount));
+        if (amount > state.Player.CurrentMoney) throw new InvalidOperationException("Not enough money. Use MoneyController.TrySpend.");
+        state.Player.CurrentMoney -= amount;
     }
 
     /// <summary>
-    /// Saves the player's answer for a request: the methodology (step two) and the approach (step one),
-    /// and pays the reward the first time the request is answered.
+    /// Saves the player's answer for a request: the methodology (step two) and the approach (step one).
+    /// The request won't come back as a returning client after this. Pays nothing: the caller decides that.
     /// </summary>
-    public bool TryRecordStudy(int requestId, ResearchApproach approach, int methodologyId, int reward)
+    /// <returns>True the first time this request is answered (so it's worth paying for), false if it was answered before.</returns>
+    public bool RecordStudy(int requestId, ResearchApproach approach, int methodologyId)
     {
-        if (reward < 0) throw new ArgumentOutOfRangeException(nameof(reward));
         if (methodologyId < 0) throw new ArgumentOutOfRangeException(nameof(methodologyId));
 
-        // the approach is saved whether or not this pays, the same as the methodology below
-        state.Player.StudyApproaches[requestId] = (int)approach;
+        // -1 is a reserved/unanswered request, not a final answer
+        bool answeredBefore = state.Player.StudyResults.TryGetValue(requestId, out int method) && method != -1;
 
-        // -1 is a reserved/unanswered request, not a final answer.
-        if (state.Player.StudyResults.TryGetValue(requestId, out int method) && method != -1)
-        {
-            // Keep the latest choice without paying the same request twice.
-            state.Player.StudyResults[requestId] = methodologyId;
-            return false;
-        }
-        int money = checked(state.Player.CurrentMoney + reward);
-        int total = checked(state.Player.TotalMoneyEarned + reward);
+        // the latest answer is always kept, even when it isn't paid for again
         state.Player.StudyResults[requestId] = methodologyId;
-        state.Player.CurrentMoney = money;
-        state.Player.TotalMoneyEarned = total;
+        state.Player.StudyApproaches[requestId] = (int)approach;
         state.Clients.RemoveAll(c => c.RequestId == requestId);
-        return true;
+        return !answeredBefore;
     }
 
     /// <summary>Everything that was wrong in the config spreadsheets this time (empty if all good).</summary>

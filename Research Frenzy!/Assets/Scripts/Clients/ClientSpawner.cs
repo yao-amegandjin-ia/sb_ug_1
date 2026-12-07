@@ -67,7 +67,7 @@ public class ClientSpawner : MonoBehaviour
             instance = go.AddComponent<Client>();
         }
 
-        instance.Bind(data);
+        instance.Bind(data, this);
         activeClients.Add(instance);
         return instance;
     }

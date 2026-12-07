@@ -8,7 +8,7 @@
 //   wrong approach + good method   -> 1 XP
 //   anything with a wrong method   -> 0 XP
 //
-// The XP is given when the player COLLECTS the finished study (FirmController.CollectResearch), the same moment
+// The XP is given when the player COLLECTS the finished study (ResearchController.CollectResearch), the same moment
 // the money is paid and the researcher becomes free again.
 
 using System;

@@ -10,7 +10,7 @@ namespace UI.ClientScreens
     /// Matching is two steps:
     ///   1. pick an approach (Quantitative / Qualitative / Mixed), then NEXT
     ///   2. pick one of the researcher's methodologies, then MATCH (CHANGE goes back to step 1)
-    /// MATCH starts a research session; grading and money are in FirmController.StartResearch.
+    /// MATCH starts a research session; grading and money are in ResearchController.StartResearch (FirmController.Research).
     /// NO MATCH or CLOSE just closes the screen.
     /// </summary>
     public class MethodMatchScreen : ClientScreen
@@ -87,7 +87,7 @@ namespace UI.ClientScreens
         protected override void OnShown()
         {
             base.OnShown();
-            int unlocked = Firm ? Firm.UnlockedMethodCount(researcher.Data) : 0;
+            int unlocked = Firm ? Firm.Research.UnlockedMethodCount(researcher.Data) : 0;
             tray.Show(researcher.Data.KnownMethodologyIds, unlocked);
 
             // every client starts fresh on step 1
@@ -177,11 +177,11 @@ namespace UI.ClientScreens
             matchButton?.SetEnabled(true);
         }
 
-        // grading, money and the research session are all in FirmController
+        // grading, money and the research session are all in the ResearchController (FirmController.Research)
         private void MatchClicked()
         {
             if (approach == ResearchApproach.None || selected < 0) return;
-            if (Firm) Firm.StartResearch(Current, researcher, approach, tray.GetId(selected));
+            if (Firm) Firm.Research.StartResearch(Current, researcher, approach, tray.GetId(selected));
             Close();
         }
 

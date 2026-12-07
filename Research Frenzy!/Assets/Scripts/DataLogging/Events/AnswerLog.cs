@@ -98,7 +98,7 @@ namespace DataLogging
         }
 
         /// <summary>
-        /// MATCH pressed (FirmController.CompleteStudy). Logs every correct option, what the player picked, and how right it was.
+        /// MATCH pressed (ResearchController.StartResearch). Logs every correct option, what the player picked, and how right it was.
         /// </summary>
         /// <param name="possibleResearchers">From FindCorrectResearchers, worked out BEFORE the client is assigned.</param>
         public static void MatchAnswered(ClientData client, ResearcherData researcher, ResearchApproach approach,

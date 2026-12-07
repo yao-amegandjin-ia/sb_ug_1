@@ -19,7 +19,7 @@ namespace DataLogging
 {
     public static class ClientLog
     {
-        /// <summary>Client enters (wait starts). FirmController.SpawnNextClient.</summary>
+        /// <summary>Client enters (wait starts). ClientController.LetNextClientIn.</summary>
         public static void Entered(ClientData client)
         {
             GameLog.Safe(() =>
@@ -110,7 +110,7 @@ namespace DataLogging
         }
 
         /// <summary>
-        /// MATCH pressed (FirmController.StartResearch, after AnswerLog.MatchAnswered). Logs client_matched
+        /// MATCH pressed (ResearchController.StartResearch, after AnswerLog.MatchAnswered). Logs client_matched
         /// (greeting stops / researcher starts). reward is what collecting will pay (after quality),
         /// researchSeconds how long the session lasts (after speed).
         /// </summary>
@@ -133,7 +133,7 @@ namespace DataLogging
         }
 
         /// <summary>
-        /// The researcher finished (researcher stops / post-research wait starts). FirmController.HandleResearchFinished.
+        /// The researcher finished (researcher stops / post-research wait starts). ResearchController.HandleResearchFinished.
         /// endedBy: "timer" (the session ran its full length) or "day_end" (the day ended first, so it was cut short).
         /// </summary>
         public static void ResearchFinished(ClientData client, ResearcherData researcher, string endedBy)
@@ -153,7 +153,7 @@ namespace DataLogging
 
         /// <summary>
         /// The player clicked the client to collect the result (post-research wait stops / walkout starts).
-        /// FirmController.CollectResearch. autoCollected is true when the day ended and the game collected it instead.
+        /// ResearchController.CollectResearch. autoCollected is true when the day ended (or DebugSkipDay ran) and the game collected it instead.
         /// </summary>
         public static void Reengaged(ClientData client, bool autoCollected)
         {
@@ -168,7 +168,7 @@ namespace DataLogging
             });
         }
 
-        /// <summary>The client leaves with their result (walkout stops). FirmController.CollectResearch, right after Reengaged.</summary>
+        /// <summary>The client leaves with their result (walkout stops). ResearchController.CollectResearch, right after Reengaged.</summary>
         public static void StudyCollected(ClientData client, MatchGrade grade, int reward)
         {
             GameLog.Safe(() =>
@@ -178,7 +178,7 @@ namespace DataLogging
             });
         }
 
-        /// <summary>"We can't help": the client is turned away and leaves. FirmController.RejectRequest.</summary>
+        /// <summary>"We can't help": the client is turned away and leaves. ClientController.RejectRequest.</summary>
         public static void TurnedAway(ClientData client, bool wasCorrect, int reward)
         {
             GameLog.Safe(() =>

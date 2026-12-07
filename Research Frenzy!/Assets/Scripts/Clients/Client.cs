@@ -1,6 +1,8 @@
 // Client - goes on the client prefab.
 // clicking the client makes the player walk over, and the assign panel opens once they're close enough.
 // needs a Collider2D on the object + Physics 2D Raycaster on the camera to work.
+// this is only the client's BODY: walking, animation, sounds and clicks. It never calls the game rules.
+// The rules (GameLogic.ClientController) listen to this client's data events, and to CollectClicked below.
 
 using Characters;
 using Clients;
@@ -9,6 +11,7 @@ using UI.ClientScreens;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using GameLogic;
+using System;
 
 /// <summary>
 /// Game object for client. This is the component to be placed on the client prefab.
@@ -58,11 +61,16 @@ public class Client : MonoBehaviour, IPointerClickHandler
     private SpriteRenderer patienceBarRenderer;   // found once, on the Patience Bar object
 
     Rigidbody2D rb;
-    FirmController firm;
     Transform followTarget;
     Vector3? walkTarget;
     Transform researcherToFace;   // who they're working with, so they face them during research
-    ClientSpawner spawner;
+    ClientSpawner spawner;   // the spawner that made this client (Bind), for seats and leaving
+
+    /// <summary>
+    /// The player walked over to a client whose research is done, to collect it.
+    /// ClientController listens and passes it to the ResearchController, which pays and sends the client away.
+    /// </summary>
+    public event Action<Client> CollectClicked;
 
     // true after "We can help with that", until the client leaves. researchers check this when clicked
     public bool IsFollowing => followTarget != null;
@@ -93,21 +101,21 @@ public class Client : MonoBehaviour, IPointerClickHandler
         if (npcAnimator == null) npcAnimator = GetComponentInChildren<NpcAnimator>();
     }
 
-    /// <summary>Makes this object represent the given client. Call right after instantiating.</summary>
-    public void Bind(ClientData clientData)
+    /// <summary>
+    /// Makes this object represent the given client. ClientSpawner calls this right after instantiating,
+    /// and hands itself in, so the client never has to search the scene for it.
+    /// </summary>
+    public void Bind(ClientData clientData, ClientSpawner spawner)
     {
         Unsubscribe();   // in case this object is re-bound to a new client
         this.clientData = clientData;
+        this.spawner = spawner;
         gameObject.name = $"Client {clientData.Id} - {clientData.Name}";
 
-        // patience ran out (timer, or no seat in the waiting area). the FirmController decides what that means
+        // patience ran out (timer, or no seat in the waiting area): play the leave sound.
+        // What it MEANS (saved as a rejection, the client is sent away) is ClientController's job
         clientData.OnLeftDissatisfied += OnLeftDissatisfied;
 
-        // the research timer ran out. the FirmController frees the researcher
-        clientData.OnResearchFinished += OnResearchFinished;
-
-        // nobody greeted them at the entrance in time. the FirmController sends them to wait
-        clientData.OnEntranceWaitOver += OnEntranceWaitOver;
         // walk to a seat when they're sent to the waiting room, free it when they get up
         clientData.OnStateChanged += OnStateChanged;
 
@@ -123,67 +131,35 @@ public class Client : MonoBehaviour, IPointerClickHandler
     {
         if (clientData == null) return;
         clientData.OnLeftDissatisfied -= OnLeftDissatisfied;
-        clientData.OnResearchFinished -= OnResearchFinished;
-        clientData.OnEntranceWaitOver -= OnEntranceWaitOver;
         clientData.OnStateChanged -= OnStateChanged;
-    }
-
-    ClientSpawner Spawner
-    {
-        get
-        {
-            if (spawner == null) spawner = FindAnyObjectByType<ClientSpawner>();
-            return spawner;
-        }
-    }
-
-    // same idea as OnResearchFinished, the FirmController decides what happens
-    void OnEntranceWaitOver(ClientData data)
-    {
-        if (Firm) Firm.HandleEntranceWaitOver(this);
     }
 
     // sent to the waiting room -> walk to a free seat. Anything else -> the seat is free again
     void OnStateChanged(ClientData data)
     {
-        if (Spawner == null) return;
+        if (spawner == null) return;
         if (data.State == ClientState.Waiting)
         {
-            walkTarget = Spawner.TakeSeat(this);   // null = no seats set up in the scene, so they stay where they are
+            walkTarget = spawner.TakeSeat(this);   // null = no seats set up in the scene, so they stay where they are
         }
         else
         {
-            Spawner.FreeSeat(this);
+            spawner.FreeSeat(this);
             walkTarget = null;
         }
     }
 
-    // finds the game rules once and remembers them (FindAnyObjectByType searches the whole scene)
-    FirmController Firm
-    {
-        get
-        {
-            if (firm == null) firm = FindAnyObjectByType<FirmController>();
-            return firm;
-        }
-    }
-
-    // same idea as OnLeftDissatisfied. The data only knows its timer hit 0,
-    // the FirmController decides what that means (the researcher is free again, the log is written)
-    void OnResearchFinished(ClientData data)
-    {
-        // don't play it when EndDay is wrapping up the sessions (the day isn't running anymore)
-        if (researchDoneSound && source && Firm && Firm.IsDayRunning)
-            source.PlayOneShot(researchDoneSound);
-        if (Firm) Firm.HandleResearchFinished(this);
-    }
-
-    // the data only knows its state changed. the body passes it to the game rules, which score it and remove us
+    // this runs before ClientController hears the same event (the body subscribed first, in Bind),
+    // so the sound starts before ClientController sends the client away
     void OnLeftDissatisfied(ClientData data)
     {
         PlayLeaveSound();
-        if (Firm) Firm.HandleLeftDissatisfied(this);
-        else Leave();   // no rules loaded (testing a scene on its own), so at least don't stay in the lab
+    }
+
+    /// <summary>The research timer ran out. ResearchController calls this (not when the day end cuts the session short).</summary>
+    public void PlayResearchDoneSound()
+    {
+        if (researchDoneSound && source) source.PlayOneShot(researchDoneSound);
     }
 
     // plays the AudioSource's clip from a temporary object, because this client is destroyed right after
@@ -290,7 +266,7 @@ public class Client : MonoBehaviour, IPointerClickHandler
 
         if (!followTarget && walkTarget.HasValue)
         {
-            float speed = Spawner != null ? Spawner.WalkSpeed : followSpeed;
+            float speed = spawner != null ? spawner.WalkSpeed : followSpeed;
             Vector2 seat = walkTarget.Value;
             rb.MovePosition(Vector2.MoveTowards(rb.position, seat, speed * Time.fixedDeltaTime));
             if (Vector2.Distance(rb.position, seat) < 0.01f) walkTarget = null;   // arrived
@@ -348,12 +324,12 @@ public class Client : MonoBehaviour, IPointerClickHandler
         else requestScreen.Open(this);
     }
 
-    // the money and the client leaving are in FirmController.CollectResearch
+    // the money and the client leaving are in ResearchController.CollectResearch, which hears this through ClientController
     void CollectResult()
     {
         // the client might be gone (e.g. the day ended) while the player was walking over
         if (!this || clientData == null || !clientData.IsReadyToCollect) return;
-        if (Firm) Firm.CollectResearch(this);
+        CollectClicked?.Invoke(this);
     }
 
     /// <summary>
@@ -368,7 +344,7 @@ public class Client : MonoBehaviour, IPointerClickHandler
     
     /// <summary>
     /// Walks to the researcher's Client Spot and stays there for the research session.
-    /// FirmController.StartResearch calls this after MATCH.
+    /// ResearchController.StartResearch calls this after MATCH.
     /// </summary>
     public void WalkToResearcher(Researcher researcher)
     {
@@ -394,7 +370,7 @@ public class Client : MonoBehaviour, IPointerClickHandler
         followTarget = null;
 
         // go through the spawner so its ActiveClients list stays right
-        if (Spawner != null) Spawner.Remove(this);
+        if (spawner != null) spawner.Remove(this);
         else Destroy(gameObject);
     }
 

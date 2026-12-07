@@ -54,11 +54,11 @@ namespace UI.ClientScreens
             if (client && referral != null) referral.Open(client);
         }
 
-        // "We can't help" - the rules (reward, saving, the client leaving) are in FirmController.RejectRequest
+        // "We can't help" - the rules (reward, saving, the client leaving) are in ClientController.RejectRequest
         private void DenyClicked()
         {
             if (Current) AnswerLog.QuestionAnswered(Current.Data, false);   // DATA LOG: question_answered ("cannot_help")
-            if (Firm) Firm.RejectRequest(Current);
+            if (Firm) Firm.Clients.RejectRequest(Current);
             Close();
         }
     }

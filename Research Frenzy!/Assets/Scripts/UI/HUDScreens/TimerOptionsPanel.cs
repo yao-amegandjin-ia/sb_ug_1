@@ -6,6 +6,7 @@
 
 using DataLogging;
 using GameLogic;
+using GameLogic.Controllers;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -33,7 +34,15 @@ namespace UI.HUDScreens
         string openedFrom = "hud";
         float timeScaleBefore = 1f;
 
+        FirmController firm;   // handed in by UIInitializer.SendFirm. Only used to log whether a day was running
+
         public bool IsOpen => open;
+
+        /// <summary>UIInitializer.SendFirm calls this once the lab scene is up.</summary>
+        public void Initialize(FirmController firmController)
+        {
+            firm = firmController;
+        }
 
         public void Bind(VisualElement root)
         {
@@ -124,9 +133,8 @@ namespace UI.HUDScreens
         {
             TimerMode old = TimerSettings.Mode;
             if (old == mode) return;
-            FirmController firm = FindAnyObjectByType<FirmController>();
             TimerSettings.Set(mode);   // FirmController hears this and stretches today's clock
-            SettingsLog.TimerModeChanged(old, mode, openedFrom, firm != null && firm.IsDayRunning);   // DATA LOG
+            SettingsLog.TimerModeChanged(old, mode, openedFrom, firm != null && firm.Clock.IsDayRunning);   // DATA LOG
             Fill();
         }
     }

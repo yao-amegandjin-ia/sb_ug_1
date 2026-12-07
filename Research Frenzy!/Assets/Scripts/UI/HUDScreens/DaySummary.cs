@@ -12,6 +12,7 @@
 using System;
 using GameDataObjects;
 using GameLogic;
+using GameLogic.Controllers;
 using UI.HUDScreens;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -66,12 +67,6 @@ public class DaySummary : MonoBehaviour, IGameUIPart
         ResetSaveButtons();
 
         if (shownDay >= 0) Show(shownDay);   // the UI reloaded while the summary was open
-    }
-
-    void Start()
-    {
-        // the lab scene may not be loaded yet. if it isn't, HUD.Initialize(firm) calls Initialize below later
-        if (firmRules == null) Initialize(FindAnyObjectByType<FirmController>());
     }
 
     /// <summary>Remembers the FirmController (for Today and saving). Called by HUD.Initialize(firm) once the lab scene is up.</summary>

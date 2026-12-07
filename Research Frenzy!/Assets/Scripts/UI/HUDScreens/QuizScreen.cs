@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using Config;
 using DataLogging;
 using GameLogic;
+using GameLogic.Controllers;
 using Interfaces;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -71,6 +72,13 @@ namespace UI.HUDScreens
         Label earnedText;
         Label totalText;
         HUD hud;
+        FirmController firmRules;   // handed in by UIInitializer.SendFirm, for the quiz reward
+
+        /// <summary>UIInitializer.SendFirm calls this once the lab scene is up.</summary>
+        public void Initialize(FirmController firmController)
+        {
+            firmRules = firmController;
+        }
 
         void Awake()
         {
@@ -318,9 +326,8 @@ namespace UI.HUDScreens
             QuizLog.Finished(earned);   // DATA LOG: quiz_end
             if (earned > 0)
             {
-                FirmController firm = FindAnyObjectByType<FirmController>();
-                if (firm != null) firm.AddMoney(earned);
-                else Debug.LogWarning("QuizScreen: no FirmController found, so the quiz money wasn't added. Is the Research_Lab scene loaded?");
+                if (firmRules != null) firmRules.MoneyController.Earn(earned);
+                else Debug.LogWarning("QuizScreen: no FirmController yet, so the quiz money wasn't added. Is the Research_Lab scene loaded?");
             }
 
             // TODO: send {question id: picked} with SaveQuizData

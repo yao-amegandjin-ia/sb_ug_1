@@ -4,6 +4,8 @@
 
 using System.Collections.Generic;
 using GameDataObjects;
+using GameLogic;
+using GameLogic.Controllers;
 using GameLogic.Upgrades;
 using Researchers;
 using UnityEngine;
@@ -20,6 +22,7 @@ namespace UI.HUDScreens
         HUD hud;
         StartScreen startScreen;
         private DataManager dataManager;
+        private UpgradeController upgrades;   // from the FirmController, handed in by UIInitializer.SendFirm
 
         void Awake()
         {
@@ -30,6 +33,12 @@ namespace UI.HUDScreens
         public void Initialize(DataManager dataManager)
         {
             this.dataManager = dataManager;
+        }
+
+        /// <summary>UIInitializer.SendFirm calls this once the lab scene is up.</summary>
+        public void Initialize(FirmController firm)
+        {
+            upgrades = firm != null ? firm.Upgrades : null;
         }
 
         // called by GameUIPanel once the UI has loaded (and again if it reloads)
@@ -127,7 +136,6 @@ namespace UI.HUDScreens
         {
             upgradeList.Clear();
 
-            UpgradeController upgrades = FindAnyObjectByType<UpgradeController>();
             if (upgrades == null) return;
 
             foreach (UpgradeDefinition upgrade in upgrades.All)

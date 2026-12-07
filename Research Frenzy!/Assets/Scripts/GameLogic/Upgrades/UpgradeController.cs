@@ -7,6 +7,7 @@
 using System;
 using System.Collections.Generic;
 using Bootstrap;
+using GameLogic.Controllers;
 using UnityEngine;
 
 namespace GameLogic.Upgrades
@@ -29,23 +30,21 @@ namespace GameLogic.Upgrades
         /// <summary>Any level changed (bought, new game, continue, Restart Day). Listen to this to re-read a bonus.</summary>
         public event Action UpgradesChanged;
 
-        private FirmController firmController;
+        private MoneyController _moneyController;   // FirmController's, handed in by Initialize. Buying goes through it like every other payment
         private DataManager dataManager;
 
         public IReadOnlyList<UpgradeDefinition> All => upgrades;
 
         private void Awake()
         {
-            if (firmController == null) firmController = FindAnyObjectByType<FirmController>();
-            if (firmController == null) Debug.LogError("UpgradeController: no FirmController found. Put this on the FirmController object.");
-
             CheckList();
         }
 
-        public void Initialize(GameSystems systems, FirmController controller)
+        /// <summary>FirmController.InitializeScene calls this, with the save data and its MoneyController.</summary>
+        public void Initialize(GameSystems systems, MoneyController moneyController)
         {
             dataManager = systems.DataManager;
-            firmController = controller;
+            this._moneyController = moneyController;
         }
 
         // --- levels and prices ---
@@ -73,8 +72,8 @@ namespace GameLogic.Upgrades
         /// <summary>True if the next level can be bought right now (not maxed and the player has the money).</summary>
         public bool CanBuy(UpgradeDefinition upgrade)
         {
-            if (upgrade == null || firmController == null || IsMaxed(upgrade)) return false;
-            return dataManager.PlayerData.CurrentMoney >= GetNextCost(upgrade);
+            if (upgrade == null || _moneyController == null || IsMaxed(upgrade)) return false;
+            return _moneyController.CanAfford(GetNextCost(upgrade));
         }
 
         /// <summary>BUY. Takes the money and adds one level.</summary>
@@ -84,11 +83,11 @@ namespace GameLogic.Upgrades
             if (!CanBuy(upgrade)) return false;
 
             int cost = GetNextCost(upgrade);
-            if (!firmController.TrySpend(cost)) return false;
+            if (!_moneyController.TrySpend(cost)) return false;   // fires MoneyChanged, so the HUD and shop update
 
             int newLevel = GetLevel(upgrade) + 1;
             dataManager.SetUpgradeLevel(upgrade.Id, newLevel);
-            Debug.Log($"Bought {upgrade.DisplayName} level {newLevel}/{upgrade.MaxLevel} for ${cost} (${dataManager.PlayerData.CurrentMoney} left)");
+            Debug.Log($"Bought {upgrade.DisplayName} level {newLevel}/{upgrade.MaxLevel} for ${cost} (${_moneyController.Money} left)");
 
             UpgradePurchased?.Invoke(upgrade, newLevel);
             UpgradesChanged?.Invoke();

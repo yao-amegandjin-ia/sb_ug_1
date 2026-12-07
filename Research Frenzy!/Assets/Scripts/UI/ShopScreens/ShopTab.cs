@@ -4,6 +4,7 @@
 // to add a new tab later: make a class that extends ShopTab, write Fill(), and add it to the ShopUI object.
 
 using GameLogic;
+using GameLogic.Controllers;
 using UnityEngine;
 using UnityEngine.UIElements;
 using GameLogic.Upgrades;
@@ -18,7 +19,6 @@ namespace UI
 
         private ShopScreen shop;
         private FirmController firm;
-        private UpgradeController upgrades;
 
         public string Title => tabTitle;
 
@@ -35,26 +35,24 @@ namespace UI
             shop.Refresh();
         }
 
-        // the game rules are on Lab Systems in the Research_Lab scene, so they're found at runtime (once)
+        /// <summary>Hands the game rules to this tab. ShopScreen.Initialize(firm) calls this for every tab.</summary>
+        public void Connect(FirmController firmController)
+        {
+            firm = firmController;
+        }
+
+        // the game rules (on Lab Systems in the Research_Lab scene), from Connect
         protected FirmController Firm
         {
             get
             {
-                if (firm == null) firm = FindAnyObjectByType<FirmController>();
-                if (firm == null) Debug.LogWarning($"{GetType().Name}: no FirmController found. Is it on the Lab Systems object?");
+                if (firm == null) Debug.LogWarning($"{GetType().Name}: no FirmController yet. ShopScreen.Initialize(firm) hands it over.");
                 return firm;
             }
         }
 
-        protected UpgradeController Upgrades
-        {
-            get
-            {
-                if (upgrades == null) upgrades = FindAnyObjectByType<UpgradeController>();
-                if (upgrades == null) Debug.LogWarning($"{GetType().Name}: no UpgradeController found. Is it on the Lab Systems object?");
-                return upgrades;
-            }
-        }
+        // the upgrades are on the same object as the FirmController
+        protected UpgradeController Upgrades => Firm != null ? Firm.Upgrades : null;
 
         // --- helpers for filling in cards ---
 

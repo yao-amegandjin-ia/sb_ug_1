@@ -9,6 +9,7 @@ using GameLogic;
 using System;
 using System.Collections.Generic;
 using Bootstrap;
+using GameLogic.Controllers;
 using UI.ClientScreens;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -55,29 +56,23 @@ namespace UI
             dataManager = systems.DataManager;
         }
 
+        /// <summary>UIInitializer.SendFirm calls this once the lab scene is up. The tabs get the same FirmController.</summary>
         public void Initialize(FirmController firm)
         {
+            if (firmController != null) firmController.MoneyController.MoneyChanged -= OnMoneyChanged;
             firmController = firm;
-        }
+            Connect(firm);
+            if (tabs == null) tabs = GetComponents<ShopTab>();   // in case this object hasn't woken up yet
+            foreach (ShopTab tab in tabs) tab.Connect(firm);
 
-        private void Start()
-        {
             // money changes while the shop is open (studies finishing in the lab), so the buttons and label follow it
-            if (firmController != null)
-            {
-                firmController.MoneyEarned += OnMoneyChanged;
-                firmController.MoneySpent += OnMoneyChanged;
-            }
+            if (firmController != null) firmController.MoneyController.MoneyChanged += OnMoneyChanged;
         }
 
         protected override void OnDestroy()
         {
             base.OnDestroy();
-            if (firmController != null)
-            {
-                firmController.MoneyEarned -= OnMoneyChanged;
-                firmController.MoneySpent -= OnMoneyChanged;
-            }
+            if (firmController != null) firmController.MoneyController.MoneyChanged -= OnMoneyChanged;
         }
 
         protected override void BindUI(VisualElement root)

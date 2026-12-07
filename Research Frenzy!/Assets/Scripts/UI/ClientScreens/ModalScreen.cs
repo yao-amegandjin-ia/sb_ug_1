@@ -9,6 +9,7 @@
 
 using System;
 using GameLogic;
+using GameLogic.Controllers;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -37,13 +38,21 @@ namespace UI.ClientScreens
         protected bool IsReady => Root != null;
         public bool IsOpen { get; private set; }
 
-        // the game rules. they're in the Research_Lab scene, so they're found at runtime (once) instead of set in the Inspector
+        /// <summary>
+        /// Hands the game rules to this screen. They're in the Research_Lab scene, so they can't be set in the Inspector:
+        /// UIInitializer.SendFirm calls this for every popup once both scenes are loaded.
+        /// </summary>
+        public void Connect(FirmController firmController)
+        {
+            firm = firmController;
+        }
+
+        // the game rules, from Connect
         protected FirmController Firm
         {
             get
             {
-                if (firm == null) firm = FindAnyObjectByType<FirmController>();
-                if (firm == null) Debug.LogWarning($"{GetType().Name}: no FirmController found. Is it on the Lab Systems object in the Research_Lab scene?");
+                if (firm == null) Debug.LogWarning($"{GetType().Name}: no FirmController yet. UIInitializer.SendFirm hands it over once the Research_Lab scene is loaded.");
                 return firm;
             }
         }

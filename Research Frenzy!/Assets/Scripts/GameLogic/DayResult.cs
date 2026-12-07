@@ -1,5 +1,5 @@
 // DayResult - how today went. This is the ONE record of the day: FirmController adds every finished client
-// (TallyResult, from its own ClientResolved event) and every level-up to it, and keeps it as FirmController.Today.
+// (FinishClient) and every level-up (from the ResearchController) to it, and keeps it as FirmController.Today.
 // The HUD, the Manage Firm panel, the day summary, the game over check and the data log all read it, so they
 // can never disagree. EndDay checks it: if at least Fail Share For Game Over (0.5 = half) of today's requests
 // failed, it's a game over instead of the shop and day summary.

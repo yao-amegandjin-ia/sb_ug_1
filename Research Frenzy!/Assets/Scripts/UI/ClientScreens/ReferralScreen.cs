@@ -46,12 +46,12 @@ namespace UI.ClientScreens
         {
             if (helpOption == null || !Firm) return;
 
-            bool canHelp = Firm.CanTakeOn(Current);
+            bool canHelp = Firm.Clients.CanTakeOn(Current);
             helpOption.SetEnabled(canHelp);
             if (helpDesc == null) return;
 
             if (!canHelp)
-                helpDesc.text = $"You're already helping {Firm.FollowingClient.Data.Name}. Finish with them first.";
+                helpDesc.text = $"You're already helping {Firm.Clients.FollowingClient.Data.Name}. Finish with them first.";
             else if (Current.IsFollowing)
                 helpDesc.text = "They're already following you. Take them to a researcher.";
             else
@@ -63,30 +63,30 @@ namespace UI.ClientScreens
         {
             if (waitDesc == null || !Firm) return;
 
-            bool hasSeat = Firm.CanSendToWaitingRoom(Current);
+            bool hasSeat = Firm.Clients.CanSendToWaitingRoom(Current);
             waitDesc.text = hasSeat
                 ? waitDescDefault
-                : $"No seats left ({Firm.WaitingCount}/{Firm.WaitingSeats}). They'll leave dissatisfied. A Couch upgrade adds seats.";
+                : $"No seats left ({Firm.Clients.WaitingCount}/{Firm.Clients.WaitingSeats}). They'll leave dissatisfied. A Couch upgrade adds seats.";
         }
 
         // --- options ---
 
         private void HelpClicked()
         {
-            if (Firm) Firm.TakeOnClient(Current);
+            if (Firm) Firm.Clients.TakeOnClient(Current);
             Close();
         }
 
         private void WaitClicked()
         {
-            if (Firm) Firm.SendToWaitingRoom(Current);
+            if (Firm) Firm.Clients.SendToWaitingRoom(Current);
             Close();
         }
 
         private void TomorrowClicked()
         {
-            if (Firm) Firm.SendHomeUntilTomorrow(Current);
+            if (Firm) Firm.Clients.SendHomeUntilTomorrow(Current);
             Close();
         }
     }
-}
+}

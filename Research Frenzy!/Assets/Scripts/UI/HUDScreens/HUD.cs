@@ -1,14 +1,15 @@
 // HUD - goes on the GameUI object. bottom bar: codex, manage firm, studies, money, day, timer.
 // adding this script also adds the other UI scripts it needs (RequireComponent).
 // the HUD keeps no counts of its own. best / good / wrong are read from FirmController.Today (the one record of the
-// day), and ongoing from FirmController.ActiveResearchCount. FirmController's events only say WHEN to re-read them.
-// the day timer lives in FirmController too. the HUD only shows it: Update reads FirmController.TimeLeft.
+// day), and ongoing from FirmController.Research.ActiveCount. The events only say WHEN to re-read them.
+// the day timer lives in FirmController.Clock. the HUD only shows it: Update reads Clock.TimeLeft.
 // the labels are looked up in Bind (called by GameUIPanel when the PanelRenderer has built the UI),
-// the game systems are found in Start. either one can run first.
+// the FirmController is handed in by UIInitializer.SendFirm. either one can come first.
 
 using System;
 using Bootstrap;
 using GameLogic;
+using GameLogic.Controllers;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -30,7 +31,7 @@ namespace UI.HUDScreens
         public int good => Today != null ? Today.Good : 0;
         public int wrong => Today != null ? Today.Wrong + Today.WrongRejects : 0;
         // clients with a researcher right now, or waiting to be collected
-        public int ongoing => firmRules != null ? firmRules.ActiveResearchCount : 0;
+        public int ongoing => firmRules != null && firmRules.Research != null ? firmRules.Research.ActiveCount : 0;
 
         DayResult Today => firmRules != null ? firmRules.Today : null;
 
@@ -70,13 +71,6 @@ namespace UI.HUDScreens
             Refresh();
         }
 
-        void Start()
-        {
-            // the lab scene may not be loaded yet. if it isn't, UIInitializer.SendFirm calls Initialize(firm) later
-            if (firmRules == null) Connect(FindAnyObjectByType<FirmController>());
-            Refresh();
-        }
-
         // Q<Button>(name).clicked += ... throws a NullReferenceException if the UXML has no button with that name.
         // this says which name is missing instead
         void HookButton(VisualElement root, string buttonName, Action onClick)
@@ -96,10 +90,11 @@ namespace UI.HUDScreens
         void ShowTime()
         {
             if (timerText == null) return;
-            float timeLeft = firmRules != null ? firmRules.TimeLeft : 0f;
+            DayClock clock = firmRules != null ? firmRules.Clock : null;
+            float timeLeft = clock != null ? clock.TimeLeft : 0f;
             int seconds = Mathf.CeilToInt(timeLeft);
 
-            if (firmRules != null && firmRules.IsClosing) seconds = -2;
+            if (clock != null && clock.IsClosing) seconds = -2;
             else if (!TimerSettings.TimersRun) seconds = -3;
             if (seconds == shownSeconds) return;   // same text as last frame
             shownSeconds = seconds;
@@ -125,10 +120,9 @@ namespace UI.HUDScreens
             firmRules = firm;
             if (firmRules == null) return;
 
-            firmRules.MoneyEarned += OnMoneyChanged;
-            firmRules.MoneySpent += OnMoneyChanged;
+            firmRules.MoneyController.MoneyChanged += OnMoneyChanged;
             firmRules.ClientResolved += OnClientResolved;
-            firmRules.ResearchStarted += OnResearchStarted;
+            firmRules.Research.ResearchStarted += OnResearchStarted;
             firmRules.DayStarted += OnDayChanged;
             firmRules.DayEnded += OnDayChanged;
             firmRules.DayFailed += OnDayFailed;
@@ -138,10 +132,9 @@ namespace UI.HUDScreens
         void Disconnect()
         {
             if (firmRules == null) return;
-            firmRules.MoneyEarned -= OnMoneyChanged;
-            firmRules.MoneySpent -= OnMoneyChanged;
+            firmRules.MoneyController.MoneyChanged -= OnMoneyChanged;
             firmRules.ClientResolved -= OnClientResolved;
-            firmRules.ResearchStarted -= OnResearchStarted;
+            firmRules.Research.ResearchStarted -= OnResearchStarted;
             firmRules.DayStarted -= OnDayChanged;
             firmRules.DayEnded -= OnDayChanged;
             firmRules.DayFailed -= OnDayFailed;
@@ -165,8 +158,8 @@ namespace UI.HUDScreens
             Disconnect();
         }
 
-        // FirmController already changed the money (a study, the quiz, an upgrade or a hire), this just updates the label
-        void OnMoneyChanged(int amount)
+        // the MoneyController already changed the money (a study, the quiz, an upgrade or a hire), this just updates the label
+        void OnMoneyChanged(int change)
         {
             Refresh();
         }

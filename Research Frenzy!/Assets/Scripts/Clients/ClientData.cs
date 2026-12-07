@@ -227,7 +227,7 @@ namespace Clients
 
         /// <summary>
         /// Starts the research session: same as AssignTo, plus a timer of the given length (already shortened
-        /// by the researcher's speed). FirmController.StartResearch calls this when MATCH is pressed.
+        /// by the researcher's speed). ResearchController.StartResearch calls this when MATCH is pressed.
         /// </summary>
         public void StartResearch(int researcherId, int methodologyId, float duration)
         {

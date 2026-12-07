@@ -21,6 +21,7 @@ using UI.HUDScreens;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using DataLogging;
+using GameLogic.Controllers;
 
 public class UIInitializer : MonoBehaviour, ISceneInitializable
 {
@@ -75,8 +76,16 @@ public class UIInitializer : MonoBehaviour, ISceneInitializable
 
         connectedFirm = firm;
 
+        // every screen gets the firm here, once, instead of searching the scenes for it
         shop.Initialize(firm);
-        hud.Initialize(firm);
+        hud.Initialize(firm);   // the day summary too
+        manageFirm.Initialize(firm);
+        quiz.Initialize(firm);
+        TimerOptionsPanel timerOptions = UI.GetComponent<TimerOptionsPanel>();
+        if (timerOptions != null) timerOptions.Initialize(firm);
+        foreach (GameObject root in gameObject.scene.GetRootGameObjects())
+            foreach (ModalScreen screen in root.GetComponentsInChildren<ModalScreen>(true))
+                screen.Connect(firm);
 
         if (connectedFirm == null) return;
 
