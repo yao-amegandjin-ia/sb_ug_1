@@ -112,9 +112,15 @@ namespace GameLogic.Controllers
         [SerializeField] private ResearcherSpawner researcherSpawner;
 
         [Header("Sounds")]
+        [Tooltip("Plays every sound below. Found on this object if left empty.")]
         [SerializeField] private AudioSource audioSource;
+        [Tooltip("Money earned from a study.")]
         [SerializeField] private AudioClip earnSound;
+        [Tooltip("A day ends normally (before the shop and the day summary). Not on a game over.")]
+        [SerializeField] private AudioClip dayEndSound;
+        [Tooltip("The day failed: the game over screen opens.")]
         [SerializeField] private AudioClip gameOverSound;
+        [Tooltip("The final quiz is done and the game is won.")]
         [SerializeField] private AudioClip gameWonSound;
 
         /// <summary>A day began (the timer is running). Gives the day number. Today is a fresh DayResult from here.</summary>
@@ -275,7 +281,7 @@ namespace GameLogic.Controllers
             {
                 MoneyController.Earn(result.Reward);
                 // while EndDay collects the last sessions there's one sound for all of them instead (EndDay)
-                if (Clock.Phase != DayPhase.WrappingUp) PlaySound(earnSound);
+                if (Clock.Phase != DayPhase.WrappingUp) PlaySound(earnSound, "Earn Sound");
             }
 
             Today?.Add(result);
@@ -283,10 +289,22 @@ namespace GameLogic.Controllers
             ClientResolved?.Invoke(result);
         }
 
-        // the second number is the volume: the Game Sounds slider in the sound panel (the Master slider is on top of it)
-        private void PlaySound(AudioClip clip)
+        // the sound slots that are empty, so each one is only warned about once
+        private readonly HashSet<string> warnedMissingSounds = new HashSet<string>();
+
+        // the second number is the volume: the Game Sounds slider in the sound panel (the Master slider is on top of it).
+        // slotName is the field's name in the Inspector, for the warning when it's empty
+        private void PlaySound(AudioClip clip, string slotName)
         {
-            if (audioSource && clip) audioSource.PlayOneShot(clip, SoundSettings.Effects);
+            if (audioSource && clip)
+            {
+                audioSource.PlayOneShot(clip, SoundSettings.Effects);
+                return;
+            }
+            if (!warnedMissingSounds.Add(slotName)) return;
+            Debug.LogWarning(audioSource
+                ? $"FirmController: {slotName} is empty on Lab Systems (Sounds), so nothing played."
+                : $"FirmController: no AudioSource on Lab Systems, so {slotName} can't play. Add an AudioSource component.");
         }
 
         // ---------- hire screen ----------
@@ -348,15 +366,16 @@ namespace GameLogic.Controllers
             return 0;
         }
 
-        /// <summary>The researcher in the lowest-numbered cubicle, or null if nobody is hired (DebugSkipDay uses them).</summary>
-        public Researcher FirstHiredResearcher()
+        /// <summary>Every hired researcher in the lab, in cubicle order (DebugSkipDay picks from these).</summary>
+        public List<Researcher> HiredResearchers()
         {
+            List<Researcher> hired = new List<Researcher>();
             for (int cubicle = 1; cubicle <= researcherSpawner.CubicleCount; cubicle++)
             {
                 Researcher researcher = researcherSpawner.GetAtCubicle(cubicle);
-                if (researcher != null) return researcher;
+                if (researcher != null) hired.Add(researcher);
             }
-            return null;
+            return hired;
         }
 
         /// <summary>Seats in the waiting area: the base amount plus one per Couch level.</summary>
@@ -608,8 +627,13 @@ namespace GameLogic.Controllers
             }
             result.IsGameOver = enableGameOver && result.Total > 0 && result.FailShare >= failShareForGameOver;
 
-            // one earn sound for everything collected at closing, but not when the day is a game over
-            if (result.Earned > earnedBeforeWrapUp && !result.IsGameOver) PlaySound(earnSound);
+            // the day-end sound, plus one earn sound for everything collected at closing. Neither on a game over:
+            // HandleGameOver plays the game over sound instead
+            if (!result.IsGameOver)
+            {
+                PlaySound(dayEndSound, "Day End Sound");
+                if (result.Earned > earnedBeforeWrapUp) PlaySound(earnSound, "Earn Sound");
+            }
 
             // clean up the clients that may remain in the queue or in the firm
             Clients.ClearForDayEnd();
@@ -664,7 +688,7 @@ namespace GameLogic.Controllers
         /// </summary>
         private void HandleGameOver(DayResult result)
         {
-            PlaySound(gameOverSound);
+            PlaySound(gameOverSound, "Game Over Sound");
             dataManager.RecordGameOver();
             RollBackToDayStart();
             dataManager.SetGameOverPending(true);
@@ -761,7 +785,7 @@ namespace GameLogic.Controllers
         /// <summary>The final quiz is done: the game is won. Logs game_won and returns the summary to show.</summary>
         public GameSummary WinGame()
         {
-            PlaySound(gameWonSound);
+            PlaySound(gameWonSound, "Game Won Sound");
 
             GameSummary summary = GetGameSummary();
             Debug.Log($"FirmController: game won. Score ${summary.TotalMoneyEarned}, {summary.GameOvers} game over(s).");

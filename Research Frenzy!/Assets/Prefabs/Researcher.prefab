@@ -156,8 +156,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 10, y: 10, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 9.14, y: 9.14, z: 9.14}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 4648221323195100355}
   - {fileID: 8723402932028964086}
@@ -288,16 +288,12 @@ MonoBehaviour:
     position: 0
     quality: 1
     researcherName: Unnamed
+    isStarter: 0
     speed: 1
   npcAnimator: {fileID: 7432002428234858665}
   matchScreen: {fileID: 0}
   player: {fileID: 0}
-  playerSpot: {fileID: 1400996234433883569}
-  clientSpot: {fileID: 8723402932028964086}
-  playerSpotOffset: {x: 0.7, y: 0}
-  clientSpotOffset: {x: -0.7, y: 0}
   spotArriveDistance: 0.1
-  cubicleMatchDistance: 0.5
   busyIcon: {fileID: 0}
 --- !u!50 &7114848342965718574
 Rigidbody2D:

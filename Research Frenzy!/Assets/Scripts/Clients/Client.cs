@@ -84,6 +84,13 @@ namespace Clients
             (clientData != null && clientData.IsBeingGreeted) ||
             (player != null && player.IsWalkingUpTo(transform));
 
+        // true while they're on their way somewhere (a seat or a researcher's Client Spot).
+        // FixedUpdate clears walkTarget the moment they arrive
+        bool IsWalkingToSpot => walkTarget.HasValue;
+
+        // with a researcher AND standing at their Client Spot. Walking over doesn't count yet
+        bool IsAtResearcher => clientData != null && clientData.IsInResearch && !IsWalkingToSpot;
+
         [Header("Sounds")]
         [SerializeField] private AudioClip spawnSound;
         private AudioSource source;
@@ -196,11 +203,11 @@ namespace Clients
 
             bool holdStill = HoldStill;
             npcAnimator.SetHeldStill(holdStill);
-            npcAnimator.SetTalking(clientData.IsBeingGreeted || clientData.IsInResearch);
+            npcAnimator.SetTalking(clientData.IsBeingGreeted || IsAtResearcher);
             if (holdStill && player) npcAnimator.FaceTowards(player.transform.position);
-            // during research, look at the researcher. While they're still walking over, the
-            // animator's own walk direction wins (it runs after this, in LateUpdate)
-            else if (clientData.IsInResearch && researcherToFace) npcAnimator.FaceTowards(researcherToFace.position);
+            // only turn to the researcher once they've arrived. While walking, the animator
+            // faces them the way they're walking
+            else if (IsAtResearcher && researcherToFace) npcAnimator.FaceTowards(researcherToFace.position);
         }
 
         // shows the icons / progress bar for the current state. Does nothing for empty fields.
