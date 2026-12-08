@@ -1,6 +1,6 @@
 // DayLog - the DAY events: a day starting, ending (and why), and the end-of-day save.
 // Called from FirmController (StartDay, EndDay, SaveGame).
-// day_result, logged for every day just before day_end (whether it was a game over).
+// day_result is logged for every day just before day_end (whether it was a game over).
 
 using System.Collections.Generic;
 
@@ -19,7 +19,7 @@ namespace DataLogging
                 ["time_multiplier"] = GameLogic.TimerSettings.TimersRun ? GameLogic.TimerSettings.LengthMultiplier : 0f,
             }, force: true));
         }
-        
+
         /// <summary>
         /// The day's timer ran out with clients still in the firm. Nobody new comes in, and the day ends (day_end,
         /// reason "timer") once the last of them has left.
@@ -38,24 +38,24 @@ namespace DataLogging
         /// The day ended. reason is one of DayEndReason. Clients still in the lab are listed (they stay for tomorrow).
         /// With DayEndReason.Failed they're logged as interrupted instead, since a failed day throws them out.
         /// </summary>
-        public static void Ended(int day, string reason, int money, int totalMoneyEarned)
+        public static void Ended(int day, GameLogic.DayEndReason reason, int money, int totalMoneyEarned)
         {
             GameLog.Safe(() =>
             {
                 GameLog.Emit("day", "day_end", new Dictionary<string, object>
                 {
                     ["day"] = day,
-                    ["reason"] = reason,
+                    ["reason"] = ReasonText(reason),
                     ["money"] = money,
                     ["total_money_earned"] = totalMoneyEarned,
                     ["clients_still_in_lab"] = ClientVisits.Snapshot(),
                 });
 
-                if (reason == DayEndReason.Failed) GameLog.InterruptOpenItems("day_failed");
+                if (reason == GameLogic.DayEndReason.Failed) GameLog.InterruptOpenItems("day_failed");
                 GameLog.Flush(true);
             });
         }
-        
+
         /// <summary>
         /// How the day went, logged for EVERY day just before day_end: every outcome counted, the share that failed,
         /// the game over threshold, and whether it was a game over. Failed requests themselves are logged one by one
@@ -67,7 +67,7 @@ namespace DataLogging
             GameLog.Safe(() => GameLog.Emit("day", "day_result", new Dictionary<string, object>
             {
                 ["day"] = result.Day,
-                ["end_reason"] = result.EndReason,
+                ["end_reason"] = ReasonText(result.EndReason),
                 ["requests_total"] = result.Total,
                 ["requests_failed"] = result.Failed,
                 ["requests_passed"] = result.Passed,
@@ -82,7 +82,7 @@ namespace DataLogging
                 ["unhelped_at_day_end"] = result.Unhelped,
                 ["unhelped_count_as_failed"] = unhelpedCountAsFailed,
                 ["game_over"] = result.IsGameOver,
-                ["overtime_seconds"] = LogHelpers.Round(result.OvertimeSeconds), 
+                ["overtime_seconds"] = LogHelpers.Round(result.OvertimeSeconds),
                 ["timer_mode"] = GameLogic.TimerSettings.LogName(GameLogic.TimerSettings.Mode),
             }, force: true));
         }
@@ -96,6 +96,18 @@ namespace DataLogging
                 ["success"] = success,
                 ["error"] = error,
             }));
+        }
+
+        // the text the log has always used for each reason, so the data stays comparable
+        private static string ReasonText(GameLogic.DayEndReason reason)
+        {
+            switch (reason)
+            {
+                case GameLogic.DayEndReason.Timer: return "timer";
+                case GameLogic.DayEndReason.NoClientsLeft: return "no_clients_left";
+                case GameLogic.DayEndReason.Failed: return "failed";
+                default: return "other";
+            }
         }
     }
 }

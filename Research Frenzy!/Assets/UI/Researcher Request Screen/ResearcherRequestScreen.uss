@@ -5,8 +5,8 @@
     left: 20px;
     top: 80px;
     bottom: 140px;
-    width: 25%;
-    min-width: 360px;
+    width: 32%;
+    min-width: 440px;
     flex-direction: column;
     background-color: #F4F3FB;
     border-radius: 10px;
@@ -25,7 +25,7 @@
 }
 
 #client-name {
-    font-size: 20px;
+    font-size: 24px;
     white-space: normal;
     flex-shrink: 1;
 }
@@ -36,6 +36,7 @@
     border-width: 0;
     border-radius: 10px;
     flex-shrink: 0;
+    font-size: 16px;
 }
 
 #close-btn:hover, #close-btn:hover:active {
@@ -52,7 +53,7 @@
 
 #problem-text {
     color: #2A1B4D;
-    font-size: 18px;
+    font-size: 22px;
     white-space: normal;
     -unity-text-align: middle-center;
 }
@@ -65,11 +66,11 @@
 }
 
 #decision-btns Button {
-    height: 56px;
+    height: 64px;
     margin: 12px 0 0 0;
     border-width: 0;
     border-radius: 10px;
-    font-size: 18px;
+    font-size: 22px;
     white-space: normal;
 }
 

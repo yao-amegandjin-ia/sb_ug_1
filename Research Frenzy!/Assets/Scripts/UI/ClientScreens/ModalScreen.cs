@@ -9,17 +9,14 @@
 
 using System;
 using GameLogic;
+using GameLogic.Controllers;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace UI.ClientScreens
 {
-    
-    /// <summary>
-    /// Abstract Class for UI screens
-    /// 
-    /// </summary>
-     [RequireComponent(typeof(PanelRenderer))]
+    /// <summary>Base class for the full-screen popups (see the notes at the top of this file).</summary>
+    [RequireComponent(typeof(PanelRenderer))]
     public abstract class ModalScreen : MonoBehaviour
     {
         [Tooltip("Optional. Only needed if a <Style> path in the UXML doesn't resolve and the screen shows up unstyled.")]
@@ -41,13 +38,21 @@ namespace UI.ClientScreens
         protected bool IsReady => Root != null;
         public bool IsOpen { get; private set; }
 
-        // the game rules. it's in the Bootstrap scene, so it's found at runtime (once) instead of set in the Inspector
+        /// <summary>
+        /// Hands the game rules to this screen. They're in the Research_Lab scene, so they can't be set in the Inspector:
+        /// UIInitializer.SendFirm calls this for every popup once both scenes are loaded.
+        /// </summary>
+        public void Connect(FirmController firmController)
+        {
+            firm = firmController;
+        }
+
+        // the game rules, from Connect
         protected FirmController Firm
         {
             get
             {
-                if (firm == null) firm = FindAnyObjectByType<FirmController>();
-                if (firm == null) Debug.LogWarning($"{GetType().Name}: no FirmController found. Is it on the GameInitializer object in the Bootstrap scene?");
+                if (firm == null) Debug.LogWarning($"{GetType().Name}: no FirmController yet. UIInitializer.SendFirm hands it over once the Research_Lab scene is loaded.");
                 return firm;
             }
         }
@@ -121,6 +126,7 @@ namespace UI.ClientScreens
             boundVersion = version;
 
             SetUpOverlay(root);
+            ButtonClicks.Watch(root);   // the click sound for every button on this screen
             BindUI(root);
 
             ApplyVisibility();

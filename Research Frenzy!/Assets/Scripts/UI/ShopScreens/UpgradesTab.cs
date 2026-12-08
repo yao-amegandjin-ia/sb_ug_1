@@ -2,7 +2,6 @@
 // one UpgradeCard.uxml per upgrade in the UpgradeController's list: picture, name, description, levels, BUY.
 // buying is UpgradeController.TryBuy. this only shows the cards and passes the click on.
 
-using GameLogic;
 using UnityEngine;
 using UnityEngine.UIElements;
 using GameLogic.Upgrades;

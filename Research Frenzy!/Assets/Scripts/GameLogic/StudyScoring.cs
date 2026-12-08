@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace GameLogic
 {
-    /// <summary>How well a methodology fits a request (step two). The numbers match HUD.AddStudyResult (0 best, 1 partial, 2 wrong).</summary>
+    /// <summary>How well a methodology fits a request (step two): 0 best, 1 good (partial), 2 wrong.</summary>
     public enum StudyOutcome
     {
         Best = 0,
@@ -42,25 +42,42 @@ namespace GameLogic
     }
 
     /// <summary>
-    /// The payout table. [Serializable] makes it show up as a foldout in FirmController's Inspector,
-    /// so the amounts can be tuned there without touching code. The defaults are the design's table.
+    /// A number for each of the six ways a match can go (approach right or wrong x methodology best, good or wrong).
+    /// FirmController has two of these: the money a match pays ("Match Rewards") and the XP the researcher gets
+    /// ("Match Experience"). [Serializable] makes each show up as a foldout in FirmController's Inspector, so the
+    /// numbers can be tuned there without touching code. The defaults are given where FirmController makes them.
     /// </summary>
     [Serializable]
-    public class MatchRewards
+    public class MatchTable
     {
         [Tooltip("Approach right, methodology best")]
-        public int approachRightMethodBest = 100;
+        [Min(0)] public int approachRightMethodBest;
         [Tooltip("Approach right, methodology good")]
-        public int approachRightMethodGood = 50;
+        [Min(0)] public int approachRightMethodGood;
         [Tooltip("Approach right, methodology incorrect")]
-        public int approachRightMethodWrong = 25;
+        [Min(0)] public int approachRightMethodWrong;
         [Tooltip("Approach wrong, methodology best")]
-        public int approachWrongMethodBest = 50;
+        [Min(0)] public int approachWrongMethodBest;
         [Tooltip("Approach wrong, methodology good")]
-        public int approachWrongMethodGood = 25;
+        [Min(0)] public int approachWrongMethodGood;
         [Tooltip("Approach wrong, methodology incorrect")]
-        public int approachWrongMethodWrong = 0;
+        [Min(0)] public int approachWrongMethodWrong;
 
+        // Unity needs a constructor with no parameters to load the Inspector values
+        public MatchTable() { }
+
+        /// <summary>The six numbers in the order of the Inspector: right approach (best, good, wrong), then wrong approach.</summary>
+        public MatchTable(int rightBest, int rightGood, int rightWrong, int wrongBest, int wrongGood, int wrongWrong)
+        {
+            approachRightMethodBest = rightBest;
+            approachRightMethodGood = rightGood;
+            approachRightMethodWrong = rightWrong;
+            approachWrongMethodBest = wrongBest;
+            approachWrongMethodGood = wrongGood;
+            approachWrongMethodWrong = wrongWrong;
+        }
+
+        /// <summary>The number for a graded match.</summary>
         public int For(MatchGrade grade)
         {
             switch (grade.Method)

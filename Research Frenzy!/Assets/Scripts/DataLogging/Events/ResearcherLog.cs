@@ -6,7 +6,7 @@
 //   a study is collected                    -> ExperienceGained (researcher_xp)
 //   that XP reached a new level             -> LeveledUp        (researcher_level_up, once per level)
 //
-// Called from FirmController (Hire, and GiveExperience inside CollectResearch).
+// Called from FirmController.Hire and ResearchController (GiveExperience, inside CollectResearch).
 
 using System.Collections.Generic;
 using Clients;
@@ -38,7 +38,7 @@ namespace DataLogging
 
         /// <summary>
         /// A collected study gave the researcher XP (logged even when it's 0, so every study has a row).
-        /// FirmController.GiveExperience, right after ResearcherData.FinishAssignment added it.
+        /// ResearchController.GiveExperience, right after ResearcherData.FinishAssignment added it.
         /// </summary>
         public static void ExperienceGained(ResearcherData researcher, ClientData client, int gained, int levelBefore)
         {

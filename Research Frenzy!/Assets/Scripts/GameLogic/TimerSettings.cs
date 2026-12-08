@@ -11,7 +11,7 @@
 //   FirmController      - the day length (Extended), no day timer (No Limit), and stretching the clock mid-day
 //   HUD                 - shows "NO LIMIT" instead of the time
 //   Client              - hides the patience bar in No Limit
-// The Timer Options panel (UI/EndScreens/TimerOptionsPanel.cs) is what changes it.
+// The Timer Options panel (UI/HUDScreens/TimerOptionsPanel.cs) is what changes it.
 //
 // A static class, because it's one value the whole game shares and plain data classes like ClientData need it
 // without being handed a reference.

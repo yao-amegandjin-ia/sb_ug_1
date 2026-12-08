@@ -3,7 +3,7 @@
 // lists (body 0 = the first Body of that type, and so on), so a male body only ever gets male hair and clothes.
 //
 // It's a struct (a value, like Vector3Int) on purpose:
-//   - ResearcherData.Clone() uses MemberwiseClone, which copies structs by value, so a clone never shares a look
+//   - copying a researcher or client copies the look by value, so two of them never share one
 //   - [Serializable] + public fields = it shows up in the Inspector as a foldout (Starting Researchers list)
 //
 // The save file stores it as the existing "skin" list of ints, in this order: [body, hair, shirt, pants, bodyType].

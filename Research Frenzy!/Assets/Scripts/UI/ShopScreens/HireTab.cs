@@ -1,5 +1,5 @@
 // HireTab - the shop's hire tab. goes on the ShopUI object next to the ShopScreen.
-// this is what ResearcherHireScreen used to do: one ResearcherCard.uxml per researcher the FirmController says can be hired.
+// one ResearcherCard.uxml per researcher the FirmController says can be hired.
 // HIRE asks the FirmController to put them in a cubicle. the screen stays open and the list rebuilds without them.
 
 using Researchers;
@@ -49,9 +49,9 @@ namespace UI
             //   card.Q("portrait").style.backgroundImage = new StyleBackground(sprite);
             //   card.Q("portrait-initials").style.display = DisplayStyle.None;
             SetText(card, "portrait-initials", Initials(r.Name));
-            
+
             new MethodologyTray(card.Q("methods")).Show(r.KnownMethodologyIds, r.UnlockedMethodCount);
-            
+
             Button hireButton = card.Q<Button>("hire-researcher");
             if (hireButton != null)
             {
@@ -75,7 +75,7 @@ namespace UI
             return initials;
         }
 
-        // hiring itself is FirmController.Hire (which now also takes the money). the shop stays open and the list rebuilds without them
+        // hiring itself (and paying for it) is FirmController.Hire. the shop stays open and the list rebuilds without them
         private void HireClicked(ResearcherData researcher)
         {
             if (Firm && Firm.Hire(researcher))

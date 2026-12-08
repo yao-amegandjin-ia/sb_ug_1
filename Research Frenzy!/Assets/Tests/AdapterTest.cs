@@ -10,6 +10,7 @@ using GameDataObjects;
 using Interfaces;
 using UnityEngine;
 using UnityEngine.Networking;
+using GameLogic;
 
 // Play Mode integration tests. Requires a running Spring Boot API and isolated test database.
 public class SaveSystemIntegrationTests

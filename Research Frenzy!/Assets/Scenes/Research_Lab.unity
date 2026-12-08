@@ -128,6 +128,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 137874028}
+  - component: {fileID: 137874029}
   m_Layer: 0
   m_Name: Cubicle 2
   m_TagString: Untagged
@@ -144,12 +145,28 @@ Transform:
   m_GameObject: {fileID: 137874027}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.36, y: -19.3, z: 0}
+  m_LocalPosition: {x: -4.1, y: -20.13, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 700046837}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &137874029
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 137874027}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63e835aa4faa4926b537e879532118b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NewAssembly::Researchers.Cubicle
+  playerSpot: {fileID: 0}
+  clientSpot: {fileID: 0}
+  playerSpotOffset: {x: 8, y: 7.8}
+  clientSpotOffset: {x: -8, y: 7}
 --- !u!1 &156813024
 GameObject:
   m_ObjectHideFlags: 0
@@ -251,6 +268,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 223675195}
+  - component: {fileID: 223675196}
   m_Layer: 0
   m_Name: Cubicle 5
   m_TagString: Untagged
@@ -267,12 +285,28 @@ Transform:
   m_GameObject: {fileID: 223675194}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 42.1, y: -21, z: 0}
+  m_LocalPosition: {x: 45.56, y: -19.98, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 700046837}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &223675196
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 223675194}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63e835aa4faa4926b537e879532118b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NewAssembly::Researchers.Cubicle
+  playerSpot: {fileID: 0}
+  clientSpot: {fileID: 0}
+  playerSpotOffset: {x: -8, y: 7}
+  clientSpotOffset: {x: -8, y: 7}
 --- !u!1 &333089927
 GameObject:
   m_ObjectHideFlags: 0
@@ -436,6 +470,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 538360236}
+  - component: {fileID: 538360237}
   m_Layer: 0
   m_Name: Cubicle 4
   m_TagString: Untagged
@@ -452,12 +487,28 @@ Transform:
   m_GameObject: {fileID: 538360235}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 25.8, y: -20.7, z: 0}
+  m_LocalPosition: {x: 29.11, y: -20.02, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 700046837}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &538360237
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 538360235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63e835aa4faa4926b537e879532118b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NewAssembly::Researchers.Cubicle
+  playerSpot: {fileID: 0}
+  clientSpot: {fileID: 0}
+  playerSpotOffset: {x: 8, y: 7.8}
+  clientSpotOffset: {x: -8, y: 7}
 --- !u!1 &700046836
 GameObject:
   m_ObjectHideFlags: 0
@@ -503,6 +554,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 769541253}
+  - component: {fileID: 769541254}
   m_Layer: 0
   m_Name: Cubicle 1
   m_TagString: Untagged
@@ -519,12 +571,28 @@ Transform:
   m_GameObject: {fileID: 769541252}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -21.52, y: -19.78, z: 0}
+  m_LocalPosition: {x: -20.12, y: -19.98, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 700046837}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &769541254
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 769541252}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63e835aa4faa4926b537e879532118b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NewAssembly::Researchers.Cubicle
+  playerSpot: {fileID: 0}
+  clientSpot: {fileID: 0}
+  playerSpotOffset: {x: 8, y: 7.8}
+  clientSpotOffset: {x: -8, y: 7}
 --- !u!1 &844019548
 GameObject:
   m_ObjectHideFlags: 0
@@ -59749,6 +59817,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1202161185}
+  - component: {fileID: 1202161186}
   m_Layer: 0
   m_Name: Cubicle 3
   m_TagString: Untagged
@@ -59765,12 +59834,28 @@ Transform:
   m_GameObject: {fileID: 1202161184}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 9.8, y: -22.3, z: 0}
+  m_LocalPosition: {x: 12.93, y: -20.12, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 700046837}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1202161186
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1202161184}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63e835aa4faa4926b537e879532118b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NewAssembly::Researchers.Cubicle
+  playerSpot: {fileID: 0}
+  clientSpot: {fileID: 0}
+  playerSpotOffset: {x: 8, y: 7.8}
+  clientSpotOffset: {x: -8, y: 7}
 --- !u!1 &1296659730
 GameObject:
   m_ObjectHideFlags: 0
@@ -59945,6 +60030,8 @@ GameObject:
   - component: {fileID: 1315803818}
   - component: {fileID: 1315803820}
   - component: {fileID: 1315803821}
+  - component: {fileID: 1315803822}
+  - component: {fileID: 1315803823}
   m_Layer: 0
   m_Name: LabSystems
   m_TagString: Untagged
@@ -59974,7 +60061,7 @@ MonoBehaviour:
   - {fileID: 333089928}
   upgradedSeats: []
   waitingOverflow: {fileID: 0}
-  walkSpeed: 4
+  walkSpeed: 8
 --- !u!114 &1315803816
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -59989,7 +60076,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ClientGenerator
   startingClients: 3
   clientsAddedPerDay: 2
-  repeatRequestsWhenOutOfNew: 1
+  basePatience: 30
   partLibrary: {fileID: 11400000, guid: c29d8afdbb47ef646ae057b674a4c021, type: 2}
   deck: 
 --- !u!4 &1315803817
@@ -60021,8 +60108,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ResearcherGenerator
   generateOnStart: 0
   researcherCount: 8
-  researcherPrefab: {fileID: 0}
-  spawnParent: {fileID: 534640154}
   partLibrary: {fileID: 11400000, guid: c29d8afdbb47ef646ae057b674a4c021, type: 2}
   avoidIdenticalLooks: 1
   speedRange: {x: 1, y: 3}
@@ -60113,7 +60198,6 @@ MonoBehaviour:
   - {fileID: 1202161185}
   - {fileID: 538360236}
   - {fileID: 223675195}
-  - {fileID: 0}
   spawnParent: {fileID: 0}
 --- !u!114 &1315803820
 MonoBehaviour:
@@ -60151,6 +60235,7 @@ MonoBehaviour:
   baseWaitingSeats: 3
   secondsBetweenClients: 12
   entranceWaitSeconds: 15
+  midGameQuizDay: 4
   scriptedFirstDay: 1
   enableGameOver: 1
   failShareForGameOver: 0.5
@@ -60161,6 +60246,11 @@ MonoBehaviour:
   researcherGenerator: {fileID: 0}
   clientSpawner: {fileID: 0}
   researcherSpawner: {fileID: 0}
+  audioSource: {fileID: 0}
+  earnSound: {fileID: 0}
+  dayEndSound: {fileID: 8300000, guid: 367587c4b148d6d45b0f6efd366b9fc0, type: 3}
+  gameOverSound: {fileID: 8300000, guid: 1446f8835787d7a408cfed45fab9d303, type: 3}
+  gameWonSound: {fileID: 8300000, guid: 8c7e4691a0811f744868d22793ff29fc, type: 3}
 --- !u!114 &1315803821
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -60178,7 +60268,115 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 614b4995e51d6fe409c84c2589ff9ff6, type: 2}
   - {fileID: 11400000, guid: 77dc8a522c3672e44be685ace98c7e59, type: 2}
   - {fileID: 11400000, guid: e32547f795cdf3149af54fb1c50ed443, type: 2}
-  owned: []
+--- !u!114 &1315803822
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1315803814}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21b7767a8d4314b41be6c297912cba1e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NewAssembly::GameLogic.DebugSkipDay
+--- !u!82 &1315803823
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1315803814}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1362138026
 GameObject:
   m_ObjectHideFlags: 0

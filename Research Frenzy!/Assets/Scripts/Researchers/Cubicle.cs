@@ -2,11 +2,10 @@
 // (a desk facing left wants the spots somewhere different from a desk facing right).
 // Put it on each cubicle object: the same Transforms that are in ResearcherSpawner's Cubicle Spots list.
 // Give it two empty children, "Player Spot" and "Client Spot", and drag them in. Then just move them in the scene.
-// The researcher who sits at this cubicle uses these spots instead of the ones in the Researcher prefab.
-// How a researcher finds its cubicle: the spawner puts the researcher exactly on the cubicle's position, so the
-// researcher looks for the Cubicle within Match Distance of itself (Researcher.Cubicle).
+// The researcher who sits at this cubicle walks the player and client to these spots.
+// How a researcher knows its cubicle: the ResearcherSpawner hands it in when it spawns them (Researcher.Bind).
+// A cubicle spot with no Cubicle gets one added by the spawner, with the spots at the default offsets.
 
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace Researchers
@@ -27,35 +26,11 @@ namespace Researchers
         public Transform PlayerSpot => playerSpot;
         public Transform ClientSpot => clientSpot;
 
-        // every Cubicle in the loaded scenes. Cheaper than FindObjectsByType every time a researcher asks
-        static readonly List<Cubicle> all = new List<Cubicle>();
-
-        /// <summary>
-        /// The cubicle closest to a position, if one is within maxDistance. Null otherwise.
-        /// Researchers call this with their own position.
-        /// </summary>
-        public static Cubicle Nearest(Vector3 position, float maxDistance)
-        {
-            Cubicle best = null;
-            float bestDistance = maxDistance;
-            foreach (Cubicle c in all)
-            {
-                if (c == null) continue;
-                float d = Vector2.Distance(c.transform.position, position);
-                if (d <= bestDistance) { best = c; bestDistance = d; }
-            }
-            return best;
-        }
-
         void Awake()
         {
             if (playerSpot == null) playerSpot = MakeSpot("Player Spot", playerSpotOffset);
             if (clientSpot == null) clientSpot = MakeSpot("Client Spot", clientSpotOffset);
         }
-
-        // OnEnable/OnDisable keep the list right when scenes load and unload
-        void OnEnable() { if (!all.Contains(this)) all.Add(this); }
-        void OnDisable() { all.Remove(this); }
 
         Transform MakeSpot(string spotName, Vector2 offset)
         {

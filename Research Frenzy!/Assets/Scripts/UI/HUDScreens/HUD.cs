@@ -1,45 +1,47 @@
 // HUD - goes on the GameUI object. bottom bar: codex, manage firm, studies, money, day, timer.
 // adding this script also adds the other UI scripts it needs (RequireComponent).
-// other scripts should call AddMoney / AddStudyResult / SetOngoing instead of touching the labels.
-// study results and correct rejects come from FirmController's events, so the screens don't have to tell the HUD.
-// the day timer lives in FirmController. the HUD only shows it: Update reads FirmController.TimeLeft,
-// and DayStarted resets the "today" counts.
+// the HUD keeps no counts of its own. best / good / wrong are read from FirmController.Today (the one record of the
+// day), and ongoing from FirmController.Research.ActiveCount. The events only say WHEN to re-read them.
+// the day timer lives in FirmController.Clock. the HUD only shows it: Update reads Clock.TimeLeft.
 // the labels are looked up in Bind (called by GameUIPanel when the PanelRenderer has built the UI),
-// the game systems are found in Start. either one can run first.
+// the FirmController is handed in by UIInitializer.SendFirm. either one can come first.
 
-using System;
 using Bootstrap;
 using GameLogic;
+using GameLogic.Controllers;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace UI.HUDScreens
 {
     [RequireComponent(typeof(GameUIPanel), typeof(StartScreen), typeof(DaySummary))]
-    [RequireComponent(typeof(CodexPanel), typeof(ManageFirmPanel))]
-    public class HUD : MonoBehaviour, IGameUIPart
+    [RequireComponent(typeof(CodexPanel), typeof(ManageFirmPanel), typeof(SoundPanel))]
+    public class HUD : GameUIPart
     {
-        // read straight from GameInitializer, so there is only one money value. DaySummary and ManageFirmPanel still use hud.money
+        // read straight from DataManager, so there is only one money value. DaySummary and ManageFirmPanel still use hud.money
         public int money => dataManager != null ? dataManager.PlayerData.CurrentMoney : 0;
         // read from FirmController, which owns the day. ManageFirmPanel still uses hud.day / hud.totalDays
         public int day => firmRules != null ? firmRules.CurrentDay : 1;
         public int totalDays => firmRules != null ? firmRules.TotalDays : 7;
 
-        // whole game
-        public int best, partial, wrong, ongoing;
+        // today's studies, read from FirmController.Today. ManageFirmPanel shows these too.
+        // wrong counts a wrong methodology and turning away a request that could be researched (like the day summary)
+        public int best => Today != null ? Today.Best : 0;
+        public int good => Today != null ? Today.Good : 0;
+        public int wrong => Today != null ? Today.Wrong + Today.WrongRejects : 0;
+        // clients with a researcher right now, or waiting to be collected
+        public int ongoing => firmRules != null && firmRules.Research != null ? firmRules.Research.ActiveCount : 0;
 
-        // just today, for the day summary
-        public int bestToday, partialToday, wrongToday, lostToday, rejectsToday, earnedToday;
+        DayResult Today => firmRules != null ? firmRules.Today : null;
 
         private DataManager dataManager;
 
-        int shownSeconds = -1;   // the whole seconds on the timer label, so it's only rewritten when it changes
+        string shownTime;   // what the timer label says, so it's only rewritten when it changes
 
         Label moneyText, dayText, timerText;
         Label bestText, partialText, wrongText, ongoingText;
         CodexPanel codex;
-        //GameInitializer game;
-        FirmController firmRules;   // game rules, in the Bootstrap scene. not the ManageFirmPanel below
+        FirmController firmRules;   // game rules, in the Research_Lab scene. not the ManageFirmPanel below
         private ManageFirmPanel firm;
 
         void Awake()
@@ -48,41 +50,23 @@ namespace UI.HUDScreens
             firm = GetComponent<ManageFirmPanel>();
         }
 
-        // called by GameUIPanel once the UI has loaded (and again if it reloads)
-        public void Bind(VisualElement root)
+        protected override void OnBind(VisualElement root)
         {
-            moneyText = root.Q<Label>("money-text");
-            dayText = root.Q<Label>("day-text");
-            timerText = root.Q<Label>("timer-text");
-            bestText = root.Q<Label>("best-count");
-            partialText = root.Q<Label>("partial-count");
-            wrongText = root.Q<Label>("wrong-count");
-            ongoingText = root.Q<Label>("ongoing-count");
+            moneyText = Find<Label>("money-text");
+            dayText = Find<Label>("day-text");
+            timerText = Find<Label>("timer-text");
+            bestText = Find<Label>("best-count");
+            partialText = Find<Label>("partial-count");
+            wrongText = Find<Label>("wrong-count");
+            ongoingText = Find<Label>("ongoing-count");
 
-            HookButton(root, "codex-button", ToggleCodex);
-            HookButton(root, "manage-button", ToggleFirm);
-            HookButton(root, "sound-button", () => Debug.Log("TODO: sound on/off"));
-            HookButton(root, "settings-button", () => GetComponent<TimerOptionsPanel>()?.Toggle("hud"));
-            HookButton(root, "help-button", () => GetComponent<HelpPanel>()?.Open());
+            HookButton("codex-button", ToggleCodex);
+            HookButton("manage-button", ToggleFirm);
+            HookButton("sound-button", ToggleSound);
+            HookButton("settings-button", () => GetComponent<TimerOptionsPanel>()?.Toggle("hud"));
+            HookButton("help-button", () => GetComponent<HelpPanel>()?.Open());
 
             Refresh();
-        }
-
-        void Start()
-        {
-        
-            // the lab scene may not be loaded yet. if it isn't, UIInitializer.SendFirm calls Initialize(firm) later
-            if (firmRules == null) Connect(FindAnyObjectByType<FirmController>());
-            Refresh();
-        }
-
-        // Q<Button>(name).clicked += ... throws a NullReferenceException if the UXML has no button with that name.
-        // this says which name is missing instead
-        void HookButton(VisualElement root, string buttonName, Action onClick)
-        {
-            Button button = root.Q<Button>(buttonName);
-            if (button != null) button.clicked += onClick;
-            else Debug.LogWarning($"HUD: no Button named '{buttonName}' in the GameUI UXML.");
         }
 
         // FirmController counts the time down. this just shows it.
@@ -95,19 +79,22 @@ namespace UI.HUDScreens
         void ShowTime()
         {
             if (timerText == null) return;
-            float timeLeft = firmRules != null ? firmRules.TimeLeft : 0f;
-            int seconds = Mathf.CeilToInt(timeLeft);
+            DayClock clock = firmRules != null ? firmRules.Clock : null;
+            string text;
+            if (clock != null && clock.IsClosing) text = "CLOSING";
+            else if (!TimerSettings.TimersRun) text = "NO LIMIT";
+            else text = SummaryUI.FormatTime(Mathf.CeilToInt(clock != null ? clock.TimeLeft : 0f));   // up: 0:00 only at the very end
 
-            if (firmRules != null && firmRules.IsClosing) seconds = -2;
-            else if (!TimerSettings.TimersRun) seconds = -3;
-            if (seconds == shownSeconds) return;   // same text as last frame
-            shownSeconds = seconds;
-            timerText.text = seconds == -2 ? "CLOSING" : seconds == -3 ? "NO LIMIT" : FormatTime(timeLeft);
+            if (text == shownTime) return;   // same text as last frame
+            shownTime = text;
+            timerText.text = text;
         }
+
         public void Initialize(GameSystems systems)
         {
             dataManager = systems.DataManager;
         }
+
         public void Initialize(FirmController firm)
         {
             Connect(firm);
@@ -122,61 +109,36 @@ namespace UI.HUDScreens
             firmRules = firm;
             if (firmRules == null) return;
 
-            firmRules.MoneyEarned += OnMoneyEarned;
-            firmRules.MoneySpent += OnMoneySpent;
-            firmRules.StudyFinished += OnStudyFinished;
-            firmRules.RequestRejected += OnRequestRejected;
-            firmRules.ClientLost += OnClientLost;
-            firmRules.DayStarted += OnDayStarted;
-            firmRules.DayEnded += OnDayEnded;
-            firmRules.DayFailed += OnDayFailed;  
-            firmRules.NewGameStarted += OnNewGameStarted;   
+            firmRules.MoneyController.MoneyChanged += OnMoneyChanged;
+            firmRules.ClientResolved += OnClientResolved;
+            firmRules.Research.ResearchStarted += OnResearchStarted;
+            firmRules.DayStarted += OnDayChanged;
+            firmRules.DayEnded += OnDayChanged;
+            firmRules.DayFailed += OnDayFailed;
             Refresh();
         }
 
         void Disconnect()
         {
             if (firmRules == null) return;
-            firmRules.MoneyEarned -= OnMoneyEarned;
-            firmRules.MoneySpent -= OnMoneySpent;
-            firmRules.StudyFinished -= OnStudyFinished;
-            firmRules.RequestRejected -= OnRequestRejected;
-            firmRules.ClientLost -= OnClientLost;
-            firmRules.DayStarted -= OnDayStarted;
-            firmRules.DayEnded -= OnDayEnded;
-            firmRules.DayFailed -= OnDayFailed; 
-            firmRules.NewGameStarted -= OnNewGameStarted;   
+            firmRules.MoneyController.MoneyChanged -= OnMoneyChanged;
+            firmRules.ClientResolved -= OnClientResolved;
+            firmRules.Research.ResearchStarted -= OnResearchStarted;
+            firmRules.DayStarted -= OnDayChanged;
+            firmRules.DayEnded -= OnDayChanged;
+            firmRules.DayFailed -= OnDayFailed;
             firmRules = null;
         }
-        // a new day: clear today's counts for the day summary
-        void OnDayStarted(int day)
+
+        // a new day (Today is a fresh DayResult, so the counts go back to 0), or the day ended
+        // (the timer label shows 0:00 straight away, even if this frame's Update already ran)
+        void OnDayChanged(int day)
         {
-            bestToday = 0;
-            partialToday = 0;
-            wrongToday = 0;
-            lostToday = 0;
-            rejectsToday = 0;
-            earnedToday = 0;
             Refresh();
         }
 
-        // the timer label shows 0:00 straight away, even if this frame's Update already ran
-        void OnDayEnded(int day)
+        void OnDayFailed(DayResult result)
         {
-            Refresh();
-        }
-        
-        void OnDayFailed(GameLogic.DayResult result)
-        {
-            Refresh();
-        }
-        
-        void OnNewGameStarted()
-        {
-            best = 0;
-            partial = 0;
-            wrong = 0;
-            ongoing = 0;
             Refresh();
         }
 
@@ -185,65 +147,27 @@ namespace UI.HUDScreens
             Disconnect();
         }
 
-        void OnStudyFinished(StudyOutcome outcome)
-        {
-            AddStudyResult((int)outcome);
-        }
-
-        // the design doc counts turning away a request that could be researched as an incorrect answer
-        void OnRequestRejected(bool correct)
-        {
-            if (correct) AddCorrectReject();
-            else AddStudyResult(2);
-        }
-
-        // GameInitializer already added the money, this just counts it for today and updates the label
-        void OnMoneyEarned(int amount)
-        {
-            if (amount > 0)
-                earnedToday += amount;
-            Refresh();
-        }
- 
-        // a client left dissatisfied (no seat in the waiting area). shows in the day summary's "lost" row
-        void OnClientLost(Client client)
-        {
-            AddLostClient();
-        }
-
-        // GameInitializer already took the money (an upgrade was bought), this just updates the label
-        void OnMoneySpent(int amount)
+        // the MoneyController already changed the money (a study, the quiz, an upgrade or a hire), this just updates the label
+        void OnMoneyChanged(int change)
         {
             Refresh();
         }
 
-        // 0 = best, 1 = partial (good), 2 = wrong
-        public void AddStudyResult(int result)
+        // a client finished (matched, turned away or lost). It's already in Today, so this just re-reads the counts
+        void OnClientResolved(ClientResult result)
         {
-            if (result == 0) { best++; bestToday++; }
-            else if (result == 1) { partial++; partialToday++; }
-            else { wrong++; wrongToday++; }
             Refresh();
         }
-        public void AddLostClient()
-        {
-            lostToday++;
-        }
 
-        public void AddCorrectReject()
+        // MATCH was pressed: one more ongoing study
+        void OnResearchStarted(ResearchSession session)
         {
-            rejectsToday++;
-        }
-
-        public void SetOngoing(int count)
-        {
-            ongoing = count;
             Refresh();
         }
 
         void ToggleCodex()
         {
-            if (codex.IsOpen())
+            if (codex.IsOpen)
             {
                 codex.Close();
             }
@@ -254,9 +178,18 @@ namespace UI.HUDScreens
             }
         }
 
+        // the volume sliders. SoundPanel has to be on this GameUI object too (HUD asks for it with RequireComponent,
+        // but Unity only adds that automatically when the HUD itself is added)
+        void ToggleSound()
+        {
+            SoundPanel sound = GetComponent<SoundPanel>();
+            if (sound) sound.Toggle();
+            else Debug.LogWarning("HUD: add the SoundPanel component to the GameUI object for the SOUND button.");
+        }
+
         void ToggleFirm()
         {
-            if (firm.IsOpen())
+            if (firm.IsOpen)
             {
                 firm.Close();
             }
@@ -270,20 +203,14 @@ namespace UI.HUDScreens
         void Refresh()
         {
             if (moneyText == null) return;   // the UI hasn't loaded yet
-            moneyText.text = "$" + money.ToString("N0");
+            moneyText.text = SummaryUI.Money(money);
             dayText.text = day + "/" + totalDays;
-            shownSeconds = -1;   // force the timer label to be rewritten
+            shownTime = null;   // force the timer label to be rewritten
             ShowTime();
             bestText.text = best.ToString();
-            partialText.text = partial.ToString();
+            partialText.text = good.ToString();
             wrongText.text = wrong.ToString();
             ongoingText.text = ongoing.ToString();
-        }
-
-        string FormatTime(float seconds)
-        {
-            int s = Mathf.CeilToInt(seconds);
-            return (s / 60) + ":" + (s % 60).ToString("00");
         }
     }
 }

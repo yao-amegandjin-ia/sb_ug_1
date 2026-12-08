@@ -22,7 +22,7 @@ namespace UI.HUDScreens
         public float secondsPerFrame = 0.4f;
     }
 
-    public class HelpPanel : MonoBehaviour, IGameUIPart
+    public class HelpPanel : GamePanel
     {
         [Header("Text (change it here)")]
         [SerializeField] private string title = "HOW TO PLAY";
@@ -31,84 +31,50 @@ namespace UI.HUDScreens
         [SerializeField] private string doneText = "DONE";
         [SerializeField] private List<HelpPage> pages = DefaultPages();
 
-        VisualElement panel;
         Label titleLabel, pageTitle, pageText, pageCount;
         Image image;
         Button backButton, nextButton;
 
-        bool open;
         int pageIndex;
-        float timeScaleBefore = 1f;
 
         // the picture loop
         IVisualElementScheduledItem loop;
         Sprite[] shownFrames;
         int frameIndex;
 
-        public bool IsOpen => open;
+        protected override string PanelName => "help-screen";
+        protected override bool PausesGame => true;   // timers, patience, research and walking all stop
 
-        // called by GameUIPanel once the UI has loaded (and again if it reloads)
-        public void Bind(VisualElement root)
+        protected override void BindPanel(VisualElement root)
         {
-            panel = root.Q("help-screen");
-            if (panel == null)
-            {
-                Debug.LogWarning("HelpPanel: no element named 'help-screen' in the GameUI UXML.");
-                return;
-            }
-            titleLabel = root.Q<Label>("help-title");
-            pageTitle = root.Q<Label>("help-page-title");
-            pageText = root.Q<Label>("help-page-text");
-            pageCount = root.Q<Label>("help-page-count");
-            image = root.Q<Image>("help-image");
-            backButton = root.Q<Button>("help-back");
-            nextButton = root.Q<Button>("help-next");
-
-            HookButton(root, "help-close", Close);
-            if (backButton != null) backButton.clicked += Back;
-            if (nextButton != null) nextButton.clicked += Next;
-
-            if (open) Show();
-        }
-
-        void HookButton(VisualElement root, string buttonName, Action onClick)
-        {
-            Button button = root.Q<Button>(buttonName);
-            if (button != null) button.clicked += onClick;
-            else Debug.LogWarning($"HelpPanel: no Button named '{buttonName}' in the GameUI UXML.");
+            titleLabel = Find<Label>("help-title");
+            pageTitle = Find<Label>("help-page-title");
+            pageText = Find<Label>("help-page-text");
+            pageCount = Find<Label>("help-page-count");
+            image = Find<Image>("help-image");
+            backButton = HookButton("help-back", Back);
+            nextButton = HookButton("help-next", Next);
+            HookButton("help-close", Close);
         }
 
         /// <summary>Opens the help on the first page and pauses the game.</summary>
         public void Open()
         {
-            if (open || panel == null) return;
-            open = true;
+            if (IsOpen) return;
             pageIndex = 0;
-            timeScaleBefore = Time.timeScale;
-            Time.timeScale = 0f;   // timers, patience, research and walking all use Time.deltaTime
             Show();
         }
 
-        public void Close()
+        protected override void OnHidden()
         {
-            if (!open) return;
-            open = false;
             StopLoop();
-            Time.timeScale = timeScaleBefore > 0f ? timeScaleBefore : 1f;
-            if (panel != null) panel.AddToClassList("hidden");
-        }
-
-        // if the UI is unloaded while it's open, don't leave the game frozen
-        void OnDisable()
-        {
-            if (open) Close();
         }
 
         void Back()
         {
             if (pageIndex <= 0) return;
             pageIndex--;
-            Show();
+            ShowPage();
         }
 
         // on the last page NEXT says DONE and closes the help
@@ -120,14 +86,15 @@ namespace UI.HUDScreens
                 return;
             }
             pageIndex++;
-            Show();
+            ShowPage();
         }
 
-        void Show()
+        protected override void OnShown() => ShowPage();
+
+        void ShowPage()
         {
-            if (panel == null) return;
+            if (Panel == null) return;
             if (titleLabel != null) titleLabel.text = title;
-            panel.RemoveFromClassList("hidden");
 
             if (pages == null || pages.Count == 0)
             {
