@@ -7,8 +7,8 @@
 // is a one-line change in GameInitializer (Save Backend -> Api) and the save data itself doesn't change.
 //
 // One save at a time: there's a single "save.json", and every save replaces it.
-// Based on JsonFileSaveSystem (which stays in the project, unused): same file format, but it can also use the browser,
-// it can delete the save, and a broken save is put aside instead of stopping the game from starting.
+// It can use a file or the browser (ISaveStorage), it can delete the save, and a broken save is put aside
+// instead of stopping the game from starting.
 
 using System;
 using System.Collections.Generic;
@@ -50,7 +50,7 @@ namespace Bootstrap
 #endif
         }
 
-        public string Describe() => storage.Describe();
+        public override string Describe() => storage.Describe();
 
         // These methods do all their work straight away (no web request to wait for), but they still return Awaitable
         // so they fit the same ISaveSystem as the API version. "async without await" makes the compiler warn (CS1998),
@@ -96,7 +96,7 @@ namespace Bootstrap
             Debug.Log("LocalSaveSystem: save deleted.");
         }
 
-        // kept the same as JsonFileSaveSystem, in case anything calls them. Each quiz gets its own file / key
+        // the quiz answers and the end of the game. Each quiz gets its own file / key
         public override async Awaitable SaveQuizData(QuizType quizType, Dictionary<int, int> responses)
         {
             if (responses == null) throw new ArgumentNullException(nameof(responses));

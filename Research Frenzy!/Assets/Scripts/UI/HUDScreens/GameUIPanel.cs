@@ -4,6 +4,7 @@
 // a PanelRenderer builds its UI on its own schedule and tells us through the reload callback,
 // so the lookups happen there instead of in Start. this hands the root to every IGameUIPart on this object.
 // the callback runs again if the UI is rebuilt (e.g. you swap the Source Asset), and every part just looks everything up again.
+// most parts derive from GameUIPart or GamePanel (GamePanel.cs), which do the lookups and the opening and closing.
 
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -50,6 +51,8 @@ namespace UI.HUDScreens
             root.style.top = 0;
             root.style.bottom = 0;
             root.pickingMode = PickingMode.Ignore;
+
+            ButtonClicks.Watch(root);   // the click sound for every button in GameUI.uxml
 
             foreach (IGameUIPart part in GetComponents<IGameUIPart>())
                 part.Bind(root);

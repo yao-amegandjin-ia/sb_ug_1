@@ -11,7 +11,7 @@ using UnityEngine.UIElements;
 
 namespace UI.HUDScreens
 {
-    public class GameOverScreen : MonoBehaviour, IGameUIPart
+    public class GameOverScreen : GamePanel
     {
         [Header("Text (change it here)")]
         [SerializeField] private string title = "GAME OVER";
@@ -32,7 +32,6 @@ namespace UI.HUDScreens
         /// <summary>RESTART GAME was pressed. UIInitializer resets the firm and shows the start screen's researcher pick.</summary>
         public event Action RestartGameClicked;
 
-        VisualElement panel;
         VisualElement tiles;
         Label titleLabel;
         Label messageLabel;
@@ -41,35 +40,20 @@ namespace UI.HUDScreens
         Button restartGameButton;
 
         // what's on screen, so a UI reload (Bind again) can show it again
-        bool open;
         int shownDay;
         DayResult shownResult;
         int shownGameOvers;
 
-        public bool IsOpen => open;
+        protected override string PanelName => "game-over-screen";
 
-        // called by GameUIPanel once the UI has loaded (and again if it reloads)
-        public void Bind(VisualElement root)
+        protected override void BindPanel(VisualElement root)
         {
-            panel = root.Q("game-over-screen");
-            if (panel == null)
-            {
-                Debug.LogWarning("GameOverScreen: no element named 'game-over-screen' in the GameUI UXML.");
-                return;
-            }
-            tiles = root.Q("game-over-tiles");
-            titleLabel = root.Q<Label>("game-over-title");
-            messageLabel = root.Q<Label>("game-over-message");
-            hintLabel = root.Q<Label>("game-over-hint");
-
-            restartDayButton = root.Q<Button>("game-over-restart-day");
-            restartGameButton = root.Q<Button>("game-over-restart-game");
-            if (restartDayButton != null) restartDayButton.clicked += RestartDayPressed;
-            else Debug.LogWarning("GameOverScreen: no Button named 'game-over-restart-day' in the GameUI UXML.");
-            if (restartGameButton != null) restartGameButton.clicked += RestartGamePressed;
-            else Debug.LogWarning("GameOverScreen: no Button named 'game-over-restart-game' in the GameUI UXML.");
-
-            if (open) Fill();
+            tiles = Find<VisualElement>("game-over-tiles");
+            titleLabel = Find<Label>("game-over-title");
+            messageLabel = Find<Label>("game-over-message");
+            hintLabel = Find<Label>("game-over-hint");
+            restartDayButton = HookButton("game-over-restart-day", RestartDayPressed);
+            restartGameButton = HookButton("game-over-restart-game", RestartGamePressed);
         }
 
         /// <summary>
@@ -78,23 +62,14 @@ namespace UI.HUDScreens
         /// </summary>
         public void Show(int day, DayResult result, int gameOverCount)
         {
-            open = true;
             shownDay = day;
             shownResult = result;
             shownGameOvers = gameOverCount;
-            Fill();
+            Show();
         }
 
-        public void Close()
+        protected override void OnShown()
         {
-            open = false;
-            if (panel != null) panel.AddToClassList("hidden");
-        }
-
-        void Fill()
-        {
-            if (panel == null) return;   // the UI hasn't loaded yet, Bind shows it once it does
-
             if (titleLabel != null) titleLabel.text = title;
             if (messageLabel != null)
                 messageLabel.text = shownResult != null
@@ -109,41 +84,24 @@ namespace UI.HUDScreens
                 tiles.Clear();
                 if (shownResult != null)
                 {
-                    AddTile("FAILED", shownResult.Failed.ToString(), "wrong");
-                    AddTile("WENT WELL", shownResult.Passed.ToString(), "best");
-                    AddTile("FAILED SHARE", Mathf.RoundToInt(shownResult.FailShare * 100f) + "%", "lost");
+                    tiles.Add(SummaryUI.Tile("FAILED", shownResult.Failed.ToString(), "wrong"));
+                    tiles.Add(SummaryUI.Tile("WENT WELL", shownResult.Passed.ToString(), "best"));
+                    tiles.Add(SummaryUI.Tile("FAILED SHARE", Mathf.RoundToInt(shownResult.FailShare * 100f) + "%", "lost"));
                 }
-                AddTile("GAME OVERS", shownGameOvers.ToString(), "lost");
+                tiles.Add(SummaryUI.Tile("GAME OVERS", shownGameOvers.ToString(), "lost"));
             }
-
-            panel.RemoveFromClassList("hidden");
-        }
-
-        // same tiles as the day summary (summary-tile classes in GameUI.uss)
-        void AddTile(string label, string value, string colorClass)
-        {
-            VisualElement tile = new VisualElement();
-            tile.AddToClassList("summary-tile");
-            tile.AddToClassList(colorClass);
-            Label v = new Label(value);
-            v.AddToClassList("tile-value");
-            Label l = new Label(label);
-            l.AddToClassList("tile-label");
-            tile.Add(v);
-            tile.Add(l);
-            tiles.Add(tile);
         }
 
         void RestartDayPressed()
         {
-            if (!open) return;   // a double click can't restart twice
+            if (!IsOpen) return;   // a double click can't restart twice
             Close();
             RestartDayClicked?.Invoke();
         }
 
         void RestartGamePressed()
         {
-            if (!open) return;
+            if (!IsOpen) return;
             Close();
             RestartGameClicked?.Invoke();
         }

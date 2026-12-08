@@ -1,17 +1,16 @@
 using DataLogging;
 using UnityEngine;
 using UnityEngine.UIElements;
+using Clients;
 
 namespace UI.ClientScreens
 {
-    
     /// <summary>
     /// Request Screen goes on the RequestUI object in the UI Scene
     /// First screen in player interaction with client, where client shows their name and problem
     /// "We can help" opens referral screen
     /// "We can't help" sends client away
     /// </summary>
-
     public class RequestScreen : ClientScreen
     {
         [SerializeField] private ReferralScreen referral;   // both are in the UI scene, so this can be set in the Inspector
@@ -56,11 +55,11 @@ namespace UI.ClientScreens
             if (client && referral != null) referral.Open(client);
         }
 
-        // "We can't help" - the rules (reward, saving, the client leaving) are in FirmController.RejectRequest
+        // "We can't help" - the rules (reward, saving, the client leaving) are in ClientController.RejectRequest
         private void DenyClicked()
         {
             if (Current) AnswerLog.QuestionAnswered(Current.Data, false);   // DATA LOG: question_answered ("cannot_help")
-            if (Firm) Firm.RejectRequest(Current);
+            if (Firm) Firm.Clients.RejectRequest(Current);
             Close();
         }
     }

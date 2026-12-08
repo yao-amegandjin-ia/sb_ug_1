@@ -14,7 +14,7 @@ using UnityEngine.UIElements;
 
 namespace UI.HUDScreens
 {
-    public class FinalScreen : MonoBehaviour, IGameUIPart
+    public class FinalScreen : GamePanel
     {
         [Header("Text (change it here)")]
         [SerializeField] private string title = "THANKS FOR PLAYING";
@@ -44,51 +44,33 @@ namespace UI.HUDScreens
 
         public string LeaveUrl => leaveUrl;
 
-        VisualElement panel;
         Label titleLabel;
         Label bodyLabel;
         Button linkButton;
         Button leaveButton;
         Button playAgainButton;
-        bool open;
 
-        public void Bind(VisualElement root)
+        protected override string PanelName => "final-screen";
+
+        protected override void BindPanel(VisualElement root)
         {
-            panel = root.Q("final-screen");
-            if (panel == null)
-            {
-                Debug.LogWarning("FinalScreen: no element named 'final-screen' in the GameUI UXML.");
-                return;
-            }
-            titleLabel = root.Q<Label>("final-title");
-            bodyLabel = root.Q<Label>("final-text");
-            linkButton = root.Q<Button>("final-link");
-            leaveButton = root.Q<Button>("final-leave");
-            playAgainButton = root.Q<Button>("final-play-again");
-
-            if (linkButton != null) linkButton.clicked += LinkPressed;
-            if (leaveButton != null) leaveButton.clicked += LeavePressed;
-            else Debug.LogWarning("FinalScreen: no Button named 'final-leave' in the GameUI UXML.");
-            if (playAgainButton != null) playAgainButton.clicked += PlayAgainPressed;
-            else Debug.LogWarning("FinalScreen: no Button named 'final-play-again' in the GameUI UXML.");
-
+            titleLabel = Find<Label>("final-title");
+            bodyLabel = Find<Label>("final-text");
+            linkButton = HookButton("final-link", LinkPressed);
+            leaveButton = HookButton("final-leave", LeavePressed);
+            playAgainButton = HookButton("final-play-again", PlayAgainPressed);
             ApplyText();
-            if (open) panel.RemoveFromClassList("hidden");
         }
 
         // the Inspector was changed: show it straight away (Play mode)
         void OnValidate()
         {
-            if (panel != null) ApplyText();
+            if (Panel != null) ApplyText();
         }
 
-        public void Show()
-        {
-            open = true;
-            if (panel == null) return;
-            ApplyText();
-            panel.RemoveFromClassList("hidden");
-        }
+        public void Open() => Show();
+
+        protected override void OnShown() => ApplyText();
 
         void ApplyText()
         {
@@ -111,17 +93,18 @@ namespace UI.HUDScreens
             Application.OpenURL(linkUrl.Trim());
         }
 
+        // closing first means a double click can't fire the event twice
         void LeavePressed()
         {
-            if (!open) return;
-            open = false;
+            if (!IsOpen) return;
+            Close();
             LeaveClicked?.Invoke();
         }
 
         void PlayAgainPressed()
         {
-            if (!open) return;
-            open = false;
+            if (!IsOpen) return;
+            Close();
             PlayAgainClicked?.Invoke();
         }
     }

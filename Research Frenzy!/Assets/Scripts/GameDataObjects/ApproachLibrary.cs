@@ -31,7 +31,7 @@ namespace GameDataObjects
         /// <summary>One approach. None gives the "pick an approach" text the match screen shows before a pick.</summary>
         public static ApproachEntry Get(ResearchApproach approach)
         {
-            if (entries == null) Load();
+            if (entries == null) Load(null);
             if (entries.TryGetValue(approach, out ApproachEntry e)) return e;
             return BuiltIn(approach);
         }
@@ -43,10 +43,14 @@ namespace GameDataObjects
             return string.IsNullOrEmpty(e.shortName) ? e.name : $"{e.name} ({e.shortName})";
         }
 
-        /// <summary>(Re)reads the spreadsheet. Missing approaches or cells fall back to the built-in text.</summary>
-        public static void Load()
+        /// <summary>
+        /// (Re)reads the spreadsheet. Missing approaches or cells fall back to the built-in text.
+        /// Problems go into the report if one is given, otherwise they're logged.
+        /// </summary>
+        public static void Load(ConfigReport report)
         {
-            ConfigReport report = new ConfigReport();
+            bool logHere = report == null;
+            if (logHere) report = new ConfigReport();
             entries = new Dictionary<ResearchApproach, ApproachEntry>();
             foreach (ResearchApproach a in Order) entries[a] = BuiltIn(a);
 
@@ -61,7 +65,7 @@ namespace GameDataObjects
                     if (!string.IsNullOrEmpty(fromFile.title)) e.title = fromFile.title;
                     if (!string.IsNullOrEmpty(fromFile.description)) e.description = fromFile.description;
                 }
-            ConfigFiles.Log(report);
+            if (logHere) ConfigFiles.Log(report);
         }
 
         // fallback

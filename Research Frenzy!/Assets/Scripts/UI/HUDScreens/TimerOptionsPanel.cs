@@ -6,12 +6,13 @@
 
 using DataLogging;
 using GameLogic;
+using GameLogic.Controllers;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace UI.HUDScreens
 {
-    public class TimerOptionsPanel : MonoBehaviour, IGameUIPart
+    public class TimerOptionsPanel : GamePanel
     {
         [Header("Text (change it here)")]
         [SerializeField] private string title = "TIMER OPTIONS";
@@ -25,68 +26,47 @@ namespace UI.HUDScreens
             "Clients never run out of patience and the day has no timer. The day ends once every client has been helped.";
         [SerializeField, TextArea(2, 4)] private string hint = "You can change this at any time from SETTINGS. The game is paused while this is open.";
 
-        VisualElement panel;
         VisualElement options;
         Label titleLabel;
         Label hintLabel;
-        bool open;
         string openedFrom = "hud";
-        float timeScaleBefore = 1f;
 
-        public bool IsOpen => open;
+        FirmController firm;   // handed in by UIInitializer.SendFirm. Only used to log whether a day was running
 
-        public void Bind(VisualElement root)
+        protected override string PanelName => "timer-options";
+        protected override bool PausesGame => true;   // reading the options never costs the player time
+
+        /// <summary>UIInitializer.SendFirm calls this once the lab scene is up.</summary>
+        public void Initialize(FirmController firmController)
         {
-            panel = root.Q("timer-options");
-            if (panel == null)
-            {
-                Debug.LogWarning("TimerOptionsPanel: no element named 'timer-options' in the GameUI UXML.");
-                return;
-            }
-            options = root.Q("timer-options-list");
-            titleLabel = root.Q<Label>("timer-options-title");
-            hintLabel = root.Q<Label>("timer-options-hint");
-            Button close = root.Q<Button>("timer-options-close");
-            if (close != null) close.clicked += Close;
-            else Debug.LogWarning("TimerOptionsPanel: no Button named 'timer-options-close' in the GameUI UXML.");
+            firm = firmController;
+        }
 
-            if (open) Fill();
+        protected override void BindPanel(VisualElement root)
+        {
+            options = Find<VisualElement>("timer-options-list");
+            titleLabel = Find<Label>("timer-options-title");
+            hintLabel = Find<Label>("timer-options-hint");
+            HookButton("timer-options-close", Close);
         }
 
         /// <summary>Opens the panel. from is only for the data log: "start_screen" or "hud".</summary>
         public void Open(string from)
         {
-            if (open) return;
-            open = true;
+            if (IsOpen) return;
             openedFrom = from;
-            timeScaleBefore = Time.timeScale;
-            Time.timeScale = 0f;   // pause the lab: timers, patience, research and walking all use Time.deltaTime
-            Fill();
+            Show();
         }
 
         public void Toggle(string from)
         {
-            if (open) Close();
+            if (IsOpen) Close();
             else Open(from);
         }
 
-        public void Close()
+        // fills the options. Again after a pick, so SELECTED moves to the new one
+        protected override void OnShown()
         {
-            if (!open) return;
-            open = false;
-            Time.timeScale = timeScaleBefore > 0f ? timeScaleBefore : 1f;
-            if (panel != null) panel.AddToClassList("hidden");
-        }
-
-        // if the UI is unloaded while it's open, don't leave the game frozen
-        void OnDisable()
-        {
-            if (open) Close();
-        }
-
-        void Fill()
-        {
-            if (panel == null) return;
             if (titleLabel != null) titleLabel.text = title;
             if (hintLabel != null) hintLabel.text = hint;
 
@@ -98,7 +78,6 @@ namespace UI.HUDScreens
                 options.Add(Option(TimerMode.Extended, extendedName, string.Format(extendedText, extra)));
                 options.Add(Option(TimerMode.NoLimit, noLimitName, noLimitText));
             }
-            panel.RemoveFromClassList("hidden");
         }
 
         // one big button per option: the name, a line saying what it does, and SELECTED on the current one
@@ -108,15 +87,9 @@ namespace UI.HUDScreens
             button.AddToClassList("timer-option");
             if (TimerSettings.Mode == mode) button.AddToClassList("selected");
 
-            Label n = new Label(name);
-            n.AddToClassList("timer-option-name");
-            Label t = new Label(text);
-            t.AddToClassList("timer-option-text");
-            Label tag = new Label("SELECTED");
-            tag.AddToClassList("selected-tag");
-            button.Add(n);
-            button.Add(t);
-            button.Add(tag);
+            button.Add(SummaryUI.Text(name, "timer-option-name"));
+            button.Add(SummaryUI.Text(text, "timer-option-text"));
+            button.Add(SummaryUI.Text("SELECTED", "selected-tag"));
             return button;
         }
 
@@ -124,10 +97,9 @@ namespace UI.HUDScreens
         {
             TimerMode old = TimerSettings.Mode;
             if (old == mode) return;
-            FirmController firm = FindAnyObjectByType<FirmController>();
             TimerSettings.Set(mode);   // FirmController hears this and stretches today's clock
-            SettingsLog.TimerModeChanged(old, mode, openedFrom, firm != null && firm.IsDayRunning);   // DATA LOG
-            Fill();
+            SettingsLog.TimerModeChanged(old, mode, openedFrom, firm != null && firm.Clock.IsDayRunning);   // DATA LOG
+            OnShown();
         }
     }
 }

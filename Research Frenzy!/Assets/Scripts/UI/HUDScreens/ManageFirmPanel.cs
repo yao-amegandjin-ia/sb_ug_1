@@ -2,70 +2,71 @@
 // hired researchers, upgrades, and stats for this session. it rebuilds every time it opens.
 // upgrades come from the UpgradeController (buying them is in the shop screen, this only shows them).
 
-
+using System.Collections.Generic;
 using GameDataObjects;
+using GameLogic;
+using GameLogic.Controllers;
 using GameLogic.Upgrades;
 using Researchers;
 using UnityEngine;
 using UnityEngine.UIElements;
+using Bootstrap;
 
 namespace UI.HUDScreens
 {
-    public class ManageFirmPanel : MonoBehaviour, IGameUIPart
+    public class ManageFirmPanel : GamePanel
     {
-        VisualElement panel;
         VisualElement researcherList;
         VisualElement upgradeList;
         VisualElement statsGrid;
         HUD hud;
         StartScreen startScreen;
         private DataManager dataManager;
+        private UpgradeController upgrades;   // from the FirmController, handed in by UIInitializer.SendFirm
 
         void Awake()
         {
             hud = GetComponent<HUD>();
             startScreen = GetComponent<StartScreen>();
         }
+
         public void Initialize(DataManager dataManager)
         {
             this.dataManager = dataManager;
         }
-        // called by GameUIPanel once the UI has loaded (and again if it reloads)
-        public void Bind(VisualElement root)
+
+        /// <summary>UIInitializer.SendFirm calls this once the lab scene is up.</summary>
+        public void Initialize(FirmController firm)
         {
-            panel = root.Q("manage-firm");
-            researcherList = root.Q("firm-researchers");
-            upgradeList = root.Q("firm-upgrades");
-            statsGrid = root.Q("firm-stats");
-            Button close = root.Q<Button>("firm-close");
-            if (close != null) close.clicked += Close;
+            upgrades = firm != null ? firm.Upgrades : null;
         }
 
-        public void Open()
+        protected override string PanelName => "manage-firm";
+
+        public void Open() => Show();
+
+        protected override void BindPanel(VisualElement root)
         {
-            if (panel == null) return;   // the UI hasn't loaded yet
+            researcherList = Find<VisualElement>("firm-researchers");
+            upgradeList = Find<VisualElement>("firm-upgrades");
+            statsGrid = Find<VisualElement>("firm-stats");
+            HookButton("firm-close", Close);
+        }
+
+        // it rebuilds every time it opens, so it's never out of date
+        protected override void OnShown()
+        {
             RefreshResearchers();
             RefreshUpgrades();
             RefreshStats();
-            panel.RemoveFromClassList("hidden");
-        }
-
-        public void Close()
-        {
-            if (panel != null) panel.AddToClassList("hidden");
-        }
-
-        public bool IsOpen()
-        {
-            return panel != null && !panel.ClassListContains("hidden");
         }
 
         void RefreshResearchers()
         {
+            if (researcherList == null) return;
             researcherList.Clear();
             int count = 0;
 
-            
             if (dataManager != null)
             {
                 foreach (ResearcherData r in dataManager.Researchers)
@@ -80,7 +81,7 @@ namespace UI.HUDScreens
                     count++;
                 }
             }
-            
+
             // nobody is hired through the generator yet, so show the starter from the start screen
             if (count == 0)
             {
@@ -88,23 +89,20 @@ namespace UI.HUDScreens
             }
         }
 
-        void AddResearcherCard(string name, string detail, System.Collections.Generic.IEnumerable<int> methods, int unlocked = int.MaxValue)
+        void AddResearcherCard(string name, string detail, IEnumerable<int> methods, int unlocked = int.MaxValue)
         {
             VisualElement card = new VisualElement();
             card.AddToClassList("firm-card");
 
-            Label nameLabel = new Label(name);
-            nameLabel.AddToClassList("firm-name");
-            Label detailLabel = new Label(detail);
-            detailLabel.AddToClassList("firm-detail");
+            Label nameLabel = SummaryUI.Text(name, "firm-name");
+            Label detailLabel = SummaryUI.Text(detail, "firm-detail");
 
             VisualElement badges = new VisualElement();
             badges.AddToClassList("badge-row");
             int index = 0;
             foreach (int id in methods)
             {
-                Label badge = new Label(id.ToString());
-                badge.AddToClassList("method-badge");
+                Label badge = SummaryUI.Text(id.ToString(), "method-badge");
                 badge.tooltip = MethodLibrary.GetName(id);
                 if (index >= unlocked)
                 {
@@ -124,9 +122,9 @@ namespace UI.HUDScreens
 
         void RefreshUpgrades()
         {
+            if (upgradeList == null) return;
             upgradeList.Clear();
 
-            UpgradeController upgrades = FindAnyObjectByType<UpgradeController>();
             if (upgrades == null) return;
 
             foreach (UpgradeDefinition upgrade in upgrades.All)
@@ -138,38 +136,37 @@ namespace UI.HUDScreens
                 card.AddToClassList("firm-card");
 
                 string levelText = level == 0 ? "Not bought yet" : "Level " + level + "/" + upgrade.MaxLevel;
-                Label nameLabel = new Label(upgrade.DisplayName + "  (" + levelText + ")");
-                nameLabel.AddToClassList("firm-name");
-                Label desc = new Label(upgrade.Description);
-                desc.AddToClassList("firm-detail");
-
-                card.Add(nameLabel);
-                card.Add(desc);
+                card.Add(SummaryUI.Text(upgrade.DisplayName + "  (" + levelText + ")", "firm-name"));
+                card.Add(SummaryUI.Text(upgrade.Description, "firm-detail"));
                 upgradeList.Add(card);
             }
         }
 
         void RefreshStats()
         {
+            if (statsGrid == null) return;
             statsGrid.Clear();
             AddStat("DAY", hud.day + "/" + hud.totalDays);
-            AddStat("MONEY", "$" + hud.money.ToString("N0"));
+            AddStat("MONEY", SummaryUI.Money(hud.money));
             AddStat("ONGOING", hud.ongoing.ToString());
-            AddStat("BEST", hud.best.ToString());
-            AddStat("GOOD", hud.partial.ToString());
-            AddStat("WRONG", hud.wrong.ToString());
+            // today, from FirmController.Today (the same numbers as the HUD and the day summary)
+            AddStat("BEST TODAY", hud.best.ToString());
+            AddStat("GOOD TODAY", hud.good.ToString());
+            AddStat("WRONG TODAY", hud.wrong.ToString());
+            // the whole game, from the save data, so they're right after CONTINUE too
+            if (dataManager != null)
+            {
+                AddStat("RIGHT (GAME)", dataManager.PlayerData.RequestsCorrect.ToString());
+                AddStat("WRONG (GAME)", dataManager.PlayerData.RequestsIncorrect.ToString());
+            }
         }
 
         void AddStat(string label, string value)
         {
             VisualElement stat = new VisualElement();
             stat.AddToClassList("stat");
-            Label l = new Label(label);
-            l.AddToClassList("stat-label");
-            Label v = new Label(value);
-            v.AddToClassList("stat-value");
-            stat.Add(l);
-            stat.Add(v);
+            stat.Add(SummaryUI.Text(label, "stat-label"));
+            stat.Add(SummaryUI.Text(value, "stat-value"));
             statsGrid.Add(stat);
         }
     }

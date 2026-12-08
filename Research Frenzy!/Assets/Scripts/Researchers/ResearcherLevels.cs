@@ -1,4 +1,3 @@
-// RESEARCHER XP 
 // ResearcherLevels - turns a researcher's experience points (XP) into a level, and a level into how many of
 // their methodologies they can use. Plain C#, no Unity objects, so anything can ask (FirmController, the match
 // screen, the hire tab, the manage firm panel, the data log).
@@ -10,7 +9,7 @@
 //
 // To change the numbers, edit XpToReach below. To add a level 5, add a fifth number AND make sure
 // researchers know 5 methodologies (ResearcherGenerator's "Methodologies Per Researcher").
-// How much XP a study gives is NOT here, it's the "Match Experience" table on FirmController (MatchExperience.cs).
+// How much XP a study gives is NOT here, it's the "Match Experience" table on FirmController (MatchTable in StudyScoring.cs).
 
 using UnityEngine;
 

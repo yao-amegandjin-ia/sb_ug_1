@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using Characters; 
+using Characters;
 using UnityEngine;
 
 namespace Researchers
@@ -36,7 +36,6 @@ namespace Researchers
         [Header("Stats")] [SerializeField] [Min(0)]
         private int experience = 0;
 
-        //we will go from 1-10, so starter id will be 0
         [SerializeField] private int id = 0;
 
         [Header("Knowledge")] [SerializeField] private  List<int> knownMethodologyIds = new List<int>();
@@ -49,13 +48,17 @@ namespace Researchers
 
         [Header("Identity")] [SerializeField] private string researcherName = "Unnamed";
 
+        [Tooltip("Made from the Starting Researchers list (a start screen card), not the random pool.")] [SerializeField]
+        private bool isStarter;
+
         [Tooltip("Higher speed = research finishes quicker.")] [SerializeField] [Min(1)]
         private int speed = 1;
 
         // Properties 
         public string Name => researcherName;
         public int Id => id;
-        public NpcLook Appearance => appearance; 
+        public bool IsStarter => isStarter;
+        public NpcLook Appearance => appearance;
         public int Experience => experience;
         public int Speed => speed;
         public int Quality => quality;
@@ -67,7 +70,6 @@ namespace Researchers
         public bool IsPurchased => position != 0;
         public bool IsAvailable => IsPurchased && currentState == ResearcherState.Available;
 
-        //levels come from XP
         /// <summary>1 to 4, worked out from Experience (ResearcherLevels: 2 XP = level 2, 5 = 3, 10 = 4).</summary>
         public int Level => ResearcherLevels.LevelFor(experience);
 
@@ -97,18 +99,14 @@ namespace Researchers
             return index >= 0 && index < knownMethodologyIds.Count ? knownMethodologyIds[index] : 0;
         }
 
-        // Events
-        public event Action<ResearcherData, int> AssignmentStarted; // (researcher, clientId)
-        public event Action<ResearcherData, int> AssignmentFinished; // (researcher, clientId)
-        public event Action<ResearcherData, int> Purchased; // (researcher, cubicle)
-
         /// <summary>
         ///     Sets up a researcher's data in code (e.g. when generating from a hiring pool).
         /// </summary>
         public void Init(int newId, string newName, NpcLook newAppearance, int newExperience,
-            int newSpeed, int newQuality, IEnumerable<int> methodologies = null, int newPosition = 0)
+            int newSpeed, int newQuality, IEnumerable<int> methodologies = null, int newPosition = 0, bool starter = false)
         {
             id = newId;
+            isStarter = starter;
 
             researcherName = newName;
             appearance = newAppearance;
@@ -125,35 +123,16 @@ namespace Researchers
             currentClientId = 0;
         }
 
-      
-
         /// <summary>Buys the researcher and places them in the given cubicle (must be >= 1).</summary>
         public bool Purchase(int cubicle)
         {
             if (IsPurchased || cubicle <= 0) return false;
 
             position = cubicle;
-            Purchased?.Invoke(this, cubicle);
             return true;
         }
 
-        //Methodologies
-
-        public bool KnowsMethodology(int methodologyId)
-        {
-            return knownMethodologyIds.Contains(methodologyId);
-        }
-
-        public bool LearnMethodology(int methodologyId)
-        {
-            if (methodologyId == 0 || KnowsMethodology(methodologyId)) return false;
-            knownMethodologyIds.Add(methodologyId);
-            return true;
-        }
-
-        // Experience
-        // RESEARCHER XP: this already existed but nothing called it. FinishAssignment (below) calls it now,
-        // with the XP FirmController worked out at MATCH. Levels go up by themselves because Level reads experience
+        // Experience. Level reads experience, so adding XP is all it takes to level up.
         public void AddExperience(int amount)
         {
             if (amount > 0) experience += amount;
@@ -166,21 +145,17 @@ namespace Researchers
             if (!IsAvailable || clientId == 0) return false;
             currentClientId = clientId;
             currentState = ResearcherState.Busy;
-            AssignmentStarted?.Invoke(this, clientId);
             return true;
         }
 
         /// <summary>Finishes the current assignment, adds the XP it earned and returns the researcher to Available.</summary>
-        // RESEARCHER XP: the experienceGained parameter was already here. FirmController.CollectResearch now passes it
         public void FinishAssignment(int experienceGained = 0)
         {
             if (currentState != ResearcherState.Busy) return;
 
-            var finishedClient = currentClientId;
             currentClientId = 0;
             currentState = ResearcherState.Available;
             AddExperience(experienceGained);
-            AssignmentFinished?.Invoke(this, finishedClient);
         }
 
         //Helpers for attributes
@@ -193,35 +168,5 @@ namespace Researchers
         {
             return baseDuration / Mathf.Max(1, speed);
         }
-
-        /// <summary>Money payout after applying this researcher's quality multiplier.</summary>
-        public float GetAdjustedPayout(float basePayout)
-        {
-            return basePayout * quality;
-        }
-        
-        /// <summary>
-        /// Independent copy (own methodology list, no event subscribers). Used so saved
-        /// snapshots can't be changed by later gameplay, and loaded data isn't shared with the save.
-        /// </summary>
-        public ResearcherData Clone()
-        {
-            ResearcherData copy = (ResearcherData)MemberwiseClone();
-            copy.knownMethodologyIds = new List<int>(knownMethodologyIds);
-            copy.AssignmentStarted = null;
-            copy.AssignmentFinished = null;
-            copy.Purchased = null;
-            return copy;
-        }
-
     }
-    
-    
-    /// <summary>The whole researcher pool (hired and unhired) for a save file.</summary>
-    [Serializable]
-    public class ResearcherList
-    {
-        public List<ResearcherData> researchers = new List<ResearcherData>();
-    }
-
 }

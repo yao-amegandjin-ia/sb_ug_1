@@ -1,31 +1,24 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
-
 
 namespace Researchers
 {
     /// <summary>
     /// Puts hired researchers into the world. A researcher's data exists from the start of the game;
     /// this creates the GameObject only when they're hired (or restored from a save).
-    ///
-    /// Spawns hired researchers and instantiates them.
-    /// This only focuses on creating the objects when hired/loading a save.
     /// </summary>
     public class ResearcherSpawner : MonoBehaviour
     {
         [Tooltip("Prefab with a Researcher component. If empty, a bare GameObject is created (handy for testing).")]
         [SerializeField]
         private Researcher researcherPrefab;
-        [Tooltip("One spot per cubicle. Element 0 = cubicle 1, element 1 = cubicle 2, and so on.")] [SerializeField]
+        [Tooltip("One spot per cubicle. Element 0 = cubicle 1, element 1 = cubicle 2, and so on. Each one should have a " +
+                 "Cubicle component (its Player Spot and Client Spot); one with the default spots is added if it doesn't.")] [SerializeField]
         private Transform[] cubicleSpots;
         [SerializeField] private Transform spawnParent;
 
         // cubicle number -> the researcher standing in it
         private readonly Dictionary<int, Researcher> byCubicle = new Dictionary<int, Researcher>();
-
-        /// <summary>Raised whenever a researcher appears in the world (hired, or restored from a save).</summary>
-        public event Action<Researcher> ResearcherSpawned;
 
         public int CubicleCount => cubicleSpots == null ? 0 : cubicleSpots.Length;
 
@@ -43,7 +36,7 @@ namespace Researchers
 
         /// <summary>
         /// Hires a researcher and spawns them at their cubicle.
-        /// Null if cubicle is invalid,taken, or if researcher is already hired.
+        /// Null if the cubicle is invalid or taken, or if the researcher is already hired.
         /// data.Purchase triggers the purchase event, so it is not needed here.
         /// </summary>
         public Researcher Hire(ResearcherData data, int cubicle)
@@ -113,10 +106,17 @@ namespace Researchers
                 instance = go.AddComponent<Researcher>();
             }
 
-            instance.Bind(data);
+            instance.Bind(data, CubicleAt(spot));
             byCubicle[data.Position] = instance;
-            ResearcherSpawned?.Invoke(instance);
             return instance;
+        }
+
+        // the Cubicle on a cubicle spot (or a child of it). Missing: one is added, which makes the spots at its
+        // default offsets, so a scene without Cubicle components still works
+        private static Cubicle CubicleAt(Transform spot)
+        {
+            Cubicle cubicle = spot.GetComponentInChildren<Cubicle>();
+            return cubicle != null ? cubicle : spot.gameObject.AddComponent<Cubicle>();
         }
     }
 }

@@ -1,6 +1,8 @@
 using DataLogging;
 using GameDataObjects;
 using UnityEngine.UIElements;
+using Clients;
+using Researchers;
 
 namespace UI.ClientScreens
 {
@@ -10,8 +12,8 @@ namespace UI.ClientScreens
     /// Matching is two steps:
     ///   1. pick an approach (Quantitative / Qualitative / Mixed), then NEXT
     ///   2. pick one of the researcher's methodologies, then MATCH (CHANGE goes back to step 1)
-    /// Grading and money are in FirmController.StartResearch. NO MATCH or CLOSE just closes the screen.
-    /// RESEARCH TIMER: MATCH now starts a research session instead of finishing the client straight away.
+    /// MATCH starts a research session; grading and money are in ResearchController.StartResearch (FirmController.Research).
+    /// NO MATCH or CLOSE just closes the screen.
     /// </summary>
     public class MethodMatchScreen : ClientScreen
     {
@@ -59,9 +61,10 @@ namespace UI.ClientScreens
             for (int i = 0; i < ApproachButtonNames.Length; i++)
             {
                 approachButtons[i] = Find<Button>(ApproachButtonNames[i]);
+                if (approachButtons[i] == null) continue;
                 ResearchApproach a = Approaches[i];   // copy for the lambda, same reason as in MethodologyTray
-                if (approachButtons[i] != null) approachButtons[i].clicked += () => SelectApproach(a);
-                if (approachButtons[i] != null) approachButtons[i].text = ApproachLibrary.Label(a);
+                approachButtons[i].clicked += () => SelectApproach(a);
+                approachButtons[i].text = ApproachLibrary.Label(a);
             }
 
             // the four buttons inside the ResearcherMethodologyComponent template
@@ -86,7 +89,7 @@ namespace UI.ClientScreens
         protected override void OnShown()
         {
             base.OnShown();
-            int unlocked = Firm ? Firm.UnlockedMethodCount(researcher.Data) : 0;
+            int unlocked = Firm ? Firm.Research.UnlockedMethodCount(researcher.Data) : 0;
             tray.Show(researcher.Data.KnownMethodologyIds, unlocked);
 
             // every client starts fresh on step 1
@@ -152,7 +155,7 @@ namespace UI.ClientScreens
             SetVisible(matchButton, true);
             SetText(promptSpeaker, "YOUR LAB - STEP 2 OF 2");
             SetText(promptQuestion, "WHICH METHOD FITS?");
-            SetText(pickedApproachText, ApproachLibrary.Label(approach));  
+            SetText(pickedApproachText, ApproachLibrary.Label(approach));
             SelectMethod(selected);
         }
 
@@ -176,11 +179,11 @@ namespace UI.ClientScreens
             matchButton?.SetEnabled(true);
         }
 
-        // grading, money and the research session are all in FirmController
+        // grading, money and the research session are all in the ResearchController (FirmController.Research)
         private void MatchClicked()
         {
             if (approach == ResearchApproach.None || selected < 0) return;
-            if (Firm) Firm.StartResearch(Current, researcher, approach, tray.GetId(selected));
+            if (Firm) Firm.Research.StartResearch(Current, researcher, approach, tray.GetId(selected));
             Close();
         }
 

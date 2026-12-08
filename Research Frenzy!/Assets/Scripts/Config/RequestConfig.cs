@@ -130,21 +130,14 @@ namespace Config
             return request;
         }
 
+        // the same reading as the approaches spreadsheet (ApproachConfig.ToApproach); a blank cell is fine, anything
+        // else it can't read goes in the report
         private static ResearchApproach ParseApproach(string text, int row, ConfigReport report)
         {
-            switch (CsvTable.Normalize(text))
-            {
-                case "": return ResearchApproach.None;
-                case "quantitative": case "quantitativeresearch": case "quant":
-                    return ResearchApproach.Quantitative;
-                case "qualitative": case "qualitativeresearch": case "qual":
-                    return ResearchApproach.Qualitative;
-                case "mixed": case "mixedmethod": case "mixedmethods": case "mixedmethodsresearch": case "both":
-                    return ResearchApproach.Mixed;
-                default:
-                    report.Add(FileName, row, $"Approach \"{text}\" isn't one of Quantitative, Qualitative or Mixed. Left blank.");
-                    return ResearchApproach.None;
-            }
+            ResearchApproach approach = ApproachConfig.ToApproach(text);
+            if (approach == ResearchApproach.None && CsvTable.Normalize(text).Length > 0)
+                report.Add(FileName, row, $"Approach \"{text}\" isn't one of Quantitative, Qualitative or Mixed. Left blank.");
+            return approach;
         }
 
         private static bool ParseResearchable(string text, bool hasAnswer, int row, ConfigReport report)

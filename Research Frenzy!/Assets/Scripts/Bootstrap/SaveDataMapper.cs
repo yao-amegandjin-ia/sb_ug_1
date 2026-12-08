@@ -4,14 +4,12 @@ using Characters;
 using Clients;
 using GameDataObjects;
 using Researchers;
-using UnityEngine;
 
 namespace Bootstrap
 {
     public static class SaveDataMapper
     {
-
-        //Convert to the api dtos
+        // Converts between the game's SaveData and the API's DTOs
         public static SaveData FromApiDto(ApiSaveDto api, int seed) => new SaveData
         {
             Seed = seed,
@@ -21,9 +19,7 @@ namespace Bootstrap
                 CurrentMoney = api.Player.CurrentMoney,
                 TotalMoneyEarned = api.Player.TotalMoneyEarned,
                 CurrentDay = api.Player.CurrentDay,
-                StudyResults = api.Player.StudyResults ?? new Dictionary<int, int>(),
-                // saves made before approaches were recorded don't have this, so start empty
-                StudyApproaches = api.Player.StudyApproaches ?? new Dictionary<int, int>(),
+                Studies = JoinStudies(api.Player.StudyResults, api.Player.StudyApproaches),
                 OwnedUpgrades = api.Player.OwnedUpgrades ?? new Dictionary<string, int>(),
                 MidGameQuizTaken = api.Player.MidGameQuizTaken,
                 GameOverCount = api.Player.GameOverCount,
@@ -34,44 +30,28 @@ namespace Bootstrap
                 QuizIncorrect = api.Player.QuizIncorrect
             },
 
-
             Researchers = api.Researchers?.Select(r =>
             {
                 var researcher = new ResearcherData();
-                var skin = r.Skin ?? new List<int>();
-                
-                var appearance = NpcLook.FromList(skin);
-
                 researcher.Init(
-                    
                     r.ResearcherId,
                     r.Name,
-                    appearance,
+                    NpcLook.FromList(r.Skin),   // FromList treats a missing skin as all zeros
                     r.Experience,
                     r.Speed,
                     r.Quality,
                     r.Methodologies,
-                    r.Position
+                    r.Position,
+                    r.IsStarter
                 );
-
-
                 return researcher;
             }).ToList() ?? new List<ResearcherData>(),
 
             Clients = api.Clients?.Select(c =>
             {
                 var client = new ClientData();
-                var skin = c.Skin ?? new List<int>();
-                
-                var appearance = NpcLook.FromList(skin);
-
-                //Use default patience
-                client.Init(
-                    c.ClientId, c.RequestId, appearance
-                    );
+                client.Init(c.ClientId, c.RequestId, NpcLook.FromList(c.Skin));   // default patience
                 return client;
-
-
             }).ToList() ?? new List<ClientData>()
         };
 
@@ -80,32 +60,32 @@ namespace Bootstrap
             Player = save.Player == null ? null : ToApiPlayer(save.Player),
             Researchers = save.Researchers?.Select(r => new ApiResearcherDto
             {
-               
                 ResearcherId = r.Id,
                 Name = r.Name,
-                Position = r.Position, 
+                Position = r.Position,
                 Experience = r.Experience,
                 Speed = r.Speed,
                 Quality = r.Quality,
                 Methodologies = r.KnownMethodologyIds?.ToList() ?? new List<int>(),
-                Skin = r.Appearance.ToList() 
-
+                Skin = r.Appearance.ToList(),
+                IsStarter = r.IsStarter
             }).ToList(),
 
             Clients = save.Clients?.Select(c => new ApiClientDto
             {
                 ClientId = c.Id,
                 RequestId = c.RequestId,
-                Skin = c.Appearance.ToList() 
+                Skin = c.Appearance.ToList()
             }).ToList()
         };
+
         public static ApiPlayerDto ToApiPlayer(PlayerData player) => new ApiPlayerDto
         {
             CurrentMoney = player.CurrentMoney,
             TotalMoneyEarned = player.TotalMoneyEarned,
             CurrentDay = player.CurrentDay,
-            StudyResults = player.StudyResults,
-            StudyApproaches = player.StudyApproaches,
+            StudyResults = player.Studies.ToDictionary(s => s.Key, s => s.Value.MethodId),
+            StudyApproaches = player.Studies.ToDictionary(s => s.Key, s => (int)s.Value.Approach),
             OwnedUpgrades = player.OwnedUpgrades,
             MidGameQuizTaken = player.MidGameQuizTaken,
             GameOverCount = player.GameOverCount,
@@ -115,5 +95,20 @@ namespace Bootstrap
             QuizCorrect = player.QuizCorrect,
             QuizIncorrect = player.QuizIncorrect
         };
+
+        // the save's two lists (request -> methodology, request -> approach number) back into one StudyRecord each.
+        // Saves made before approaches were recorded have no approach list: those answers get approach None
+        private static Dictionary<int, StudyRecord> JoinStudies(Dictionary<int, int> methods, Dictionary<int, int> approaches)
+        {
+            Dictionary<int, StudyRecord> studies = new Dictionary<int, StudyRecord>();
+            if (methods == null) return studies;
+            foreach (KeyValuePair<int, int> study in methods)
+            {
+                int approach = 0;
+                if (approaches != null) approaches.TryGetValue(study.Key, out approach);
+                studies[study.Key] = new StudyRecord(study.Value, (ResearchApproach)approach);
+            }
+            return studies;
+        }
     }
 }

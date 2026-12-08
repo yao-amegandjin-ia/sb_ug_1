@@ -1,63 +1,73 @@
 using GameLogic;
+using GameLogic.Controllers;
 using UI.HUDScreens;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace UI
 {
-    // DemoSpawnButton - goes on the GameUI object (the one with the HUD's UIDocument).
-    // temporary "Spawn Client" button for the demo.
+    // DemoButtons - goes on the GameUI object. Demo only, not part of the real game:
+    // adds temporary "Spawn Client", "Upgrades" and "Skip Day" buttons to the HUD.
     // the lab is a different scene, so it finds the FirmController at runtime instead of through the Inspector.
-
-    /// <summary>
-    /// This is SOLELY for demonstration purposes, and will not be used in game
-    /// This goes on the GameUI object (which is the HUD)
-    /// Creates a temporary "Spawn Client" button for demonstration purposes
-    /// Also creates a temporary "Spawn Researcher" button for demo
-    /// 
-    /// </summary>
-
     [RequireComponent(typeof(GameUIPanel))]
-    public class DemoSpawnButton : MonoBehaviour, IGameUIPart
+    public class DemoButtons : MonoBehaviour, IGameUIPart
     {
         // called by GameUIPanel once the UI has loaded (and again if it reloads)
         public void Bind(VisualElement root)
         {
-
             Button button = new Button(SpawnClicked);
             button.text = "Spawn Client";
             button.style.position = Position.Absolute;
             button.style.top = 16;
             button.style.right = 16;
             root.Add(button);
-            
+
             Button upgradesButton = new Button(UpgradesClicked);
             upgradesButton.text = "Upgrades";
             upgradesButton.style.position = Position.Absolute;
             upgradesButton.style.top = 52;   // just under Spawn Client
             upgradesButton.style.right = 16;
             root.Add(upgradesButton);
+
+            // the quiz demo buttons (QuizScreen) sit at 88 and 124, so this goes under them
+            Button skipButton = new Button(SkipDayClicked);
+            skipButton.text = "Skip Day";
+            skipButton.style.position = Position.Absolute;
+            skipButton.style.top = 160;
+            skipButton.style.right = 16;
+            root.Add(skipButton);
         }
-        
-        // sends in the next client of the day. FirmController (in the Research_Lab scene) owns the day's client list now,
-        // so the button asks it. LabInitializer no longer exists, which is why the old code could only print a warning
+
+        // ends today the same way as DebugSkipDay's right-click menu. DebugSkipDay has to be on the Lab Systems object
+        void SkipDayClicked()
+        {
+            DebugSkipDay skip = FindAnyObjectByType<DebugSkipDay>();
+            if (skip == null)
+            {
+                Debug.LogWarning("DemoButtons: no DebugSkipDay found. Add it to the Lab Systems object in Research_Lab.");
+                return;
+            }
+            skip.SkipDay();
+        }
+
+        // sends in the next client of the day. FirmController (in the Research_Lab scene) owns the day's client list
         void SpawnClicked()
         {
             FirmController firm = FindAnyObjectByType<FirmController>();
             if (firm == null)
             {
-                Debug.LogWarning("DemoSpawnButton: no FirmController found. Is the Research_Lab scene loaded?");
+                Debug.LogWarning("DemoButtons: no FirmController found. Is the Research_Lab scene loaded?");
                 return;
             }
             firm.SpawnNextClient();
         }
-        
+
         void UpgradesClicked()
         {
             ShopScreen shop = FindAnyObjectByType<ShopScreen>();
             if (shop == null)
             {
-                Debug.LogWarning("DemoSpawnButton: no ShopScreen found. Is the ShopUI object under UIRoot in the UI scene?");
+                Debug.LogWarning("DemoButtons: no ShopScreen found. Is the ShopUI object under UIRoot in the UI scene?");
                 return;
             }
             shop.Toggle();

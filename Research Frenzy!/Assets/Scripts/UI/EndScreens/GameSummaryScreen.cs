@@ -1,7 +1,7 @@
 // GameSummaryScreen - goes on the GameUI object. Its elements are in GameUI.uxml ("game-summary-screen").
 // Opens after the final quiz (UIInitializer.OnQuizFinished): client requests right / wrong, quiz questions
 // right / wrong, how many game overs, and the score at the bottom (all the money earned in the game).
-// CONTINUE goes to the final screen (Closed -> UIInitializer -> FinalScreen.Show).
+// CONTINUE goes to the final screen (Closed -> UIInitializer -> FinalScreen.Open).
 
 using System;
 using GameLogic;
@@ -10,7 +10,7 @@ using UnityEngine.UIElements;
 
 namespace UI.HUDScreens
 {
-    public class GameSummaryScreen : MonoBehaviour, IGameUIPart
+    public class GameSummaryScreen : GamePanel
     {
         [Header("Text (change it here)")]
         [SerializeField] private string title = "GAME SUMMARY";
@@ -22,7 +22,6 @@ namespace UI.HUDScreens
         /// <summary>CONTINUE was pressed. UIInitializer opens the final screen.</summary>
         public event Action Closed;
 
-        VisualElement panel;
         VisualElement requestTiles;
         VisualElement quizTiles;
         Label titleLabel;
@@ -31,83 +30,56 @@ namespace UI.HUDScreens
         Label scoreText;
         Button continueButton;
 
-        GameSummary shown;   // null when closed
+        GameSummary shown = new GameSummary();
         int shownDays;
 
-        public void Bind(VisualElement root)
-        {
-            panel = root.Q("game-summary-screen");
-            if (panel == null)
-            {
-                Debug.LogWarning("GameSummaryScreen: no element named 'game-summary-screen' in the GameUI UXML.");
-                return;
-            }
-            requestTiles = root.Q("game-summary-requests");
-            quizTiles = root.Q("game-summary-quiz");
-            titleLabel = root.Q<Label>("game-summary-title");
-            messageLabel = root.Q<Label>("game-summary-message");
-            scoreLabelText = root.Q<Label>("game-summary-score-label");
-            scoreText = root.Q<Label>("game-summary-score");
-            continueButton = root.Q<Button>("game-summary-continue");
-            if (continueButton != null) continueButton.clicked += ContinuePressed;
-            else Debug.LogWarning("GameSummaryScreen: no Button named 'game-summary-continue' in the GameUI UXML.");
+        protected override string PanelName => "game-summary-screen";
 
-            if (shown != null) Fill();
+        protected override void BindPanel(VisualElement root)
+        {
+            requestTiles = Find<VisualElement>("game-summary-requests");
+            quizTiles = Find<VisualElement>("game-summary-quiz");
+            titleLabel = Find<Label>("game-summary-title");
+            messageLabel = Find<Label>("game-summary-message");
+            scoreLabelText = Find<Label>("game-summary-score-label");
+            scoreText = Find<Label>("game-summary-score");
+            continueButton = HookButton("game-summary-continue", ContinuePressed);
         }
 
         public void Show(GameSummary summary, int totalDays)
         {
             shown = summary ?? new GameSummary();
             shownDays = totalDays;
-            Fill();
+            Show();
         }
 
-        void Fill()
+        protected override void OnShown()
         {
-            if (panel == null) return;
-
             if (titleLabel != null) titleLabel.text = title;
             if (messageLabel != null) messageLabel.text = string.Format(message, shownDays);
             if (scoreLabelText != null) scoreLabelText.text = scoreLabel;
-            if (scoreText != null) scoreText.text = "$" + shown.TotalMoneyEarned.ToString("N0");
+            if (scoreText != null) scoreText.text = SummaryUI.Money(shown.TotalMoneyEarned);
             if (continueButton != null) continueButton.text = continueText;
 
             if (requestTiles != null)
             {
                 requestTiles.Clear();
-                AddTile(requestTiles, "CORRECT", shown.RequestsCorrect, "best");
-                AddTile(requestTiles, "INCORRECT", shown.RequestsIncorrect, "wrong");
-                AddTile(requestTiles, "GAME OVERS", shown.GameOvers, "lost");
+                requestTiles.Add(SummaryUI.Tile("CORRECT", shown.RequestsCorrect.ToString(), "best"));
+                requestTiles.Add(SummaryUI.Tile("INCORRECT", shown.RequestsIncorrect.ToString(), "wrong"));
+                requestTiles.Add(SummaryUI.Tile("GAME OVERS", shown.GameOvers.ToString(), "lost"));
             }
             if (quizTiles != null)
             {
                 quizTiles.Clear();
-                AddTile(quizTiles, "CORRECT", shown.QuizCorrect, "best");
-                AddTile(quizTiles, "INCORRECT", shown.QuizIncorrect, "wrong");
+                quizTiles.Add(SummaryUI.Tile("CORRECT", shown.QuizCorrect.ToString(), "best"));
+                quizTiles.Add(SummaryUI.Tile("INCORRECT", shown.QuizIncorrect.ToString(), "wrong"));
             }
-
-            panel.RemoveFromClassList("hidden");
-        }
-
-        void AddTile(VisualElement row, string label, int value, string colorClass)
-        {
-            VisualElement tile = new VisualElement();
-            tile.AddToClassList("summary-tile");
-            tile.AddToClassList(colorClass);
-            Label v = new Label(value.ToString());
-            v.AddToClassList("tile-value");
-            Label l = new Label(label);
-            l.AddToClassList("tile-label");
-            tile.Add(v);
-            tile.Add(l);
-            row.Add(tile);
         }
 
         void ContinuePressed()
         {
-            if (shown == null) return;
-            shown = null;
-            if (panel != null) panel.AddToClassList("hidden");
+            if (!IsOpen) return;   // a double click can't fire Closed twice
+            Close();
             Closed?.Invoke();
         }
     }
