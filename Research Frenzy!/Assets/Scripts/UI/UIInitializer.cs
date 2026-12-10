@@ -1,16 +1,3 @@
-// UIInitializer - goes on the UIRoot object in the UI scene.
-// the bootstrap SceneLoader looks for one ISceneInitializable per scene and calls InitializeScene on it,
-// so this is where the UI gets access to the game systems (data manager etc).
-//   day ends -> shop (upgrades + hire) -> DAY SUMMARY button -> day summary -> Continue -> (day 4: mid-game quiz) -> next day.
-// The shop's close button opens the summary (ShopScreen.ClosedAtDayEnd -> OnShopClosedAtDayEnd).
-// After the last day there's no shop: the summary opens straight away, then the final quiz.
-// the summary's SAVE & CONTINUE / SAVE & QUIT save the game first. A save is made AT the day summary,
-// so CONTINUE on the start screen carries on from that point: AfterDaySummary below, the same as pressing
-// SAVE & CONTINUE. SAVE & QUIT reloads the game, which brings back the start screen.
-// GAME OVER: a failed day (FirmController.DayFailed) opens the game over screen instead of the shop and summary.
-//   RESTART DAY -> FirmController.RestartDay. RESTART GAME -> the start screen's researcher pick -> a new game.
-//   CONTINUE on the start screen goes back to the game over screen if the save was made there.
-
 using Bootstrap;
 using GameLogic;
 using Interfaces;
@@ -25,6 +12,20 @@ using GameLogic.Controllers;
 
 namespace UI
 {
+    /// <summary>
+    /// Goes on the UIRoot object in the UI scene.
+    /// the bootstrap SceneLoader looks for one ISceneInitializable per scene and calls InitializeScene on it,
+    /// so this is where the UI gets access to the game systems (data manager etc).
+    ///   day ends -&gt; shop (upgrades + hire) -&gt; DAY SUMMARY button -&gt; day summary -&gt; Continue -&gt; (day 4: mid-game quiz) -&gt; next day.
+    /// The shop's close button opens the summary (ShopScreen.ClosedAtDayEnd -&gt; OnShopClosedAtDayEnd).
+    /// After the last day there's no shop: the summary opens straight away, then the final quiz.
+    /// the summary's SAVE &amp; CONTINUE / SAVE &amp; QUIT save the game first. A save is made AT the day summary,
+    /// so CONTINUE on the start screen carries on from that point: AfterDaySummary below, the same as pressing
+    /// SAVE &amp; CONTINUE. SAVE &amp; QUIT reloads the game, which brings back the start screen.
+    /// GAME OVER: a failed day (FirmController.DayFailed) opens the game over screen instead of the shop and summary.
+    ///   RESTART DAY -&gt; FirmController.RestartDay. RESTART GAME -&gt; the start screen's researcher pick -&gt; a new game.
+    ///   CONTINUE on the start screen goes back to the game over screen if the save was made there.
+    /// </summary>
     public class UIInitializer : MonoBehaviour, ISceneInitializable
     {
         [SerializeField] private ModalScreen[] screensToClose;
@@ -35,7 +36,9 @@ namespace UI
         private FinalScreen finalScreen;
 
         private QuizScreen quiz;
+        /// <summary>The GameUI object.</summary>
         public GameObject UI;
+        /// <summary>The shop object.</summary>
         public GameObject shopUI;
 
         private FirmController connectedFirm;
@@ -46,9 +49,12 @@ namespace UI
         private GameSystems systems;
         private int summaryDay = -1;   // the day whose summary opens when the shop closes, -1 = none
 
-        // the persistent systems, once the bootstrap has handed them over. null before that
+        /// <summary>
+        /// the persistent systems, once the bootstrap has handed them over. null before that
+        /// </summary>
         public GameSystems Systems => systems;
 
+        /// <inheritdoc/>
         public void InitializeScene(GameSystems gameSystems)
         {
             systems = gameSystems;
@@ -69,7 +75,9 @@ namespace UI
             manageFirm.Initialize(gameSystems.DataManager);
         }
 
-        // the lab scene's FirmController, once it's loaded. All the UI events are subscribed here
+        /// <summary>
+        /// the lab scene's FirmController, once it's loaded. All the UI events are subscribed here
+        /// </summary>
         public void SendFirm(FirmController firm)
         {
             DisconnectFirm();

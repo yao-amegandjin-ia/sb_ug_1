@@ -8,7 +8,9 @@ namespace GameLogic
     /// </summary>
     public static class GameSeed
     {
+        /// <summary>True once a seed has been set for this playthrough.</summary>
         public static bool IsSet { get; private set; }
+        /// <summary>The playthrough seed.</summary>
         public static int Seed { get; private set; }
 
         [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]

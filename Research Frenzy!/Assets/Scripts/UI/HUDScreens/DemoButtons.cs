@@ -6,13 +6,17 @@ using UnityEngine.UIElements;
 
 namespace UI
 {
-    // DemoButtons - goes on the GameUI object. Demo only, not part of the real game:
-    // adds temporary "Spawn Client", "Upgrades" and "Skip Day" buttons to the HUD.
-    // the lab is a different scene, so it finds the FirmController at runtime instead of through the Inspector.
+    /// <summary>
+    /// Goes on the GameUI object. Demo only, not part of the real game:
+    /// adds temporary "Spawn Client", "Upgrades" and "Skip Day" buttons to the HUD.
+    /// the lab is a different scene, so it finds the FirmController at runtime instead of through the Inspector.
+    /// </summary>
     [RequireComponent(typeof(GameUIPanel))]
     public class DemoButtons : MonoBehaviour, IGameUIPart
     {
-        // called by GameUIPanel once the UI has loaded (and again if it reloads)
+        /// <summary>
+        /// called by GameUIPanel once the UI has loaded (and again if it reloads)
+        /// </summary>
         public void Bind(VisualElement root)
         {
             Button button = new Button(SpawnClicked);

@@ -1,18 +1,20 @@
-// NpcPartSet - ONE variant of ONE layer, e.g. "Black hair", "Dark brown body", "Red shirt".
-// It holds that variant's animation frames: the sliced sprites from its walk / idle / talk strips.
-//
-// Make one with: Project window > right click > Create > Research Frenzy > NPC Part Set.
-// Then drag the sliced sprites into Walk Frames (and Idle / Talk Frames once you have those strips).
-//
-// Every layer of the same animation must have the same frame size, the same pivot and (ideally) the same number
-// of frames, so frame 5 of the hair sits exactly on frame 5 of the body.
-
 using System;
 using System.Text.RegularExpressions;
 using UnityEngine;
 
 namespace Characters
 {
+    /// <summary>
+    /// ONE variant of ONE layer, e.g. "Black hair", "Dark brown body", "Red shirt".
+    /// It holds that variant's animation frames: the sliced sprites from its walk / idle / talk strips.
+    /// </summary>
+    /// <remarks>
+    /// Make one with: Project window &gt; right click &gt; Create &gt; Research Frenzy &gt; NPC Part Set.
+    /// Then drag the sliced sprites into Walk Frames (and Idle / Talk Frames once you have those strips).
+    ///
+    /// Every layer of the same animation must have the same frame size, the same pivot and (ideally) the same number
+    /// of frames, so frame 5 of the hair sits exactly on frame 5 of the body.
+    /// </remarks>
     [CreateAssetMenu(menuName = "Research Frenzy/NPC Part Set", fileName = "NpcPart_")]
     public class NpcPartSet : ScriptableObject
     {
@@ -34,7 +36,9 @@ namespace Characters
                  "Part Sets with the SAME frames but different tints to get many colours from one drawing.")]
         [SerializeField] private Color tint = Color.white;
 
+        /// <summary>The display name, or the asset name if none is set.</summary>
         public string DisplayName => string.IsNullOrEmpty(displayName) ? name : displayName;
+        /// <summary>Color multiplied over the frames.</summary>
         public Color Tint => tint;
 
         /// <summary>

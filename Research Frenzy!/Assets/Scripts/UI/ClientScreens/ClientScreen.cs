@@ -13,9 +13,12 @@ namespace UI
         private TextElement nameText;
         private TextElement problemText;
 
-        // client whose request is open right now, null when closed
+        /// <summary>
+        /// client whose request is open right now, null when closed
+        /// </summary>
         protected Client Current { get; private set; }
 
+        /// <inheritdoc/>
         protected override void BindUI(VisualElement root)
         {
             // Label is a TextElement, so this finds either
@@ -23,7 +26,9 @@ namespace UI
             problemText = Find<TextElement>("problem-text");
         }
 
-        // subclasses wrap this in a public Open(...)
+        /// <summary>
+        /// subclasses wrap this in a public Open(...)
+        /// </summary>
         protected void OpenFor(Client client)
         {
             if (!client) return;
@@ -33,19 +38,23 @@ namespace UI
             Show();
         }
 
+        /// <inheritdoc/>
         protected override void OnShown()
         {
             if (nameText != null) nameText.text = Current.Data.Name;
             if (problemText != null) problemText.text = Current.Data.RequestText;
         }
 
+        /// <inheritdoc/>
         protected override void OnHidden()
         {
             if (Current) Current.Data.SetBeingGreeted(false);
             Current = null;
         }
 
-        // client ran out of patience (or got removed) while the screen was open
+        /// <summary>
+        /// client ran out of patience (or got removed) while the screen was open
+        /// </summary>
         protected override bool ShouldAutoClose()
         {
             return !Current || Current.Data.State == ClientState.LeftDissatisfied;

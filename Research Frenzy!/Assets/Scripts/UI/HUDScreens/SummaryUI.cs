@@ -1,17 +1,19 @@
-// SummaryUI - builds the pieces the results screens share, so each screen only says WHAT to show.
-// The day summary, the quiz results, the game over screen and the game summary all use the same tiles, cards and
-// answer rows (the summary-tile, study-card and answer-row classes in GameUI.uss).
-//
-//   Tile       a big number with a small label under it ("3" / "BEST"), coloured by a class (best, good, wrong, lost)
-//   Card       a white card with a title on the left and a row of tags on the right
-//   Tag        a coloured result tag ("BEST METHOD", "CORRECT")
-//   AnswerRow  "YOUR ANSWER  [5] Survey" (the badge is only there when there's a methodology)
-//   Money / FormatTime   "$1,250" and "2:05", written the same way everywhere
-
 using UnityEngine.UIElements;
 
 namespace UI.HUDScreens
 {
+    /// <summary>
+    /// Builds the pieces the results screens share, so each screen only says WHAT to show.
+    /// The day summary, the quiz results, the game over screen and the game summary all use the same tiles, cards and
+    /// answer rows (the summary-tile, study-card and answer-row classes in GameUI.uss).
+    /// </summary>
+    /// <remarks>
+    ///   Tile       a big number with a small label under it ("3" / "BEST"), coloured by a class (best, good, wrong, lost)
+    ///   Card       a white card with a title on the left and a row of tags on the right
+    ///   Tag        a coloured result tag ("BEST METHOD", "CORRECT")
+    ///   AnswerRow  "YOUR ANSWER  [5] Survey" (the badge is only there when there's a methodology)
+    ///   Money / FormatTime   "$1,250" and "2:05", written the same way everywhere
+    /// </remarks>
     public static class SummaryUI
     {
         /// <summary>A label with one USS class. Most of the pieces below are made of these.</summary>

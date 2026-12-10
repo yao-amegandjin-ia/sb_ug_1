@@ -1,15 +1,3 @@
-// LocalSaveSystem - saves the game on the player's own device, as JSON, until the API save is ready.
-//   Editor:          Assets/LocalSaves/save.json   (easy to open and read while testing)
-//   Desktop build:   <persistentDataPath>/Saves/save.json
-//   WebGL build:     the browser's localStorage, key "ResearchFrenzy/save.json"
-// WHERE it goes is the ISaveStorage (FileSaveStorage or BrowserSaveStorage). This class only turns the game into
-// JSON and back, in the SAME format the API uses (ApiSaveDto + SaveDataMapper), so switching to the API later
-// is a one-line change in GameInitializer (Save Backend -> Api) and the save data itself doesn't change.
-//
-// One save at a time: there's a single "save.json", and every save replaces it.
-// It can use a file or the browser (ISaveStorage), it can delete the save, and a broken save is put aside
-// instead of stopping the game from starting.
-
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -20,6 +8,20 @@ using UnityEngine;
 
 namespace Bootstrap
 {
+    /// <summary>
+    /// Saves the game on the player's own device, as JSON, until the API save is ready.
+    ///   Editor:          Assets/LocalSaves/save.json   (easy to open and read while testing)
+    ///   Desktop build:   &lt;persistentDataPath&gt;/Saves/save.json
+    ///   WebGL build:     the browser's localStorage, key "ResearchFrenzy/save.json"
+    /// WHERE it goes is the ISaveStorage (FileSaveStorage or BrowserSaveStorage). This class only turns the game into
+    /// JSON and back, in the SAME format the API uses (ApiSaveDto + SaveDataMapper), so switching to the API later
+    /// is a one-line change in GameInitializer (Save Backend -&gt; Api) and the save data itself doesn't change.
+    /// </summary>
+    /// <remarks>
+    /// One save at a time: there's a single "save.json", and every save replaces it.
+    /// It can use a file or the browser (ISaveStorage), it can delete the save, and a broken save is put aside
+    /// instead of stopping the game from starting.
+    /// </remarks>
     public sealed class LocalSaveSystem : BaseSaveSystem
     {
         private const string SaveName = "save.json";
@@ -50,6 +52,7 @@ namespace Bootstrap
 #endif
         }
 
+        /// <inheritdoc/>
         public override string Describe() => storage.Describe();
 
         // These methods do all their work straight away (no web request to wait for), but they still return Awaitable
@@ -57,6 +60,7 @@ namespace Bootstrap
         // and that warning is switched off for this file only.
 #pragma warning disable CS1998
 
+        /// <inheritdoc/>
         public override async Awaitable<SaveData> LoadGame()
         {
             LocalSave saved = ReadSave();
@@ -74,6 +78,7 @@ namespace Bootstrap
             return SaveDataMapper.FromApiDto(saved.Data, saved.Seed);   // sets IsFromSave
         }
 
+        /// <inheritdoc/>
         public override async Awaitable SaveGame(SaveData saveData)
         {
             if (saveData == null) throw new ArgumentNullException(nameof(saveData));
@@ -90,13 +95,16 @@ namespace Bootstrap
             Debug.Log($"LocalSaveSystem: saved after day {saveData.Player.CurrentDay} to {storage.Describe()}");
         }
 
+        /// <inheritdoc/>
         public override async Awaitable DeleteSave()
         {
             storage.Delete(SaveName);
             Debug.Log("LocalSaveSystem: save deleted.");
         }
 
-        // the quiz answers and the end of the game. Each quiz gets its own file / key
+        /// <summary>
+        /// the quiz answers and the end of the game. Each quiz gets its own file / key
+        /// </summary>
         public override async Awaitable SaveQuizData(QuizType quizType, Dictionary<int, int> responses)
         {
             if (responses == null) throw new ArgumentNullException(nameof(responses));
@@ -108,6 +116,7 @@ namespace Bootstrap
             }));
         }
 
+        /// <inheritdoc/>
         public override async Awaitable EndGame(PlayerData finalPlayerState)
         {
             ApiPlayerDto finalPlayer = finalPlayerState == null ? null : SaveDataMapper.ToApiPlayer(finalPlayerState);
@@ -150,9 +159,13 @@ namespace Bootstrap
         [JsonObject(MemberSerialization.OptIn)]
         private sealed class LocalSave
         {
+            /// <summary>Save file format version.</summary>
             [JsonProperty("version")] public int Version { get; set; } = SaveVersion;
+            /// <summary>The playthrough seed.</summary>
             [JsonProperty("seed")] public int Seed { get; set; }
+            /// <summary>When the file was saved.</summary>
             [JsonProperty("saved_at_utc")] public DateTime SavedAtUtc { get; set; }
+            /// <summary>The save itself, in the same form the REST API uses.</summary>
             [JsonProperty("data")] public ApiSaveDto Data { get; set; }
         }
     }

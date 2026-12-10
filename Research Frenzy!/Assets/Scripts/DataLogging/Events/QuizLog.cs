@@ -1,11 +1,3 @@
-// QuizLog - the QUIZ events: the mid and post quizzes, overall and per question. Called from QuizScreen.
-//
-//   quiz opens               -> Started          (quiz_start: question order, attempt counts) + first quiz_question_start
-//   a question appears       -> QuestionShown    (quiz_question_start)
-//   the player picks         -> QuestionAnswered (quiz_question_answer: start/stop, correct answer, response, accuracy)
-//   last question answered   -> Finished         (quiz_end: start/stop/duration, score)
-//   cut off                  -> Interrupt        (quiz_interrupted, called by GameLog)
-
 using System.Collections.Generic;
 using System.Linq;
 using Interfaces;
@@ -13,22 +5,46 @@ using GameDataObjects;
 
 namespace DataLogging
 {
+    /// <summary>
+    /// The QUIZ events: the mid and post quizzes, overall and per question. Called from QuizScreen.
+    /// </summary>
+    /// <remarks>
+    ///   quiz opens               -&gt; Started          (quiz_start: question order, attempt counts) + first quiz_question_start
+    ///   a question appears       -&gt; QuestionShown    (quiz_question_start)
+    ///   the player picks         -&gt; QuestionAnswered (quiz_question_answer: start/stop, correct answer, response, accuracy)
+    ///   last question answered   -&gt; Finished         (quiz_end: start/stop/duration, score)
+    ///   cut off                  -&gt; Interrupt        (quiz_interrupted, called by GameLog)
+    /// </remarks>
     public static class QuizLog
     {
         // the quiz in progress, null when none is open
         private class QuizRun
         {
+            /// <summary>Which quiz.</summary>
             public QuizType Type;
+            /// <summary>Attempt number in this session.</summary>
             public int AttemptThisSession;
+            /// <summary>Attempt number on this device, ever.</summary>
             public int AttemptAllTime;
+            /// <summary>Question ids in the order shown.</summary>
             public List<int> Sequence;
+            /// <summary>Game time the quiz started.</summary>
             public double Start;
+            /// <summary>Clock time the quiz started.</summary>
             public string StartTs;
-            public int Position = -1;          // index of the question on screen
+            /// <summary>
+            /// index of the question on screen
+            /// </summary>
+            public int Position = -1;
+            /// <summary>Id of the question on screen.</summary>
             public int QuestionId;
+            /// <summary>Game time the question appeared.</summary>
             public double QuestionStart;
+            /// <summary>Clock time the question appeared.</summary>
             public string QuestionStartTs;
+            /// <summary>Questions answered so far.</summary>
             public int Answered;
+            /// <summary>Questions answered correctly so far.</summary>
             public int Correct;
         }
 

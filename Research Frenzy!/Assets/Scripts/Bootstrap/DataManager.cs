@@ -17,6 +17,7 @@ namespace Bootstrap
     /// </summary>
     public class DataManager
     {
+        /// <summary>The seed for this playthrough. It comes from the save, so a loaded game replays the same random choices.</summary>
         public int Seed => state.Seed;
         private SaveData state = new SaveData();
         private List<ClientData> dailyClients = new List<ClientData>();
@@ -27,11 +28,16 @@ namespace Bootstrap
 
         private readonly RequestList Requests;
 
+        /// <summary>Read-only view of the player's money, day, studies, upgrades and quiz counts. Change them through the DataManager methods.</summary>
         public PlayerDataReadonly PlayerData { get; private set; }
 
-        //Arrows make so cannot change reference!
+        /// <summary>
+        /// Arrows make so cannot change reference!
+        /// </summary>
         public IReadOnlyList<ResearcherData> Researchers => researchers;
+        /// <summary>Today's clients that haven't walked in yet. ClientController takes them from the front of this list.</summary>
         public IReadOnlyList<ClientData> Clients => dailyClients;
+        /// <summary>Clients sent away with "come back tomorrow". They are added to the front of the next day's list and saved with the game.</summary>
         public IReadOnlyList<ClientData> ReturningClients => returningClients;
 
         private readonly BaseSaveSystem saveSystem;
@@ -68,6 +74,7 @@ namespace Bootstrap
             returningClients = state.Clients.AsReadOnly();
         }
 
+        /// <summary>Loads the save (or a new game) through the given save system and returns a ready DataManager. The config CSVs are read in the constructor. A day below 1 is corrected to 1.</summary>
         public static async Awaitable<DataManager> CreateAsync(BaseSaveSystem saveSystem)
         {
             var instance = new DataManager(saveSystem);
@@ -85,6 +92,7 @@ namespace Bootstrap
             return instance;
         }
 
+        /// <summary>Marks a client to come back tomorrow. Does nothing if that client is already on the list.</summary>
         public void AddReturningClient(ClientData client)
         {
             if (ReturningClients.Any(id => client.Id == id.Id))
@@ -129,15 +137,18 @@ namespace Bootstrap
             }
         }
 
+        /// <summary>Empties today's client list.</summary>
         public void ClearDailyClients()
         {
             dailyClients.Clear();
         }
+        /// <summary>Removes one client from today's list by its index.</summary>
         public void RemoveDailyClient(int index)
         {
             dailyClients.RemoveAt(index);
         }
 
+        /// <summary>Adds one to the current day. Called when a day ends without a game over.</summary>
         public void AdvanceDay()
         {
             state.Player.CurrentDay = checked(state.Player.CurrentDay + 1);
@@ -270,6 +281,7 @@ namespace Bootstrap
             await saveSystem.DeleteSave();
         }
 
+        /// <summary>Every request from ResearchFrenzyRequests.csv.</summary>
         public IReadOnlyList<RequestData> GetRequests() => Requests.Requests;
 
         // --- money. Only GameLogic.MoneyController calls these, so every change goes through one place and fires one event ---
@@ -344,17 +356,29 @@ namespace Bootstrap
     public sealed class PlayerDataReadonly
     {
         private readonly PlayerData player;
+        /// <summary>Money the player has right now.</summary>
         public int CurrentMoney => player.CurrentMoney;
+        /// <summary>All money earned this game, before spending.</summary>
         public int TotalMoneyEarned => player.TotalMoneyEarned;
+        /// <summary>The day being played, starting at 1.</summary>
         public int CurrentDay => player.CurrentDay;
+        /// <summary>True once the mid-game quiz has been answered, so it isn't shown again after a load.</summary>
         public bool MidGameQuizTaken => player.MidGameQuizTaken;
+        /// <summary>How many days have ended in a game over.</summary>
         public int GameOverCount => player.GameOverCount;
+        /// <summary>True if the game was saved or closed on the game over screen. The start screen sends the player back to that choice.</summary>
         public bool GameOverPending => player.GameOverPending;
+        /// <summary>Requests handled correctly (good matches and correct rejections).</summary>
         public int RequestsCorrect => player.RequestsCorrect;
+        /// <summary>Requests handled wrongly (wrong matches and wrong rejections).</summary>
         public int RequestsIncorrect => player.RequestsIncorrect;
+        /// <summary>Quiz questions answered correctly, both quizzes together.</summary>
         public int QuizCorrect => player.QuizCorrect;
+        /// <summary>Quiz questions answered wrongly, both quizzes together.</summary>
         public int QuizIncorrect => player.QuizIncorrect;
+        /// <summary>Every request the player has answered, by request id, with the methodology and approach they picked.</summary>
         public IReadOnlyDictionary<int, StudyRecord> Studies { get; }
+        /// <summary>Upgrade levels owned, by upgrade id (as a string, for JSON).</summary>
         public IReadOnlyDictionary<string, int> OwnedUpgrades { get; }
 
         internal PlayerDataReadonly(PlayerData player)
@@ -372,8 +396,11 @@ namespace Bootstrap
     /// </summary>
     public class DayStartSnapshot
     {
+        /// <summary>The day the snapshot was taken at.</summary>
         public int Day;
+        /// <summary>The whole save, as the same JSON the save file uses.</summary>
         public string SaveJson;
+        /// <summary>The request ids of the day's planned clients, so a restarted day gets the same clients.</summary>
         public List<int> RequestIds;
     }
 }

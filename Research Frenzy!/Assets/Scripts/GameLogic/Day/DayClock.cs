@@ -1,8 +1,3 @@
-// DayClock - the day timer and which part of the day it is (DayPhase).
-// FirmController makes one, ticks it in Update, and asks it whether the doors are open, the firm is closing, and so on.
-// The HUD reads TimeLeft and IsClosing from it (FirmController.Clock).
-// It knows nothing about clients or money: it only counts down and remembers the phase.
-
 using System;
 using UnityEngine;
 
@@ -14,24 +9,47 @@ namespace GameLogic
     /// </summary>
     public enum DayPhase
     {
-        NotStarted,   // before the first day of this session (the start screen)
-        Running,      // the timer is counting down and clients come in
-        Closing,      // the timer ran out but clients are still in the firm. No one new comes in
-        WrappingUp,   // EndDay is collecting the last research sessions for the player
-        Ended         // between days: the shop, the day summary, the game over screen or a quiz
+        /// <summary>
+        /// before the first day of this session (the start screen)
+        /// </summary>
+        NotStarted,
+        /// <summary>
+        /// the timer is counting down and clients come in
+        /// </summary>
+        Running,
+        /// <summary>
+        /// the timer ran out but clients are still in the firm. No one new comes in
+        /// </summary>
+        Closing,
+        /// <summary>
+        /// EndDay is collecting the last research sessions for the player
+        /// </summary>
+        WrappingUp,
+        /// <summary>
+        /// between days: the shop, the day summary, the game over screen or a quiz
+        /// </summary>
+        Ended
     }
 
     /// <summary>The day timer and the day's phase. A plain class, FirmController owns it.</summary>
+    /// <remarks>
+    /// DayClock - the day timer and which part of the day it is (DayPhase).
+    /// FirmController makes one, ticks it in Update, and asks it whether the doors are open, the firm is closing, and so on.
+    /// The HUD reads TimeLeft and IsClosing from it (FirmController.Clock).
+    /// It knows nothing about clients or money: it only counts down and remembers the phase.
+    /// </remarks>
     public class DayClock
     {
         private readonly Func<float> dayLength;   // FirmController.DayLength (it depends on the day number and upgrades)
         private float closingStartedAt;
 
+        /// <summary>Creates a clock that asks dayLength for the length of each new day.</summary>
         public DayClock(Func<float> dayLength)
         {
             this.dayLength = dayLength ?? throw new ArgumentNullException(nameof(dayLength));
         }
 
+        /// <summary>Where the day is now.</summary>
         public DayPhase Phase { get; private set; } = DayPhase.NotStarted;
 
         /// <summary>Seconds left today. Before a day starts it's the full length, once it ends it's 0.</summary>

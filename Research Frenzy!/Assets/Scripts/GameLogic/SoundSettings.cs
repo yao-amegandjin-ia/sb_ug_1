@@ -1,26 +1,9 @@
-// SoundSettings - the three volume sliders on the Sound panel (the HUD's SOUND button). Each is 0 to 1:
-//   Master   everything in the game. Set straight on Unity's AudioListener.volume, so it covers every sound,
-//            including any added later, without them having to know about this class
-//   Effects  the game's own sounds: a client walking in, research finishing, money, game over, winning
-//   Clicks   the click when any UI button is pressed (ButtonClickSound)
-// The effects and clicks are multiplied by Master, because AudioListener.volume sits on top of everything.
-//
-// Like TimerSettings it's a player preference, not part of the save, so it's kept in PlayerPrefs
-// (in WebGL the browser stores it) and stays the same between games on that device.
-//
-// Who reads it:
-//   FirmController.PlaySound, Client (spawn / research done / leaving)   -> Effects
-//   ButtonClickSound                                                       -> Clicks
-//   SoundPanel                                                             -> changes all three
-//
-// A static class for the same reason as TimerSettings: one set of values the whole game shares,
-// and the client prefab and other scenes need it without being handed a reference.
-
 using System;
 using UnityEngine;
 
 namespace GameLogic
 {
+    /// <summary>A volume slider.</summary>
     public enum SoundChannel
     {
         Master,
@@ -28,6 +11,26 @@ namespace GameLogic
         Clicks
     }
 
+    /// <summary>
+    /// The three volume sliders on the Sound panel (the HUD's SOUND button). Each is 0 to 1:
+    ///   Master   everything in the game. Set straight on Unity's AudioListener.volume, so it covers every sound,
+    ///            including any added later, without them having to know about this class
+    ///   Effects  the game's own sounds: a client walking in, research finishing, money, game over, winning
+    ///   Clicks   the click when any UI button is pressed (ButtonClickSound)
+    /// The effects and clicks are multiplied by Master, because AudioListener.volume sits on top of everything.
+    /// </summary>
+    /// <remarks>
+    /// Like TimerSettings it's a player preference, not part of the save, so it's kept in PlayerPrefs
+    /// (in WebGL the browser stores it) and stays the same between games on that device.
+    ///
+    /// Who reads it:
+    ///   FirmController.PlaySound, Client (spawn / research done / leaving)   -&gt; Effects
+    ///   ButtonClickSound                                                       -&gt; Clicks
+    ///   SoundPanel                                                             -&gt; changes all three
+    ///
+    /// A static class for the same reason as TimerSettings: one set of values the whole game shares,
+    /// and the client prefab and other scenes need it without being handed a reference.
+    /// </remarks>
     public static class SoundSettings
     {
         private const string PrefsPrefix = "ResearchFrenzy.Volume.";
@@ -55,10 +58,14 @@ namespace GameLogic
             Load();
         }
 
+        /// <summary>Master volume, 0 to 1.</summary>
         public static float Master => Get(SoundChannel.Master);
+        /// <summary>Sound effects volume, 0 to 1.</summary>
         public static float Effects => Get(SoundChannel.Effects);
+        /// <summary>Click sound volume, 0 to 1.</summary>
         public static float Clicks => Get(SoundChannel.Clicks);
 
+        /// <summary>The saved volume of a channel, 0 to 1.</summary>
         public static float Get(SoundChannel channel)
         {
             if (!loaded) Load();

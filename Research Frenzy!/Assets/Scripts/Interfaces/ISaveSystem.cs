@@ -38,6 +38,7 @@ namespace Interfaces
         public Awaitable DeleteSave();
     }
 
+    /// <summary>The two quizzes.</summary>
     public enum QuizType
     {
         MidGame,

@@ -20,14 +20,18 @@ namespace Researchers
         // cubicle number -> the researcher standing in it
         private readonly Dictionary<int, Researcher> byCubicle = new Dictionary<int, Researcher>();
 
+        /// <summary>Number of cubicles in the lab.</summary>
         public int CubicleCount => cubicleSpots == null ? 0 : cubicleSpots.Length;
 
         /// <summary>Cubicles are numbered 1 to CubicleCount (0 means "not placed").</summary>
         public bool IsValidCubicle(int cubicle) => cubicle >= 1 && cubicle <= CubicleCount;
 
+        /// <summary>True if no researcher sits in that cubicle.</summary>
         public bool IsCubicleFree(int cubicle) => IsValidCubicle(cubicle) && !byCubicle.ContainsKey(cubicle);
 
-        //returns researcher at a given cubicle. if no researcher is there, return null
+        /// <summary>
+        /// returns researcher at a given cubicle. if no researcher is there, return null
+        /// </summary>
         public Researcher GetAtCubicle(int cubicle)
         {
             Researcher found;

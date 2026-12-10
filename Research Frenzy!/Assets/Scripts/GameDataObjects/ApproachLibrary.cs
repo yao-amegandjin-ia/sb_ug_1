@@ -3,15 +3,30 @@ using Config;
 
 namespace GameDataObjects
 {
+    /// <summary>One row of the approaches CSV.</summary>
     public class ApproachEntry
     {
+        /// <summary>Qualitative, quantitative or mixed methods.</summary>
         public ResearchApproach approach;
-        public string name;          // "Quantitative"
-        public string shortName;     // "QN"
-        public string title;         // the match screen banner, "QUANTITATIVE RESEARCH: COUNT AND MEASURE"
-        public string description;   // the codex text and the match screen description
+        /// <summary>
+        /// "Quantitative"
+        /// </summary>
+        public string name;
+        /// <summary>
+        /// "QN"
+        /// </summary>
+        public string shortName;
+        /// <summary>
+        /// the match screen banner, "QUANTITATIVE RESEARCH: COUNT AND MEASURE"
+        /// </summary>
+        public string title;
+        /// <summary>
+        /// the codex text and the match screen description
+        /// </summary>
+        public string description;
     }
 
+    /// <summary>The research approaches loaded from ResearchFrenzyApproaches.csv.</summary>
     public static class ApproachLibrary
     {
         /// <summary>The three approaches in the order the game shows them.</summary>

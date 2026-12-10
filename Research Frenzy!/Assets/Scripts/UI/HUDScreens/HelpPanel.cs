@@ -1,9 +1,3 @@
-// HelpPanel - goes on the GameUI object. Its elements are in GameUI.uxml ("help-screen").
-// Opened by the HELP button on the start screen and the HUD. Pages you click through with BACK and NEXT.
-// The game is paused while it's open (Time.timeScale = 0), like TimerOptionsPanel.
-// The text is on the Inspector (Pages). A page can also have Frames: cut a GIF into frames and they loop.
-// Frames are in Assets/UI/HelpFrames (one folder per page).
-
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -11,17 +5,28 @@ using UnityEngine.UIElements;
 
 namespace UI.HUDScreens
 {
+    /// <summary>One page of the help screen.</summary>
     [Serializable]
     public class HelpPage
     {
+        /// <summary>Page heading.</summary>
         public string title = "";
+        /// <summary>The picture frames.</summary>
         [TextArea(3, 8)] public string text = "";
         [Tooltip("The picture for this page. More than one frame loops like a GIF. Leave it empty for no picture.")]
         public Sprite[] frames;
+        /// <summary>Seconds per frame.</summary>
         [Tooltip("How long each frame shows, in seconds.")]
         public float secondsPerFrame = 0.4f;
     }
 
+    /// <summary>
+    /// Goes on the GameUI object. Its elements are in GameUI.uxml ("help-screen").
+    /// Opened by the HELP button on the start screen and the HUD. Pages you click through with BACK and NEXT.
+    /// The game is paused while it's open (Time.timeScale = 0), like TimerOptionsPanel.
+    /// The text is on the Inspector (Pages). A page can also have Frames: cut a GIF into frames and they loop.
+    /// Frames are in Assets/UI/HelpFrames (one folder per page).
+    /// </summary>
     public class HelpPanel : GamePanel
     {
         [Header("Text (change it here)")]
@@ -42,9 +47,14 @@ namespace UI.HUDScreens
         Sprite[] shownFrames;
         int frameIndex;
 
+        /// <inheritdoc/>
         protected override string PanelName => "help-screen";
-        protected override bool PausesGame => true;   // timers, patience, research and walking all stop
+        /// <summary>
+        /// timers, patience, research and walking all stop
+        /// </summary>
+        protected override bool PausesGame => true;
 
+        /// <inheritdoc/>
         protected override void BindPanel(VisualElement root)
         {
             titleLabel = Find<Label>("help-title");
@@ -65,6 +75,7 @@ namespace UI.HUDScreens
             Show();
         }
 
+        /// <inheritdoc/>
         protected override void OnHidden()
         {
             StopLoop();
@@ -89,6 +100,7 @@ namespace UI.HUDScreens
             ShowPage();
         }
 
+        /// <inheritdoc/>
         protected override void OnShown() => ShowPage();
 
         void ShowPage()

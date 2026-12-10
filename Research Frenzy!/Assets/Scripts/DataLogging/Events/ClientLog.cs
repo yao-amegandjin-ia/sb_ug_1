@@ -1,15 +1,3 @@
-// ClientLog - the PROCESS events: a client's path through the lab, with timestamps.
-//
-//   Client enters (wait start)                          -> Entered       (client_enter)
-//   Greeted by player (wait stop / greeting start)      -> Greeted       (client_greeted)
-//   Matched with researcher (greeting stop / researcher start)   -> Matched (client_matched)
-//   Finishes with researcher (researcher stop / post-research wait start) -> ResearchFinished (research_finished)
-//   Re-engaged by player (post-research wait stop / walkout start)       -> Reengaged        (client_reengaged)
-//   Client leaves (walkout stop)                        -> StudyCollected / TurnedAway / SentHome / Lost (client_leave)
-//
-// Plus the steps in between: following the player, the waiting room, opening and closing the match screen.
-// The player's answers (right or wrong) are in AnswerLog. Stage tracking is in ClientVisits.
-
 using System.Collections.Generic;
 using Clients;
 using GameLogic;
@@ -17,6 +5,20 @@ using Researchers;
 
 namespace DataLogging
 {
+    /// <summary>
+    /// The PROCESS events: a client's path through the lab, with timestamps.
+    /// </summary>
+    /// <remarks>
+    ///   Client enters (wait start)                          -&gt; Entered       (client_enter)
+    ///   Greeted by player (wait stop / greeting start)      -&gt; Greeted       (client_greeted)
+    ///   Matched with researcher (greeting stop / researcher start)   -&gt; Matched (client_matched)
+    ///   Finishes with researcher (researcher stop / post-research wait start) -&gt; ResearchFinished (research_finished)
+    ///   Re-engaged by player (post-research wait stop / walkout start)       -&gt; Reengaged        (client_reengaged)
+    ///   Client leaves (walkout stop)                        -&gt; StudyCollected / TurnedAway / SentHome / Lost (client_leave)
+    ///
+    /// Plus the steps in between: following the player, the waiting room, opening and closing the match screen.
+    /// The player's answers (right or wrong) are in AnswerLog. Stage tracking is in ClientVisits.
+    /// </remarks>
     public static class ClientLog
     {
         /// <summary>Client enters (wait starts). ClientController.LetNextClientIn.</summary>
@@ -64,8 +66,10 @@ namespace DataLogging
         }
 
         /// <summary>"Please wait". seatFound false means every seat was taken, and the client is about to leave.</summary>
-        // sentBy: "player" = the player picked "Please wait",
-        // "entrance_timeout" = nobody greeted them at the entrance in time, so they went by themselves
+        /// <remarks>
+        /// sentBy: "player" = the player picked "Please wait",
+        /// "entrance_timeout" = nobody greeted them at the entrance in time, so they went by themselves
+        /// </remarks>
         public static void SentToWaiting(ClientData client, bool seatFound, int seatsUsed, int seatsTotal, string sentBy = "player")
         {
             GameLog.Safe(() =>

@@ -1,18 +1,3 @@
-// NpcPartLibrary - every part an NPC can be made from, grouped by BODY TYPE (e.g. Female, Male), plus the animation speeds.
-// There is ONE of these for the whole game. Clients and Researchers both use it, and so do the two generators
-// (they pick random numbers into these lists) and every NpcAnimator (it turns the numbers back into sprites).
-//
-// Make it with: Project window > right click > Create > Research Frenzy > NPC Part Library.
-//
-// BODY TYPES: female and male sprites are drawn differently (different shapes, frame counts, hair styles), so a
-// female shirt won't fit a male body. Each Body Type has its OWN four lists. A look first picks a body type,
-// then picks every part from THAT type's lists, so the parts always match the body.
-//
-// Adding a new hairstyle = make an NpcPartSet for it and add it to that body type's Hair list. No code changes.
-//
-// IMPORTANT: an NPC's look is saved as POSITIONS in these lists. Add new parts / body types to the END of a list.
-// Re-ordering or removing entries changes how already-saved NPCs look (they won't break, just change clothes).
-
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -23,26 +8,50 @@ namespace Characters
     [Serializable]
     public class NpcBodyTypeParts
     {
+        /// <summary>Name of this body type, shown in the Inspector.</summary>
         [Tooltip("Just for you, e.g. \"Female\" or \"Male\".")]
         public string name = "Female";
 
         [Tooltip("How often this body type is picked, compared with the others. 1 and 1 = half each. 0 = never random " +
                  "(starters can still use it).")]
+        /// <summary>How often this body type is picked compared with the others. 0 means never at random.</summary>
         [Min(0f)] public float chance = 1f;
 
+        /// <summary>Body (skin) options for this body type.</summary>
         [Tooltip("Skin tones for this body type. Drawn at the back.")]
         public List<NpcPartSet> bodies = new List<NpcPartSet>();
+        /// <summary>Hair options for this body type.</summary>
         [Tooltip("Hairstyles drawn for this body type. Drawn at the front. An empty (None) entry = bald.")]
         public List<NpcPartSet> hair = new List<NpcPartSet>();
+        /// <summary>Shirt options for this body type.</summary>
         [Tooltip("Shirts / tops drawn for this body type.")]
         public List<NpcPartSet> shirts = new List<NpcPartSet>();
+        /// <summary>Pants options for this body type.</summary>
         [Tooltip("Pants with shoes drawn for this body type.")]
         public List<NpcPartSet> pants = new List<NpcPartSet>();
 
+        /// <summary>How many different looks this body type can make.</summary>
         public int CombinationCount =>
             Mathf.Max(1, bodies.Count) * Mathf.Max(1, hair.Count) * Mathf.Max(1, shirts.Count) * Mathf.Max(1, pants.Count);
     }
 
+    /// <summary>
+    /// Every part an NPC can be made from, grouped by BODY TYPE (e.g. Female, Male), plus the animation speeds.
+    /// There is ONE of these for the whole game. Clients and Researchers both use it, and so do the two generators
+    /// (they pick random numbers into these lists) and every NpcAnimator (it turns the numbers back into sprites).
+    /// </summary>
+    /// <remarks>
+    /// Make it with: Project window &gt; right click &gt; Create &gt; Research Frenzy &gt; NPC Part Library.
+    ///
+    /// BODY TYPES: female and male sprites are drawn differently (different shapes, frame counts, hair styles), so a
+    /// female shirt won't fit a male body. Each Body Type has its OWN four lists. A look first picks a body type,
+    /// then picks every part from THAT type's lists, so the parts always match the body.
+    ///
+    /// Adding a new hairstyle = make an NpcPartSet for it and add it to that body type's Hair list. No code changes.
+    ///
+    /// IMPORTANT: an NPC's look is saved as POSITIONS in these lists. Add new parts / body types to the END of a list.
+    /// Re-ordering or removing entries changes how already-saved NPCs look (they won't break, just change clothes).
+    /// </remarks>
     [CreateAssetMenu(menuName = "Research Frenzy/NPC Part Library", fileName = "NpcPartLibrary")]
     public class NpcPartLibrary : ScriptableObject
     {
@@ -64,15 +73,23 @@ namespace Characters
                  "Pick one where both feet are on the ground.")]
         [SerializeField, Min(0)] private int standingFrame = 0;
 
+        /// <summary>The walk frame used while standing still.</summary>
         public int StandingFrame => standingFrame;
+        /// <summary>Every body type and its parts.</summary>
         public IReadOnlyList<NpcBodyTypeParts> BodyTypes => bodyTypes;
 
-        // the parts for this look, always from the look's own body type
+        /// <summary>
+        /// the parts for this look, always from the look's own body type
+        /// </summary>
         public NpcPartSet GetBody(NpcLook look) { NpcBodyTypeParts t = GetBodyType(look.bodyType); return t == null ? null : Get(t.bodies, look.body); }
+        /// <summary>The hair frames for this look, or null if it doesn't exist.</summary>
         public NpcPartSet GetHair(NpcLook look) { NpcBodyTypeParts t = GetBodyType(look.bodyType); return t == null ? null : Get(t.hair, look.hair); }
+        /// <summary>The shirt frames for this look, or null if it doesn't exist.</summary>
         public NpcPartSet GetShirt(NpcLook look) { NpcBodyTypeParts t = GetBodyType(look.bodyType); return t == null ? null : Get(t.shirts, look.shirt); }
+        /// <summary>The pants frames for this look, or null if it doesn't exist.</summary>
         public NpcPartSet GetPants(NpcLook look) { NpcBodyTypeParts t = GetBodyType(look.bodyType); return t == null ? null : Get(t.pants, look.pants); }
 
+        /// <summary>Playback speed for an animation state.</summary>
         public float FramesPerSecond(NpcAnimState state)
         {
             switch (state)

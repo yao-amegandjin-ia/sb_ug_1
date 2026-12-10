@@ -1,12 +1,3 @@
-// ModalScreen - base class for the full-screen popups (request, referral, method match, hire).
-// each popup sits on its own GameObject with a PanelRenderer:
-//   Panel Settings = ModalPanelSettings, Source Asset = that screen's UXML.
-// a PanelRenderer builds its UI on its own schedule and tells us through the reload callback,
-// so the Q<>() lookups happen in BindUI instead of Start. the callback runs again if the UI is rebuilt
-// (e.g. you swap the Source Asset or Panel Settings), and BindUI just looks everything up again.
-// screens only show things and pass clicks on to the FirmController, which has the game rules.
-// keep these GameObjects active. the screen hides itself with display: none, it doesn't disable anything.
-
 using System;
 using GameLogic;
 using GameLogic.Controllers;
@@ -16,6 +7,16 @@ using UnityEngine.UIElements;
 namespace UI.ClientScreens
 {
     /// <summary>Base class for the full-screen popups (see the notes at the top of this file).</summary>
+    /// <remarks>
+    /// ModalScreen - base class for the full-screen popups (request, referral, method match, hire).
+    /// each popup sits on its own GameObject with a PanelRenderer:
+    ///   Panel Settings = ModalPanelSettings, Source Asset = that screen's UXML.
+    /// a PanelRenderer builds its UI on its own schedule and tells us through the reload callback,
+    /// so the Q&lt;&gt;() lookups happen in BindUI instead of Start. the callback runs again if the UI is rebuilt
+    /// (e.g. you swap the Source Asset or Panel Settings), and BindUI just looks everything up again.
+    /// screens only show things and pass clicks on to the FirmController, which has the game rules.
+    /// keep these GameObjects active. the screen hides itself with display: none, it doesn't disable anything.
+    /// </remarks>
     [RequireComponent(typeof(PanelRenderer))]
     public abstract class ModalScreen : MonoBehaviour
     {
@@ -33,9 +34,13 @@ namespace UI.ClientScreens
         private int boundVersion = -1;
         private FirmController firm;
 
-        // the PanelRenderer's root element. null until the UI has loaded
+        /// <summary>
+        /// the PanelRenderer's root element. null until the UI has loaded
+        /// </summary>
         protected VisualElement Root { get; private set; }
+        /// <summary>True once the UI elements exist.</summary>
         protected bool IsReady => Root != null;
+        /// <summary>True while the screen is showing.</summary>
         public bool IsOpen { get; private set; }
 
         /// <summary>
@@ -47,7 +52,9 @@ namespace UI.ClientScreens
             firm = firmController;
         }
 
-        // the game rules, from Connect
+        /// <summary>
+        /// the game rules, from Connect
+        /// </summary>
         protected FirmController Firm
         {
             get
@@ -59,31 +66,42 @@ namespace UI.ClientScreens
 
         // --- what each screen fills in ---
 
-        // look up elements and hook up buttons. Root is already set when this runs
+        /// <summary>
+        /// look up elements and hook up buttons. Root is already set when this runs
+        /// </summary>
         protected abstract void BindUI(VisualElement root);
 
-        // the screen just became visible (or the UI reloaded while it was open). fill in the data here
+        /// <summary>
+        /// the screen just became visible (or the UI reloaded while it was open). fill in the data here
+        /// </summary>
         protected virtual void OnShown() { }
 
-        // the screen just closed. forget whatever it was showing
+        /// <summary>
+        /// the screen just closed. forget whatever it was showing
+        /// </summary>
         protected virtual void OnHidden() { }
 
-        // checked every frame while open. return true to close (e.g. the client left)
+        /// <summary>
+        /// checked every frame while open. return true to close (e.g. the client left)
+        /// </summary>
         protected virtual bool ShouldAutoClose() => false;
 
         // --- Unity messages ---
 
+        /// <summary>Hooks up the UI reload callback. Call base.Awake() when overriding.</summary>
         protected virtual void Awake()
         {
             panelRenderer = GetComponent<PanelRenderer>();
             panelRenderer.RegisterUIReloadCallback(OnUIReload);
         }
 
+        /// <summary>Unhooks the UI reload callback. Call base.OnDestroy() when overriding.</summary>
         protected virtual void OnDestroy()
         {
             if (panelRenderer != null) panelRenderer.UnregisterUIReloadCallback(OnUIReload);
         }
 
+        /// <summary>Closes the screen when ShouldAutoClose returns true. Call base.Update() when overriding.</summary>
         protected virtual void Update()
         {
             if (IsOpen && ShouldAutoClose())
@@ -92,8 +110,10 @@ namespace UI.ClientScreens
 
         // --- opening and closing ---
 
-        // subclasses wrap this in their own public Open(...) so callers have to pass what the screen needs
-        // ReSharper disable Unity.PerformanceAnalysis
+        /// <summary>
+        /// subclasses wrap this in their own public Open(...) so callers have to pass what the screen needs
+        /// ReSharper disable Unity.PerformanceAnalysis
+        /// </summary>
         protected void Show()
         {
             IsOpen = true;
@@ -108,6 +128,7 @@ namespace UI.ClientScreens
             OnShown();
         }
 
+        /// <summary>Hides the screen.</summary>
         public void Close()
         {
             IsOpen = false;
@@ -162,7 +183,9 @@ namespace UI.ClientScreens
 
         // --- helpers for BindUI ---
 
-        // Q<T>(name) that says which UXML is missing the element, instead of a NullReferenceException later
+        /// <summary>
+        /// Q&lt;T&gt;(name) that says which UXML is missing the element, instead of a NullReferenceException later
+        /// </summary>
         protected T Find<T>(string elementName) where T : VisualElement
         {
             T element = Root.Q<T>(elementName);
@@ -171,6 +194,7 @@ namespace UI.ClientScreens
             return element;
         }
 
+        /// <summary>Finds a button by name and calls onClick when it is pressed, with the click sound.</summary>
         protected void HookButton(string buttonName, Action onClick)
         {
             Button button = Find<Button>(buttonName);

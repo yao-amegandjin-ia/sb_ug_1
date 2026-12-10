@@ -1,9 +1,3 @@
-// GameOverScreen - goes on the GameUI object (next to HUD, DaySummary, QuizScreen...). Its elements are in GameUI.uxml
-// ("game-over-screen"). Opens at the end of a day where at least half of the requests failed, INSTEAD of the shop and
-// the day summary (UIInitializer.OnDayFailed). Two buttons: RESTART DAY and RESTART GAME. This only shows things and
-// passes the click on; FirmController.RestartDay / PrepareRestartGame do the work.
-// The words are on the Inspector, so they can be changed without opening code or UXML.
-
 using System;
 using GameLogic;
 using UnityEngine;
@@ -11,6 +5,13 @@ using UnityEngine.UIElements;
 
 namespace UI.HUDScreens
 {
+    /// <summary>
+    /// Goes on the GameUI object (next to HUD, DaySummary, QuizScreen...). Its elements are in GameUI.uxml
+    /// ("game-over-screen"). Opens at the end of a day where at least half of the requests failed, INSTEAD of the shop and
+    /// the day summary (UIInitializer.OnDayFailed). Two buttons: RESTART DAY and RESTART GAME. This only shows things and
+    /// passes the click on; FirmController.RestartDay / PrepareRestartGame do the work.
+    /// The words are on the Inspector, so they can be changed without opening code or UXML.
+    /// </summary>
     public class GameOverScreen : GamePanel
     {
         [Header("Text (change it here)")]
@@ -44,8 +45,10 @@ namespace UI.HUDScreens
         DayResult shownResult;
         int shownGameOvers;
 
+        /// <inheritdoc/>
         protected override string PanelName => "game-over-screen";
 
+        /// <inheritdoc/>
         protected override void BindPanel(VisualElement root)
         {
             tiles = Find<VisualElement>("game-over-tiles");
@@ -68,6 +71,7 @@ namespace UI.HUDScreens
             Show();
         }
 
+        /// <inheritdoc/>
         protected override void OnShown()
         {
             if (titleLabel != null) titleLabel.text = title;

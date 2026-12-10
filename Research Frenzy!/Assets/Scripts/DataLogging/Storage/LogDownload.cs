@@ -1,6 +1,3 @@
-// LogDownload - gets the log files out of the game. Needed for WebGL, where the DataLogs folder is inside the
-// browser's storage and the player can't open it. DataLogDownloadButton calls this.
-
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -8,6 +5,10 @@ using UnityEngine;
 
 namespace DataLogging
 {
+    /// <summary>
+    /// Gets the log files out of the game. Needed for WebGL, where the DataLogs folder is inside the
+    /// browser's storage and the player can't open it. DataLogDownloadButton calls this.
+    /// </summary>
     public static class LogDownload
     {
         /// <summary>

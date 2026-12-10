@@ -1,14 +1,3 @@
-// DaySummary - UIInitializer shows it when the day ends, after the end-of-day shop (Show(day)).
-// SAVE & CONTINUE fires Closed, and UIInitializer asks FirmController for the next day.
-// top: how many of each result today. middle: every client from today, what the player answered
-// (approach + methodology), what it paid, the best answer and why (the Rationale column of the requests
-// spreadsheet). bottom: money and Continue.
-// it keeps no list of its own: everything comes from FirmController.Today (a DayResult), which holds every client
-// from today (request, methodology picked, outcome, reward), the level-ups, and the money earned.
-// SAVE & CONTINUE and SAVE & QUIT both save first
-// (FirmController.SaveGame). If saving fails the error shows above the buttons, and the continue button turns into
-// CONTINUE WITHOUT SAVING so the player is never stuck.
-
 using System;
 using GameDataObjects;
 using GameLogic;
@@ -18,12 +7,24 @@ using UnityEngine.UIElements;
 
 namespace UI.HUDScreens
 {
+    /// <summary>
+    /// UIInitializer shows it when the day ends, after the end-of-day shop (Show(day)).
+    /// SAVE &amp; CONTINUE fires Closed, and UIInitializer asks FirmController for the next day.
+    /// top: how many of each result today. middle: every client from today, what the player answered
+    /// (approach + methodology), what it paid, the best answer and why (the Rationale column of the requests
+    /// spreadsheet). bottom: money and Continue.
+    /// it keeps no list of its own: everything comes from FirmController.Today (a DayResult), which holds every client
+    /// from today (request, methodology picked, outcome, reward), the level-ups, and the money earned.
+    /// SAVE &amp; CONTINUE and SAVE &amp; QUIT both save first
+    /// (FirmController.SaveGame). If saving fails the error shows above the buttons, and the continue button turns into
+    /// CONTINUE WITHOUT SAVING so the player is never stuck.
+    /// </summary>
     public class DaySummary : GamePanel
     {
-        /// <summary>SAVE & CONTINUE was pressed (and saved, or the player chose to skip saving). UIInitializer starts the next day.</summary>
+        /// <summary>SAVE &amp; CONTINUE was pressed (and saved, or the player chose to skip saving). UIInitializer starts the next day.</summary>
         public event Action<int> Closed;
 
-        /// <summary>SAVE & QUIT was pressed and the save worked. UIInitializer goes back to the start screen.</summary>
+        /// <summary>SAVE &amp; QUIT was pressed and the save worked. UIInitializer goes back to the start screen.</summary>
         public event Action<int> QuitRequested;
 
         VisualElement tiles;
@@ -41,6 +42,7 @@ namespace UI.HUDScreens
         bool saving;        // true while a save is running, so a double click doesn't save twice
         bool saveFailed;    // the last save failed: continue without saving is allowed
 
+        /// <inheritdoc/>
         protected override string PanelName => "day-summary";
 
         void Awake()
@@ -48,6 +50,7 @@ namespace UI.HUDScreens
             hud = GetComponent<HUD>();
         }
 
+        /// <inheritdoc/>
         protected override void BindPanel(VisualElement root)
         {
             tiles = Find<VisualElement>("summary-tiles");
@@ -69,6 +72,7 @@ namespace UI.HUDScreens
 
         // --- the screen ---
 
+        /// <summary>Shows the summary for this day.</summary>
         public void Show(int day)
         {
             shownDay = day;
@@ -78,6 +82,7 @@ namespace UI.HUDScreens
             Show();
         }
 
+        /// <inheritdoc/>
         protected override void OnShown()
         {
             title.text = "DAY " + shownDay + " COMPLETE";
@@ -107,7 +112,9 @@ namespace UI.HUDScreens
             totalText.text = SummaryUI.Money(hud.money);
         }
 
-        // closed (by a button, or by UIInitializer): forget the day, so a late click can't fire Closed
+        /// <summary>
+        /// closed (by a button, or by UIInitializer): forget the day, so a late click can't fire Closed
+        /// </summary>
         protected override void OnHidden()
         {
             shownDay = -1;

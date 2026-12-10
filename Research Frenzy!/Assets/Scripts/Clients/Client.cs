@@ -1,9 +1,3 @@
-// Client - goes on the client prefab.
-// clicking the client makes the player walk over, and the assign panel opens once they're close enough.
-// needs a Collider2D on the object + Physics 2D Raycaster on the camera to work.
-// this is only the client's BODY: walking, animation, sounds and clicks. It never calls the game rules.
-// The rules (GameLogic.ClientController) listen to this client's data events, and to CollectClicked below.
-
 using Characters;
 using UI;
 using UI.ClientScreens;
@@ -20,22 +14,40 @@ namespace Clients
     /// Data and game logic are in client data, which this holds.
     /// Bind() connects client data to a client object
     /// </summary>
+    /// <remarks>
+    /// Client - goes on the client prefab.
+    /// clicking the client makes the player walk over, and the assign panel opens once they're close enough.
+    /// needs a Collider2D on the object + Physics 2D Raycaster on the camera to work.
+    /// this is only the client's BODY: walking, animation, sounds and clicks. It never calls the game rules.
+    /// The rules (GameLogic.ClientController) listen to this client's data events, and to CollectClicked below.
+    /// </remarks>
     [RequireComponent(typeof(Rigidbody2D))]
     public class Client : MonoBehaviour, IPointerClickHandler
     {
+        /// <summary>The screen that shows this client's request.</summary>
         public RequestScreen requestScreen;
+        /// <summary>The screen for sending this client away or to the waiting room.</summary>
         public ReferralScreen referralScreen;
+        /// <summary>The player, so the client can follow them.</summary>
         public PlayerMover player;
-        public float talkDistance = 1.2f;   // how close the player has to get before the panel opens
+        /// <summary>
+        /// how close the player has to get before the panel opens
+        /// </summary>
+        public float talkDistance = 1.2f;
 
+        /// <summary>Speed while following the player.</summary>
         [Header("Following")]
         public float followSpeed = 4f;
-        public float followDistance = 1f;   // stays this far behind the player
+        /// <summary>
+        /// stays this far behind the player
+        /// </summary>
+        public float followDistance = 1f;
 
         // Shown in the Inspector so you can watch patience and state at runtime. It points at the same
         // object the generator's callers and the panels use, so changes made in code show up here.
         [SerializeField] ClientData clientData;
 
+        /// <summary>This client's data.</summary>
         public ClientData Data => clientData;
 
         // draws the four layers (body, pants, shirt, hair) and plays walk / idle / talk
@@ -74,7 +86,9 @@ namespace Clients
         /// </summary>
         public event Action<Client> CollectClicked;
 
-        // true after "We can help with that", until the client leaves. researchers check this when clicked
+        /// <summary>
+        /// true after "We can help with that", until the client leaves. researchers check this when clicked
+        /// </summary>
         public bool IsFollowing => followTarget != null;
 
         // stand still while the player is walking over to us (we were clicked) and while
@@ -291,6 +305,7 @@ namespace Clients
             rb.MovePosition(next);
         }
 
+        /// <summary>Click handling: greet the client, or collect them when their research is done.</summary>
         public void OnPointerClick(PointerEventData eventData)
         {
             // busy with a researcher, so clicking does nothing until the timer is done

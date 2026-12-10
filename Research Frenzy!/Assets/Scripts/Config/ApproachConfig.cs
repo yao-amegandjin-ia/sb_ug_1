@@ -1,17 +1,19 @@
-// Columns (any order, extra columns are ignored):
-//   Approach     which approach the row is: Quantitative, Qualitative or Mixed (QN, QL and MM work too)
-//   Short        the short code the codex badge shows, e.g. QN
-//   Title        the purple banner on the match screen
-//   Description  shown in the codex AND on the match screen
-// There are always exactly three approaches (they're part of the game's rules), so rows can only change text.
-
 using System.Collections.Generic;
 using GameDataObjects;
 
 namespace Config
 {
+    /// <summary>
+    /// Columns (any order, extra columns are ignored):
+    ///   Approach     which approach the row is: Quantitative, Qualitative or Mixed (QN, QL and MM work too)
+    ///   Short        the short code the codex badge shows, e.g. QN
+    ///   Title        the purple banner on the match screen
+    ///   Description  shown in the codex AND on the match screen
+    /// There are always exactly three approaches (they're part of the game's rules), so rows can only change text.
+    /// </summary>
     public static class ApproachConfig
     {
+        /// <summary>The CSV file name in Resources/Config.</summary>
         public const string FileName = "ResearchFrenzyApproaches.csv";
 
         static readonly string[] ApproachColumn = { "Approach", "Name" };
@@ -19,6 +21,7 @@ namespace Config
         static readonly string[] TitleColumn = { "Title", "Banner" };
         static readonly string[] DescriptionColumn = { "Description", "Explanation", "Info" };
 
+        /// <summary>Reads the approaches CSV. Bad rows are skipped and reported.</summary>
         public static List<ApproachEntry> Parse(string csvText, ConfigReport report)
         {
             List<ApproachEntry> list = new List<ApproachEntry>();

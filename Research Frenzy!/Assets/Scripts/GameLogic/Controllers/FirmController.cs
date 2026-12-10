@@ -1,22 +1,3 @@
-// FirmController - goes on the Lab Systems object in the Research_Lab scene (it's the scene's ISceneInitializable).
-// It holds the game's settings (everything in its Inspector) and connects the pieces that run the game:
-//   Clock    (DayClock)     the day timer and which part of the day it is (DayPhase)
-//   Clients  (ClientController)   the entrance, waiting room, following, "We can't help", "Come back tomorrow", lost clients
-//   Research (ResearchController) MATCH, research sessions, collecting results, researcher XP and levels
-//   MoneyController   (MoneyController)       every change to the money
-// The screens only show things and pass on clicks to those pieces (Firm.Clients.TakeOnClient, Firm.Research.StartResearch...).
-// What's left in this file is the game's progress from day to day:
-//   a new game / continuing a save -> StartDay -> Update (the timer, letting clients in) -> EndDay
-//   -> the shop and day summary (DayEnded), or a game over (DayFailed) -> NextDay / RestartDay ... -> the win.
-// Every finished client ends in FinishClient: the answer is saved and paid for, added to Today (a DayResult, the one
-// record of the day), counted for the game summary, and then announced with ClientResolved.
-// EndDay checks Today: if at least Fail Share For Game Over (half) of today's requests failed, the game is rolled back
-// to how it was when the day started (DataManager.RestoreDayStart), the game over is counted and saved, and DayFailed
-// fires INSTEAD of DayEnded, so there's no shop and no day summary. The game over screen then calls RestartDay or
-// PrepareRestartGame.
-// day 1 of a new game is scripted around the starter: an unresearchable request first, then two the
-// starter can answer with their best method.
-
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -34,6 +15,26 @@ namespace GameLogic.Controllers
     /// The game's settings, and the day-to-day progress of the game. It makes and connects the
     /// DayClock, ClientController, ResearchController and MoneyController, which have the rest of the rules.
     /// </summary>
+    /// <remarks>
+    /// FirmController - goes on the Lab Systems object in the Research_Lab scene (it's the scene's ISceneInitializable).
+    /// It holds the game's settings (everything in its Inspector) and connects the pieces that run the game:
+    ///   Clock    (DayClock)     the day timer and which part of the day it is (DayPhase)
+    ///   Clients  (ClientController)   the entrance, waiting room, following, "We can't help", "Come back tomorrow", lost clients
+    ///   Research (ResearchController) MATCH, research sessions, collecting results, researcher XP and levels
+    ///   MoneyController   (MoneyController)       every change to the money
+    /// The screens only show things and pass on clicks to those pieces (Firm.Clients.TakeOnClient, Firm.Research.StartResearch...).
+    /// What's left in this file is the game's progress from day to day:
+    ///   a new game / continuing a save -&gt; StartDay -&gt; Update (the timer, letting clients in) -&gt; EndDay
+    ///   -&gt; the shop and day summary (DayEnded), or a game over (DayFailed) -&gt; NextDay / RestartDay ... -&gt; the win.
+    /// Every finished client ends in FinishClient: the answer is saved and paid for, added to Today (a DayResult, the one
+    /// record of the day), counted for the game summary, and then announced with ClientResolved.
+    /// EndDay checks Today: if at least Fail Share For Game Over (half) of today's requests failed, the game is rolled back
+    /// to how it was when the day started (DataManager.RestoreDayStart), the game over is counted and saved, and DayFailed
+    /// fires INSTEAD of DayEnded, so there's no shop and no day summary. The game over screen then calls RestartDay or
+    /// PrepareRestartGame.
+    /// day 1 of a new game is scripted around the starter: an unresearchable request first, then two the
+    /// starter can answer with their best method.
+    /// </remarks>
     public class FirmController : MonoBehaviour, ISceneInitializable
     {
         [Header("Rewards")]
@@ -191,6 +192,7 @@ namespace GameLogic.Controllers
             Clock.ShowFullDay();   // so the HUD shows the full day before Start is pressed
         }
 
+        /// <inheritdoc/>
         public void InitializeScene(GameSystems gameSystems)
         {
             dataManager = gameSystems.DataManager;
@@ -508,10 +510,12 @@ namespace GameLogic.Controllers
         /// <summary>The day being played, from the save, so it carries over between sessions.</summary>
         public int CurrentDay => dataManager != null ? dataManager.PlayerData.CurrentDay : 1;
 
+        /// <summary>Days in a full game.</summary>
         public int TotalDays => totalDays;
 
         /// <summary>True on the day the mid-game quiz comes after (Mid Game Quiz Day in the Inspector).</summary>
         public bool IsMidDay => CurrentDay == midGameQuizDay;
+        /// <summary>True on the final day.</summary>
         public bool IsLastDay => CurrentDay >= totalDays;
 
         // today's clients: the scripted day 1 when there's a starter, otherwise the normal shuffled deck,
