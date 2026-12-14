@@ -1,0 +1,117 @@
+### YamlMime:ManagedReference
+items:
+- uid: GameLogic.SoundChannel
+  commentId: T:GameLogic.SoundChannel
+  id: SoundChannel
+  parent: GameLogic
+  children:
+  - GameLogic.SoundChannel.Clicks
+  - GameLogic.SoundChannel.Effects
+  - GameLogic.SoundChannel.Master
+  langs:
+  - csharp
+  - vb
+  name: SoundChannel
+  nameWithType: SoundChannel
+  fullName: GameLogic.SoundChannel
+  type: Enum
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/SoundSettings.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: SoundChannel
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/SoundSettings.cs
+    startLine: 6
+  namespace: GameLogic
+  summary: A volume slider.
+  example: []
+  syntax:
+    content: public enum SoundChannel
+    content.vb: Public Enum SoundChannel
+- uid: GameLogic.SoundChannel.Master
+  commentId: F:GameLogic.SoundChannel.Master
+  id: Master
+  parent: GameLogic.SoundChannel
+  langs:
+  - csharp
+  - vb
+  name: Master
+  nameWithType: SoundChannel.Master
+  fullName: GameLogic.SoundChannel.Master
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/SoundSettings.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Master
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/SoundSettings.cs
+    startLine: 8
+  namespace: GameLogic
+  syntax:
+    content: Master = 0
+    return:
+      type: GameLogic.SoundChannel
+- uid: GameLogic.SoundChannel.Effects
+  commentId: F:GameLogic.SoundChannel.Effects
+  id: Effects
+  parent: GameLogic.SoundChannel
+  langs:
+  - csharp
+  - vb
+  name: Effects
+  nameWithType: SoundChannel.Effects
+  fullName: GameLogic.SoundChannel.Effects
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/SoundSettings.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Effects
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/SoundSettings.cs
+    startLine: 9
+  namespace: GameLogic
+  syntax:
+    content: Effects = 1
+    return:
+      type: GameLogic.SoundChannel
+- uid: GameLogic.SoundChannel.Clicks
+  commentId: F:GameLogic.SoundChannel.Clicks
+  id: Clicks
+  parent: GameLogic.SoundChannel
+  langs:
+  - csharp
+  - vb
+  name: Clicks
+  nameWithType: SoundChannel.Clicks
+  fullName: GameLogic.SoundChannel.Clicks
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/SoundSettings.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Clicks
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/SoundSettings.cs
+    startLine: 10
+  namespace: GameLogic
+  syntax:
+    content: Clicks = 2
+    return:
+      type: GameLogic.SoundChannel
+references:
+- uid: GameLogic
+  commentId: N:GameLogic
+  href: GameLogic.html
+  name: GameLogic
+  nameWithType: GameLogic
+  fullName: GameLogic
+- uid: GameLogic.SoundChannel
+  commentId: T:GameLogic.SoundChannel
+  parent: GameLogic
+  href: GameLogic.SoundChannel.html
+  name: SoundChannel
+  nameWithType: SoundChannel
+  fullName: GameLogic.SoundChannel

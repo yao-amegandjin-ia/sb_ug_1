@@ -1,0 +1,2422 @@
+{
+  "source_base_path": "C:/Users/brand/OneDrive/Desktop/EUReCA Game Development/Documents",
+  "xrefmap": "xrefmap.yml",
+  "files": [
+    {
+      "type": "Resource",
+      "output": {
+        "resource": {
+          "relative_path": "index.json"
+        }
+      }
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Bootstrap.BaseSaveSystem.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Bootstrap.BaseSaveSystem.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Bootstrap.BaseSaveSystem",
+      "Summary": "<p sourcefile=\"api/Bootstrap.BaseSaveSystem.yml\" sourcestartlinenumber=\"1\">Implement this base class to create the new adapter for the cyclone commons api!</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Bootstrap.BrowserSaveStorage.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Bootstrap.BrowserSaveStorage.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Bootstrap.BrowserSaveStorage",
+      "Summary": "<p sourcefile=\"api/Bootstrap.BrowserSaveStorage.yml\" sourcestartlinenumber=\"1\">Keeps saves in the browser's localStorage. Used in WebGL builds.\nThe JavaScript side is Assets/Plugins/WebGL/SaveStorage.jslib (same idea as DataLogging.jslib).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Bootstrap.DataManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Bootstrap.DataManager.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Bootstrap.DataManager",
+      "Summary": "<p sourcefile=\"api/Bootstrap.DataManager.yml\" sourcestartlinenumber=\"1\">This class handles the creation of data objects on game startup.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Bootstrap.DayStartSnapshot.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Bootstrap.DayStartSnapshot.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Bootstrap.DayStartSnapshot",
+      "Summary": "<p sourcefile=\"api/Bootstrap.DayStartSnapshot.yml\" sourcestartlinenumber=\"1\">The game as it was when a day started (DataManager.CaptureDayStart). Restart Day puts it back (RestoreDayStart).\nSaveJson is the whole save in the same JSON format the save file uses.\nRequestIds are the day's clients, so the replay has the same ones.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Bootstrap.FileSaveStorage.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Bootstrap.FileSaveStorage.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Bootstrap.FileSaveStorage",
+      "Summary": "<p sourcefile=\"api/Bootstrap.FileSaveStorage.yml\" sourcestartlinenumber=\"1\">Keeps saves as files in one folder. Used in the Editor and desktop builds.\nNOT for WebGL: a browser game can't write to the player's disk (BrowserSaveStorage does WebGL).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Bootstrap.ForceBootstrapEntry.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Bootstrap.ForceBootstrapEntry.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Bootstrap.ForceBootstrapEntry",
+      "Summary": "<p sourcefile=\"api/Bootstrap.ForceBootstrapEntry.yml\" sourcestartlinenumber=\"1\">Editor only. Makes Play mode always start from Assets/Scenes/Bootstrap.unity, whichever scene is open.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Bootstrap.GameInitializer.SaveBackend.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Bootstrap.GameInitializer.SaveBackend.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Bootstrap.GameInitializer.SaveBackend",
+      "Summary": "<p sourcefile=\"api/Bootstrap.GameInitializer.SaveBackend.yml\" sourcestartlinenumber=\"1\">Which save system GameInitializer builds at startup.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Bootstrap.GameInitializer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Bootstrap.GameInitializer.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Bootstrap.GameInitializer",
+      "Summary": "<p sourcefile=\"api/Bootstrap.GameInitializer.yml\" sourcestartlinenumber=\"1\">Runs at the start of the game\nActs as a controller for the game</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Bootstrap.GameSystems.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Bootstrap.GameSystems.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Bootstrap.GameSystems",
+      "Summary": "<p sourcefile=\"api/Bootstrap.GameSystems.yml\" sourcestartlinenumber=\"1\">Container for persistent game systems</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Bootstrap.ISaveStorage.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Bootstrap.ISaveStorage.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Bootstrap.ISaveStorage",
+      "Summary": "<p sourcefile=\"api/Bootstrap.ISaveStorage.yml\" sourcestartlinenumber=\"1\">WHERE a save's text is kept. LocalSaveSystem decides WHAT goes in the save (the JSON), and hands\nthe text to one of these to keep it. Splitting it this way means the same save code works in two places:</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Bootstrap.LocalSaveSystem.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Bootstrap.LocalSaveSystem.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Bootstrap.LocalSaveSystem",
+      "Summary": "<p sourcefile=\"api/Bootstrap.LocalSaveSystem.yml\" sourcestartlinenumber=\"1\">Saves the game on the player's own device, as JSON, until the API save is ready.\nEditor:          Assets/LocalSaves/save.json   (easy to open and read while testing)\nDesktop build:   &lt;persistentDataPath&gt;/Saves/save.json\nWebGL build:     the browser's localStorage, key &quot;ResearchFrenzy/save.json&quot;\nWHERE it goes is the ISaveStorage (FileSaveStorage or BrowserSaveStorage). This class only turns the game into\nJSON and back, in the SAME format the API uses (ApiSaveDto + SaveDataMapper), so switching to the API later\nis a one-line change in GameInitializer (Save Backend -&gt; Api) and the save data itself doesn't change.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Bootstrap.PlayerDataReadonly.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Bootstrap.PlayerDataReadonly.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Bootstrap.PlayerDataReadonly",
+      "Summary": "<p sourcefile=\"api/Bootstrap.PlayerDataReadonly.yml\" sourcestartlinenumber=\"1\">Live read-only player data.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Bootstrap.SaveDataMapper.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Bootstrap.SaveDataMapper.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Bootstrap.SaveDataMapper",
+      "Summary": "<p sourcefile=\"api/Bootstrap.SaveDataMapper.yml\" sourcestartlinenumber=\"1\">Converts between the game's SaveData and the snake_case DTOs that the REST API and the local save file use.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Bootstrap.SaveSystem.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Bootstrap.SaveSystem.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Bootstrap.SaveSystem",
+      "Summary": "<p sourcefile=\"api/Bootstrap.SaveSystem.yml\" sourcestartlinenumber=\"1\">This is the concrete adapter implementation for the SaveSystem. Implement a seperate concrete class and inject the new dependency to switch this out.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Bootstrap.SceneLoader.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Bootstrap.SceneLoader.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Bootstrap.SceneLoader",
+      "Summary": "<p sourcefile=\"api/Bootstrap.SceneLoader.yml\" sourcestartlinenumber=\"1\">Loads the game scenes additively on startup.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Bootstrap.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Bootstrap.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Bootstrap",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Characters.FloorClick.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Characters.FloorClick.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Characters.FloorClick",
+      "Summary": "<p sourcefile=\"api/Characters.FloorClick.yml\" sourcestartlinenumber=\"1\">Goes on the floor tilemap.\nclicking the floor tells the player where to walk.\ntilemap collider needs Geometry Type = Polygons or only the edges get clicks.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Characters.NpcAnimState.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Characters.NpcAnimState.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Characters.NpcAnimState",
+      "Summary": "<p sourcefile=\"api/Characters.NpcAnimState.yml\" sourcestartlinenumber=\"1\">The three animations every NPC part can have. NpcAnimator picks one every frame.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Characters.NpcAnimator.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Characters.NpcAnimator.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Characters.NpcAnimator",
+      "Summary": "<p sourcefile=\"api/Characters.NpcAnimator.yml\" sourcestartlinenumber=\"1\">Plays the layered walk / idle / talk animation for one NPC (a Client or a Researcher).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Characters.NpcBodyTypeParts.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Characters.NpcBodyTypeParts.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Characters.NpcBodyTypeParts",
+      "Summary": "<p sourcefile=\"api/Characters.NpcBodyTypeParts.yml\" sourcestartlinenumber=\"1\">One body type's parts (e.g. everything drawn for the female body). Shows as a foldout in the Inspector.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Characters.NpcLook.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Characters.NpcLook.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Characters.NpcLook",
+      "Summary": "<p sourcefile=\"api/Characters.NpcLook.yml\" sourcestartlinenumber=\"1\">WHICH parts an NPC is wearing. Five numbers: the body type (Female / Male) and one per layer.\nbodyType picks an entry in the NpcPartLibrary's Body Types list. The other four are positions in THAT type's\nlists (body 0 = the first Body of that type, and so on), so a male body only ever gets male hair and clothes.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Characters.NpcPartLibrary.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Characters.NpcPartLibrary.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Characters.NpcPartLibrary",
+      "Summary": "<p sourcefile=\"api/Characters.NpcPartLibrary.yml\" sourcestartlinenumber=\"1\">Every part an NPC can be made from, grouped by BODY TYPE (e.g. Female, Male), plus the animation speeds.\nThere is ONE of these for the whole game. Clients and Researchers both use it, and so do the two generators\n(they pick random numbers into these lists) and every NpcAnimator (it turns the numbers back into sprites).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Characters.NpcPartSet.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Characters.NpcPartSet.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Characters.NpcPartSet",
+      "Summary": "<p sourcefile=\"api/Characters.NpcPartSet.yml\" sourcestartlinenumber=\"1\">ONE variant of ONE layer, e.g. &quot;Black hair&quot;, &quot;Dark brown body&quot;, &quot;Red shirt&quot;.\nIt holds that variant's animation frames: the sliced sprites from its walk / idle / talk strips.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Characters.PlayerMover.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Characters.PlayerMover.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Characters.PlayerMover",
+      "Summary": "<p sourcefile=\"api/Characters.PlayerMover.yml\" sourcestartlinenumber=\"1\">Moves the player character: click to walk, or walk up to something and get a callback on arrival.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Characters.RoleIcon.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Characters.RoleIcon.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Characters.RoleIcon",
+      "Summary": "<p sourcefile=\"api/Characters.RoleIcon.yml\" sourcestartlinenumber=\"1\">RoleIcon: a small icon that floats above a character so the player can tell at a glance who is who.\nPlayer     -&gt; gold arrow       (RoleIcon_Player.png)\nClient     -&gt; blue &quot;?&quot; bubble  (RoleIcon_Client.png)\nResearcher -&gt; purple flask     (RoleIcon_Researcher.png)\nPut it on the ROOT of the Player, the Client prefab and the Researcher prefab, and drag the matching PNG into Icon.\nIt makes its own child object with a SpriteRenderer, so there's nothing else to set up.\nThe icon is a child, so it moves with the character, and it gently bobs up and down so it reads as UI.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Characters.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Characters.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Characters",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Clients.Client.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Clients.Client.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Clients.Client",
+      "Summary": "<p sourcefile=\"api/Clients.Client.yml\" sourcestartlinenumber=\"1\">Game object for client. This is the component to be placed on the client prefab.\nData and game logic are in client data, which this holds.\nBind() connects client data to a client object</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Clients.ClientData.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Clients.ClientData.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Clients.ClientData",
+      "Summary": "<p sourcefile=\"api/Clients.ClientData.yml\" sourcestartlinenumber=\"1\">The central data and logic of a client. Plain data, no GameObject, so a client can exist\n(be generated, be returning tomorrow, be saved) without anyone standing in the lab.\nThe Client component is the in-world body that displays one of these and calls Tick().</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Clients.ClientGenerator.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Clients.ClientGenerator.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Clients.ClientGenerator",
+      "Summary": "<p sourcefile=\"api/Clients.ClientGenerator.yml\" sourcestartlinenumber=\"1\">This generates the clients for the day. It generates ClientData, which is solely data.\nThe game object is created with the ClientSpawner.\nResults depend on game seed, day number and upgrade bonus.\nWe track used requests, which are requests that have been answered or ones that are returning.</p>\n<p sourcefile=\"api/Clients.ClientGenerator.yml\" sourcestartlinenumber=\"6\">This is done by shuffling requestIds using the game seed in a 'deck'.\nThe start of a round deals the first N requests in the deck that aren't in the used list.\nLooks come from the seed and request ID, so returning clients can be built off of those.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Clients.ClientSpawner.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Clients.ClientSpawner.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Clients.ClientSpawner",
+      "Summary": "<p sourcefile=\"api/Clients.ClientSpawner.yml\" sourcestartlinenumber=\"1\">Puts clients into the world. Client data comes from the ClientGenerator; this creates the\nGameObject for each one (new clients each morning, returning clients, or clients restored from a save).\nAlso knows where the entrance and the waiting room seats are. Clients appear at the\nentrance one at a time, and TakeSeat / FreeSeat hand out waiting room seats so two clients never sit on the same one.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Clients.ClientState.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Clients.ClientState.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Clients.ClientState",
+      "Summary": "<p sourcefile=\"api/Clients.ClientState.yml\" sourcestartlinenumber=\"1\">These are the possible states a client may be in\nInProcess: just walked in, waiting at the door (the entrance) for the player to click them\nWaiting : sitting in the waiting area. The only state where patience goes down\nAssisted: in a consultation with a researcher\nReturning: told to come back tomorrow\nCompleted: done (consultation finished or request rejected)\nLeftDissatisfied: patience ran out\nResearchDone: the researcher finished, waiting for the player to collect the result</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Clients.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Clients.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Clients",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Config.ApproachConfig.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Config.ApproachConfig.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Config.ApproachConfig",
+      "Summary": "<p sourcefile=\"api/Config.ApproachConfig.yml\" sourcestartlinenumber=\"1\">Columns (any order, extra columns are ignored):\nApproach     which approach the row is: Quantitative, Qualitative or Mixed (QN, QL and MM work too)\nShort        the short code the codex badge shows, e.g. QN\nTitle        the purple banner on the match screen\nDescription  shown in the codex AND on the match screen\nThere are always exactly three approaches (they're part of the game's rules), so rows can only change text.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Config.ConfigFiles.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Config.ConfigFiles.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Config.ConfigFiles",
+      "Summary": "<p sourcefile=\"api/Config.ConfigFiles.yml\" sourcestartlinenumber=\"1\">Where the config spreadsheets live and how they're read.\nThe only config script that touches Unity (Resources, Debug). The parsers stay plain C#.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Config.ConfigReport.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Config.ConfigReport.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Config.ConfigReport",
+      "Summary": "<p sourcefile=\"api/Config.ConfigReport.yml\" sourcestartlinenumber=\"1\">Collects the problems found while reading the config files, in plain words,\nwith the file name and spreadsheet row, so whoever wrote the file can find and fix them.\nThe loaders only add to this. DataManager prints it to the Console once everything is loaded.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Config.CsvTable.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Config.CsvTable.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Config.CsvTable",
+      "Summary": "<p sourcefile=\"api/Config.CsvTable.yml\" sourcestartlinenumber=\"1\">Reads a spreadsheet that was saved as a .csv file (Excel, Google Sheets, LibreOffice, Numbers).\nThe first row is the header row. Columns are found by their header name, so the person writing the\nfile can put the columns in any order and add their own extra columns (like &quot;Notes&quot;) without breaking anything.\nPlain C#, no Unity objects, so it can be used anywhere (and tested outside Unity).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Config.MethodologyConfig.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Config.MethodologyConfig.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Config.MethodologyConfig",
+      "Summary": "<p sourcefile=\"api/Config.MethodologyConfig.yml\" sourcestartlinenumber=\"1\">Turns methodologies.csv into the list of MethodEntry the game uses.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Config.QuizConfig.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Config.QuizConfig.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Config.QuizConfig",
+      "Summary": "<p sourcefile=\"api/Config.QuizConfig.yml\" sourcestartlinenumber=\"1\">Turns ResearchFrenzyQuizzes.csv into the list of QuizQuestion the quizzes use.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Config.RequestConfig.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Config.RequestConfig.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Config.RequestConfig",
+      "Summary": "<p sourcefile=\"api/Config.RequestConfig.yml\" sourcestartlinenumber=\"1\">Turns requests.csv into the RequestData list the ClientGenerator deals clients from.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Config.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Config.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Config",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/DataLogging.AnswerLog.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/DataLogging.AnswerLog.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "DataLogging.AnswerLog",
+      "Summary": "<p sourcefile=\"api/DataLogging.AnswerLog.yml\" sourcestartlinenumber=\"1\">The LEARNING / PERFORMANCE events: what the player answered about each client, what the right\nanswer was, whether they got it right, and how long it took. The &quot;question&quot; is the client's request, and\nquestion_id is the request ID from the requests spreadsheet.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/DataLogging.ClientLog.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/DataLogging.ClientLog.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "DataLogging.ClientLog",
+      "Summary": "<p sourcefile=\"api/DataLogging.ClientLog.yml\" sourcestartlinenumber=\"1\">The PROCESS events: a client's path through the lab, with timestamps.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/DataLogging.CompositeLogSink.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/DataLogging.CompositeLogSink.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "DataLogging.CompositeLogSink",
+      "Summary": "<p sourcefile=\"api/DataLogging.CompositeLogSink.yml\" sourcestartlinenumber=\"1\">Sends every event to several sinks, e.g. the JSON files AND an API. Not used yet.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/DataLogging.DataLogRunner.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/DataLogging.DataLogRunner.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "DataLogging.DataLogRunner",
+      "Summary": "<p sourcefile=\"api/DataLogging.DataLogRunner.yml\" sourcestartlinenumber=\"1\">An invisible GameObject that GameLog creates by itself when a session starts.\nYou don't add it to a scene. It's kept between scene loads (DontDestroyOnLoad) and does three jobs that\nneed a MonoBehaviour:</p>\n<ol sourcefile=\"api/DataLogging.DataLogRunner.yml\" sourcestartlinenumber=\"4\">\n<li sourcefile=\"api/DataLogging.DataLogRunner.yml\" sourcestartlinenumber=\"4\">every frame: lets the sink save what's been written (at most every 2 seconds in WebGL)</li>\n<li sourcefile=\"api/DataLogging.DataLogRunner.yml\" sourcestartlinenumber=\"5\">Editor / desktop: closing the game (or pressing Stop in the Editor) ends the session in the log</li>\n<li sourcefile=\"api/DataLogging.DataLogRunner.yml\" sourcestartlinenumber=\"6\">WebGL: hears the tab being hidden, shown again or closed, through DataLogging.jslib</li>\n</ol>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/DataLogging.DataLogWebGL.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/DataLogging.DataLogWebGL.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "DataLogging.DataLogWebGL",
+      "Summary": "<p sourcefile=\"api/DataLogging.DataLogWebGL.yml\" sourcestartlinenumber=\"1\">The C# side of Assets/Plugins/WebGL/DataLogging.jslib (small JavaScript functions that only\nexist in a WebGL build). Outside WebGL (the Editor, a Windows build) every function here does nothing,\nso the rest of the logging code never needs an #if.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/DataLogging.DayLog.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/DataLogging.DayLog.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "DataLogging.DayLog",
+      "Summary": "<p sourcefile=\"api/DataLogging.DayLog.yml\" sourcestartlinenumber=\"1\">The DAY events: a day starting, ending (and why), and the end-of-day save.\nCalled from FirmController (StartDay, EndDay, SaveGame).\nday_result is logged for every day just before day_end (whether it was a game over).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/DataLogging.EndReason.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/DataLogging.EndReason.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "DataLogging.EndReason",
+      "Summary": "<p sourcefile=\"api/DataLogging.EndReason.yml\" sourcestartlinenumber=\"1\">Why a session ended. Used as session_end's &quot;reason&quot; and the interrupted lines' &quot;interrupted_by&quot;.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/DataLogging.FinalScreenAction.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/DataLogging.FinalScreenAction.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "DataLogging.FinalScreenAction",
+      "Summary": "<p sourcefile=\"api/DataLogging.FinalScreenAction.yml\" sourcestartlinenumber=\"1\">What the player clicked on the final screen. Used as final_screen_action's &quot;action&quot;.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/DataLogging.GameEndLog.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/DataLogging.GameEndLog.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "DataLogging.GameEndLog",
+      "Summary": "<p sourcefile=\"api/DataLogging.GameEndLog.yml\" sourcestartlinenumber=\"1\">The events for how a game ends: a game over (and what the player picked after it), winning,\nand the buttons on the final screen. Called from FirmController (game over, restart, win) and UIInitializer\n(final screen). Each one is listed in the Data Logging Guide (DATA_LOGGING.md).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/DataLogging.GameLog.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/DataLogging.GameLog.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "DataLogging.GameLog",
+      "Summary": "<p sourcefile=\"api/DataLogging.GameLog.yml\" sourcestartlinenumber=\"1\">The heart of the data log: it runs the session and writes every line.\nThe events themselves are split by topic into their own classes (in DataLogging/Events):</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/DataLogging.GameOverChoice.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/DataLogging.GameOverChoice.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "DataLogging.GameOverChoice",
+      "Summary": "<p sourcefile=\"api/DataLogging.GameOverChoice.yml\" sourcestartlinenumber=\"1\">What the player picked on the game over screen. Used as game_over_choice's &quot;choice&quot;.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/DataLogging.IDataLogSink.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/DataLogging.IDataLogSink.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "DataLogging.IDataLogSink",
+      "Summary": "<p sourcefile=\"api/DataLogging.IDataLogSink.yml\" sourcestartlinenumber=\"1\">Where logged events GO. GameLog builds the events, a sink stores them.\nRight now the only sink is JsonFileLogSink (one JSON Lines file per play session, in a DataLogs folder).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/DataLogging.JsonFileLogSink.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/DataLogging.JsonFileLogSink.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "DataLogging.JsonFileLogSink",
+      "Summary": "<p sourcefile=\"api/DataLogging.JsonFileLogSink.yml\" sourcestartlinenumber=\"1\">The current way logs are stored: one file per play session, one JSON object per line\n(a format called &quot;JSON Lines&quot;, .jsonl), in a DataLogs folder of its own, away from the save data.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/DataLogging.LogDownload.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/DataLogging.LogDownload.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "DataLogging.LogDownload",
+      "Summary": "<p sourcefile=\"api/DataLogging.LogDownload.yml\" sourcestartlinenumber=\"1\">Gets the log files out of the game. Needed for WebGL, where the DataLogs folder is inside the\nbrowser's storage and the player can't open it. DataLogDownloadButton calls this.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/DataLogging.LogEvent.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/DataLogging.LogEvent.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "DataLogging.LogEvent",
+      "Summary": "<p sourcefile=\"api/DataLogging.LogEvent.yml\" sourcestartlinenumber=\"1\">One line in the data log.\nEvery event has the same outer fields (the &quot;envelope&quot;, below), so every line can be read the same way,\nand a &quot;data&quot; object with the fields for that kind of event (see the Data Logging Guide for each type).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/DataLogging.LoggerState.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/DataLogging.LoggerState.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "DataLogging.LoggerState",
+      "Summary": "<p sourcefile=\"api/DataLogging.LoggerState.yml\" sourcestartlinenumber=\"1\">The few things the logger has to remember between play sessions, kept in\nDataLogs/logger_state.json (next to the log files, not in the save):</p>\n<ul sourcefile=\"api/DataLogging.LoggerState.yml\" sourcestartlinenumber=\"3\">\n<li sourcefile=\"api/DataLogging.LoggerState.yml\" sourcestartlinenumber=\"3\">an anonymous player ID, so sessions from the same browser can be linked</li>\n<li sourcefile=\"api/DataLogging.LoggerState.yml\" sourcestartlinenumber=\"4\">which session is still open, so a session that was cut off (tab closed, crash, power off)\ngets a &quot;session_interrupted&quot; line the next time the game starts</li>\n<li sourcefile=\"api/DataLogging.LoggerState.yml\" sourcestartlinenumber=\"6\">how many times each quiz has been taken, ever, on this device</li>\n</ul>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/DataLogging.QuizLog.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/DataLogging.QuizLog.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "DataLogging.QuizLog",
+      "Summary": "<p sourcefile=\"api/DataLogging.QuizLog.yml\" sourcestartlinenumber=\"1\">The QUIZ events: the mid and post quizzes, overall and per question. Called from QuizScreen.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/DataLogging.ResearcherLog.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/DataLogging.ResearcherLog.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "DataLogging.ResearcherLog",
+      "Summary": "<p sourcefile=\"api/DataLogging.ResearcherLog.yml\" sourcestartlinenumber=\"1\">The FIRM events about researchers: hiring one, a researcher getting XP, and a level up.\nSame pattern as DayLog / ClientLog: each function wraps GameLog.Emit in GameLog.Safe, so a logging problem\ncan never break the game.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/DataLogging.SessionInfo.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/DataLogging.SessionInfo.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "DataLogging.SessionInfo",
+      "Summary": "<p sourcefile=\"api/DataLogging.SessionInfo.yml\" sourcestartlinenumber=\"1\">What GameInitializer knows about the save when the game starts.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/DataLogging.SettingsLog.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/DataLogging.SettingsLog.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "DataLogging.SettingsLog",
+      "Summary": "<p sourcefile=\"api/DataLogging.SettingsLog.yml\" sourcestartlinenumber=\"1\">The player changing an accessibility setting. Called from TimerOptionsPanel.\nday_start and day_result also say which timer option the day was played with (timer_mode).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/DataLogging.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/DataLogging.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "DataLogging",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameDataObjects.ApiClientDto.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameDataObjects.ApiClientDto.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameDataObjects.ApiClientDto",
+      "Summary": "<p sourcefile=\"api/GameDataObjects.ApiClientDto.yml\" sourcestartlinenumber=\"1\">One returning client, as JSON.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameDataObjects.ApiPlayerDto.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameDataObjects.ApiPlayerDto.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameDataObjects.ApiPlayerDto",
+      "Summary": "<p sourcefile=\"api/GameDataObjects.ApiPlayerDto.yml\" sourcestartlinenumber=\"1\">The player part of the save, as JSON.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameDataObjects.ApiResearcherDto.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameDataObjects.ApiResearcherDto.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameDataObjects.ApiResearcherDto",
+      "Summary": "<p sourcefile=\"api/GameDataObjects.ApiResearcherDto.yml\" sourcestartlinenumber=\"1\">One researcher, as JSON.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameDataObjects.ApiSaveDto.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameDataObjects.ApiSaveDto.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameDataObjects.ApiSaveDto",
+      "Summary": "<p sourcefile=\"api/GameDataObjects.ApiSaveDto.yml\" sourcestartlinenumber=\"1\">These classes define the current JSON structure of the API. They keep the JSON serialization separate from\nthe data objects the game uses (the adapter pattern: SaveDataMapper converts between them).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameDataObjects.ApiSessionDto.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameDataObjects.ApiSessionDto.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameDataObjects.ApiSessionDto",
+      "Summary": "<p sourcefile=\"api/GameDataObjects.ApiSessionDto.yml\" sourcestartlinenumber=\"1\">A play session as the API returns it.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameDataObjects.ApproachEntry.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameDataObjects.ApproachEntry.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameDataObjects.ApproachEntry",
+      "Summary": "<p sourcefile=\"api/GameDataObjects.ApproachEntry.yml\" sourcestartlinenumber=\"1\">One row of the approaches CSV.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameDataObjects.ApproachLibrary.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameDataObjects.ApproachLibrary.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameDataObjects.ApproachLibrary",
+      "Summary": "<p sourcefile=\"api/GameDataObjects.ApproachLibrary.yml\" sourcestartlinenumber=\"1\">The research approaches loaded from ResearchFrenzyApproaches.csv.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameDataObjects.MethodEntry.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameDataObjects.MethodEntry.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameDataObjects.MethodEntry",
+      "Summary": "<p sourcefile=\"api/GameDataObjects.MethodEntry.yml\" sourcestartlinenumber=\"1\">One row of the methodologies CSV.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameDataObjects.MethodLibrary.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameDataObjects.MethodLibrary.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameDataObjects.MethodLibrary",
+      "Summary": "<p sourcefile=\"api/GameDataObjects.MethodLibrary.yml\" sourcestartlinenumber=\"1\">The one list of research methods the whole game uses (codex, match screen, hire cards,\nresearcher generator, day summary). It comes from Assets/Resources/Config/methodologies.csv, which is packed\ninto the build. DataManager loads it at startup; if anything asks earlier, it loads itself the first time.\nThe IDs are the numbers in the ID column of methodologies.csv.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameDataObjects.PlayerData.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameDataObjects.PlayerData.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameDataObjects.PlayerData",
+      "Summary": "<p sourcefile=\"api/GameDataObjects.PlayerData.yml\" sourcestartlinenumber=\"1\">The player's saved progress. DataManager owns the instance; everything else reads it through PlayerDataReadonly.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameDataObjects.QuizAnswer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameDataObjects.QuizAnswer.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameDataObjects.QuizAnswer",
+      "Summary": "<p sourcefile=\"api/GameDataObjects.QuizAnswer.yml\" sourcestartlinenumber=\"1\">one question the player answered</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameDataObjects.QuizLibrary.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameDataObjects.QuizLibrary.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameDataObjects.QuizLibrary",
+      "Summary": "<p sourcefile=\"api/GameDataObjects.QuizLibrary.yml\" sourcestartlinenumber=\"1\">The quiz questions from Assets/Resources/Config/ResearchFrenzyQuizzes.csv, for the mid-game and\npost-game quizzes. DataManager loads it at startup with the other spreadsheets; if anything asks earlier,\nit loads itself the first time (the same as MethodLibrary).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameDataObjects.QuizQuestion.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameDataObjects.QuizQuestion.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameDataObjects.QuizQuestion",
+      "Summary": "<p sourcefile=\"api/GameDataObjects.QuizQuestion.yml\" sourcestartlinenumber=\"1\">One quiz question from ResearchFrenzyQuizzes.csv.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameDataObjects.RequestData.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameDataObjects.RequestData.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameDataObjects.RequestData",
+      "Summary": "<p sourcefile=\"api/GameDataObjects.RequestData.yml\" sourcestartlinenumber=\"1\">One client request, as read from requests.csv by RequestConfig.\nMethodologies are stored by their ID from methodologies.csv (not an enum),\nso new methodologies can be added in the file without changing code.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameDataObjects.RequestList.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameDataObjects.RequestList.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameDataObjects.RequestList",
+      "Summary": "<p sourcefile=\"api/GameDataObjects.RequestList.yml\" sourcestartlinenumber=\"1\">Wrapper so JsonUtility (and the Inspector) can handle the list.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameDataObjects.ResearchApproach.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameDataObjects.ResearchApproach.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameDataObjects.ResearchApproach",
+      "Summary": "<p sourcefile=\"api/GameDataObjects.ResearchApproach.yml\" sourcestartlinenumber=\"1\">Step one of a match: the broad kind of research.\nNone means &quot;no answer&quot;, which is what requests that can't be researched have.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameDataObjects.SaveData.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameDataObjects.SaveData.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameDataObjects.SaveData",
+      "Summary": "<p sourcefile=\"api/GameDataObjects.SaveData.yml\" sourcestartlinenumber=\"1\">Everything that is saved: seed, player, researchers and returning clients.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameDataObjects.StudyRecord.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameDataObjects.StudyRecord.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameDataObjects.StudyRecord",
+      "Summary": "<p sourcefile=\"api/GameDataObjects.StudyRecord.yml\" sourcestartlinenumber=\"1\">The player's answer to one request: the methodology (step two) and the approach (step one).\nMethodId 0 = turned away or lost (no methodology). A save can also hold -1: reserved, not answered yet.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameDataObjects.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameDataObjects.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameDataObjects",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameLogic.ClientOutcome.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameLogic.ClientOutcome.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameLogic.ClientOutcome",
+      "Summary": "<p sourcefile=\"api/GameLogic.ClientOutcome.yml\" sourcestartlinenumber=\"1\">Everything that can happen to a client, for the day summary.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameLogic.ClientResult.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameLogic.ClientResult.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameLogic.ClientResult",
+      "Summary": "<p sourcefile=\"api/GameLogic.ClientResult.yml\" sourcestartlinenumber=\"1\">What happened with one client: their request, what the player picked (approach None and methodology 0\nwhen turned away or lost), the outcome and the money it paid. FirmController sends one of these every\ntime a client is finished. It carries the data itself, so listeners don't have to dig it out of the save.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameLogic.Controllers.ClientController.Settings.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameLogic.Controllers.ClientController.Settings.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameLogic.Controllers.ClientController.Settings",
+      "Summary": "<p sourcefile=\"api/GameLogic.Controllers.ClientController.Settings.yml\" sourcestartlinenumber=\"1\">The numbers ClientController needs from FirmController's Inspector.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameLogic.Controllers.ClientController.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameLogic.Controllers.ClientController.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameLogic.Controllers.ClientController",
+      "Summary": "<p sourcefile=\"api/GameLogic.Controllers.ClientController.yml\" sourcestartlinenumber=\"1\">The rules for clients who haven't been matched with a researcher yet. A plain class, FirmController owns it.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameLogic.Controllers.FirmController.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameLogic.Controllers.FirmController.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameLogic.Controllers.FirmController",
+      "Summary": "<p sourcefile=\"api/GameLogic.Controllers.FirmController.yml\" sourcestartlinenumber=\"1\">The game's settings, and the day-to-day progress of the game. It makes and connects the\nDayClock, ClientController, ResearchController and MoneyController, which have the rest of the rules.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameLogic.Controllers.MoneyController.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameLogic.Controllers.MoneyController.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameLogic.Controllers.MoneyController",
+      "Summary": "<p sourcefile=\"api/GameLogic.Controllers.MoneyController.yml\" sourcestartlinenumber=\"1\">Earning and spending money, with one event for both. A plain class (not a MonoBehaviour),\nbecause it has no Inspector settings and nothing in the scene to show.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameLogic.Controllers.ResearchController.Settings.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameLogic.Controllers.ResearchController.Settings.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameLogic.Controllers.ResearchController.Settings",
+      "Summary": "<p sourcefile=\"api/GameLogic.Controllers.ResearchController.Settings.yml\" sourcestartlinenumber=\"1\">The numbers ResearchController needs from FirmController's Inspector.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameLogic.Controllers.ResearchController.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameLogic.Controllers.ResearchController.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameLogic.Controllers.ResearchController",
+      "Summary": "<p sourcefile=\"api/GameLogic.Controllers.ResearchController.yml\" sourcestartlinenumber=\"1\">Research sessions and researcher XP. A plain class, FirmController owns it.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameLogic.Controllers.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameLogic.Controllers.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameLogic.Controllers",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameLogic.DayClock.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameLogic.DayClock.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameLogic.DayClock",
+      "Summary": "<p sourcefile=\"api/GameLogic.DayClock.yml\" sourcestartlinenumber=\"1\">The day timer and the day's phase. A plain class, FirmController owns it.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameLogic.DayEndReason.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameLogic.DayEndReason.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameLogic.DayEndReason",
+      "Summary": "<p sourcefile=\"api/GameLogic.DayEndReason.yml\" sourcestartlinenumber=\"1\">Why a day ended. FirmController.EndDay is given one; the data log writes it as day_end's &quot;reason&quot;.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameLogic.DayPhase.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameLogic.DayPhase.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameLogic.DayPhase",
+      "Summary": "<p sourcefile=\"api/GameLogic.DayPhase.yml\" sourcestartlinenumber=\"1\">The part of the day the firm is in. One value instead of separate true/false flags, so impossible\ncombinations (closing but not running) can't happen.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameLogic.DayResult.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameLogic.DayResult.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameLogic.DayResult",
+      "Summary": "<p sourcefile=\"api/GameLogic.DayResult.yml\" sourcestartlinenumber=\"1\">How today went. This is the ONE record of the day: FirmController adds every finished client\n(FinishClient) and every level-up (from the ResearchController) to it, and keeps it as FirmController.Today.\nThe HUD, the Manage Firm panel, the day summary, the game over check and the data log all read it, so they\ncan never disagree. EndDay checks it: if at least Fail Share For Game Over (0.5 = half) of today's requests\nfailed, it's a game over instead of the shop and day summary.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameLogic.DebugSkipDay.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameLogic.DebugSkipDay.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameLogic.DebugSkipDay",
+      "Summary": "<p sourcefile=\"api/GameLogic.DebugSkipDay.yml\" sourcestartlinenumber=\"1\">A testing tool, not part of the game. Add it to the Lab Systems object (next to FirmController).\nWhile playing, press the &quot;Skip Day&quot; demo button on the HUD, or right-click the component's header in the\nInspector -&gt; Debug/Skip Day.\nEvery client of the day (in the lab and still outside) gets the BEST answer the lab can give, then the day ends:</p>\n<ol sourcefile=\"api/GameLogic.DebugSkipDay.yml\" sourcestartlinenumber=\"5\">\n<li sourcefile=\"api/GameLogic.DebugSkipDay.yml\" sourcestartlinenumber=\"5\">a request that can't be researched        -&gt; &quot;We can't help&quot; (the right answer)</li>\n<li sourcefile=\"api/GameLogic.DebugSkipDay.yml\" sourcestartlinenumber=\"6\">a researcher knows the BEST method          -&gt; researched with the right approach + best method</li>\n<li sourcefile=\"api/GameLogic.DebugSkipDay.yml\" sourcestartlinenumber=\"7\">otherwise, a researcher knows a GOOD method -&gt; researched with the right approach + that good method</li>\n<li sourcefile=\"api/GameLogic.DebugSkipDay.yml\" sourcestartlinenumber=\"8\">nobody can do either                         -&gt; sent away until tomorrow (they come back)\nIt only uses the same actions the player has, so it can't break the game's rules.\nIt lives in its own component so a test tool doesn't share state with the real game.</li>\n</ol>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameLogic.GameSeed.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameLogic.GameSeed.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameLogic.GameSeed",
+      "Summary": "<p sourcefile=\"api/GameLogic.GameSeed.yml\" sourcestartlinenumber=\"1\">Generates the seed for a game session. Set at the start of a new game, or can be set from a save file.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameLogic.GameSummary.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameLogic.GameSummary.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameLogic.GameSummary",
+      "Summary": "<p sourcefile=\"api/GameLogic.GameSummary.yml\" sourcestartlinenumber=\"1\">The numbers on the game summary screen after the final quiz. FirmController.GetGameSummary()\nfills one in from the save data, so it's the same whether the game was played in one sitting or carried on\nfrom a save. A plain class with no Unity objects, so the screen, the data log and a test can all use it.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameLogic.MatchGrade.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameLogic.MatchGrade.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameLogic.MatchGrade",
+      "Summary": "<p sourcefile=\"api/GameLogic.MatchGrade.yml\" sourcestartlinenumber=\"1\">The grade for one match: was step one (the approach) right, and how good was step two (the methodology).\nA struct because it's two small values that always travel together.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameLogic.MatchTable.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameLogic.MatchTable.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameLogic.MatchTable",
+      "Summary": "<p sourcefile=\"api/GameLogic.MatchTable.yml\" sourcestartlinenumber=\"1\">A number for each of the six ways a match can go (approach right or wrong x methodology best, good or wrong).\nFirmController has two of these: the money a match pays (&quot;Match Rewards&quot;) and the XP the researcher gets\n(&quot;Match Experience&quot;). [Serializable] makes each show up as a foldout in FirmController's Inspector, so the\nnumbers can be tuned there without touching code. The defaults are given where FirmController makes them.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameLogic.ResearchSession.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameLogic.ResearchSession.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameLogic.ResearchSession",
+      "Summary": "<p sourcefile=\"api/GameLogic.ResearchSession.yml\" sourcestartlinenumber=\"1\">One research session: who, what was picked, how it was graded and what it will pay.\nA plain class (not a MonoBehaviour), it's only data that the ResearchController holds on to.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameLogic.ResearcherLevelUp.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameLogic.ResearcherLevelUp.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameLogic.ResearcherLevelUp",
+      "Summary": "<p sourcefile=\"api/GameLogic.ResearcherLevelUp.yml\" sourcestartlinenumber=\"1\">One level up. FirmController adds it to Today (a DayResult), and DaySummary lists these at the end of the day.\nIf a researcher jumps two levels at once, one of these is added for each level.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameLogic.SoundChannel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameLogic.SoundChannel.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameLogic.SoundChannel",
+      "Summary": "<p sourcefile=\"api/GameLogic.SoundChannel.yml\" sourcestartlinenumber=\"1\">A volume slider.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameLogic.SoundSettings.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameLogic.SoundSettings.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameLogic.SoundSettings",
+      "Summary": "<p sourcefile=\"api/GameLogic.SoundSettings.yml\" sourcestartlinenumber=\"1\">The three volume sliders on the Sound panel (the HUD's SOUND button). Each is 0 to 1:\nMaster   everything in the game. Set straight on Unity's AudioListener.volume, so it covers every sound,\nincluding any added later, without them having to know about this class\nEffects  the game's own sounds: a client walking in, research finishing, money, game over, winning\nClicks   the click when any UI button is pressed (ButtonClickSound)\nThe effects and clicks are multiplied by Master, because AudioListener.volume sits on top of everything.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameLogic.StudyOutcome.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameLogic.StudyOutcome.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameLogic.StudyOutcome",
+      "Summary": "<p sourcefile=\"api/GameLogic.StudyOutcome.yml\" sourcestartlinenumber=\"1\">How well a methodology fits a request (step two): 0 best, 1 good (partial), 2 wrong.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameLogic.StudyScoring.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameLogic.StudyScoring.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameLogic.StudyScoring",
+      "Summary": "<p sourcefile=\"api/GameLogic.StudyScoring.yml\" sourcestartlinenumber=\"1\">The rules for grading the player's answers. Plain functions with no Unity objects,\nso FirmController, a results screen or a test can all use them.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameLogic.TimerMode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameLogic.TimerMode.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameLogic.TimerMode",
+      "Summary": "<p sourcefile=\"api/GameLogic.TimerMode.yml\" sourcestartlinenumber=\"1\">How much time the player gets.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameLogic.TimerSettings.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameLogic.TimerSettings.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameLogic.TimerSettings",
+      "Summary": "<p sourcefile=\"api/GameLogic.TimerSettings.yml\" sourcestartlinenumber=\"1\">The accessibility option for the game's time limits. One setting for the whole game:\nStandard  - the normal times\nExtended  - patience and the day last longer (x Extended Multiplier, 1.5 by default, set on FirmController)\nNo Limit  - patience never runs out and the day has no timer: it ends once every client has been helped</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameLogic.Upgrades.UpgradeController.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameLogic.Upgrades.UpgradeController.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameLogic.Upgrades.UpgradeController",
+      "Summary": "<p sourcefile=\"api/GameLogic.Upgrades.UpgradeController.yml\" sourcestartlinenumber=\"1\">UpgradeController has the rules for buying upgrades and their effects.\nSame object as FirmController.\nKnows the upgrade assets in the list. How many levels the player has for each is kept in the save data\n(PlayerData.OwnedUpgrades, through the DataManager), so there is only one copy of it.\nThe scripts that have the effect call here, so this doesn't change when new upgrade assets are added.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameLogic.Upgrades.UpgradeDefinition.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameLogic.Upgrades.UpgradeDefinition.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameLogic.Upgrades.UpgradeDefinition",
+      "Summary": "<p sourcefile=\"api/GameLogic.Upgrades.UpgradeDefinition.yml\" sourcestartlinenumber=\"1\">UpgradeDefinition allows for modular upgrades to be added.\nThis sets up one upgrade the player can buy and saves it as an asset.</p>\n<p sourcefile=\"api/GameLogic.Upgrades.UpgradeDefinition.yml\" sourcestartlinenumber=\"4\">To make an upgrade: Create &gt; Research Frenzy &gt; Upgrade, then fill in data points.\nThen, add to Upgrades list in the controller.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameLogic.Upgrades.UpgradeEffect.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameLogic.Upgrades.UpgradeEffect.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameLogic.Upgrades.UpgradeEffect",
+      "Summary": "<p sourcefile=\"api/GameLogic.Upgrades.UpgradeEffect.yml\" sourcestartlinenumber=\"1\">What an upgrade changes in the game. Each UpgradeDefinition picks one.\nUpgradeController.Total(effect) adds up every owned level of every upgrade with that effect,\nso two upgrades can share an effect (e.g. a Clock and a later &quot;Wall Calendar&quot; both giving day time).</p>\n<p sourcefile=\"api/GameLogic.Upgrades.UpgradeEffect.yml\" sourcestartlinenumber=\"5\">To add a brand new kind of effect:</p>\n<ol sourcefile=\"api/GameLogic.Upgrades.UpgradeEffect.yml\" sourcestartlinenumber=\"6\">\n<li sourcefile=\"api/GameLogic.Upgrades.UpgradeEffect.yml\" sourcestartlinenumber=\"6\">add a value here (add to the END, Unity saves enums as numbers in the upgrade assets)</li>\n<li sourcefile=\"api/GameLogic.Upgrades.UpgradeEffect.yml\" sourcestartlinenumber=\"7\">read UpgradeController.Total(UpgradeEffect.YourEffect) in the script that should change</li>\n</ol>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameLogic.Upgrades.UpgradeVisual.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameLogic.Upgrades.UpgradeVisual.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameLogic.Upgrades.UpgradeVisual",
+      "Summary": "<p sourcefile=\"api/GameLogic.Upgrades.UpgradeVisual.yml\" sourcestartlinenumber=\"1\">Shows things in the lab once an upgrade is bought, e.g. Flyer.png after Advertisements,\nUpgradedWaitingArea.png after the Couch. Put it on an object in the Research_Lab scene that is ALWAYS active\n(an empty &quot;Upgrade Visuals&quot; object is easiest), NOT on the sprite it hides, or it would switch itself off.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameLogic.Upgrades.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameLogic.Upgrades.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameLogic.Upgrades",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/GameLogic.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/GameLogic.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "GameLogic",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Interfaces.ISaveSystem.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Interfaces.ISaveSystem.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Interfaces.ISaveSystem",
+      "Summary": "<p sourcefile=\"api/Interfaces.ISaveSystem.yml\" sourcestartlinenumber=\"1\">This interface defines the save system so it can function even upon switching the API.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Interfaces.ISceneInitializable.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Interfaces.ISceneInitializable.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Interfaces.ISceneInitializable",
+      "Summary": "<p sourcefile=\"api/Interfaces.ISceneInitializable.yml\" sourcestartlinenumber=\"1\">If this interface is not implemented by a scene, you will not get access to the persistent game systems...so implement it.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Interfaces.QuizType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Interfaces.QuizType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Interfaces.QuizType",
+      "Summary": "<p sourcefile=\"api/Interfaces.QuizType.yml\" sourcestartlinenumber=\"1\">The two quizzes.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Interfaces.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Interfaces.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Interfaces",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Researchers.Cubicle.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Researchers.Cubicle.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Researchers.Cubicle",
+      "Summary": "<p sourcefile=\"api/Researchers.Cubicle.yml\" sourcestartlinenumber=\"1\">Cubicle: the Player Spot and Client Spot for ONE cubicle, so each cubicle can be tuned on its own\n(a desk facing left wants the spots somewhere different from a desk facing right).\nPut it on each cubicle object: the same Transforms that are in ResearcherSpawner's Cubicle Spots list.\nGive it two empty children, &quot;Player Spot&quot; and &quot;Client Spot&quot;, and drag them in. Then just move them in the scene.\nThe researcher who sits at this cubicle walks the player and client to these spots.\nHow a researcher knows its cubicle: the ResearcherSpawner hands it in when it spawns them (Researcher.Bind).\nA cubicle spot with no Cubicle gets one added by the spawner, with the spots at the default offsets.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Researchers.Researcher.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Researchers.Researcher.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Researchers.Researcher",
+      "Summary": "<p sourcefile=\"api/Researchers.Researcher.yml\" sourcestartlinenumber=\"1\">Prefab component for researcher.\nThis holds no data or logic, ResearcherData.cs holds all of that.\nThis component displays what is in ResearcherData.cs.\nThe prefab is the same for all researchers.\nBind() applies the ResearcherData to this object, making each Researcher different.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Researchers.ResearcherData.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Researchers.ResearcherData.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Researchers.ResearcherData",
+      "Summary": "<p sourcefile=\"api/Researchers.ResearcherData.yml\" sourcestartlinenumber=\"1\">The purpose of this class is to have the data for a researcher.\nThis contains the basic data points and some game logic, but does NOT have the game object.\nThis is needed so that we can track what researchers exist, but they don't need to be\ninstantiated yet.\nThe Researcher.cs script houses a ResearcherData object, and that script will be associated with a prefab.\nThis way, we can generate the Data for researchers, but don't have to spawn them in until they are purchased.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Researchers.ResearcherGenerator.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Researchers.ResearcherGenerator.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Researchers.ResearcherGenerator",
+      "Summary": "<p sourcefile=\"api/Researchers.ResearcherGenerator.yml\" sourcestartlinenumber=\"1\">Generates the starting pool of researchers from the game seed.\nThis only creates the data object, not game object.\nThe starting researchers are the &quot;Starting Researchers&quot; list in this component's\nInspector (name, description, speed, quality, methodologies in unlock order, look = positions in the NPC Part Library). The start screen shows the same list.\nThey're added after the random pool, so their IDs are researcherCount + 1, + 2, ...\n(9 and 10 with the default 8).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Researchers.ResearcherLevels.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Researchers.ResearcherLevels.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Researchers.ResearcherLevels",
+      "Summary": "<p sourcefile=\"api/Researchers.ResearcherLevels.yml\" sourcestartlinenumber=\"1\">Turns a researcher's experience points (XP) into a level, and a level into how many of\ntheir methodologies they can use. Plain C#, no Unity objects, so anything can ask (FirmController, the match\nscreen, the hire tab, the manage firm panel, the data log).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Researchers.ResearcherSpawner.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Researchers.ResearcherSpawner.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Researchers.ResearcherSpawner",
+      "Summary": "<p sourcefile=\"api/Researchers.ResearcherSpawner.yml\" sourcestartlinenumber=\"1\">Puts hired researchers into the world. A researcher's data exists from the start of the game;\nthis creates the GameObject only when they're hired (or restored from a save).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Researchers.ResearcherState.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Researchers.ResearcherState.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Researchers.ResearcherState",
+      "Summary": "<p sourcefile=\"api/Researchers.ResearcherState.yml\" sourcestartlinenumber=\"1\">The possible states a Researcher can be in. Available= Can be assigned to a client. Busy: Currently working with\nclient</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Researchers.StarterResearcher.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Researchers.StarterResearcher.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Researchers.StarterResearcher",
+      "Summary": "<p sourcefile=\"api/Researchers.StarterResearcher.yml\" sourcestartlinenumber=\"1\">One starting researcher the player can pick on the start screen.\nYou edit these in the Inspector: ResearcherGenerator component -&gt; &quot;Starting Researchers&quot; list.\n[Serializable] is what makes a plain class like this show up there as a foldout with its fields,\nthe same trick as the Match Rewards / Match Experience tables (MatchTable) on FirmController.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Researchers.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Researchers.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Researchers",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/UI.ButtonClickSound.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/UI.ButtonClickSound.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "UI.ButtonClickSound",
+      "Summary": "<p sourcefile=\"api/UI.ButtonClickSound.yml\" sourcestartlinenumber=\"1\">Plays one click sound whenever a UI button is clicked, at the Clicks volume from the Sound panel.\nPut it on the UIRoot object in the UI scene (next to UIInitializer), then drag a sound into Click Sound.\nIt adds its own AudioSource if the object doesn't have one.\nButtonClicks (in the same folder) is what notices the clicks; this only plays the sound.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/UI.ButtonClicks.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/UI.ButtonClicks.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "UI.ButtonClicks",
+      "Summary": "<p sourcefile=\"api/UI.ButtonClicks.yml\" sourcestartlinenumber=\"1\">Tells the game when ANY UI Toolkit button is clicked, so one script can play the click sound for\nevery button (ButtonClickSound) instead of each screen playing it in each of its click handlers.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/UI.ClientScreen.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/UI.ClientScreen.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "UI.ClientScreen",
+      "Summary": "<p sourcefile=\"api/UI.ClientScreen.yml\" sourcestartlinenumber=\"1\">Base class for screens about a client\nShow client's name, problem, and closes if client leaves</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/UI.ClientScreens.MethodMatchScreen.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/UI.ClientScreens.MethodMatchScreen.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "UI.ClientScreens.MethodMatchScreen",
+      "Summary": "<p sourcefile=\"api/UI.ClientScreens.MethodMatchScreen.yml\" sourcestartlinenumber=\"1\">Method match screen goes on the MatchUI object in UI scene.\nOpens when the player clicks a researcher WHILE a client follows.\nMatching is two steps:</p>\n<ol sourcefile=\"api/UI.ClientScreens.MethodMatchScreen.yml\" sourcestartlinenumber=\"4\">\n<li sourcefile=\"api/UI.ClientScreens.MethodMatchScreen.yml\" sourcestartlinenumber=\"4\">pick an approach (Quantitative / Qualitative / Mixed), then NEXT</li>\n<li sourcefile=\"api/UI.ClientScreens.MethodMatchScreen.yml\" sourcestartlinenumber=\"5\">pick one of the researcher's methodologies, then MATCH (CHANGE goes back to step 1)\nMATCH starts a research session; grading and money are in ResearchController.StartResearch (FirmController.Research).\nNO MATCH or CLOSE just closes the screen.</li>\n</ol>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/UI.ClientScreens.ModalScreen.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/UI.ClientScreens.ModalScreen.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "UI.ClientScreens.ModalScreen",
+      "Summary": "<p sourcefile=\"api/UI.ClientScreens.ModalScreen.yml\" sourcestartlinenumber=\"1\">Base class for the full-screen popups (see the notes at the top of this file).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/UI.ClientScreens.ReferralScreen.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/UI.ClientScreens.ReferralScreen.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "UI.ClientScreens.ReferralScreen",
+      "Summary": "<p sourcefile=\"api/UI.ClientScreens.ReferralScreen.yml\" sourcestartlinenumber=\"1\">Referral Screen goes on the ReferralUI object in the UI scene\nOpens up after &quot;We can help&quot; on the request Screen\nSelecting &quot;We can help with that&quot; makes the client follow the player\nSelecting &quot;Wait&quot; or &quot;Return Tomorrow&quot; changes ClientState</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/UI.ClientScreens.RequestScreen.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/UI.ClientScreens.RequestScreen.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "UI.ClientScreens.RequestScreen",
+      "Summary": "<p sourcefile=\"api/UI.ClientScreens.RequestScreen.yml\" sourcestartlinenumber=\"1\">Request Screen goes on the RequestUI object in the UI Scene\nFirst screen in player interaction with client, where client shows their name and problem\n&quot;We can help&quot; opens referral screen\n&quot;We can't help&quot; sends client away</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/UI.ClientScreens.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/UI.ClientScreens.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "UI.ClientScreens",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/UI.DemoButtons.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/UI.DemoButtons.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "UI.DemoButtons",
+      "Summary": "<p sourcefile=\"api/UI.DemoButtons.yml\" sourcestartlinenumber=\"1\">Goes on the GameUI object. Demo only, not part of the real game:\nadds temporary &quot;Spawn Client&quot;, &quot;Upgrades&quot; and &quot;Skip Day&quot; buttons to the HUD.\nthe lab is a different scene, so it finds the FirmController at runtime instead of through the Inspector.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/UI.HUDScreens.CodexPanel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/UI.HUDScreens.CodexPanel.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "UI.HUDScreens.CodexPanel",
+      "Summary": "<p sourcefile=\"api/UI.HUDScreens.CodexPanel.yml\" sourcestartlinenumber=\"1\">Left side panel that lists every research method.\nclicking a method opens its description under it. only one can be open at a time.\nthe three approaches (QN / QL / MM) are listed first, under their own heading, then the methods.\nTheir text comes from ApproachLibrary, the same place the match screen gets it.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/UI.HUDScreens.DataLogDownloadButton.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/UI.HUDScreens.DataLogDownloadButton.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "UI.HUDScreens.DataLogDownloadButton",
+      "Summary": "<p sourcefile=\"api/UI.HUDScreens.DataLogDownloadButton.yml\" sourcestartlinenumber=\"1\">OPTIONAL. Add it to the GameUI object (next to HUD, QuizScreen...) to get a\n&quot;Download Logs&quot; button under the other demo buttons. In a WebGL build it downloads every session's log\nas one .jsonl file. In the Editor it prints where the DataLogs folder is.\nHandy for playtests while there's no server collecting the logs. Remove it (or untick showButton) for real players.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/UI.HUDScreens.DaySummary.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/UI.HUDScreens.DaySummary.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "UI.HUDScreens.DaySummary",
+      "Summary": "<p sourcefile=\"api/UI.HUDScreens.DaySummary.yml\" sourcestartlinenumber=\"1\">UIInitializer shows it when the day ends, after the end-of-day shop (Show(day)).\nSAVE &amp; CONTINUE fires Closed, and UIInitializer asks FirmController for the next day.\ntop: how many of each result today. middle: every client from today, what the player answered\n(approach + methodology), what it paid, the best answer and why (the Rationale column of the requests\nspreadsheet). bottom: money and Continue.\nit keeps no list of its own: everything comes from FirmController.Today (a DayResult), which holds every client\nfrom today (request, methodology picked, outcome, reward), the level-ups, and the money earned.\nSAVE &amp; CONTINUE and SAVE &amp; QUIT both save first\n(FirmController.SaveGame). If saving fails the error shows above the buttons, and the continue button turns into\nCONTINUE WITHOUT SAVING so the player is never stuck.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/UI.HUDScreens.FinalScreen.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/UI.HUDScreens.FinalScreen.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "UI.HUDScreens.FinalScreen",
+      "Summary": "<p sourcefile=\"api/UI.HUDScreens.FinalScreen.yml\" sourcestartlinenumber=\"1\">Goes on the GameUI object. Its elements are in GameUI.uxml (&quot;final-screen&quot;).\nThe very last screen, after the game summary: a title, some text tying back to the game, a hyperlink,\nand LEAVE / PLAY AGAIN at the bottom.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/UI.HUDScreens.GameOverScreen.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/UI.HUDScreens.GameOverScreen.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "UI.HUDScreens.GameOverScreen",
+      "Summary": "<p sourcefile=\"api/UI.HUDScreens.GameOverScreen.yml\" sourcestartlinenumber=\"1\">Goes on the GameUI object (next to HUD, DaySummary, QuizScreen...). Its elements are in GameUI.uxml\n(&quot;game-over-screen&quot;). Opens at the end of a day where at least half of the requests failed, INSTEAD of the shop and\nthe day summary (UIInitializer.OnDayFailed). Two buttons: RESTART DAY and RESTART GAME. This only shows things and\npasses the click on; FirmController.RestartDay / PrepareRestartGame do the work.\nThe words are on the Inspector, so they can be changed without opening code or UXML.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/UI.HUDScreens.GamePanel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/UI.HUDScreens.GamePanel.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "UI.HUDScreens.GamePanel",
+      "Summary": "<p sourcefile=\"api/UI.HUDScreens.GamePanel.yml\" sourcestartlinenumber=\"1\">One panel of GameUI.uxml that opens and closes. See the notes at the top of this file.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/UI.HUDScreens.GameSummaryScreen.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/UI.HUDScreens.GameSummaryScreen.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "UI.HUDScreens.GameSummaryScreen",
+      "Summary": "<p sourcefile=\"api/UI.HUDScreens.GameSummaryScreen.yml\" sourcestartlinenumber=\"1\">Goes on the GameUI object. Its elements are in GameUI.uxml (&quot;game-summary-screen&quot;).\nOpens after the final quiz (UIInitializer.OnQuizFinished): client requests right / wrong, quiz questions\nright / wrong, how many game overs, and the score at the bottom (all the money earned in the game).\nCONTINUE goes to the final screen (Closed -&gt; UIInitializer -&gt; FinalScreen.Open).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/UI.HUDScreens.GameUIPanel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/UI.HUDScreens.GameUIPanel.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "UI.HUDScreens.GameUIPanel",
+      "Summary": "<p sourcefile=\"api/UI.HUDScreens.GameUIPanel.yml\" sourcestartlinenumber=\"1\">Goes on the GameUI object, next to its PanelRenderer\n(Source Asset = GameUI.uxml, Panel Settings = GameUIPanelSettings).\nthe start screen, HUD, codex, manage firm and day summary all live in that one UXML.\na PanelRenderer builds its UI on its own schedule and tells us through the reload callback,\nso the lookups happen there instead of in Start. this hands the root to every IGameUIPart on this object.\nthe callback runs again if the UI is rebuilt (e.g. you swap the Source Asset), and every part just looks everything up again.\nmost parts derive from GameUIPart or GamePanel (GamePanel.cs), which do the lookups and the opening and closing.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/UI.HUDScreens.GameUIPart.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/UI.HUDScreens.GameUIPart.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "UI.HUDScreens.GameUIPart",
+      "Summary": "<p sourcefile=\"api/UI.HUDScreens.GameUIPart.yml\" sourcestartlinenumber=\"1\">A script that reads elements from GameUI.uxml. See the notes at the top of this file.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/UI.HUDScreens.HUD.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/UI.HUDScreens.HUD.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "UI.HUDScreens.HUD",
+      "Summary": "<p sourcefile=\"api/UI.HUDScreens.HUD.yml\" sourcestartlinenumber=\"1\">Goes on the GameUI object. bottom bar: codex, manage firm, studies, money, day, timer.\nadding this script also adds the other UI scripts it needs (RequireComponent).\nthe HUD keeps no counts of its own. best / good / wrong are read from FirmController.Today (the one record of the\nday), and ongoing from FirmController.Research.ActiveCount. The events only say WHEN to re-read them.\nthe day timer lives in FirmController.Clock. the HUD only shows it: Update reads Clock.TimeLeft.\nthe labels are looked up in Bind (called by GameUIPanel when the PanelRenderer has built the UI),\nthe FirmController is handed in by UIInitializer.SendFirm. either one can come first.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/UI.HUDScreens.HelpPage.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/UI.HUDScreens.HelpPage.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "UI.HUDScreens.HelpPage",
+      "Summary": "<p sourcefile=\"api/UI.HUDScreens.HelpPage.yml\" sourcestartlinenumber=\"1\">One page of the help screen.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/UI.HUDScreens.HelpPanel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/UI.HUDScreens.HelpPanel.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "UI.HUDScreens.HelpPanel",
+      "Summary": "<p sourcefile=\"api/UI.HUDScreens.HelpPanel.yml\" sourcestartlinenumber=\"1\">Goes on the GameUI object. Its elements are in GameUI.uxml (&quot;help-screen&quot;).\nOpened by the HELP button on the start screen and the HUD. Pages you click through with BACK and NEXT.\nThe game is paused while it's open (Time.timeScale = 0), like TimerOptionsPanel.\nThe text is on the Inspector (Pages). A page can also have Frames: cut a GIF into frames and they loop.\nFrames are in Assets/UI/HelpFrames (one folder per page).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/UI.HUDScreens.IGameUIPart.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/UI.HUDScreens.IGameUIPart.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "UI.HUDScreens.IGameUIPart",
+      "Summary": "<p sourcefile=\"api/UI.HUDScreens.IGameUIPart.yml\" sourcestartlinenumber=\"1\">anything on the GameUI object that needs the elements from GameUI.uxml</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/UI.HUDScreens.ManageFirmPanel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/UI.HUDScreens.ManageFirmPanel.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "UI.HUDScreens.ManageFirmPanel",
+      "Summary": "<p sourcefile=\"api/UI.HUDScreens.ManageFirmPanel.yml\" sourcestartlinenumber=\"1\">Left side panel with the firm's current state:\nhired researchers, upgrades, and stats for this session. it rebuilds every time it opens.\nupgrades come from the UpgradeController (buying them is in the shop screen, this only shows them).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/UI.HUDScreens.QuizScreen.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/UI.HUDScreens.QuizScreen.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "UI.HUDScreens.QuizScreen",
+      "Summary": "<p sourcefile=\"api/UI.HUDScreens.QuizScreen.yml\" sourcestartlinenumber=\"1\">Goes on the GameUI object. mid game and post game quiz, questions from QuizLibrary\n(Resources/Config/ResearchFrenzyQuizzes.csv, read at startup).\nsame questions every time, order is shuffled with the game seed. results only show at the end.\nTODO: sending the answers with SaveQuizData</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/UI.HUDScreens.SoundPanel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/UI.HUDScreens.SoundPanel.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "UI.HUDScreens.SoundPanel",
+      "Summary": "<p sourcefile=\"api/UI.HUDScreens.SoundPanel.yml\" sourcestartlinenumber=\"1\">Goes on the GameUI object. Its elements are in GameUI.uxml (&quot;sound-panel&quot;).\nOpened by the HUD's SOUND button. Three sliders: Master, Game Sounds and Button Clicks (SoundSettings).\nMoving a slider changes the volume straight away and remembers it on this device.\nThe game is paused while it's open, like the help and timer options.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/UI.HUDScreens.StartScreen.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/UI.HUDScreens.StartScreen.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "UI.HUDScreens.StartScreen",
+      "Summary": "<p sourcefile=\"api/UI.HUDScreens.StartScreen.yml\" sourcestartlinenumber=\"1\">Goes on the GameUI object (the one with the PanelRenderer and GameUIPanel).\npage 1 is the research link (intro), page 2 is picking the starting researcher.\nwhen the player hits Start Day 1 the start screen hides and GameStarted fires.\npage 1 has LEAVE, CONTINUE (only when there's a save: loads it, ContinueRequested fires)\nand NEW GAME (goes to page 2).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/UI.HUDScreens.SummaryUI.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/UI.HUDScreens.SummaryUI.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "UI.HUDScreens.SummaryUI",
+      "Summary": "<p sourcefile=\"api/UI.HUDScreens.SummaryUI.yml\" sourcestartlinenumber=\"1\">Builds the pieces the results screens share, so each screen only says WHAT to show.\nThe day summary, the quiz results, the game over screen and the game summary all use the same tiles, cards and\nanswer rows (the summary-tile, study-card and answer-row classes in GameUI.uss).</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/UI.HUDScreens.TimerOptionsPanel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/UI.HUDScreens.TimerOptionsPanel.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "UI.HUDScreens.TimerOptionsPanel",
+      "Summary": "<p sourcefile=\"api/UI.HUDScreens.TimerOptionsPanel.yml\" sourcestartlinenumber=\"1\">Goes on the GameUI object. Its elements are in GameUI.uxml (&quot;timer-options&quot;).\nThe accessibility choice for the time limits: STANDARD, EXTENDED TIME or NO TIME LIMIT (TimerSettings).\nOpened from the start screen's TIMER OPTIONS button and from the HUD's SETTINGS button.\nThe game is paused while it's open (Time.timeScale = 0), so reading the options never costs the player time.\nThe option names and descriptions are on the Inspector.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/UI.HUDScreens.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/UI.HUDScreens.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "UI.HUDScreens",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/UI.HireTab.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/UI.HireTab.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "UI.HireTab",
+      "Summary": "<p sourcefile=\"api/UI.HireTab.yml\" sourcestartlinenumber=\"1\">The shop's hire tab. goes on the ShopUI object next to the ShopScreen.\none ResearcherCard.uxml per researcher the FirmController says can be hired.\nHIRE asks the FirmController to put them in a cubicle. the screen stays open and the list rebuilds without them.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/UI.MethodologyTray.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/UI.MethodologyTray.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "UI.MethodologyTray",
+      "Summary": "<p sourcefile=\"api/UI.MethodologyTray.yml\" sourcestartlinenumber=\"1\">Wraps the four buttons in ResearcherMethodologyComponent.uxml.\nthe match screen and the hire screen both show a researcher's methods with it.\nnot a MonoBehaviour, just a helper: make one with the component's root element.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/UI.ShopScreen.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/UI.ShopScreen.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "UI.ShopScreen",
+      "Summary": "<p sourcefile=\"api/UI.ShopScreen.yml\" sourcestartlinenumber=\"1\">Goes on the ShopUI object in the UI scene (PanelRenderer with ShopScreen.uxml).\none window with a tab button for every ShopTab component on this same GameObject (Upgrades, Hire, ...).\nit always opens on the first tab. buying or hiring doesn't close it, the tab just rebuilds.\nthe player leaves with the CLOSE button. for now the HUD's Upgrades button opens it.\nOpens when a day ends (OpenAtDayEnd), before the day summary. Then the close button\nsays &quot;DAY SUMMARY&quot; and closing the shop fires ClosedAtDayEnd, which UIInitializer turns into the day summary.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/UI.ShopTab.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/UI.ShopTab.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "UI.ShopTab",
+      "Summary": "<p sourcefile=\"api/UI.ShopTab.yml\" sourcestartlinenumber=\"1\">Base class for one tab of the shop screen (Upgrades, Hire, ...).\nput tab components on the same GameObject as the ShopScreen. the shop makes one tab button per component,\nin the order they're listed in the Inspector, and opens on the first one.\nto add a new tab later: make a class that extends ShopTab, write Fill(), and add it to the ShopUI object.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/UI.UIInitializer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/UI.UIInitializer.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "UI.UIInitializer",
+      "Summary": "<p sourcefile=\"api/UI.UIInitializer.yml\" sourcestartlinenumber=\"1\">Goes on the UIRoot object in the UI scene.\nthe bootstrap SceneLoader looks for one ISceneInitializable per scene and calls InitializeScene on it,\nso this is where the UI gets access to the game systems (data manager etc).\nday ends -&gt; shop (upgrades + hire) -&gt; DAY SUMMARY button -&gt; day summary -&gt; Continue -&gt; (day 4: mid-game quiz) -&gt; next day.\nThe shop's close button opens the summary (ShopScreen.ClosedAtDayEnd -&gt; OnShopClosedAtDayEnd).\nAfter the last day there's no shop: the summary opens straight away, then the final quiz.\nthe summary's SAVE &amp; CONTINUE / SAVE &amp; QUIT save the game first. A save is made AT the day summary,\nso CONTINUE on the start screen carries on from that point: AfterDaySummary below, the same as pressing\nSAVE &amp; CONTINUE. SAVE &amp; QUIT reloads the game, which brings back the start screen.\nGAME OVER: a failed day (FirmController.DayFailed) opens the game over screen instead of the shop and summary.\nRESTART DAY -&gt; FirmController.RestartDay. RESTART GAME -&gt; the start screen's researcher pick -&gt; a new game.\nCONTINUE on the start screen goes back to the game over screen if the save was made there.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/UI.UpgradesTab.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/UI.UpgradesTab.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "UI.UpgradesTab",
+      "Summary": "<p sourcefile=\"api/UI.UpgradesTab.yml\" sourcestartlinenumber=\"1\">The shop's upgrades tab. goes on the ShopUI object next to the ShopScreen.\none UpgradeCard.uxml per upgrade in the UpgradeController's list: picture, name, description, levels, BUY.\nbuying is UpgradeController.TryBuy. this only shows the cards and passes the click on.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/UI.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/UI.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "UI",
+      "Summary": null
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "api/index.md",
+      "output": {
+        ".html": {
+          "relative_path": "api/index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "api/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/toc.html"
+        },
+        ".json": {
+          "relative_path": "api/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/api.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/api.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/architecture.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/architecture.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/data-logging.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/data-logging.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/decisions.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/decisions.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/glossary.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/glossary.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/installation.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/installation.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/open-items.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/open-items.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/structure.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/structure.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "docs/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "docs/toc.html"
+        },
+        ".json": {
+          "relative_path": "docs/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/usage.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/usage.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "index.md",
+      "output": {
+        ".html": {
+          "relative_path": "index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "toc.html"
+        },
+        ".json": {
+          "relative_path": "toc.json"
+        }
+      },
+      "version": ""
+    }
+  ],
+  "groups": [
+    {
+      "xrefmap": "xrefmap.yml"
+    }
+  ]
+}

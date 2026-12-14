@@ -1,0 +1,95 @@
+### YamlMime:ManagedReference
+items:
+- uid: Researchers.ResearcherState
+  commentId: T:Researchers.ResearcherState
+  id: ResearcherState
+  parent: Researchers
+  children:
+  - Researchers.ResearcherState.Available
+  - Researchers.ResearcherState.Busy
+  langs:
+  - csharp
+  - vb
+  name: ResearcherState
+  nameWithType: ResearcherState
+  fullName: Researchers.ResearcherState
+  type: Enum
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ResearcherState
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+    startLine: 11
+  namespace: Researchers
+  summary: >-
+    The possible states a Researcher can be in. Available= Can be assigned to a client. Busy: Currently working with
+
+    client
+  example: []
+  syntax:
+    content: public enum ResearcherState
+    content.vb: Public Enum ResearcherState
+- uid: Researchers.ResearcherState.Available
+  commentId: F:Researchers.ResearcherState.Available
+  id: Available
+  parent: Researchers.ResearcherState
+  langs:
+  - csharp
+  - vb
+  name: Available
+  nameWithType: ResearcherState.Available
+  fullName: Researchers.ResearcherState.Available
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Available
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+    startLine: 13
+  namespace: Researchers
+  syntax:
+    content: Available = 0
+    return:
+      type: Researchers.ResearcherState
+- uid: Researchers.ResearcherState.Busy
+  commentId: F:Researchers.ResearcherState.Busy
+  id: Busy
+  parent: Researchers.ResearcherState
+  langs:
+  - csharp
+  - vb
+  name: Busy
+  nameWithType: ResearcherState.Busy
+  fullName: Researchers.ResearcherState.Busy
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Busy
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+    startLine: 14
+  namespace: Researchers
+  syntax:
+    content: Busy = 1
+    return:
+      type: Researchers.ResearcherState
+references:
+- uid: Researchers
+  commentId: N:Researchers
+  href: Researchers.html
+  name: Researchers
+  nameWithType: Researchers
+  fullName: Researchers
+- uid: Researchers.ResearcherState
+  commentId: T:Researchers.ResearcherState
+  parent: Researchers
+  href: Researchers.ResearcherState.html
+  name: ResearcherState
+  nameWithType: ResearcherState
+  fullName: Researchers.ResearcherState

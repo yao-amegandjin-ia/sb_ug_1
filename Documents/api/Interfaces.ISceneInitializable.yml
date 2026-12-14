@@ -1,0 +1,84 @@
+### YamlMime:ManagedReference
+items:
+- uid: Interfaces.ISceneInitializable
+  commentId: T:Interfaces.ISceneInitializable
+  id: ISceneInitializable
+  parent: Interfaces
+  children:
+  - Interfaces.ISceneInitializable.InitializeScene(Bootstrap.GameSystems)
+  langs:
+  - csharp
+  - vb
+  name: ISceneInitializable
+  nameWithType: ISceneInitializable
+  fullName: Interfaces.ISceneInitializable
+  type: Interface
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Interfaces/ISceneInitializable.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ISceneInitializable
+    path: ../Research Frenzy!/Assets/Scripts/Interfaces/ISceneInitializable.cs
+    startLine: 7
+  namespace: Interfaces
+  summary: If this interface is not implemented by a scene, you will not get access to the persistent game systems...so implement it.
+  example: []
+  syntax:
+    content: public interface ISceneInitializable
+    content.vb: Public Interface ISceneInitializable
+- uid: Interfaces.ISceneInitializable.InitializeScene(Bootstrap.GameSystems)
+  commentId: M:Interfaces.ISceneInitializable.InitializeScene(Bootstrap.GameSystems)
+  id: InitializeScene(Bootstrap.GameSystems)
+  parent: Interfaces.ISceneInitializable
+  langs:
+  - csharp
+  - vb
+  name: InitializeScene(GameSystems)
+  nameWithType: ISceneInitializable.InitializeScene(GameSystems)
+  fullName: Interfaces.ISceneInitializable.InitializeScene(Bootstrap.GameSystems)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Interfaces/ISceneInitializable.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: InitializeScene
+    path: ../Research Frenzy!/Assets/Scripts/Interfaces/ISceneInitializable.cs
+    startLine: 12
+  namespace: Interfaces
+  summary: This method should handle the initialization of dependencies for any systems you create on the scene level. Provided is the GameSystems object for accessing persistent systems.
+  example: []
+  syntax:
+    content: void InitializeScene(GameSystems gameSystems)
+    parameters:
+    - id: gameSystems
+      type: Bootstrap.GameSystems
+    content.vb: Sub InitializeScene(gameSystems As GameSystems)
+  overload: Interfaces.ISceneInitializable.InitializeScene*
+references:
+- uid: Interfaces
+  commentId: N:Interfaces
+  href: Interfaces.html
+  name: Interfaces
+  nameWithType: Interfaces
+  fullName: Interfaces
+- uid: Interfaces.ISceneInitializable.InitializeScene*
+  commentId: Overload:Interfaces.ISceneInitializable.InitializeScene
+  href: Interfaces.ISceneInitializable.html#Interfaces_ISceneInitializable_InitializeScene_Bootstrap_GameSystems_
+  name: InitializeScene
+  nameWithType: ISceneInitializable.InitializeScene
+  fullName: Interfaces.ISceneInitializable.InitializeScene
+- uid: Bootstrap.GameSystems
+  commentId: T:Bootstrap.GameSystems
+  parent: Bootstrap
+  href: Bootstrap.GameSystems.html
+  name: GameSystems
+  nameWithType: GameSystems
+  fullName: Bootstrap.GameSystems
+- uid: Bootstrap
+  commentId: N:Bootstrap
+  href: Bootstrap.html
+  name: Bootstrap
+  nameWithType: Bootstrap
+  fullName: Bootstrap

@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class GamePanel | Research Frenzy </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class GamePanel | Research Frenzy ">
+      
+      <meta name="description" content="One panel of GameUI.uxml that opens and closes. See the notes at the top of this file.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Research Frenzy">
+            Research Frenzy
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="UI.HUDScreens.GamePanel">
+
+
+
+  <h1 id="UI_HUDScreens_GamePanel" data-uid="UI.HUDScreens.GamePanel" class="text-break">
+Class GamePanel  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="UI.html">UI</a>.<a class="xref" href="UI.HUDScreens.html">HUDScreens</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>One panel of GameUI.uxml that opens and closes. See the notes at the top of this file.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public abstract class GamePanel : GameUIPart, IGameUIPart</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="UI.HUDScreens.GameUIPart.html">GameUIPart</a></div>
+      <div><span class="xref">GamePanel</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="UI.HUDScreens.IGameUIPart.html">IGameUIPart</a></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist derived">
+    <dt>Derived</dt>
+    <dd>
+      <div><a class="xref" href="UI.HUDScreens.CodexPanel.html">CodexPanel</a></div>
+      <div><a class="xref" href="UI.HUDScreens.DaySummary.html">DaySummary</a></div>
+      <div><a class="xref" href="UI.HUDScreens.FinalScreen.html">FinalScreen</a></div>
+      <div><a class="xref" href="UI.HUDScreens.GameOverScreen.html">GameOverScreen</a></div>
+      <div><a class="xref" href="UI.HUDScreens.GameSummaryScreen.html">GameSummaryScreen</a></div>
+      <div><a class="xref" href="UI.HUDScreens.HelpPanel.html">HelpPanel</a></div>
+      <div><a class="xref" href="UI.HUDScreens.ManageFirmPanel.html">ManageFirmPanel</a></div>
+      <div><a class="xref" href="UI.HUDScreens.QuizScreen.html">QuizScreen</a></div>
+      <div><a class="xref" href="UI.HUDScreens.SoundPanel.html">SoundPanel</a></div>
+      <div><a class="xref" href="UI.HUDScreens.StartScreen.html">StartScreen</a></div>
+      <div><a class="xref" href="UI.HUDScreens.TimerOptionsPanel.html">TimerOptionsPanel</a></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_Root">GameUIPart.Root</a>
+    </div>
+    <div>
+      <a class="xref" href="UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_Bind_VisualElement_">GameUIPart.Bind(VisualElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_Find__1_System_String_">GameUIPart.Find&lt;T&gt;(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_HookButton_System_String_System_Action_">GameUIPart.HookButton(string, Action)</a>
+    </div>
+  </dd></dl>
+
+
+
+
+  <h2 id="UI_HUDScreens_GamePanel_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>GameUIPart and GamePanel - the base classes for the scripts on the GameUI object (HUD, codex, day summary, quiz...).
+They do for GameUI.uxml what ModalScreen does for the popups: look things up with a warning instead of a
+NullReferenceException, hook up buttons, and (GamePanel) open and close a panel with the &quot;hidden&quot; USS class.</p>
+<p>GameUIPart  anything that reads GameUI.uxml: Find&lt;T&gt;(name), HookButton(name, onClick). The HUD uses only this.
+GamePanel   a part that is ONE panel you can open and close (the codex, the quiz, the game over screen...).
+Give it the panel's element name (PanelName), and it handles IsOpen, Show(), Close() and the
+&quot;hidden&quot; class. Panels that pause the game while open (help, timer options, sound) say so with
+PausesGame, and the pausing is shared, so two paused panels can't unfreeze the game early.</p>
+<p>GameUIPanel calls Bind(root) once the PanelRenderer has built the UI (and again if it rebuilds it).
+A panel can be opened before that (IsOpen is remembered), and it appears as soon as the UI is there.</p>
+</div>
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="UI_HUDScreens_GamePanel_IsOpen_" data-uid="UI.HUDScreens.GamePanel.IsOpen*"></a>
+
+  <h3 id="UI_HUDScreens_GamePanel_IsOpen" data-uid="UI.HUDScreens.GamePanel.IsOpen">
+  IsOpen
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True while the panel is open.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsOpen { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="UI_HUDScreens_GamePanel_Panel_" data-uid="UI.HUDScreens.GamePanel.Panel*"></a>
+
+  <h3 id="UI_HUDScreens_GamePanel_Panel" data-uid="UI.HUDScreens.GamePanel.Panel">
+  Panel
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The panel's element. Null until the UI has loaded (or if the UXML doesn't have it).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected VisualElement Panel { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">VisualElement</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="UI_HUDScreens_GamePanel_PanelName_" data-uid="UI.HUDScreens.GamePanel.PanelName*"></a>
+
+  <h3 id="UI_HUDScreens_GamePanel_PanelName" data-uid="UI.HUDScreens.GamePanel.PanelName">
+  PanelName
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The name of this panel's element in GameUI.uxml, e.g. &quot;codex&quot;.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected abstract string PanelName { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="UI_HUDScreens_GamePanel_PausesGame_" data-uid="UI.HUDScreens.GamePanel.PausesGame*"></a>
+
+  <h3 id="UI_HUDScreens_GamePanel_PausesGame" data-uid="UI.HUDScreens.GamePanel.PausesGame">
+  PausesGame
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True: the game is paused (Time.timeScale = 0) while this panel is open.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected virtual bool PausesGame { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="UI_HUDScreens_GamePanel_BindPanel_" data-uid="UI.HUDScreens.GamePanel.BindPanel*"></a>
+
+  <h3 id="UI_HUDScreens_GamePanel_BindPanel_VisualElement_" data-uid="UI.HUDScreens.GamePanel.BindPanel(VisualElement)">
+  BindPanel(VisualElement)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Look up the panel's elements and hook up its buttons. Panel and Root are already set.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected abstract void BindPanel(VisualElement root)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>root</code> <span class="xref">VisualElement</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="UI_HUDScreens_GamePanel_Close_" data-uid="UI.HUDScreens.GamePanel.Close*"></a>
+
+  <h3 id="UI_HUDScreens_GamePanel_Close" data-uid="UI.HUDScreens.GamePanel.Close">
+  Close()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Hides the panel. Does nothing if it's already closed.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Close()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="UI_HUDScreens_GamePanel_OnBind_" data-uid="UI.HUDScreens.GamePanel.OnBind*"></a>
+
+  <h3 id="UI_HUDScreens_GamePanel_OnBind_VisualElement_" data-uid="UI.HUDScreens.GamePanel.OnBind(VisualElement)">
+  OnBind(VisualElement)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Look up elements and hook up buttons here. Root is already set.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override sealed void OnBind(VisualElement root)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>root</code> <span class="xref">VisualElement</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="UI_HUDScreens_GamePanel_OnDisable_" data-uid="UI.HUDScreens.GamePanel.OnDisable*"></a>
+
+  <h3 id="UI_HUDScreens_GamePanel_OnDisable" data-uid="UI.HUDScreens.GamePanel.OnDisable">
+  OnDisable()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Unpauses the game if the UI is unloaded while a pausing panel is open.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected virtual void OnDisable()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="UI_HUDScreens_GamePanel_OnHidden_" data-uid="UI.HUDScreens.GamePanel.OnHidden*"></a>
+
+  <h3 id="UI_HUDScreens_GamePanel_OnHidden" data-uid="UI.HUDScreens.GamePanel.OnHidden">
+  OnHidden()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The panel just closed. Forget whatever it was showing here.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected virtual void OnHidden()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="UI_HUDScreens_GamePanel_OnShown_" data-uid="UI.HUDScreens.GamePanel.OnShown*"></a>
+
+  <h3 id="UI_HUDScreens_GamePanel_OnShown" data-uid="UI.HUDScreens.GamePanel.OnShown">
+  OnShown()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The panel just opened (or the UI reloaded while it was open). Fill in what it shows here.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected virtual void OnShown()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="UI_HUDScreens_GamePanel_Show_" data-uid="UI.HUDScreens.GamePanel.Show*"></a>
+
+  <h3 id="UI_HUDScreens_GamePanel_Show" data-uid="UI.HUDScreens.GamePanel.Show">
+  Show()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Opens the panel and fills it (OnShown). Each panel wraps this in its own public Open or Show, so callers
+have to pass what the panel needs. Calling it again while open fills the panel again.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected void Show()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

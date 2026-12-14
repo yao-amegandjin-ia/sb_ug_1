@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class DayClock | Research Frenzy </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class DayClock | Research Frenzy ">
+      
+      <meta name="description" content="The day timer and the day&#39;s phase. A plain class, FirmController owns it.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Research Frenzy">
+            Research Frenzy
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="GameLogic.DayClock">
+
+
+
+  <h1 id="GameLogic_DayClock" data-uid="GameLogic.DayClock" class="text-break">
+Class DayClock  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="GameLogic.html">GameLogic</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>The day timer and the day's phase. A plain class, FirmController owns it.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class DayClock</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">DayClock</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+  <h2 id="GameLogic_DayClock_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>DayClock - the day timer and which part of the day it is (DayPhase).
+FirmController makes one, ticks it in Update, and asks it whether the doors are open, the firm is closing, and so on.
+The HUD reads TimeLeft and IsClosing from it (FirmController.Clock).
+It knows nothing about clients or money: it only counts down and remembers the phase.</p>
+</div>
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="GameLogic_DayClock__ctor_" data-uid="GameLogic.DayClock.#ctor*"></a>
+
+  <h3 id="GameLogic_DayClock__ctor_System_Func_System_Single__" data-uid="GameLogic.DayClock.#ctor(System.Func{System.Single})">
+  DayClock(Func&lt;float&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a clock that asks dayLength for the length of each new day.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DayClock(Func&lt;float&gt; dayLength)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>dayLength</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-1">Func</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="GameLogic_DayClock_DoorsOpen_" data-uid="GameLogic.DayClock.DoorsOpen*"></a>
+
+  <h3 id="GameLogic_DayClock_DoorsOpen" data-uid="GameLogic.DayClock.DoorsOpen">
+  DoorsOpen
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True while new clients may come in.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool DoorsOpen { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameLogic_DayClock_IsClosing_" data-uid="GameLogic.DayClock.IsClosing*"></a>
+
+  <h3 id="GameLogic_DayClock_IsClosing" data-uid="GameLogic.DayClock.IsClosing">
+  IsClosing
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True when the timer has run out but the day carries on until the clients still in the firm have left.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsClosing { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameLogic_DayClock_IsDayRunning_" data-uid="GameLogic.DayClock.IsDayRunning*"></a>
+
+  <h3 id="GameLogic_DayClock_IsDayRunning" data-uid="GameLogic.DayClock.IsDayRunning">
+  IsDayRunning
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True from the start of the day until EndDay begins (Running or Closing).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsDayRunning { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameLogic_DayClock_Phase_" data-uid="GameLogic.DayClock.Phase*"></a>
+
+  <h3 id="GameLogic_DayClock_Phase" data-uid="GameLogic.DayClock.Phase">
+  Phase
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Where the day is now.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DayPhase Phase { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="GameLogic.DayPhase.html">DayPhase</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameLogic_DayClock_TimeLeft_" data-uid="GameLogic.DayClock.TimeLeft*"></a>
+
+  <h3 id="GameLogic_DayClock_TimeLeft" data-uid="GameLogic.DayClock.TimeLeft">
+  TimeLeft
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Seconds left today. Before a day starts it's the full length, once it ends it's 0.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float TimeLeft { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="GameLogic_DayClock_EndDay_" data-uid="GameLogic.DayClock.EndDay*"></a>
+
+  <h3 id="GameLogic_DayClock_EndDay" data-uid="GameLogic.DayClock.EndDay">
+  EndDay()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The day is over (EndDay finished its wrap-up).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void EndDay()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_DayClock_OnTimerModeChanged_" data-uid="GameLogic.DayClock.OnTimerModeChanged*"></a>
+
+  <h3 id="GameLogic_DayClock_OnTimerModeChanged_GameLogic_TimerMode_GameLogic_TimerMode_" data-uid="GameLogic.DayClock.OnTimerModeChanged(GameLogic.TimerMode,GameLogic.TimerMode)">
+  OnTimerModeChanged(TimerMode, TimerMode)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The player changed the timer option. While the doors are open, the time left is stretched or shrunk to
+match, so switching to EXTENDED halfway through a day gives the extra time for the rest of it. Going to or
+from NO LIMIT just stops or restarts the clock where it is. Between days the HUD shows the new full length.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void OnTimerModeChanged(TimerMode oldMode, TimerMode newMode)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>oldMode</code> <a class="xref" href="GameLogic.TimerMode.html">TimerMode</a></dt>
+    <dd></dd>
+    <dt><code>newMode</code> <a class="xref" href="GameLogic.TimerMode.html">TimerMode</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_DayClock_ShowFullDay_" data-uid="GameLogic.DayClock.ShowFullDay*"></a>
+
+  <h3 id="GameLogic_DayClock_ShowFullDay" data-uid="GameLogic.DayClock.ShowFullDay">
+  ShowFullDay()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Shows the full length of the next day (so the HUD isn't stuck on 0:00 between days).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ShowFullDay()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_DayClock_StartClosing_" data-uid="GameLogic.DayClock.StartClosing*"></a>
+
+  <h3 id="GameLogic_DayClock_StartClosing" data-uid="GameLogic.DayClock.StartClosing">
+  StartClosing()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The time is up but clients are still in the firm: the doors close.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void StartClosing()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_DayClock_StartDay_" data-uid="GameLogic.DayClock.StartDay*"></a>
+
+  <h3 id="GameLogic_DayClock_StartDay" data-uid="GameLogic.DayClock.StartDay">
+  StartDay()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>A new day: the full length, and the doors open.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void StartDay()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_DayClock_StartWrapUp_" data-uid="GameLogic.DayClock.StartWrapUp*"></a>
+
+  <h3 id="GameLogic_DayClock_StartWrapUp" data-uid="GameLogic.DayClock.StartWrapUp">
+  StartWrapUp()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>EndDay started: the timer stops at 0 while the last sessions are collected.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float StartWrapUp()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd><p>How long the firm stayed open after the timer ran out (0 if it wasn't closing).</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_DayClock_Tick_" data-uid="GameLogic.DayClock.Tick*"></a>
+
+  <h3 id="GameLogic_DayClock_Tick_System_Single_" data-uid="GameLogic.DayClock.Tick(System.Single)">
+  Tick(float)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Counts down by deltaTime (only while Running, and only when the timer option has a time limit).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Tick(float deltaTime)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>deltaTime</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True on the frame the time runs out.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

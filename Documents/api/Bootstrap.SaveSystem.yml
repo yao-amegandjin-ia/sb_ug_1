@@ -1,0 +1,953 @@
+### YamlMime:ManagedReference
+items:
+- uid: Bootstrap.SaveSystem
+  commentId: T:Bootstrap.SaveSystem
+  id: SaveSystem
+  parent: Bootstrap
+  children:
+  - Bootstrap.SaveSystem.#ctor(System.String)
+  - Bootstrap.SaveSystem.#ctor(System.String,System.String,System.Int32)
+  - Bootstrap.SaveSystem.EndGame(GameDataObjects.PlayerData)
+  - Bootstrap.SaveSystem.LoadGame
+  - Bootstrap.SaveSystem.SaveGame(GameDataObjects.SaveData)
+  - Bootstrap.SaveSystem.SaveQuizData(Interfaces.QuizType,System.Collections.Generic.Dictionary{System.Int32,System.Int32})
+  langs:
+  - csharp
+  - vb
+  name: SaveSystem
+  nameWithType: SaveSystem
+  fullName: Bootstrap.SaveSystem
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/SaveSystem.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: SaveSystem
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/SaveSystem.cs
+    startLine: 47
+  namespace: Bootstrap
+  summary: This is the concrete adapter implementation for the SaveSystem. Implement a seperate concrete class and inject the new dependency to switch this out.
+  example: []
+  syntax:
+    content: 'public class SaveSystem : BaseSaveSystem, ISaveSystem'
+    content.vb: Public Class SaveSystem Inherits BaseSaveSystem Implements ISaveSystem
+  inheritance:
+  - System.Object
+  - Bootstrap.BaseSaveSystem
+  implements:
+  - Interfaces.ISaveSystem
+  inheritedMembers:
+  - Bootstrap.BaseSaveSystem.apiBaseUrl
+  - Bootstrap.BaseSaveSystem.Describe
+  - Bootstrap.BaseSaveSystem.DeleteSave
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: Bootstrap.SaveSystem.#ctor(System.String,System.String,System.Int32)
+  commentId: M:Bootstrap.SaveSystem.#ctor(System.String,System.String,System.Int32)
+  id: '#ctor(System.String,System.String,System.Int32)'
+  parent: Bootstrap.SaveSystem
+  langs:
+  - csharp
+  - vb
+  name: SaveSystem(string, string, int)
+  nameWithType: SaveSystem.SaveSystem(string, string, int)
+  fullName: Bootstrap.SaveSystem.SaveSystem(string, string, int)
+  type: Constructor
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/SaveSystem.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: .ctor
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/SaveSystem.cs
+    startLine: 57
+  namespace: Bootstrap
+  example: []
+  syntax:
+    content: public SaveSystem(string apiBaseUrl, string playerId, int seed)
+    parameters:
+    - id: apiBaseUrl
+      type: System.String
+    - id: playerId
+      type: System.String
+      description: "Null if there's no player id yet: the API makes one."
+    - id: seed
+      type: System.Int32
+      description: Seed for a new session.
+    content.vb: Public Sub New(apiBaseUrl As String, playerId As String, seed As Integer)
+  overload: Bootstrap.SaveSystem.#ctor*
+  nameWithType.vb: SaveSystem.New(String, String, Integer)
+  fullName.vb: Bootstrap.SaveSystem.New(String, String, Integer)
+  name.vb: New(String, String, Integer)
+- uid: Bootstrap.SaveSystem.#ctor(System.String)
+  commentId: M:Bootstrap.SaveSystem.#ctor(System.String)
+  id: '#ctor(System.String)'
+  parent: Bootstrap.SaveSystem
+  langs:
+  - csharp
+  - vb
+  name: SaveSystem(string)
+  nameWithType: SaveSystem.SaveSystem(string)
+  fullName: Bootstrap.SaveSystem.SaveSystem(string)
+  type: Constructor
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/SaveSystem.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: .ctor
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/SaveSystem.cs
+    startLine: 64
+  namespace: Bootstrap
+  summary: Creates a save system that talks to the REST API at this base URL.
+  example: []
+  syntax:
+    content: public SaveSystem(string apiBaseUrl)
+    parameters:
+    - id: apiBaseUrl
+      type: System.String
+    content.vb: Public Sub New(apiBaseUrl As String)
+  overload: Bootstrap.SaveSystem.#ctor*
+  nameWithType.vb: SaveSystem.New(String)
+  fullName.vb: Bootstrap.SaveSystem.New(String)
+  name.vb: New(String)
+- uid: Bootstrap.SaveSystem.LoadGame
+  commentId: M:Bootstrap.SaveSystem.LoadGame
+  id: LoadGame
+  parent: Bootstrap.SaveSystem
+  langs:
+  - csharp
+  - vb
+  name: LoadGame()
+  nameWithType: SaveSystem.LoadGame()
+  fullName: Bootstrap.SaveSystem.LoadGame()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/SaveSystem.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: LoadGame
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/SaveSystem.cs
+    startLine: 71
+  namespace: Bootstrap
+  summary: Calls the create-or-resume endpoint on every load. Load is only called on game start up.
+  example: []
+  syntax:
+    content: public override Awaitable<SaveData> LoadGame()
+    return:
+      type: Awaitable{GameDataObjects.SaveData}
+    content.vb: Public Overrides Function LoadGame() As Awaitable(Of SaveData)
+  overridden: Bootstrap.BaseSaveSystem.LoadGame
+  overload: Bootstrap.SaveSystem.LoadGame*
+- uid: Bootstrap.SaveSystem.SaveGame(GameDataObjects.SaveData)
+  commentId: M:Bootstrap.SaveSystem.SaveGame(GameDataObjects.SaveData)
+  id: SaveGame(GameDataObjects.SaveData)
+  parent: Bootstrap.SaveSystem
+  langs:
+  - csharp
+  - vb
+  name: SaveGame(SaveData)
+  nameWithType: SaveSystem.SaveGame(SaveData)
+  fullName: Bootstrap.SaveSystem.SaveGame(GameDataObjects.SaveData)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/SaveSystem.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: SaveGame
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/SaveSystem.cs
+    startLine: 109
+  namespace: Bootstrap
+  summary: Saves the whole game state.
+  example: []
+  syntax:
+    content: public override Awaitable SaveGame(SaveData saveData)
+    parameters:
+    - id: saveData
+      type: GameDataObjects.SaveData
+    return:
+      type: Awaitable
+    content.vb: Public Overrides Function SaveGame(saveData As SaveData) As Awaitable
+  overridden: Bootstrap.BaseSaveSystem.SaveGame(GameDataObjects.SaveData)
+  overload: Bootstrap.SaveSystem.SaveGame*
+- uid: Bootstrap.SaveSystem.EndGame(GameDataObjects.PlayerData)
+  commentId: M:Bootstrap.SaveSystem.EndGame(GameDataObjects.PlayerData)
+  id: EndGame(GameDataObjects.PlayerData)
+  parent: Bootstrap.SaveSystem
+  langs:
+  - csharp
+  - vb
+  name: EndGame(PlayerData)
+  nameWithType: SaveSystem.EndGame(PlayerData)
+  fullName: Bootstrap.SaveSystem.EndGame(GameDataObjects.PlayerData)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/SaveSystem.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: EndGame
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/SaveSystem.cs
+    startLine: 148
+  namespace: Bootstrap
+  summary: Pass a null PlayerData if not sending back a final player state
+  example: []
+  syntax:
+    content: public override Awaitable EndGame(PlayerData finalPlayerState)
+    parameters:
+    - id: finalPlayerState
+      type: GameDataObjects.PlayerData
+    return:
+      type: Awaitable
+    content.vb: Public Overrides Function EndGame(finalPlayerState As PlayerData) As Awaitable
+  overridden: Bootstrap.BaseSaveSystem.EndGame(GameDataObjects.PlayerData)
+  overload: Bootstrap.SaveSystem.EndGame*
+- uid: Bootstrap.SaveSystem.SaveQuizData(Interfaces.QuizType,System.Collections.Generic.Dictionary{System.Int32,System.Int32})
+  commentId: M:Bootstrap.SaveSystem.SaveQuizData(Interfaces.QuizType,System.Collections.Generic.Dictionary{System.Int32,System.Int32})
+  id: SaveQuizData(Interfaces.QuizType,System.Collections.Generic.Dictionary{System.Int32,System.Int32})
+  parent: Bootstrap.SaveSystem
+  langs:
+  - csharp
+  - vb
+  name: SaveQuizData(QuizType, Dictionary<int, int>)
+  nameWithType: SaveSystem.SaveQuizData(QuizType, Dictionary<int, int>)
+  fullName: Bootstrap.SaveSystem.SaveQuizData(Interfaces.QuizType, System.Collections.Generic.Dictionary<int, int>)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/SaveSystem.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: SaveQuizData
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/SaveSystem.cs
+    startLine: 165
+  namespace: Bootstrap
+  summary: Saves the answers to one quiz (question id to picked option). Not called by the game yet.
+  example: []
+  syntax:
+    content: public override Awaitable SaveQuizData(QuizType quizType, Dictionary<int, int> responses)
+    parameters:
+    - id: quizType
+      type: Interfaces.QuizType
+    - id: responses
+      type: System.Collections.Generic.Dictionary{System.Int32,System.Int32}
+    return:
+      type: Awaitable
+    content.vb: Public Overrides Function SaveQuizData(quizType As QuizType, responses As Dictionary(Of Integer, Integer)) As Awaitable
+  overridden: Bootstrap.BaseSaveSystem.SaveQuizData(Interfaces.QuizType,System.Collections.Generic.Dictionary{System.Int32,System.Int32})
+  overload: Bootstrap.SaveSystem.SaveQuizData*
+  nameWithType.vb: SaveSystem.SaveQuizData(QuizType, Dictionary(Of Integer, Integer))
+  fullName.vb: Bootstrap.SaveSystem.SaveQuizData(Interfaces.QuizType, System.Collections.Generic.Dictionary(Of Integer, Integer))
+  name.vb: SaveQuizData(QuizType, Dictionary(Of Integer, Integer))
+references:
+- uid: Bootstrap
+  commentId: N:Bootstrap
+  href: Bootstrap.html
+  name: Bootstrap
+  nameWithType: Bootstrap
+  fullName: Bootstrap
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: Bootstrap.BaseSaveSystem
+  commentId: T:Bootstrap.BaseSaveSystem
+  parent: Bootstrap
+  href: Bootstrap.BaseSaveSystem.html
+  name: BaseSaveSystem
+  nameWithType: BaseSaveSystem
+  fullName: Bootstrap.BaseSaveSystem
+- uid: Interfaces.ISaveSystem
+  commentId: T:Interfaces.ISaveSystem
+  parent: Interfaces
+  href: Interfaces.ISaveSystem.html
+  name: ISaveSystem
+  nameWithType: ISaveSystem
+  fullName: Interfaces.ISaveSystem
+- uid: Bootstrap.BaseSaveSystem.apiBaseUrl
+  commentId: F:Bootstrap.BaseSaveSystem.apiBaseUrl
+  parent: Bootstrap.BaseSaveSystem
+  href: Bootstrap.BaseSaveSystem.html#Bootstrap_BaseSaveSystem_apiBaseUrl
+  name: apiBaseUrl
+  nameWithType: BaseSaveSystem.apiBaseUrl
+  fullName: Bootstrap.BaseSaveSystem.apiBaseUrl
+- uid: Bootstrap.BaseSaveSystem.Describe
+  commentId: M:Bootstrap.BaseSaveSystem.Describe
+  parent: Bootstrap.BaseSaveSystem
+  href: Bootstrap.BaseSaveSystem.html#Bootstrap_BaseSaveSystem_Describe
+  name: Describe()
+  nameWithType: BaseSaveSystem.Describe()
+  fullName: Bootstrap.BaseSaveSystem.Describe()
+  spec.csharp:
+  - uid: Bootstrap.BaseSaveSystem.Describe
+    name: Describe
+    href: Bootstrap.BaseSaveSystem.html#Bootstrap_BaseSaveSystem_Describe
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: Bootstrap.BaseSaveSystem.Describe
+    name: Describe
+    href: Bootstrap.BaseSaveSystem.html#Bootstrap_BaseSaveSystem_Describe
+  - name: (
+  - name: )
+- uid: Bootstrap.BaseSaveSystem.DeleteSave
+  commentId: M:Bootstrap.BaseSaveSystem.DeleteSave
+  parent: Bootstrap.BaseSaveSystem
+  href: Bootstrap.BaseSaveSystem.html#Bootstrap_BaseSaveSystem_DeleteSave
+  name: DeleteSave()
+  nameWithType: BaseSaveSystem.DeleteSave()
+  fullName: Bootstrap.BaseSaveSystem.DeleteSave()
+  spec.csharp:
+  - uid: Bootstrap.BaseSaveSystem.DeleteSave
+    name: DeleteSave
+    href: Bootstrap.BaseSaveSystem.html#Bootstrap_BaseSaveSystem_DeleteSave
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: Bootstrap.BaseSaveSystem.DeleteSave
+    name: DeleteSave
+    href: Bootstrap.BaseSaveSystem.html#Bootstrap_BaseSaveSystem_DeleteSave
+  - name: (
+  - name: )
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Interfaces
+  commentId: N:Interfaces
+  href: Interfaces.html
+  name: Interfaces
+  nameWithType: Interfaces
+  fullName: Interfaces
+- uid: Bootstrap.SaveSystem.#ctor*
+  commentId: Overload:Bootstrap.SaveSystem.#ctor
+  href: Bootstrap.SaveSystem.html#Bootstrap_SaveSystem__ctor_System_String_System_String_System_Int32_
+  name: SaveSystem
+  nameWithType: SaveSystem.SaveSystem
+  fullName: Bootstrap.SaveSystem.SaveSystem
+  nameWithType.vb: SaveSystem.New
+  fullName.vb: Bootstrap.SaveSystem.New
+  name.vb: New
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: Bootstrap.BaseSaveSystem.LoadGame
+  commentId: M:Bootstrap.BaseSaveSystem.LoadGame
+  parent: Bootstrap.BaseSaveSystem
+  href: Bootstrap.BaseSaveSystem.html#Bootstrap_BaseSaveSystem_LoadGame
+  name: LoadGame()
+  nameWithType: BaseSaveSystem.LoadGame()
+  fullName: Bootstrap.BaseSaveSystem.LoadGame()
+  spec.csharp:
+  - uid: Bootstrap.BaseSaveSystem.LoadGame
+    name: LoadGame
+    href: Bootstrap.BaseSaveSystem.html#Bootstrap_BaseSaveSystem_LoadGame
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: Bootstrap.BaseSaveSystem.LoadGame
+    name: LoadGame
+    href: Bootstrap.BaseSaveSystem.html#Bootstrap_BaseSaveSystem_LoadGame
+  - name: (
+  - name: )
+- uid: Bootstrap.SaveSystem.LoadGame*
+  commentId: Overload:Bootstrap.SaveSystem.LoadGame
+  href: Bootstrap.SaveSystem.html#Bootstrap_SaveSystem_LoadGame
+  name: LoadGame
+  nameWithType: SaveSystem.LoadGame
+  fullName: Bootstrap.SaveSystem.LoadGame
+- uid: Awaitable{GameDataObjects.SaveData}
+  commentId: '!:Awaitable{GameDataObjects.SaveData}'
+  definition: Awaitable`1
+  href: GameDataObjects.SaveData.html
+  name: Awaitable<SaveData>
+  nameWithType: Awaitable<SaveData>
+  fullName: Awaitable<GameDataObjects.SaveData>
+  nameWithType.vb: Awaitable(Of SaveData)
+  fullName.vb: Awaitable(Of GameDataObjects.SaveData)
+  name.vb: Awaitable(Of SaveData)
+  spec.csharp:
+  - uid: Awaitable`1
+    name: Awaitable
+    isExternal: true
+  - name: <
+  - uid: GameDataObjects.SaveData
+    name: SaveData
+    href: GameDataObjects.SaveData.html
+  - name: '>'
+  spec.vb:
+  - uid: Awaitable`1
+    name: Awaitable
+    isExternal: true
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: GameDataObjects.SaveData
+    name: SaveData
+    href: GameDataObjects.SaveData.html
+  - name: )
+- uid: Awaitable`1
+  isExternal: true
+  name: Awaitable<>
+  nameWithType: Awaitable<>
+  fullName: Awaitable<>
+  nameWithType.vb: Awaitable(Of )
+  fullName.vb: Awaitable(Of )
+  name.vb: Awaitable(Of )
+  spec.csharp:
+  - uid: Awaitable`1
+    name: Awaitable
+    isExternal: true
+  - name: <
+  - name: ''
+  - name: '>'
+  spec.vb:
+  - uid: Awaitable`1
+    name: Awaitable
+    isExternal: true
+  - name: (
+  - name: Of
+  - name: " "
+  - name: ''
+  - name: )
+- uid: Bootstrap.BaseSaveSystem.SaveGame(GameDataObjects.SaveData)
+  commentId: M:Bootstrap.BaseSaveSystem.SaveGame(GameDataObjects.SaveData)
+  parent: Bootstrap.BaseSaveSystem
+  href: Bootstrap.BaseSaveSystem.html#Bootstrap_BaseSaveSystem_SaveGame_GameDataObjects_SaveData_
+  name: SaveGame(SaveData)
+  nameWithType: BaseSaveSystem.SaveGame(SaveData)
+  fullName: Bootstrap.BaseSaveSystem.SaveGame(GameDataObjects.SaveData)
+  spec.csharp:
+  - uid: Bootstrap.BaseSaveSystem.SaveGame(GameDataObjects.SaveData)
+    name: SaveGame
+    href: Bootstrap.BaseSaveSystem.html#Bootstrap_BaseSaveSystem_SaveGame_GameDataObjects_SaveData_
+  - name: (
+  - uid: GameDataObjects.SaveData
+    name: SaveData
+    href: GameDataObjects.SaveData.html
+  - name: )
+  spec.vb:
+  - uid: Bootstrap.BaseSaveSystem.SaveGame(GameDataObjects.SaveData)
+    name: SaveGame
+    href: Bootstrap.BaseSaveSystem.html#Bootstrap_BaseSaveSystem_SaveGame_GameDataObjects_SaveData_
+  - name: (
+  - uid: GameDataObjects.SaveData
+    name: SaveData
+    href: GameDataObjects.SaveData.html
+  - name: )
+- uid: Bootstrap.SaveSystem.SaveGame*
+  commentId: Overload:Bootstrap.SaveSystem.SaveGame
+  href: Bootstrap.SaveSystem.html#Bootstrap_SaveSystem_SaveGame_GameDataObjects_SaveData_
+  name: SaveGame
+  nameWithType: SaveSystem.SaveGame
+  fullName: Bootstrap.SaveSystem.SaveGame
+- uid: GameDataObjects.SaveData
+  commentId: T:GameDataObjects.SaveData
+  parent: GameDataObjects
+  href: GameDataObjects.SaveData.html
+  name: SaveData
+  nameWithType: SaveData
+  fullName: GameDataObjects.SaveData
+- uid: Awaitable
+  isExternal: true
+  name: Awaitable
+  nameWithType: Awaitable
+  fullName: Awaitable
+- uid: GameDataObjects
+  commentId: N:GameDataObjects
+  href: GameDataObjects.html
+  name: GameDataObjects
+  nameWithType: GameDataObjects
+  fullName: GameDataObjects
+- uid: Bootstrap.BaseSaveSystem.EndGame(GameDataObjects.PlayerData)
+  commentId: M:Bootstrap.BaseSaveSystem.EndGame(GameDataObjects.PlayerData)
+  parent: Bootstrap.BaseSaveSystem
+  href: Bootstrap.BaseSaveSystem.html#Bootstrap_BaseSaveSystem_EndGame_GameDataObjects_PlayerData_
+  name: EndGame(PlayerData)
+  nameWithType: BaseSaveSystem.EndGame(PlayerData)
+  fullName: Bootstrap.BaseSaveSystem.EndGame(GameDataObjects.PlayerData)
+  spec.csharp:
+  - uid: Bootstrap.BaseSaveSystem.EndGame(GameDataObjects.PlayerData)
+    name: EndGame
+    href: Bootstrap.BaseSaveSystem.html#Bootstrap_BaseSaveSystem_EndGame_GameDataObjects_PlayerData_
+  - name: (
+  - uid: GameDataObjects.PlayerData
+    name: PlayerData
+    href: GameDataObjects.PlayerData.html
+  - name: )
+  spec.vb:
+  - uid: Bootstrap.BaseSaveSystem.EndGame(GameDataObjects.PlayerData)
+    name: EndGame
+    href: Bootstrap.BaseSaveSystem.html#Bootstrap_BaseSaveSystem_EndGame_GameDataObjects_PlayerData_
+  - name: (
+  - uid: GameDataObjects.PlayerData
+    name: PlayerData
+    href: GameDataObjects.PlayerData.html
+  - name: )
+- uid: Bootstrap.SaveSystem.EndGame*
+  commentId: Overload:Bootstrap.SaveSystem.EndGame
+  href: Bootstrap.SaveSystem.html#Bootstrap_SaveSystem_EndGame_GameDataObjects_PlayerData_
+  name: EndGame
+  nameWithType: SaveSystem.EndGame
+  fullName: Bootstrap.SaveSystem.EndGame
+- uid: GameDataObjects.PlayerData
+  commentId: T:GameDataObjects.PlayerData
+  parent: GameDataObjects
+  href: GameDataObjects.PlayerData.html
+  name: PlayerData
+  nameWithType: PlayerData
+  fullName: GameDataObjects.PlayerData
+- uid: Bootstrap.BaseSaveSystem.SaveQuizData(Interfaces.QuizType,System.Collections.Generic.Dictionary{System.Int32,System.Int32})
+  commentId: M:Bootstrap.BaseSaveSystem.SaveQuizData(Interfaces.QuizType,System.Collections.Generic.Dictionary{System.Int32,System.Int32})
+  parent: Bootstrap.BaseSaveSystem
+  isExternal: true
+  href: Bootstrap.BaseSaveSystem.html#Bootstrap_BaseSaveSystem_SaveQuizData_Interfaces_QuizType_System_Collections_Generic_Dictionary_System_Int32_System_Int32__
+  name: SaveQuizData(QuizType, Dictionary<int, int>)
+  nameWithType: BaseSaveSystem.SaveQuizData(QuizType, Dictionary<int, int>)
+  fullName: Bootstrap.BaseSaveSystem.SaveQuizData(Interfaces.QuizType, System.Collections.Generic.Dictionary<int, int>)
+  nameWithType.vb: BaseSaveSystem.SaveQuizData(QuizType, Dictionary(Of Integer, Integer))
+  fullName.vb: Bootstrap.BaseSaveSystem.SaveQuizData(Interfaces.QuizType, System.Collections.Generic.Dictionary(Of Integer, Integer))
+  name.vb: SaveQuizData(QuizType, Dictionary(Of Integer, Integer))
+  spec.csharp:
+  - uid: Bootstrap.BaseSaveSystem.SaveQuizData(Interfaces.QuizType,System.Collections.Generic.Dictionary{System.Int32,System.Int32})
+    name: SaveQuizData
+    href: Bootstrap.BaseSaveSystem.html#Bootstrap_BaseSaveSystem_SaveQuizData_Interfaces_QuizType_System_Collections_Generic_Dictionary_System_Int32_System_Int32__
+  - name: (
+  - uid: Interfaces.QuizType
+    name: QuizType
+    href: Interfaces.QuizType.html
+  - name: ','
+  - name: " "
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: <
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: '>'
+  - name: )
+  spec.vb:
+  - uid: Bootstrap.BaseSaveSystem.SaveQuizData(Interfaces.QuizType,System.Collections.Generic.Dictionary{System.Int32,System.Int32})
+    name: SaveQuizData
+    href: Bootstrap.BaseSaveSystem.html#Bootstrap_BaseSaveSystem_SaveQuizData_Interfaces_QuizType_System_Collections_Generic_Dictionary_System_Int32_System_Int32__
+  - name: (
+  - uid: Interfaces.QuizType
+    name: QuizType
+    href: Interfaces.QuizType.html
+  - name: ','
+  - name: " "
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  - name: )
+- uid: Bootstrap.SaveSystem.SaveQuizData*
+  commentId: Overload:Bootstrap.SaveSystem.SaveQuizData
+  href: Bootstrap.SaveSystem.html#Bootstrap_SaveSystem_SaveQuizData_Interfaces_QuizType_System_Collections_Generic_Dictionary_System_Int32_System_Int32__
+  name: SaveQuizData
+  nameWithType: SaveSystem.SaveQuizData
+  fullName: Bootstrap.SaveSystem.SaveQuizData
+- uid: Interfaces.QuizType
+  commentId: T:Interfaces.QuizType
+  parent: Interfaces
+  href: Interfaces.QuizType.html
+  name: QuizType
+  nameWithType: QuizType
+  fullName: Interfaces.QuizType
+- uid: System.Collections.Generic.Dictionary{System.Int32,System.Int32}
+  commentId: T:System.Collections.Generic.Dictionary{System.Int32,System.Int32}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.Dictionary`2
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  name: Dictionary<int, int>
+  nameWithType: Dictionary<int, int>
+  fullName: System.Collections.Generic.Dictionary<int, int>
+  nameWithType.vb: Dictionary(Of Integer, Integer)
+  fullName.vb: System.Collections.Generic.Dictionary(Of Integer, Integer)
+  name.vb: Dictionary(Of Integer, Integer)
+  spec.csharp:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: <
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: System.Collections.Generic.Dictionary`2
+  commentId: T:System.Collections.Generic.Dictionary`2
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  name: Dictionary<TKey, TValue>
+  nameWithType: Dictionary<TKey, TValue>
+  fullName: System.Collections.Generic.Dictionary<TKey, TValue>
+  nameWithType.vb: Dictionary(Of TKey, TValue)
+  fullName.vb: System.Collections.Generic.Dictionary(Of TKey, TValue)
+  name.vb: Dictionary(Of TKey, TValue)
+  spec.csharp:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: <
+  - name: TKey
+  - name: ','
+  - name: " "
+  - name: TValue
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TKey
+  - name: ','
+  - name: " "
+  - name: TValue
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic

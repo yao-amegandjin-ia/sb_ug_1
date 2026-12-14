@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class ModalScreen | Research Frenzy </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class ModalScreen | Research Frenzy ">
+      
+      <meta name="description" content="Base class for the full-screen popups (see the notes at the top of this file).">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Research Frenzy">
+            Research Frenzy
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="UI.ClientScreens.ModalScreen">
+
+
+
+  <h1 id="UI_ClientScreens_ModalScreen" data-uid="UI.ClientScreens.ModalScreen" class="text-break">
+Class ModalScreen  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="UI.html">UI</a>.<a class="xref" href="UI.ClientScreens.html">ClientScreens</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>Base class for the full-screen popups (see the notes at the top of this file).</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public abstract class ModalScreen : MonoBehaviour</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">ModalScreen</span></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist derived">
+    <dt>Derived</dt>
+    <dd>
+      <div><a class="xref" href="UI.ClientScreen.html">ClientScreen</a></div>
+      <div><a class="xref" href="UI.ShopScreen.html">ShopScreen</a></div>
+    </dd>
+  </dl>
+
+
+
+
+
+  <h2 id="UI_ClientScreens_ModalScreen_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>ModalScreen - base class for the full-screen popups (request, referral, method match, hire).
+each popup sits on its own GameObject with a PanelRenderer:
+Panel Settings = ModalPanelSettings, Source Asset = that screen's UXML.
+a PanelRenderer builds its UI on its own schedule and tells us through the reload callback,
+so the Q&lt;&gt;() lookups happen in BindUI instead of Start. the callback runs again if the UI is rebuilt
+(e.g. you swap the Source Asset or Panel Settings), and BindUI just looks everything up again.
+screens only show things and pass clicks on to the FirmController, which has the game rules.
+keep these GameObjects active. the screen hides itself with display: none, it doesn't disable anything.</p>
+</div>
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="UI_ClientScreens_ModalScreen_Firm_" data-uid="UI.ClientScreens.ModalScreen.Firm*"></a>
+
+  <h3 id="UI_ClientScreens_ModalScreen_Firm" data-uid="UI.ClientScreens.ModalScreen.Firm">
+  Firm
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>the game rules, from Connect</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected FirmController Firm { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="GameLogic.Controllers.FirmController.html">FirmController</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="UI_ClientScreens_ModalScreen_IsOpen_" data-uid="UI.ClientScreens.ModalScreen.IsOpen*"></a>
+
+  <h3 id="UI_ClientScreens_ModalScreen_IsOpen" data-uid="UI.ClientScreens.ModalScreen.IsOpen">
+  IsOpen
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True while the screen is showing.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsOpen { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="UI_ClientScreens_ModalScreen_IsReady_" data-uid="UI.ClientScreens.ModalScreen.IsReady*"></a>
+
+  <h3 id="UI_ClientScreens_ModalScreen_IsReady" data-uid="UI.ClientScreens.ModalScreen.IsReady">
+  IsReady
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True once the UI elements exist.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected bool IsReady { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="UI_ClientScreens_ModalScreen_Root_" data-uid="UI.ClientScreens.ModalScreen.Root*"></a>
+
+  <h3 id="UI_ClientScreens_ModalScreen_Root" data-uid="UI.ClientScreens.ModalScreen.Root">
+  Root
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>the PanelRenderer's root element. null until the UI has loaded</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected VisualElement Root { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">VisualElement</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="UI_ClientScreens_ModalScreen_Awake_" data-uid="UI.ClientScreens.ModalScreen.Awake*"></a>
+
+  <h3 id="UI_ClientScreens_ModalScreen_Awake" data-uid="UI.ClientScreens.ModalScreen.Awake">
+  Awake()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Hooks up the UI reload callback. Call base.Awake() when overriding.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected virtual void Awake()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="UI_ClientScreens_ModalScreen_BindUI_" data-uid="UI.ClientScreens.ModalScreen.BindUI*"></a>
+
+  <h3 id="UI_ClientScreens_ModalScreen_BindUI_VisualElement_" data-uid="UI.ClientScreens.ModalScreen.BindUI(VisualElement)">
+  BindUI(VisualElement)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>look up elements and hook up buttons. Root is already set when this runs</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected abstract void BindUI(VisualElement root)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>root</code> <span class="xref">VisualElement</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="UI_ClientScreens_ModalScreen_Close_" data-uid="UI.ClientScreens.ModalScreen.Close*"></a>
+
+  <h3 id="UI_ClientScreens_ModalScreen_Close" data-uid="UI.ClientScreens.ModalScreen.Close">
+  Close()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Hides the screen.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Close()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="UI_ClientScreens_ModalScreen_Connect_" data-uid="UI.ClientScreens.ModalScreen.Connect*"></a>
+
+  <h3 id="UI_ClientScreens_ModalScreen_Connect_GameLogic_Controllers_FirmController_" data-uid="UI.ClientScreens.ModalScreen.Connect(GameLogic.Controllers.FirmController)">
+  Connect(FirmController)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Hands the game rules to this screen. They're in the Research_Lab scene, so they can't be set in the Inspector:
+UIInitializer.SendFirm calls this for every popup once both scenes are loaded.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Connect(FirmController firmController)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>firmController</code> <a class="xref" href="GameLogic.Controllers.FirmController.html">FirmController</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="UI_ClientScreens_ModalScreen_Find_" data-uid="UI.ClientScreens.ModalScreen.Find*"></a>
+
+  <h3 id="UI_ClientScreens_ModalScreen_Find__1_System_String_" data-uid="UI.ClientScreens.ModalScreen.Find``1(System.String)">
+  Find&lt;T&gt;(string)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Q&lt;T&gt;(name) that says which UXML is missing the element, instead of a NullReferenceException later</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected T Find&lt;T&gt;(string elementName) where T : VisualElement</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>elementName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="UI_ClientScreens_ModalScreen_HookButton_" data-uid="UI.ClientScreens.ModalScreen.HookButton*"></a>
+
+  <h3 id="UI_ClientScreens_ModalScreen_HookButton_System_String_System_Action_" data-uid="UI.ClientScreens.ModalScreen.HookButton(System.String,System.Action)">
+  HookButton(string, Action)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Finds a button by name and calls onClick when it is pressed, with the click sound.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected void HookButton(string buttonName, Action onClick)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>buttonName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>onClick</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action">Action</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="UI_ClientScreens_ModalScreen_OnDestroy_" data-uid="UI.ClientScreens.ModalScreen.OnDestroy*"></a>
+
+  <h3 id="UI_ClientScreens_ModalScreen_OnDestroy" data-uid="UI.ClientScreens.ModalScreen.OnDestroy">
+  OnDestroy()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Unhooks the UI reload callback. Call base.OnDestroy() when overriding.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected virtual void OnDestroy()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="UI_ClientScreens_ModalScreen_OnHidden_" data-uid="UI.ClientScreens.ModalScreen.OnHidden*"></a>
+
+  <h3 id="UI_ClientScreens_ModalScreen_OnHidden" data-uid="UI.ClientScreens.ModalScreen.OnHidden">
+  OnHidden()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>the screen just closed. forget whatever it was showing</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected virtual void OnHidden()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="UI_ClientScreens_ModalScreen_OnShown_" data-uid="UI.ClientScreens.ModalScreen.OnShown*"></a>
+
+  <h3 id="UI_ClientScreens_ModalScreen_OnShown" data-uid="UI.ClientScreens.ModalScreen.OnShown">
+  OnShown()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>the screen just became visible (or the UI reloaded while it was open). fill in the data here</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected virtual void OnShown()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="UI_ClientScreens_ModalScreen_ShouldAutoClose_" data-uid="UI.ClientScreens.ModalScreen.ShouldAutoClose*"></a>
+
+  <h3 id="UI_ClientScreens_ModalScreen_ShouldAutoClose" data-uid="UI.ClientScreens.ModalScreen.ShouldAutoClose">
+  ShouldAutoClose()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>checked every frame while open. return true to close (e.g. the client left)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected virtual bool ShouldAutoClose()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="UI_ClientScreens_ModalScreen_Show_" data-uid="UI.ClientScreens.ModalScreen.Show*"></a>
+
+  <h3 id="UI_ClientScreens_ModalScreen_Show" data-uid="UI.ClientScreens.ModalScreen.Show">
+  Show()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>subclasses wrap this in their own public Open(...) so callers have to pass what the screen needs
+ReSharper disable Unity.PerformanceAnalysis</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected void Show()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="UI_ClientScreens_ModalScreen_Update_" data-uid="UI.ClientScreens.ModalScreen.Update*"></a>
+
+  <h3 id="UI_ClientScreens_ModalScreen_Update" data-uid="UI.ClientScreens.ModalScreen.Update">
+  Update()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Closes the screen when ShouldAutoClose returns true. Call base.Update() when overriding.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected virtual void Update()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

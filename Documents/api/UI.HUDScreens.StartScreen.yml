@@ -1,0 +1,859 @@
+### YamlMime:ManagedReference
+items:
+- uid: UI.HUDScreens.StartScreen
+  commentId: T:UI.HUDScreens.StartScreen
+  id: StartScreen
+  parent: UI.HUDScreens
+  children:
+  - UI.HUDScreens.StartScreen.BindPanel(VisualElement)
+  - UI.HUDScreens.StartScreen.ContinueRequested
+  - UI.HUDScreens.StartScreen.GameStarted
+  - UI.HUDScreens.StartScreen.GetStarterMethod
+  - UI.HUDScreens.StartScreen.GetStarterName
+  - UI.HUDScreens.StartScreen.OnShown
+  - UI.HUDScreens.StartScreen.PanelName
+  - UI.HUDScreens.StartScreen.ShowNewGame
+  - UI.HUDScreens.StartScreen.ShowSaveOptions(System.Boolean,System.String)
+  - UI.HUDScreens.StartScreen.selectedStarter
+  langs:
+  - csharp
+  - vb
+  name: StartScreen
+  nameWithType: StartScreen
+  fullName: UI.HUDScreens.StartScreen
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/StartScreen.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: StartScreen
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/StartScreen.cs
+    startLine: 16
+  namespace: UI.HUDScreens
+  summary: >-
+    Goes on the GameUI object (the one with the PanelRenderer and GameUIPanel).
+
+    page 1 is the research link (intro), page 2 is picking the starting researcher.
+
+    when the player hits Start Day 1 the start screen hides and GameStarted fires.
+
+    page 1 has LEAVE, CONTINUE (only when there's a save: loads it, ContinueRequested fires)
+
+    and NEW GAME (goes to page 2).
+  example: []
+  syntax:
+    content: 'public class StartScreen : GamePanel, IGameUIPart'
+    content.vb: Public Class StartScreen Inherits GamePanel Implements IGameUIPart
+  inheritance:
+  - System.Object
+  - UI.HUDScreens.GameUIPart
+  - UI.HUDScreens.GamePanel
+  implements:
+  - UI.HUDScreens.IGameUIPart
+  inheritedMembers:
+  - UI.HUDScreens.GamePanel.PausesGame
+  - UI.HUDScreens.GamePanel.Panel
+  - UI.HUDScreens.GamePanel.IsOpen
+  - UI.HUDScreens.GamePanel.OnBind(VisualElement)
+  - UI.HUDScreens.GamePanel.OnHidden
+  - UI.HUDScreens.GamePanel.Show
+  - UI.HUDScreens.GamePanel.Close
+  - UI.HUDScreens.GamePanel.OnDisable
+  - UI.HUDScreens.GameUIPart.Root
+  - UI.HUDScreens.GameUIPart.Bind(VisualElement)
+  - UI.HUDScreens.GameUIPart.Find``1(System.String)
+  - UI.HUDScreens.GameUIPart.HookButton(System.String,System.Action)
+- uid: UI.HUDScreens.StartScreen.selectedStarter
+  commentId: F:UI.HUDScreens.StartScreen.selectedStarter
+  id: selectedStarter
+  parent: UI.HUDScreens.StartScreen
+  langs:
+  - csharp
+  - vb
+  name: selectedStarter
+  nameWithType: StartScreen.selectedStarter
+  fullName: UI.HUDScreens.StartScreen.selectedStarter
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/StartScreen.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: selectedStarter
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/StartScreen.cs
+    startLine: 43
+  namespace: UI.HUDScreens
+  summary: which card is picked, 0 = the first entry in Starting Researchers
+  example: []
+  syntax:
+    content: public int selectedStarter
+    return:
+      type: System.Int32
+    content.vb: Public selectedStarter As Integer
+- uid: UI.HUDScreens.StartScreen.GameStarted
+  commentId: E:UI.HUDScreens.StartScreen.GameStarted
+  id: GameStarted
+  parent: UI.HUDScreens.StartScreen
+  langs:
+  - csharp
+  - vb
+  name: GameStarted
+  nameWithType: StartScreen.GameStarted
+  fullName: UI.HUDScreens.StartScreen.GameStarted
+  type: Event
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/StartScreen.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: GameStarted
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/StartScreen.cs
+    startLine: 46
+  namespace: UI.HUDScreens
+  summary: 'START DAY 1 on the pick page: a NEW game with this starter (0 = first card). FirmController listens.'
+  example: []
+  syntax:
+    content: public event Action<int> GameStarted
+    return:
+      type: System.Action{System.Int32}
+    content.vb: Public Event GameStarted As Action(Of Integer)
+- uid: UI.HUDScreens.StartScreen.ContinueRequested
+  commentId: E:UI.HUDScreens.StartScreen.ContinueRequested
+  id: ContinueRequested
+  parent: UI.HUDScreens.StartScreen
+  langs:
+  - csharp
+  - vb
+  name: ContinueRequested
+  nameWithType: StartScreen.ContinueRequested
+  fullName: UI.HUDScreens.StartScreen.ContinueRequested
+  type: Event
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/StartScreen.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ContinueRequested
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/StartScreen.cs
+    startLine: 49
+  namespace: UI.HUDScreens
+  summary: 'CONTINUE on page 1: carry on the saved game. UIInitializer listens.'
+  example: []
+  syntax:
+    content: public event Action ContinueRequested
+    return:
+      type: System.Action
+    content.vb: Public Event ContinueRequested As Action
+- uid: UI.HUDScreens.StartScreen.PanelName
+  commentId: P:UI.HUDScreens.StartScreen.PanelName
+  id: PanelName
+  parent: UI.HUDScreens.StartScreen
+  langs:
+  - csharp
+  - vb
+  name: PanelName
+  nameWithType: StartScreen.PanelName
+  fullName: UI.HUDScreens.StartScreen.PanelName
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/StartScreen.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: PanelName
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/StartScreen.cs
+    startLine: 67
+  namespace: UI.HUDScreens
+  summary: The name of this panel's element in GameUI.uxml, e.g. "codex".
+  example: []
+  syntax:
+    content: protected override string PanelName { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Protected Overrides ReadOnly Property PanelName As String
+  overridden: UI.HUDScreens.GamePanel.PanelName
+  overload: UI.HUDScreens.StartScreen.PanelName*
+- uid: UI.HUDScreens.StartScreen.BindPanel(VisualElement)
+  commentId: M:UI.HUDScreens.StartScreen.BindPanel(VisualElement)
+  id: BindPanel(VisualElement)
+  parent: UI.HUDScreens.StartScreen
+  langs:
+  - csharp
+  - vb
+  name: BindPanel(VisualElement)
+  nameWithType: StartScreen.BindPanel(VisualElement)
+  fullName: UI.HUDScreens.StartScreen.BindPanel(VisualElement)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/StartScreen.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: BindPanel
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/StartScreen.cs
+    startLine: 77
+  namespace: UI.HUDScreens
+  summary: Look up the panel's elements and hook up its buttons. Panel and Root are already set.
+  example: []
+  syntax:
+    content: protected override void BindPanel(VisualElement root)
+    parameters:
+    - id: root
+      type: VisualElement
+    content.vb: Protected Overrides Sub BindPanel(root As VisualElement)
+  overridden: UI.HUDScreens.GamePanel.BindPanel(VisualElement)
+  overload: UI.HUDScreens.StartScreen.BindPanel*
+- uid: UI.HUDScreens.StartScreen.OnShown
+  commentId: M:UI.HUDScreens.StartScreen.OnShown
+  id: OnShown
+  parent: UI.HUDScreens.StartScreen
+  langs:
+  - csharp
+  - vb
+  name: OnShown()
+  nameWithType: StartScreen.OnShown()
+  fullName: UI.HUDScreens.StartScreen.OnShown()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/StartScreen.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: OnShown
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/StartScreen.cs
+    startLine: 99
+  namespace: UI.HUDScreens
+  summary: "opening (or the UI reloading while it's open): the researcher cards, and the right page"
+  example: []
+  syntax:
+    content: protected override void OnShown()
+    content.vb: Protected Overrides Sub OnShown()
+  overridden: UI.HUDScreens.GamePanel.OnShown
+  overload: UI.HUDScreens.StartScreen.OnShown*
+- uid: UI.HUDScreens.StartScreen.ShowNewGame
+  commentId: M:UI.HUDScreens.StartScreen.ShowNewGame
+  id: ShowNewGame
+  parent: UI.HUDScreens.StartScreen
+  langs:
+  - csharp
+  - vb
+  name: ShowNewGame()
+  nameWithType: StartScreen.ShowNewGame()
+  fullName: UI.HUDScreens.StartScreen.ShowNewGame()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/StartScreen.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ShowNewGame
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/StartScreen.cs
+    startLine: 154
+  namespace: UI.HUDScreens
+  summary: >-
+    RESTART GAME on the game over screen: the start screen comes back on the researcher pick page, with no
+
+    CONTINUE and no "deletes your save" warning. START DAY 1 then starts a new game as usual (GameStarted).
+  example: []
+  syntax:
+    content: public void ShowNewGame()
+    content.vb: Public Sub ShowNewGame()
+  overload: UI.HUDScreens.StartScreen.ShowNewGame*
+- uid: UI.HUDScreens.StartScreen.ShowSaveOptions(System.Boolean,System.String)
+  commentId: M:UI.HUDScreens.StartScreen.ShowSaveOptions(System.Boolean,System.String)
+  id: ShowSaveOptions(System.Boolean,System.String)
+  parent: UI.HUDScreens.StartScreen
+  langs:
+  - csharp
+  - vb
+  name: ShowSaveOptions(bool, string)
+  nameWithType: StartScreen.ShowSaveOptions(bool, string)
+  fullName: UI.HUDScreens.StartScreen.ShowSaveOptions(bool, string)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/StartScreen.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ShowSaveOptions
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/StartScreen.cs
+    startLine: 174
+  namespace: UI.HUDScreens
+  summary: >-
+    Shows or hides CONTINUE. UIInitializer calls this once the save has loaded.
+
+    info is the small line under the buttons, e.g. "Saved after day 3 of 7".
+  example: []
+  syntax:
+    content: public void ShowSaveOptions(bool saveExists, string info)
+    parameters:
+    - id: saveExists
+      type: System.Boolean
+    - id: info
+      type: System.String
+    content.vb: Public Sub ShowSaveOptions(saveExists As Boolean, info As String)
+  overload: UI.HUDScreens.StartScreen.ShowSaveOptions*
+  nameWithType.vb: StartScreen.ShowSaveOptions(Boolean, String)
+  fullName.vb: UI.HUDScreens.StartScreen.ShowSaveOptions(Boolean, String)
+  name.vb: ShowSaveOptions(Boolean, String)
+- uid: UI.HUDScreens.StartScreen.GetStarterName
+  commentId: M:UI.HUDScreens.StartScreen.GetStarterName
+  id: GetStarterName
+  parent: UI.HUDScreens.StartScreen
+  langs:
+  - csharp
+  - vb
+  name: GetStarterName()
+  nameWithType: StartScreen.GetStarterName()
+  fullName: UI.HUDScreens.StartScreen.GetStarterName()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/StartScreen.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: GetStarterName
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/StartScreen.cs
+    startLine: 297
+  namespace: UI.HUDScreens
+  summary: Name of the starter picked, or "Unknown".
+  example: []
+  syntax:
+    content: public string GetStarterName()
+    return:
+      type: System.String
+    content.vb: Public Function GetStarterName() As String
+  overload: UI.HUDScreens.StartScreen.GetStarterName*
+- uid: UI.HUDScreens.StartScreen.GetStarterMethod
+  commentId: M:UI.HUDScreens.StartScreen.GetStarterMethod
+  id: GetStarterMethod
+  parent: UI.HUDScreens.StartScreen
+  langs:
+  - csharp
+  - vb
+  name: GetStarterMethod()
+  nameWithType: StartScreen.GetStarterMethod()
+  fullName: UI.HUDScreens.StartScreen.GetStarterMethod()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/StartScreen.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: GetStarterMethod
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/StartScreen.cs
+    startLine: 310
+  namespace: UI.HUDScreens
+  summary: Methodology id of the starter picked.
+  example: []
+  syntax:
+    content: public int GetStarterMethod()
+    return:
+      type: System.Int32
+    content.vb: Public Function GetStarterMethod() As Integer
+  overload: UI.HUDScreens.StartScreen.GetStarterMethod*
+references:
+- uid: UI.HUDScreens
+  commentId: N:UI.HUDScreens
+  href: UI.html
+  name: UI.HUDScreens
+  nameWithType: UI.HUDScreens
+  fullName: UI.HUDScreens
+  spec.csharp:
+  - uid: UI
+    name: UI
+    href: UI.html
+  - name: .
+  - uid: UI.HUDScreens
+    name: HUDScreens
+    href: UI.HUDScreens.html
+  spec.vb:
+  - uid: UI
+    name: UI
+    href: UI.html
+  - name: .
+  - uid: UI.HUDScreens
+    name: HUDScreens
+    href: UI.HUDScreens.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: UI.HUDScreens.GameUIPart
+  commentId: T:UI.HUDScreens.GameUIPart
+  parent: UI.HUDScreens
+  href: UI.HUDScreens.GameUIPart.html
+  name: GameUIPart
+  nameWithType: GameUIPart
+  fullName: UI.HUDScreens.GameUIPart
+- uid: UI.HUDScreens.GamePanel
+  commentId: T:UI.HUDScreens.GamePanel
+  parent: UI.HUDScreens
+  href: UI.HUDScreens.GamePanel.html
+  name: GamePanel
+  nameWithType: GamePanel
+  fullName: UI.HUDScreens.GamePanel
+- uid: UI.HUDScreens.IGameUIPart
+  commentId: T:UI.HUDScreens.IGameUIPart
+  parent: UI.HUDScreens
+  href: UI.HUDScreens.IGameUIPart.html
+  name: IGameUIPart
+  nameWithType: IGameUIPart
+  fullName: UI.HUDScreens.IGameUIPart
+- uid: UI.HUDScreens.GamePanel.PausesGame
+  commentId: P:UI.HUDScreens.GamePanel.PausesGame
+  parent: UI.HUDScreens.GamePanel
+  href: UI.HUDScreens.GamePanel.html#UI_HUDScreens_GamePanel_PausesGame
+  name: PausesGame
+  nameWithType: GamePanel.PausesGame
+  fullName: UI.HUDScreens.GamePanel.PausesGame
+- uid: UI.HUDScreens.GamePanel.Panel
+  commentId: P:UI.HUDScreens.GamePanel.Panel
+  parent: UI.HUDScreens.GamePanel
+  href: UI.HUDScreens.GamePanel.html#UI_HUDScreens_GamePanel_Panel
+  name: Panel
+  nameWithType: GamePanel.Panel
+  fullName: UI.HUDScreens.GamePanel.Panel
+- uid: UI.HUDScreens.GamePanel.IsOpen
+  commentId: P:UI.HUDScreens.GamePanel.IsOpen
+  parent: UI.HUDScreens.GamePanel
+  href: UI.HUDScreens.GamePanel.html#UI_HUDScreens_GamePanel_IsOpen
+  name: IsOpen
+  nameWithType: GamePanel.IsOpen
+  fullName: UI.HUDScreens.GamePanel.IsOpen
+- uid: UI.HUDScreens.GamePanel.OnBind(VisualElement)
+  commentId: M:UI.HUDScreens.GamePanel.OnBind(VisualElement)
+  parent: UI.HUDScreens.GamePanel
+  isExternal: true
+  href: UI.HUDScreens.GamePanel.html#UI_HUDScreens_GamePanel_OnBind_VisualElement_
+  name: OnBind(VisualElement)
+  nameWithType: GamePanel.OnBind(VisualElement)
+  fullName: UI.HUDScreens.GamePanel.OnBind(VisualElement)
+  spec.csharp:
+  - uid: UI.HUDScreens.GamePanel.OnBind(VisualElement)
+    name: OnBind
+    href: UI.HUDScreens.GamePanel.html#UI_HUDScreens_GamePanel_OnBind_VisualElement_
+  - name: (
+  - uid: VisualElement
+    name: VisualElement
+    isExternal: true
+  - name: )
+  spec.vb:
+  - uid: UI.HUDScreens.GamePanel.OnBind(VisualElement)
+    name: OnBind
+    href: UI.HUDScreens.GamePanel.html#UI_HUDScreens_GamePanel_OnBind_VisualElement_
+  - name: (
+  - uid: VisualElement
+    name: VisualElement
+    isExternal: true
+  - name: )
+- uid: UI.HUDScreens.GamePanel.OnHidden
+  commentId: M:UI.HUDScreens.GamePanel.OnHidden
+  parent: UI.HUDScreens.GamePanel
+  href: UI.HUDScreens.GamePanel.html#UI_HUDScreens_GamePanel_OnHidden
+  name: OnHidden()
+  nameWithType: GamePanel.OnHidden()
+  fullName: UI.HUDScreens.GamePanel.OnHidden()
+  spec.csharp:
+  - uid: UI.HUDScreens.GamePanel.OnHidden
+    name: OnHidden
+    href: UI.HUDScreens.GamePanel.html#UI_HUDScreens_GamePanel_OnHidden
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: UI.HUDScreens.GamePanel.OnHidden
+    name: OnHidden
+    href: UI.HUDScreens.GamePanel.html#UI_HUDScreens_GamePanel_OnHidden
+  - name: (
+  - name: )
+- uid: UI.HUDScreens.GamePanel.Show
+  commentId: M:UI.HUDScreens.GamePanel.Show
+  parent: UI.HUDScreens.GamePanel
+  href: UI.HUDScreens.GamePanel.html#UI_HUDScreens_GamePanel_Show
+  name: Show()
+  nameWithType: GamePanel.Show()
+  fullName: UI.HUDScreens.GamePanel.Show()
+  spec.csharp:
+  - uid: UI.HUDScreens.GamePanel.Show
+    name: Show
+    href: UI.HUDScreens.GamePanel.html#UI_HUDScreens_GamePanel_Show
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: UI.HUDScreens.GamePanel.Show
+    name: Show
+    href: UI.HUDScreens.GamePanel.html#UI_HUDScreens_GamePanel_Show
+  - name: (
+  - name: )
+- uid: UI.HUDScreens.GamePanel.Close
+  commentId: M:UI.HUDScreens.GamePanel.Close
+  parent: UI.HUDScreens.GamePanel
+  href: UI.HUDScreens.GamePanel.html#UI_HUDScreens_GamePanel_Close
+  name: Close()
+  nameWithType: GamePanel.Close()
+  fullName: UI.HUDScreens.GamePanel.Close()
+  spec.csharp:
+  - uid: UI.HUDScreens.GamePanel.Close
+    name: Close
+    href: UI.HUDScreens.GamePanel.html#UI_HUDScreens_GamePanel_Close
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: UI.HUDScreens.GamePanel.Close
+    name: Close
+    href: UI.HUDScreens.GamePanel.html#UI_HUDScreens_GamePanel_Close
+  - name: (
+  - name: )
+- uid: UI.HUDScreens.GamePanel.OnDisable
+  commentId: M:UI.HUDScreens.GamePanel.OnDisable
+  parent: UI.HUDScreens.GamePanel
+  href: UI.HUDScreens.GamePanel.html#UI_HUDScreens_GamePanel_OnDisable
+  name: OnDisable()
+  nameWithType: GamePanel.OnDisable()
+  fullName: UI.HUDScreens.GamePanel.OnDisable()
+  spec.csharp:
+  - uid: UI.HUDScreens.GamePanel.OnDisable
+    name: OnDisable
+    href: UI.HUDScreens.GamePanel.html#UI_HUDScreens_GamePanel_OnDisable
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: UI.HUDScreens.GamePanel.OnDisable
+    name: OnDisable
+    href: UI.HUDScreens.GamePanel.html#UI_HUDScreens_GamePanel_OnDisable
+  - name: (
+  - name: )
+- uid: UI.HUDScreens.GameUIPart.Root
+  commentId: P:UI.HUDScreens.GameUIPart.Root
+  parent: UI.HUDScreens.GameUIPart
+  href: UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_Root
+  name: Root
+  nameWithType: GameUIPart.Root
+  fullName: UI.HUDScreens.GameUIPart.Root
+- uid: UI.HUDScreens.GameUIPart.Bind(VisualElement)
+  commentId: M:UI.HUDScreens.GameUIPart.Bind(VisualElement)
+  parent: UI.HUDScreens.GameUIPart
+  isExternal: true
+  href: UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_Bind_VisualElement_
+  name: Bind(VisualElement)
+  nameWithType: GameUIPart.Bind(VisualElement)
+  fullName: UI.HUDScreens.GameUIPart.Bind(VisualElement)
+  spec.csharp:
+  - uid: UI.HUDScreens.GameUIPart.Bind(VisualElement)
+    name: Bind
+    href: UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_Bind_VisualElement_
+  - name: (
+  - uid: VisualElement
+    name: VisualElement
+    isExternal: true
+  - name: )
+  spec.vb:
+  - uid: UI.HUDScreens.GameUIPart.Bind(VisualElement)
+    name: Bind
+    href: UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_Bind_VisualElement_
+  - name: (
+  - uid: VisualElement
+    name: VisualElement
+    isExternal: true
+  - name: )
+- uid: UI.HUDScreens.GameUIPart.Find``1(System.String)
+  commentId: M:UI.HUDScreens.GameUIPart.Find``1(System.String)
+  parent: UI.HUDScreens.GameUIPart
+  isExternal: true
+  href: UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_Find__1_System_String_
+  name: Find<T>(string)
+  nameWithType: GameUIPart.Find<T>(string)
+  fullName: UI.HUDScreens.GameUIPart.Find<T>(string)
+  nameWithType.vb: GameUIPart.Find(Of T)(String)
+  fullName.vb: UI.HUDScreens.GameUIPart.Find(Of T)(String)
+  name.vb: Find(Of T)(String)
+  spec.csharp:
+  - uid: UI.HUDScreens.GameUIPart.Find``1(System.String)
+    name: Find
+    href: UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_Find__1_System_String_
+  - name: <
+  - name: T
+  - name: '>'
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: UI.HUDScreens.GameUIPart.Find``1(System.String)
+    name: Find
+    href: UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_Find__1_System_String_
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: UI.HUDScreens.GameUIPart.HookButton(System.String,System.Action)
+  commentId: M:UI.HUDScreens.GameUIPart.HookButton(System.String,System.Action)
+  parent: UI.HUDScreens.GameUIPart
+  isExternal: true
+  href: UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_HookButton_System_String_System_Action_
+  name: HookButton(string, Action)
+  nameWithType: GameUIPart.HookButton(string, Action)
+  fullName: UI.HUDScreens.GameUIPart.HookButton(string, System.Action)
+  nameWithType.vb: GameUIPart.HookButton(String, Action)
+  fullName.vb: UI.HUDScreens.GameUIPart.HookButton(String, System.Action)
+  name.vb: HookButton(String, Action)
+  spec.csharp:
+  - uid: UI.HUDScreens.GameUIPart.HookButton(System.String,System.Action)
+    name: HookButton
+    href: UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_HookButton_System_String_System_Action_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Action
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action
+  - name: )
+  spec.vb:
+  - uid: UI.HUDScreens.GameUIPart.HookButton(System.String,System.Action)
+    name: HookButton
+    href: UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_HookButton_System_String_System_Action_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Action
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: System.Action{System.Int32}
+  commentId: T:System.Action{System.Int32}
+  parent: System
+  definition: System.Action`1
+  href: https://learn.microsoft.com/dotnet/api/system.action-1
+  name: Action<int>
+  nameWithType: Action<int>
+  fullName: System.Action<int>
+  nameWithType.vb: Action(Of Integer)
+  fullName.vb: System.Action(Of Integer)
+  name.vb: Action(Of Integer)
+  spec.csharp:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: '>'
+  spec.vb:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: System.Action`1
+  commentId: T:System.Action`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.action-1
+  name: Action<T>
+  nameWithType: Action<T>
+  fullName: System.Action<T>
+  nameWithType.vb: Action(Of T)
+  fullName.vb: System.Action(Of T)
+  name.vb: Action(Of T)
+  spec.csharp:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Action
+  commentId: T:System.Action
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.action
+  name: Action
+  nameWithType: Action
+  fullName: System.Action
+- uid: UI.HUDScreens.GamePanel.PanelName
+  commentId: P:UI.HUDScreens.GamePanel.PanelName
+  parent: UI.HUDScreens.GamePanel
+  href: UI.HUDScreens.GamePanel.html#UI_HUDScreens_GamePanel_PanelName
+  name: PanelName
+  nameWithType: GamePanel.PanelName
+  fullName: UI.HUDScreens.GamePanel.PanelName
+- uid: UI.HUDScreens.StartScreen.PanelName*
+  commentId: Overload:UI.HUDScreens.StartScreen.PanelName
+  href: UI.HUDScreens.StartScreen.html#UI_HUDScreens_StartScreen_PanelName
+  name: PanelName
+  nameWithType: StartScreen.PanelName
+  fullName: UI.HUDScreens.StartScreen.PanelName
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: UI.HUDScreens.GamePanel.BindPanel(VisualElement)
+  commentId: M:UI.HUDScreens.GamePanel.BindPanel(VisualElement)
+  parent: UI.HUDScreens.GamePanel
+  isExternal: true
+  href: UI.HUDScreens.GamePanel.html#UI_HUDScreens_GamePanel_BindPanel_VisualElement_
+  name: BindPanel(VisualElement)
+  nameWithType: GamePanel.BindPanel(VisualElement)
+  fullName: UI.HUDScreens.GamePanel.BindPanel(VisualElement)
+  spec.csharp:
+  - uid: UI.HUDScreens.GamePanel.BindPanel(VisualElement)
+    name: BindPanel
+    href: UI.HUDScreens.GamePanel.html#UI_HUDScreens_GamePanel_BindPanel_VisualElement_
+  - name: (
+  - uid: VisualElement
+    name: VisualElement
+    isExternal: true
+  - name: )
+  spec.vb:
+  - uid: UI.HUDScreens.GamePanel.BindPanel(VisualElement)
+    name: BindPanel
+    href: UI.HUDScreens.GamePanel.html#UI_HUDScreens_GamePanel_BindPanel_VisualElement_
+  - name: (
+  - uid: VisualElement
+    name: VisualElement
+    isExternal: true
+  - name: )
+- uid: UI.HUDScreens.StartScreen.BindPanel*
+  commentId: Overload:UI.HUDScreens.StartScreen.BindPanel
+  href: UI.HUDScreens.StartScreen.html#UI_HUDScreens_StartScreen_BindPanel_VisualElement_
+  name: BindPanel
+  nameWithType: StartScreen.BindPanel
+  fullName: UI.HUDScreens.StartScreen.BindPanel
+- uid: VisualElement
+  isExternal: true
+  name: VisualElement
+  nameWithType: VisualElement
+  fullName: VisualElement
+- uid: UI.HUDScreens.GamePanel.OnShown
+  commentId: M:UI.HUDScreens.GamePanel.OnShown
+  parent: UI.HUDScreens.GamePanel
+  href: UI.HUDScreens.GamePanel.html#UI_HUDScreens_GamePanel_OnShown
+  name: OnShown()
+  nameWithType: GamePanel.OnShown()
+  fullName: UI.HUDScreens.GamePanel.OnShown()
+  spec.csharp:
+  - uid: UI.HUDScreens.GamePanel.OnShown
+    name: OnShown
+    href: UI.HUDScreens.GamePanel.html#UI_HUDScreens_GamePanel_OnShown
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: UI.HUDScreens.GamePanel.OnShown
+    name: OnShown
+    href: UI.HUDScreens.GamePanel.html#UI_HUDScreens_GamePanel_OnShown
+  - name: (
+  - name: )
+- uid: UI.HUDScreens.StartScreen.OnShown*
+  commentId: Overload:UI.HUDScreens.StartScreen.OnShown
+  href: UI.HUDScreens.StartScreen.html#UI_HUDScreens_StartScreen_OnShown
+  name: OnShown
+  nameWithType: StartScreen.OnShown
+  fullName: UI.HUDScreens.StartScreen.OnShown
+- uid: UI.HUDScreens.StartScreen.ShowNewGame*
+  commentId: Overload:UI.HUDScreens.StartScreen.ShowNewGame
+  href: UI.HUDScreens.StartScreen.html#UI_HUDScreens_StartScreen_ShowNewGame
+  name: ShowNewGame
+  nameWithType: StartScreen.ShowNewGame
+  fullName: UI.HUDScreens.StartScreen.ShowNewGame
+- uid: UI.HUDScreens.StartScreen.ShowSaveOptions*
+  commentId: Overload:UI.HUDScreens.StartScreen.ShowSaveOptions
+  href: UI.HUDScreens.StartScreen.html#UI_HUDScreens_StartScreen_ShowSaveOptions_System_Boolean_System_String_
+  name: ShowSaveOptions
+  nameWithType: StartScreen.ShowSaveOptions
+  fullName: UI.HUDScreens.StartScreen.ShowSaveOptions
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: UI.HUDScreens.StartScreen.GetStarterName*
+  commentId: Overload:UI.HUDScreens.StartScreen.GetStarterName
+  href: UI.HUDScreens.StartScreen.html#UI_HUDScreens_StartScreen_GetStarterName
+  name: GetStarterName
+  nameWithType: StartScreen.GetStarterName
+  fullName: UI.HUDScreens.StartScreen.GetStarterName
+- uid: UI.HUDScreens.StartScreen.GetStarterMethod*
+  commentId: Overload:UI.HUDScreens.StartScreen.GetStarterMethod
+  href: UI.HUDScreens.StartScreen.html#UI_HUDScreens_StartScreen_GetStarterMethod
+  name: GetStarterMethod
+  nameWithType: StartScreen.GetStarterMethod
+  fullName: UI.HUDScreens.StartScreen.GetStarterMethod

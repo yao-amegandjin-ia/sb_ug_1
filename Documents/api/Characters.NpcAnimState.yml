@@ -1,0 +1,123 @@
+### YamlMime:ManagedReference
+items:
+- uid: Characters.NpcAnimState
+  commentId: T:Characters.NpcAnimState
+  id: NpcAnimState
+  parent: Characters
+  children:
+  - Characters.NpcAnimState.Idle
+  - Characters.NpcAnimState.Talk
+  - Characters.NpcAnimState.Walk
+  langs:
+  - csharp
+  - vb
+  name: NpcAnimState
+  nameWithType: NpcAnimState
+  fullName: Characters.NpcAnimState
+  type: Enum
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/NpcAnimState.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: NpcAnimState
+    path: ../Research Frenzy!/Assets/Scripts/Characters/NpcAnimState.cs
+    startLine: 3
+  namespace: Characters
+  summary: The three animations every NPC part can have. NpcAnimator picks one every frame.
+  example: []
+  syntax:
+    content: public enum NpcAnimState
+    content.vb: Public Enum NpcAnimState
+- uid: Characters.NpcAnimState.Idle
+  commentId: F:Characters.NpcAnimState.Idle
+  id: Idle
+  parent: Characters.NpcAnimState
+  langs:
+  - csharp
+  - vb
+  name: Idle
+  nameWithType: NpcAnimState.Idle
+  fullName: Characters.NpcAnimState.Idle
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/NpcAnimState.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Idle
+    path: ../Research Frenzy!/Assets/Scripts/Characters/NpcAnimState.cs
+    startLine: 8
+  namespace: Characters
+  summary: standing still
+  example: []
+  syntax:
+    content: Idle = 0
+    return:
+      type: Characters.NpcAnimState
+- uid: Characters.NpcAnimState.Walk
+  commentId: F:Characters.NpcAnimState.Walk
+  id: Walk
+  parent: Characters.NpcAnimState
+  langs:
+  - csharp
+  - vb
+  name: Walk
+  nameWithType: NpcAnimState.Walk
+  fullName: Characters.NpcAnimState.Walk
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/NpcAnimState.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Walk
+    path: ../Research Frenzy!/Assets/Scripts/Characters/NpcAnimState.cs
+    startLine: 12
+  namespace: Characters
+  summary: moving (worked out from how far the NPC moved since last frame)
+  example: []
+  syntax:
+    content: Walk = 1
+    return:
+      type: Characters.NpcAnimState
+- uid: Characters.NpcAnimState.Talk
+  commentId: F:Characters.NpcAnimState.Talk
+  id: Talk
+  parent: Characters.NpcAnimState
+  langs:
+  - csharp
+  - vb
+  name: Talk
+  nameWithType: NpcAnimState.Talk
+  fullName: Characters.NpcAnimState.Talk
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/NpcAnimState.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Talk
+    path: ../Research Frenzy!/Assets/Scripts/Characters/NpcAnimState.cs
+    startLine: 16
+  namespace: Characters
+  summary: standing still while Client / Researcher says they're talking
+  example: []
+  syntax:
+    content: Talk = 2
+    return:
+      type: Characters.NpcAnimState
+references:
+- uid: Characters
+  commentId: N:Characters
+  href: Characters.html
+  name: Characters
+  nameWithType: Characters
+  fullName: Characters
+- uid: Characters.NpcAnimState
+  commentId: T:Characters.NpcAnimState
+  parent: Characters
+  href: Characters.NpcAnimState.html
+  name: NpcAnimState
+  nameWithType: NpcAnimState
+  fullName: Characters.NpcAnimState

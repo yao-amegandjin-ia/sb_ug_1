@@ -1,0 +1,374 @@
+### YamlMime:ManagedReference
+items:
+- uid: Characters.NpcAnimator
+  commentId: T:Characters.NpcAnimator
+  id: NpcAnimator
+  parent: Characters
+  children:
+  - Characters.NpcAnimator.FaceTowards(Vector3)
+  - Characters.NpcAnimator.Library
+  - Characters.NpcAnimator.Look
+  - Characters.NpcAnimator.SetHeldStill(System.Boolean)
+  - Characters.NpcAnimator.SetLook(Characters.NpcLook)
+  - Characters.NpcAnimator.SetTalking(System.Boolean)
+  - Characters.NpcAnimator.State
+  langs:
+  - csharp
+  - vb
+  name: NpcAnimator
+  nameWithType: NpcAnimator
+  fullName: Characters.NpcAnimator
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/NpcAnimator.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: NpcAnimator
+    path: ../Research Frenzy!/Assets/Scripts/Characters/NpcAnimator.cs
+    startLine: 20
+  namespace: Characters
+  summary: Plays the layered walk / idle / talk animation for one NPC (a Client or a Researcher).
+  remarks: >-
+    Why a script instead of Unity's Animator + AnimationClips?
+
+    A clip stores the actual sprites. With 4 layers and, say, 5 bodies x 6 hair x 6 shirts x 5 pants, you'd need a clip
+
+    for every combination (900 per animation). Here the "animation" is just a frame number that goes up over time,
+
+    and each layer looks up ITS OWN sprite for that frame number. New parts never need a new clip.
+
+
+    Goes on the ROOT of the Client / Researcher prefab (the object with the Rigidbody2D), with four child
+
+    SpriteRenderers for the layers. Add a Sorting Group to the root too, so the whole NPC sorts as one sprite.
+
+
+    It works out walking BY ITSELF from how far the object moved since last frame, so the movement code
+
+    (Client.FixedUpdate, seats, following) doesn't need to tell it anything. Client / Researcher only call
+
+    SetLook once when they're bound, and SetTalking every frame.
+  example: []
+  syntax:
+    content: 'public class NpcAnimator : MonoBehaviour'
+    content.vb: Public Class NpcAnimator Inherits MonoBehaviour
+  inheritance:
+  - System.Object
+- uid: Characters.NpcAnimator.Look
+  commentId: P:Characters.NpcAnimator.Look
+  id: Look
+  parent: Characters.NpcAnimator
+  langs:
+  - csharp
+  - vb
+  name: Look
+  nameWithType: NpcAnimator.Look
+  fullName: Characters.NpcAnimator.Look
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/NpcAnimator.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Look
+    path: ../Research Frenzy!/Assets/Scripts/Characters/NpcAnimator.cs
+    startLine: 66
+  namespace: Characters
+  summary: The body, hair, shirt and pants shown.
+  example: []
+  syntax:
+    content: public NpcLook Look { get; }
+    parameters: []
+    return:
+      type: Characters.NpcLook
+    content.vb: Public ReadOnly Property Look As NpcLook
+  overload: Characters.NpcAnimator.Look*
+- uid: Characters.NpcAnimator.State
+  commentId: P:Characters.NpcAnimator.State
+  id: State
+  parent: Characters.NpcAnimator
+  langs:
+  - csharp
+  - vb
+  name: State
+  nameWithType: NpcAnimator.State
+  fullName: Characters.NpcAnimator.State
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/NpcAnimator.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: State
+    path: ../Research Frenzy!/Assets/Scripts/Characters/NpcAnimator.cs
+    startLine: 68
+  namespace: Characters
+  summary: The animation playing now (standing, walking...).
+  example: []
+  syntax:
+    content: public NpcAnimState State { get; }
+    parameters: []
+    return:
+      type: Characters.NpcAnimState
+    content.vb: Public ReadOnly Property State As NpcAnimState
+  overload: Characters.NpcAnimator.State*
+- uid: Characters.NpcAnimator.Library
+  commentId: P:Characters.NpcAnimator.Library
+  id: Library
+  parent: Characters.NpcAnimator
+  langs:
+  - csharp
+  - vb
+  name: Library
+  nameWithType: NpcAnimator.Library
+  fullName: Characters.NpcAnimator.Library
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/NpcAnimator.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Library
+    path: ../Research Frenzy!/Assets/Scripts/Characters/NpcAnimator.cs
+    startLine: 70
+  namespace: Characters
+  summary: The sprite library the parts come from.
+  example: []
+  syntax:
+    content: public NpcPartLibrary Library { get; }
+    parameters: []
+    return:
+      type: Characters.NpcPartLibrary
+    content.vb: Public ReadOnly Property Library As NpcPartLibrary
+  overload: Characters.NpcAnimator.Library*
+- uid: Characters.NpcAnimator.SetLook(Characters.NpcLook)
+  commentId: M:Characters.NpcAnimator.SetLook(Characters.NpcLook)
+  id: SetLook(Characters.NpcLook)
+  parent: Characters.NpcAnimator
+  langs:
+  - csharp
+  - vb
+  name: SetLook(NpcLook)
+  nameWithType: NpcAnimator.SetLook(NpcLook)
+  fullName: Characters.NpcAnimator.SetLook(Characters.NpcLook)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/NpcAnimator.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: SetLook
+    path: ../Research Frenzy!/Assets/Scripts/Characters/NpcAnimator.cs
+    startLine: 84
+  namespace: Characters
+  summary: Puts on these parts (from the look's Body Type, so they always match the body). Client.Bind / Researcher.Bind call this with the look from their data.
+  example: []
+  syntax:
+    content: public void SetLook(NpcLook newLook)
+    parameters:
+    - id: newLook
+      type: Characters.NpcLook
+    content.vb: Public Sub SetLook(newLook As NpcLook)
+  overload: Characters.NpcAnimator.SetLook*
+- uid: Characters.NpcAnimator.SetTalking(System.Boolean)
+  commentId: M:Characters.NpcAnimator.SetTalking(System.Boolean)
+  id: SetTalking(System.Boolean)
+  parent: Characters.NpcAnimator
+  langs:
+  - csharp
+  - vb
+  name: SetTalking(bool)
+  nameWithType: NpcAnimator.SetTalking(bool)
+  fullName: Characters.NpcAnimator.SetTalking(bool)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/NpcAnimator.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: SetTalking
+    path: ../Research Frenzy!/Assets/Scripts/Characters/NpcAnimator.cs
+    startLine: 110
+  namespace: Characters
+  summary: True while they're in a conversation. Plays Talk when standing still (walking still wins).
+  example: []
+  syntax:
+    content: public void SetTalking(bool isTalking)
+    parameters:
+    - id: isTalking
+      type: System.Boolean
+    content.vb: Public Sub SetTalking(isTalking As Boolean)
+  overload: Characters.NpcAnimator.SetTalking*
+  nameWithType.vb: NpcAnimator.SetTalking(Boolean)
+  fullName.vb: Characters.NpcAnimator.SetTalking(Boolean)
+  name.vb: SetTalking(Boolean)
+- uid: Characters.NpcAnimator.SetHeldStill(System.Boolean)
+  commentId: M:Characters.NpcAnimator.SetHeldStill(System.Boolean)
+  id: SetHeldStill(System.Boolean)
+  parent: Characters.NpcAnimator
+  langs:
+  - csharp
+  - vb
+  name: SetHeldStill(bool)
+  nameWithType: NpcAnimator.SetHeldStill(bool)
+  fullName: Characters.NpcAnimator.SetHeldStill(bool)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/NpcAnimator.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: SetHeldStill
+    path: ../Research Frenzy!/Assets/Scripts/Characters/NpcAnimator.cs
+    startLine: 119
+  namespace: Characters
+  summary: >-
+    True = they've been told to stand still (e.g. clicked to talk), so switch out of
+
+    Walk straight away instead of waiting Stop Delay to notice they stopped moving.
+  example: []
+  syntax:
+    content: public void SetHeldStill(bool isHeld)
+    parameters:
+    - id: isHeld
+      type: System.Boolean
+    content.vb: Public Sub SetHeldStill(isHeld As Boolean)
+  overload: Characters.NpcAnimator.SetHeldStill*
+  nameWithType.vb: NpcAnimator.SetHeldStill(Boolean)
+  fullName.vb: Characters.NpcAnimator.SetHeldStill(Boolean)
+  name.vb: SetHeldStill(Boolean)
+- uid: Characters.NpcAnimator.FaceTowards(Vector3)
+  commentId: M:Characters.NpcAnimator.FaceTowards(Vector3)
+  id: FaceTowards(Vector3)
+  parent: Characters.NpcAnimator
+  langs:
+  - csharp
+  - vb
+  name: FaceTowards(Vector3)
+  nameWithType: NpcAnimator.FaceTowards(Vector3)
+  fullName: Characters.NpcAnimator.FaceTowards(Vector3)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/NpcAnimator.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: FaceTowards
+    path: ../Research Frenzy!/Assets/Scripts/Characters/NpcAnimator.cs
+    startLine: 125
+  namespace: Characters
+  summary: Turn to face a point, e.g. the player when they come over to talk.
+  example: []
+  syntax:
+    content: public void FaceTowards(Vector3 worldPoint)
+    parameters:
+    - id: worldPoint
+      type: Vector3
+    content.vb: Public Sub FaceTowards(worldPoint As Vector3)
+  overload: Characters.NpcAnimator.FaceTowards*
+references:
+- uid: Characters
+  commentId: N:Characters
+  href: Characters.html
+  name: Characters
+  nameWithType: Characters
+  fullName: Characters
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Characters.NpcAnimator.Look*
+  commentId: Overload:Characters.NpcAnimator.Look
+  href: Characters.NpcAnimator.html#Characters_NpcAnimator_Look
+  name: Look
+  nameWithType: NpcAnimator.Look
+  fullName: Characters.NpcAnimator.Look
+- uid: Characters.NpcLook
+  commentId: T:Characters.NpcLook
+  parent: Characters
+  href: Characters.NpcLook.html
+  name: NpcLook
+  nameWithType: NpcLook
+  fullName: Characters.NpcLook
+- uid: Characters.NpcAnimator.State*
+  commentId: Overload:Characters.NpcAnimator.State
+  href: Characters.NpcAnimator.html#Characters_NpcAnimator_State
+  name: State
+  nameWithType: NpcAnimator.State
+  fullName: Characters.NpcAnimator.State
+- uid: Characters.NpcAnimState
+  commentId: T:Characters.NpcAnimState
+  parent: Characters
+  href: Characters.NpcAnimState.html
+  name: NpcAnimState
+  nameWithType: NpcAnimState
+  fullName: Characters.NpcAnimState
+- uid: Characters.NpcAnimator.Library*
+  commentId: Overload:Characters.NpcAnimator.Library
+  href: Characters.NpcAnimator.html#Characters_NpcAnimator_Library
+  name: Library
+  nameWithType: NpcAnimator.Library
+  fullName: Characters.NpcAnimator.Library
+- uid: Characters.NpcPartLibrary
+  commentId: T:Characters.NpcPartLibrary
+  parent: Characters
+  href: Characters.NpcPartLibrary.html
+  name: NpcPartLibrary
+  nameWithType: NpcPartLibrary
+  fullName: Characters.NpcPartLibrary
+- uid: Characters.NpcAnimator.SetLook*
+  commentId: Overload:Characters.NpcAnimator.SetLook
+  href: Characters.NpcAnimator.html#Characters_NpcAnimator_SetLook_Characters_NpcLook_
+  name: SetLook
+  nameWithType: NpcAnimator.SetLook
+  fullName: Characters.NpcAnimator.SetLook
+- uid: Characters.NpcAnimator.SetTalking*
+  commentId: Overload:Characters.NpcAnimator.SetTalking
+  href: Characters.NpcAnimator.html#Characters_NpcAnimator_SetTalking_System_Boolean_
+  name: SetTalking
+  nameWithType: NpcAnimator.SetTalking
+  fullName: Characters.NpcAnimator.SetTalking
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: Characters.NpcAnimator.SetHeldStill*
+  commentId: Overload:Characters.NpcAnimator.SetHeldStill
+  href: Characters.NpcAnimator.html#Characters_NpcAnimator_SetHeldStill_System_Boolean_
+  name: SetHeldStill
+  nameWithType: NpcAnimator.SetHeldStill
+  fullName: Characters.NpcAnimator.SetHeldStill
+- uid: Characters.NpcAnimator.FaceTowards*
+  commentId: Overload:Characters.NpcAnimator.FaceTowards
+  href: Characters.NpcAnimator.html#Characters_NpcAnimator_FaceTowards_Vector3_
+  name: FaceTowards
+  nameWithType: NpcAnimator.FaceTowards
+  fullName: Characters.NpcAnimator.FaceTowards
+- uid: Vector3
+  commentId: '!:Vector3'
+  isExternal: true
+  name: Vector3
+  nameWithType: Vector3
+  fullName: Vector3

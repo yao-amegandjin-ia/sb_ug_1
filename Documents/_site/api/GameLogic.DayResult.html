@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class DayResult | Research Frenzy </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class DayResult | Research Frenzy ">
+      
+      <meta name="description" content="How today went. This is the ONE record of the day: FirmController adds every finished client (FinishClient) and every level-up (from the ResearchController) to it, and keeps it as FirmController.Today. The HUD, the Manage Firm panel, the day summary, the game over check and the data log all read it, so they can never disagree. EndDay checks it: if at least Fail Share For Game Over (0.5 = half) of today&#39;s requests failed, it&#39;s a game over instead of the shop and day summary.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Research Frenzy">
+            Research Frenzy
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="GameLogic.DayResult">
+
+
+
+  <h1 id="GameLogic_DayResult" data-uid="GameLogic.DayResult" class="text-break">
+Class DayResult  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="GameLogic.html">GameLogic</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>How today went. This is the ONE record of the day: FirmController adds every finished client
+(FinishClient) and every level-up (from the ResearchController) to it, and keeps it as FirmController.Today.
+The HUD, the Manage Firm panel, the day summary, the game over check and the data log all read it, so they
+can never disagree. EndDay checks it: if at least Fail Share For Game Over (0.5 = half) of today's requests
+failed, it's a game over instead of the shop and day summary.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class DayResult</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">DayResult</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+  <h2 id="GameLogic_DayResult_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>The counts (Best, Good, Wrong...) aren't stored, they're worked out from the Results list each time they're read.
+What counts as a FAILED request is decided in ONE place, IsFailure below, so the game over rule, the game
+summary's &quot;incorrect&quot; count and the data log always agree. Change it there if the design changes.</p>
+</div>
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="GameLogic_DayResult__ctor_" data-uid="GameLogic.DayResult.#ctor*"></a>
+
+  <h3 id="GameLogic_DayResult__ctor_System_Int32_" data-uid="GameLogic.DayResult.#ctor(System.Int32)">
+  DayResult(int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Starts an empty result for the day.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DayResult(int day)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>day</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="fields">Fields
+</h2>
+
+
+
+  <h3 id="GameLogic_DayResult_Day" data-uid="GameLogic.DayResult.Day">
+  Day
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The day these results are for.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Day</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="GameLogic_DayResult_EndReason" data-uid="GameLogic.DayResult.EndReason">
+  EndReason
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>why the day ended (Timer or NoClientsLeft), for the log</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DayEndReason EndReason</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="GameLogic.DayEndReason.html">DayEndReason</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="GameLogic_DayResult_IsGameOver" data-uid="GameLogic.DayResult.IsGameOver">
+  IsGameOver
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True when this day was a game over. Set by FirmController.EndDay.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsGameOver</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="GameLogic_DayResult_OvertimeSeconds" data-uid="GameLogic.DayResult.OvertimeSeconds">
+  OvertimeSeconds
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Seconds the day went on after the timer ran out, waiting for the last clients to leave (0 if it didn't).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float OvertimeSeconds</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="GameLogic_DayResult_Unhelped" data-uid="GameLogic.DayResult.Unhelped">
+  Unhelped
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Clients nobody finished helping when the day ended: still at the entrance, in the waiting room,
+following the player, or still in the queue outside. Counted as failed when FirmController's
+&quot;Count Unhelped As Failed&quot; is ticked (so a player can't dodge a game over by doing nothing).
+Clients sent home with &quot;come back tomorrow&quot; are not today's requests any more, so they aren't counted.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Unhelped</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="GameLogic_DayResult_Best_" data-uid="GameLogic.DayResult.Best*"></a>
+
+  <h3 id="GameLogic_DayResult_Best" data-uid="GameLogic.DayResult.Best">
+  Best
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>one count per outcome (ClientOutcome in StudyScoring.cs)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Best { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameLogic_DayResult_CorrectRejects_" data-uid="GameLogic.DayResult.CorrectRejects*"></a>
+
+  <h3 id="GameLogic_DayResult_CorrectRejects" data-uid="GameLogic.DayResult.CorrectRejects">
+  CorrectRejects
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Requests rightly turned away.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int CorrectRejects { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameLogic_DayResult_Earned_" data-uid="GameLogic.DayResult.Earned*"></a>
+
+  <h3 id="GameLogic_DayResult_Earned" data-uid="GameLogic.DayResult.Earned">
+  Earned
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Money today's clients paid. Every reward in a result was paid, since a request is only answered once.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Earned { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameLogic_DayResult_FailShare_" data-uid="GameLogic.DayResult.FailShare*"></a>
+
+  <h3 id="GameLogic_DayResult_FailShare" data-uid="GameLogic.DayResult.FailShare">
+  FailShare
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>0 to 1. 0.5 = half of today's requests failed. 0 when there were no requests.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float FailShare { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameLogic_DayResult_Failed_" data-uid="GameLogic.DayResult.Failed*"></a>
+
+  <h3 id="GameLogic_DayResult_Failed" data-uid="GameLogic.DayResult.Failed">
+  Failed
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Requests that went wrong today.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Failed { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameLogic_DayResult_Good_" data-uid="GameLogic.DayResult.Good*"></a>
+
+  <h3 id="GameLogic_DayResult_Good" data-uid="GameLogic.DayResult.Good">
+  Good
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Clients with a good match.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Good { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameLogic_DayResult_LevelUps_" data-uid="GameLogic.DayResult.LevelUps*"></a>
+
+  <h3 id="GameLogic_DayResult_LevelUps" data-uid="GameLogic.DayResult.LevelUps">
+  LevelUps
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Every level a researcher reached today (the day summary's level-up cards).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;ResearcherLevelUp&gt; LevelUps { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="GameLogic.ResearcherLevelUp.html">ResearcherLevelUp</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameLogic_DayResult_Lost_" data-uid="GameLogic.DayResult.Lost*"></a>
+
+  <h3 id="GameLogic_DayResult_Lost" data-uid="GameLogic.DayResult.Lost">
+  Lost
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Clients who ran out of patience.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Lost { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameLogic_DayResult_Passed_" data-uid="GameLogic.DayResult.Passed*"></a>
+
+  <h3 id="GameLogic_DayResult_Passed" data-uid="GameLogic.DayResult.Passed">
+  Passed
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Requests that went right (or good enough) today.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Passed { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameLogic_DayResult_Results_" data-uid="GameLogic.DayResult.Results*"></a>
+
+  <h3 id="GameLogic_DayResult_Results" data-uid="GameLogic.DayResult.Results">
+  Results
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Every client finished today, in the order they finished (the day summary's cards).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;ClientResult&gt; Results { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="GameLogic.ClientResult.html">ClientResult</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameLogic_DayResult_RightApproach_" data-uid="GameLogic.DayResult.RightApproach*"></a>
+
+  <h3 id="GameLogic_DayResult_RightApproach" data-uid="GameLogic.DayResult.RightApproach">
+  RightApproach
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Matches where step one (the approach) was right, whatever the methodology.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int RightApproach { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameLogic_DayResult_Total_" data-uid="GameLogic.DayResult.Total*"></a>
+
+  <h3 id="GameLogic_DayResult_Total" data-uid="GameLogic.DayResult.Total">
+  Total
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Every request that counts for today.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Total { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameLogic_DayResult_Wrong_" data-uid="GameLogic.DayResult.Wrong*"></a>
+
+  <h3 id="GameLogic_DayResult_Wrong" data-uid="GameLogic.DayResult.Wrong">
+  Wrong
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Clients with a wrong match.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Wrong { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameLogic_DayResult_WrongRejects_" data-uid="GameLogic.DayResult.WrongRejects*"></a>
+
+  <h3 id="GameLogic_DayResult_WrongRejects" data-uid="GameLogic.DayResult.WrongRejects">
+  WrongRejects
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Requests wrongly turned away.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int WrongRejects { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="GameLogic_DayResult_Add_" data-uid="GameLogic.DayResult.Add*"></a>
+
+  <h3 id="GameLogic_DayResult_Add_GameLogic_ClientResult_" data-uid="GameLogic.DayResult.Add(GameLogic.ClientResult)">
+  Add(ClientResult)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds one finished client.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Add(ClientResult result)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>result</code> <a class="xref" href="GameLogic.ClientResult.html">ClientResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_DayResult_Add_" data-uid="GameLogic.DayResult.Add*"></a>
+
+  <h3 id="GameLogic_DayResult_Add_GameLogic_ResearcherLevelUp_" data-uid="GameLogic.DayResult.Add(GameLogic.ResearcherLevelUp)">
+  Add(ResearcherLevelUp)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds one level a researcher reached.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Add(ResearcherLevelUp levelUp)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>levelUp</code> <a class="xref" href="GameLogic.ResearcherLevelUp.html">ResearcherLevelUp</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_DayResult_Count_" data-uid="GameLogic.DayResult.Count*"></a>
+
+  <h3 id="GameLogic_DayResult_Count_GameLogic_ClientOutcome_" data-uid="GameLogic.DayResult.Count(GameLogic.ClientOutcome)">
+  Count(ClientOutcome)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>How many of today's clients ended with this outcome.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Count(ClientOutcome outcome)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>outcome</code> <a class="xref" href="GameLogic.ClientOutcome.html">ClientOutcome</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_DayResult_IsFailure_" data-uid="GameLogic.DayResult.IsFailure*"></a>
+
+  <h3 id="GameLogic_DayResult_IsFailure_GameLogic_ClientOutcome_" data-uid="GameLogic.DayResult.IsFailure(GameLogic.ClientOutcome)">
+  IsFailure(ClientOutcome)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>THE rule for a failed request: a wrong methodology, turning away a request that could be researched,
+or the client leaving before they were helped. A GOOD (not best) methodology is not a failure, and
+neither is a wrong approach with a best/good methodology (the day summary already marks those).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool IsFailure(ClientOutcome outcome)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>outcome</code> <a class="xref" href="GameLogic.ClientOutcome.html">ClientOutcome</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

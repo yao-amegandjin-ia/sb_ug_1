@@ -1,0 +1,622 @@
+### YamlMime:ManagedReference
+items:
+- uid: DataLogging.LoggerState
+  commentId: T:DataLogging.LoggerState
+  id: LoggerState
+  parent: DataLogging
+  children:
+  - DataLogging.LoggerState.Load
+  - DataLogging.LoggerState.OpenSessionId
+  - DataLogging.LoggerState.PlayerId
+  - DataLogging.LoggerState.QuizAttemptsAllTime
+  - DataLogging.LoggerState.Save
+  - DataLogging.LoggerState.SessionsStarted
+  langs:
+  - csharp
+  - vb
+  name: LoggerState
+  nameWithType: LoggerState
+  fullName: DataLogging.LoggerState
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Core/LoggerState.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: LoggerState
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Core/LoggerState.cs
+    startLine: 21
+  namespace: DataLogging
+  summary: >-
+    The few things the logger has to remember between play sessions, kept in
+
+    DataLogs/logger_state.json (next to the log files, not in the save):
+      - an anonymous player ID, so sessions from the same browser can be linked
+      - which session is still open, so a session that was cut off (tab closed, crash, power off)
+        gets a "session_interrupted" line the next time the game starts
+      - how many times each quiz has been taken, ever, on this device
+  remarks: >-
+    ===== WITH AN API OR DATABASE =====
+
+    The server would keep these instead (player ID from the login, quiz counts from a COUNT(*) query),
+
+    and this file can go. Until then it's per browser/computer: clearing site data resets it.
+  example: []
+  syntax:
+    content: public class LoggerState
+    content.vb: Public Class LoggerState
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: DataLogging.LoggerState.PlayerId
+  commentId: F:DataLogging.LoggerState.PlayerId
+  id: PlayerId
+  parent: DataLogging.LoggerState
+  langs:
+  - csharp
+  - vb
+  name: PlayerId
+  nameWithType: LoggerState.PlayerId
+  fullName: DataLogging.LoggerState.PlayerId
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Core/LoggerState.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: PlayerId
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Core/LoggerState.cs
+    startLine: 24
+  namespace: DataLogging
+  summary: Anonymous player id for this device.
+  example: []
+  syntax:
+    content: public string PlayerId
+    return:
+      type: System.String
+    content.vb: Public PlayerId As String
+- uid: DataLogging.LoggerState.OpenSessionId
+  commentId: F:DataLogging.LoggerState.OpenSessionId
+  id: OpenSessionId
+  parent: DataLogging.LoggerState
+  langs:
+  - csharp
+  - vb
+  name: OpenSessionId
+  nameWithType: LoggerState.OpenSessionId
+  fullName: DataLogging.LoggerState.OpenSessionId
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Core/LoggerState.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: OpenSessionId
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Core/LoggerState.cs
+    startLine: 26
+  namespace: DataLogging
+  summary: The session still open, or null when the last session ended properly.
+  example: []
+  syntax:
+    content: public string OpenSessionId
+    return:
+      type: System.String
+    content.vb: Public OpenSessionId As String
+- uid: DataLogging.LoggerState.SessionsStarted
+  commentId: F:DataLogging.LoggerState.SessionsStarted
+  id: SessionsStarted
+  parent: DataLogging.LoggerState
+  langs:
+  - csharp
+  - vb
+  name: SessionsStarted
+  nameWithType: LoggerState.SessionsStarted
+  fullName: DataLogging.LoggerState.SessionsStarted
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Core/LoggerState.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: SessionsStarted
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Core/LoggerState.cs
+    startLine: 28
+  namespace: DataLogging
+  summary: Sessions started on this device.
+  example: []
+  syntax:
+    content: public int SessionsStarted
+    return:
+      type: System.Int32
+    content.vb: Public SessionsStarted As Integer
+- uid: DataLogging.LoggerState.QuizAttemptsAllTime
+  commentId: F:DataLogging.LoggerState.QuizAttemptsAllTime
+  id: QuizAttemptsAllTime
+  parent: DataLogging.LoggerState
+  langs:
+  - csharp
+  - vb
+  name: QuizAttemptsAllTime
+  nameWithType: LoggerState.QuizAttemptsAllTime
+  fullName: DataLogging.LoggerState.QuizAttemptsAllTime
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Core/LoggerState.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: QuizAttemptsAllTime
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Core/LoggerState.cs
+    startLine: 30
+  namespace: DataLogging
+  summary: Times each quiz has been taken on this device, by quiz name.
+  example: []
+  syntax:
+    content: public Dictionary<string, int> QuizAttemptsAllTime
+    return:
+      type: System.Collections.Generic.Dictionary{System.String,System.Int32}
+    content.vb: Public QuizAttemptsAllTime As Dictionary(Of String, Integer)
+- uid: DataLogging.LoggerState.Load
+  commentId: M:DataLogging.LoggerState.Load
+  id: Load
+  parent: DataLogging.LoggerState
+  langs:
+  - csharp
+  - vb
+  name: Load()
+  nameWithType: LoggerState.Load()
+  fullName: DataLogging.LoggerState.Load()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Core/LoggerState.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Load
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Core/LoggerState.cs
+    startLine: 35
+  namespace: DataLogging
+  summary: Reads the state file, or makes a new one with a new player id.
+  example: []
+  syntax:
+    content: public static LoggerState Load()
+    return:
+      type: DataLogging.LoggerState
+    content.vb: Public Shared Function Load() As LoggerState
+  overload: DataLogging.LoggerState.Load*
+- uid: DataLogging.LoggerState.Save
+  commentId: M:DataLogging.LoggerState.Save
+  id: Save
+  parent: DataLogging.LoggerState
+  langs:
+  - csharp
+  - vb
+  name: Save()
+  nameWithType: LoggerState.Save()
+  fullName: DataLogging.LoggerState.Save()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Core/LoggerState.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Save
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Core/LoggerState.cs
+    startLine: 58
+  namespace: DataLogging
+  summary: Writes the state file.
+  example: []
+  syntax:
+    content: public void Save()
+    content.vb: Public Sub Save()
+  overload: DataLogging.LoggerState.Save*
+references:
+- uid: DataLogging
+  commentId: N:DataLogging
+  href: DataLogging.html
+  name: DataLogging
+  nameWithType: DataLogging
+  fullName: DataLogging
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: System.Collections.Generic.Dictionary{System.String,System.Int32}
+  commentId: T:System.Collections.Generic.Dictionary{System.String,System.Int32}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.Dictionary`2
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  name: Dictionary<string, int>
+  nameWithType: Dictionary<string, int>
+  fullName: System.Collections.Generic.Dictionary<string, int>
+  nameWithType.vb: Dictionary(Of String, Integer)
+  fullName.vb: System.Collections.Generic.Dictionary(Of String, Integer)
+  name.vb: Dictionary(Of String, Integer)
+  spec.csharp:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: System.Collections.Generic.Dictionary`2
+  commentId: T:System.Collections.Generic.Dictionary`2
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  name: Dictionary<TKey, TValue>
+  nameWithType: Dictionary<TKey, TValue>
+  fullName: System.Collections.Generic.Dictionary<TKey, TValue>
+  nameWithType.vb: Dictionary(Of TKey, TValue)
+  fullName.vb: System.Collections.Generic.Dictionary(Of TKey, TValue)
+  name.vb: Dictionary(Of TKey, TValue)
+  spec.csharp:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: <
+  - name: TKey
+  - name: ','
+  - name: " "
+  - name: TValue
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TKey
+  - name: ','
+  - name: " "
+  - name: TValue
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: DataLogging.LoggerState.Load*
+  commentId: Overload:DataLogging.LoggerState.Load
+  href: DataLogging.LoggerState.html#DataLogging_LoggerState_Load
+  name: Load
+  nameWithType: LoggerState.Load
+  fullName: DataLogging.LoggerState.Load
+- uid: DataLogging.LoggerState
+  commentId: T:DataLogging.LoggerState
+  parent: DataLogging
+  href: DataLogging.LoggerState.html
+  name: LoggerState
+  nameWithType: LoggerState
+  fullName: DataLogging.LoggerState
+- uid: DataLogging.LoggerState.Save*
+  commentId: Overload:DataLogging.LoggerState.Save
+  href: DataLogging.LoggerState.html#DataLogging_LoggerState_Save
+  name: Save
+  nameWithType: LoggerState.Save
+  fullName: DataLogging.LoggerState.Save

@@ -1,0 +1,579 @@
+### YamlMime:ManagedReference
+items:
+- uid: DataLogging.DayLog
+  commentId: T:DataLogging.DayLog
+  id: DayLog
+  parent: DataLogging
+  children:
+  - DataLogging.DayLog.Closing(System.Int32,System.Int32,System.Int32)
+  - DataLogging.DayLog.Ended(System.Int32,GameLogic.DayEndReason,System.Int32,System.Int32)
+  - DataLogging.DayLog.Result(GameLogic.DayResult,System.Single,System.Boolean)
+  - DataLogging.DayLog.Saved(System.Int32,System.Boolean,System.String)
+  - DataLogging.DayLog.Started(System.Int32,System.Single,System.Int32)
+  langs:
+  - csharp
+  - vb
+  name: DayLog
+  nameWithType: DayLog
+  fullName: DataLogging.DayLog
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Events/DayLog.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: DayLog
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Events/DayLog.cs
+    startLine: 9
+  namespace: DataLogging
+  summary: >-
+    The DAY events: a day starting, ending (and why), and the end-of-day save.
+
+    Called from FirmController (StartDay, EndDay, SaveGame).
+
+    day_result is logged for every day just before day_end (whether it was a game over).
+  example: []
+  syntax:
+    content: public static class DayLog
+    content.vb: Public Module DayLog
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: DataLogging.DayLog.Started(System.Int32,System.Single,System.Int32)
+  commentId: M:DataLogging.DayLog.Started(System.Int32,System.Single,System.Int32)
+  id: Started(System.Int32,System.Single,System.Int32)
+  parent: DataLogging.DayLog
+  langs:
+  - csharp
+  - vb
+  name: Started(int, float, int)
+  nameWithType: DayLog.Started(int, float, int)
+  fullName: DataLogging.DayLog.Started(int, float, int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Events/DayLog.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Started
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Events/DayLog.cs
+    startLine: 12
+  namespace: DataLogging
+  summary: Logs day_start.
+  example: []
+  syntax:
+    content: public static void Started(int day, float dayLength, int clientsPlanned)
+    parameters:
+    - id: day
+      type: System.Int32
+    - id: dayLength
+      type: System.Single
+    - id: clientsPlanned
+      type: System.Int32
+    content.vb: Public Shared Sub Started(day As Integer, dayLength As Single, clientsPlanned As Integer)
+  overload: DataLogging.DayLog.Started*
+  nameWithType.vb: DayLog.Started(Integer, Single, Integer)
+  fullName.vb: DataLogging.DayLog.Started(Integer, Single, Integer)
+  name.vb: Started(Integer, Single, Integer)
+- uid: DataLogging.DayLog.Closing(System.Int32,System.Int32,System.Int32)
+  commentId: M:DataLogging.DayLog.Closing(System.Int32,System.Int32,System.Int32)
+  id: Closing(System.Int32,System.Int32,System.Int32)
+  parent: DataLogging.DayLog
+  langs:
+  - csharp
+  - vb
+  name: Closing(int, int, int)
+  nameWithType: DayLog.Closing(int, int, int)
+  fullName: DataLogging.DayLog.Closing(int, int, int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Events/DayLog.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Closing
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Events/DayLog.cs
+    startLine: 28
+  namespace: DataLogging
+  summary: >-
+    The day's timer ran out with clients still in the firm. Nobody new comes in, and the day ends (day_end,
+
+    reason "timer") once the last of them has left.
+  example: []
+  syntax:
+    content: public static void Closing(int day, int clientsInLab, int clientsNeverCameIn)
+    parameters:
+    - id: day
+      type: System.Int32
+    - id: clientsInLab
+      type: System.Int32
+    - id: clientsNeverCameIn
+      type: System.Int32
+    content.vb: Public Shared Sub Closing(day As Integer, clientsInLab As Integer, clientsNeverCameIn As Integer)
+  overload: DataLogging.DayLog.Closing*
+  nameWithType.vb: DayLog.Closing(Integer, Integer, Integer)
+  fullName.vb: DataLogging.DayLog.Closing(Integer, Integer, Integer)
+  name.vb: Closing(Integer, Integer, Integer)
+- uid: DataLogging.DayLog.Ended(System.Int32,GameLogic.DayEndReason,System.Int32,System.Int32)
+  commentId: M:DataLogging.DayLog.Ended(System.Int32,GameLogic.DayEndReason,System.Int32,System.Int32)
+  id: Ended(System.Int32,GameLogic.DayEndReason,System.Int32,System.Int32)
+  parent: DataLogging.DayLog
+  langs:
+  - csharp
+  - vb
+  name: Ended(int, DayEndReason, int, int)
+  nameWithType: DayLog.Ended(int, DayEndReason, int, int)
+  fullName: DataLogging.DayLog.Ended(int, GameLogic.DayEndReason, int, int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Events/DayLog.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Ended
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Events/DayLog.cs
+    startLine: 42
+  namespace: DataLogging
+  summary: >-
+    The day ended. reason is one of DayEndReason. Clients still in the lab are listed (they stay for tomorrow).
+
+    With DayEndReason.Failed they're logged as interrupted instead, since a failed day throws them out.
+  example: []
+  syntax:
+    content: public static void Ended(int day, DayEndReason reason, int money, int totalMoneyEarned)
+    parameters:
+    - id: day
+      type: System.Int32
+    - id: reason
+      type: GameLogic.DayEndReason
+    - id: money
+      type: System.Int32
+    - id: totalMoneyEarned
+      type: System.Int32
+    content.vb: Public Shared Sub Ended(day As Integer, reason As DayEndReason, money As Integer, totalMoneyEarned As Integer)
+  overload: DataLogging.DayLog.Ended*
+  nameWithType.vb: DayLog.Ended(Integer, DayEndReason, Integer, Integer)
+  fullName.vb: DataLogging.DayLog.Ended(Integer, GameLogic.DayEndReason, Integer, Integer)
+  name.vb: Ended(Integer, DayEndReason, Integer, Integer)
+- uid: DataLogging.DayLog.Result(GameLogic.DayResult,System.Single,System.Boolean)
+  commentId: M:DataLogging.DayLog.Result(GameLogic.DayResult,System.Single,System.Boolean)
+  id: Result(GameLogic.DayResult,System.Single,System.Boolean)
+  parent: DataLogging.DayLog
+  langs:
+  - csharp
+  - vb
+  name: Result(DayResult, float, bool)
+  nameWithType: DayLog.Result(DayResult, float, bool)
+  fullName: DataLogging.DayLog.Result(GameLogic.DayResult, float, bool)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Events/DayLog.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Result
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Events/DayLog.cs
+    startLine: 65
+  namespace: DataLogging
+  summary: >-
+    How the day went, logged for EVERY day just before day_end: every outcome counted, the share that failed,
+
+    the game over threshold, and whether it was a game over. Failed requests themselves are logged one by one
+
+    already (client_leave, match_answered); this is the day's total and the game over decision.
+  example: []
+  syntax:
+    content: public static void Result(DayResult result, float failShareForGameOver, bool unhelpedCountAsFailed)
+    parameters:
+    - id: result
+      type: GameLogic.DayResult
+    - id: failShareForGameOver
+      type: System.Single
+    - id: unhelpedCountAsFailed
+      type: System.Boolean
+    content.vb: Public Shared Sub Result(result As DayResult, failShareForGameOver As Single, unhelpedCountAsFailed As Boolean)
+  overload: DataLogging.DayLog.Result*
+  nameWithType.vb: DayLog.Result(DayResult, Single, Boolean)
+  fullName.vb: DataLogging.DayLog.Result(GameLogic.DayResult, Single, Boolean)
+  name.vb: Result(DayResult, Single, Boolean)
+- uid: DataLogging.DayLog.Saved(System.Int32,System.Boolean,System.String)
+  commentId: M:DataLogging.DayLog.Saved(System.Int32,System.Boolean,System.String)
+  id: Saved(System.Int32,System.Boolean,System.String)
+  parent: DataLogging.DayLog
+  langs:
+  - csharp
+  - vb
+  name: Saved(int, bool, string)
+  nameWithType: DayLog.Saved(int, bool, string)
+  fullName: DataLogging.DayLog.Saved(int, bool, string)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Events/DayLog.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Saved
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Events/DayLog.cs
+    startLine: 92
+  namespace: DataLogging
+  summary: The end-of-day save finished (or failed).
+  example: []
+  syntax:
+    content: public static void Saved(int day, bool success, string error)
+    parameters:
+    - id: day
+      type: System.Int32
+    - id: success
+      type: System.Boolean
+    - id: error
+      type: System.String
+    content.vb: Public Shared Sub Saved(day As Integer, success As Boolean, [error] As String)
+  overload: DataLogging.DayLog.Saved*
+  nameWithType.vb: DayLog.Saved(Integer, Boolean, String)
+  fullName.vb: DataLogging.DayLog.Saved(Integer, Boolean, String)
+  name.vb: Saved(Integer, Boolean, String)
+references:
+- uid: DataLogging
+  commentId: N:DataLogging
+  href: DataLogging.html
+  name: DataLogging
+  nameWithType: DataLogging
+  fullName: DataLogging
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: DataLogging.DayLog.Started*
+  commentId: Overload:DataLogging.DayLog.Started
+  href: DataLogging.DayLog.html#DataLogging_DayLog_Started_System_Int32_System_Single_System_Int32_
+  name: Started
+  nameWithType: DayLog.Started
+  fullName: DataLogging.DayLog.Started
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: System.Single
+  commentId: T:System.Single
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.single
+  name: float
+  nameWithType: float
+  fullName: float
+  nameWithType.vb: Single
+  fullName.vb: Single
+  name.vb: Single
+- uid: DataLogging.DayLog.Closing*
+  commentId: Overload:DataLogging.DayLog.Closing
+  href: DataLogging.DayLog.html#DataLogging_DayLog_Closing_System_Int32_System_Int32_System_Int32_
+  name: Closing
+  nameWithType: DayLog.Closing
+  fullName: DataLogging.DayLog.Closing
+- uid: DataLogging.DayLog.Ended*
+  commentId: Overload:DataLogging.DayLog.Ended
+  href: DataLogging.DayLog.html#DataLogging_DayLog_Ended_System_Int32_GameLogic_DayEndReason_System_Int32_System_Int32_
+  name: Ended
+  nameWithType: DayLog.Ended
+  fullName: DataLogging.DayLog.Ended
+- uid: GameLogic.DayEndReason
+  commentId: T:GameLogic.DayEndReason
+  parent: GameLogic
+  href: GameLogic.DayEndReason.html
+  name: DayEndReason
+  nameWithType: DayEndReason
+  fullName: GameLogic.DayEndReason
+- uid: GameLogic
+  commentId: N:GameLogic
+  href: GameLogic.html
+  name: GameLogic
+  nameWithType: GameLogic
+  fullName: GameLogic
+- uid: DataLogging.DayLog.Result*
+  commentId: Overload:DataLogging.DayLog.Result
+  href: DataLogging.DayLog.html#DataLogging_DayLog_Result_GameLogic_DayResult_System_Single_System_Boolean_
+  name: Result
+  nameWithType: DayLog.Result
+  fullName: DataLogging.DayLog.Result
+- uid: GameLogic.DayResult
+  commentId: T:GameLogic.DayResult
+  parent: GameLogic
+  href: GameLogic.DayResult.html
+  name: DayResult
+  nameWithType: DayResult
+  fullName: GameLogic.DayResult
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: DataLogging.DayLog.Saved*
+  commentId: Overload:DataLogging.DayLog.Saved
+  href: DataLogging.DayLog.html#DataLogging_DayLog_Saved_System_Int32_System_Boolean_System_String_
+  name: Saved
+  nameWithType: DayLog.Saved
+  fullName: DataLogging.DayLog.Saved
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String

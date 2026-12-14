@@ -1,0 +1,44 @@
+### YamlMime:ManagedReference
+items:
+- uid: Interfaces
+  commentId: N:Interfaces
+  id: Interfaces
+  children:
+  - Interfaces.ISaveSystem
+  - Interfaces.ISceneInitializable
+  - Interfaces.QuizType
+  langs:
+  - csharp
+  - vb
+  name: Interfaces
+  nameWithType: Interfaces
+  fullName: Interfaces
+  type: Namespace
+references:
+- uid: Interfaces.ISaveSystem
+  commentId: T:Interfaces.ISaveSystem
+  parent: Interfaces
+  href: Interfaces.ISaveSystem.html
+  name: ISaveSystem
+  nameWithType: ISaveSystem
+  fullName: Interfaces.ISaveSystem
+- uid: Interfaces.QuizType
+  commentId: T:Interfaces.QuizType
+  parent: Interfaces
+  href: Interfaces.QuizType.html
+  name: QuizType
+  nameWithType: QuizType
+  fullName: Interfaces.QuizType
+- uid: Interfaces.ISceneInitializable
+  commentId: T:Interfaces.ISceneInitializable
+  parent: Interfaces
+  href: Interfaces.ISceneInitializable.html
+  name: ISceneInitializable
+  nameWithType: ISceneInitializable
+  fullName: Interfaces.ISceneInitializable
+- uid: Interfaces
+  commentId: N:Interfaces
+  href: Interfaces.html
+  name: Interfaces
+  nameWithType: Interfaces
+  fullName: Interfaces

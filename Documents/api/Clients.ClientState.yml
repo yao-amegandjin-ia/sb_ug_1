@@ -1,0 +1,271 @@
+### YamlMime:ManagedReference
+items:
+- uid: Clients.ClientState
+  commentId: T:Clients.ClientState
+  id: ClientState
+  parent: Clients
+  children:
+  - Clients.ClientState.Assisted
+  - Clients.ClientState.Completed
+  - Clients.ClientState.Following
+  - Clients.ClientState.InProcess
+  - Clients.ClientState.LeftDissatisfied
+  - Clients.ClientState.ResearchDone
+  - Clients.ClientState.Returning
+  - Clients.ClientState.Waiting
+  langs:
+  - csharp
+  - vb
+  name: ClientState
+  nameWithType: ClientState
+  fullName: Clients.ClientState
+  type: Enum
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ClientState
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 17
+  namespace: Clients
+  summary: >-
+    These are the possible states a client may be in
+
+    InProcess: just walked in, waiting at the door (the entrance) for the player to click them
+
+    Waiting : sitting in the waiting area. The only state where patience goes down
+
+    Assisted: in a consultation with a researcher
+
+    Returning: told to come back tomorrow
+
+    Completed: done (consultation finished or request rejected)
+
+    LeftDissatisfied: patience ran out
+
+    ResearchDone: the researcher finished, waiting for the player to collect the result
+  example: []
+  syntax:
+    content: public enum ClientState
+    content.vb: Public Enum ClientState
+- uid: Clients.ClientState.InProcess
+  commentId: F:Clients.ClientState.InProcess
+  id: InProcess
+  parent: Clients.ClientState
+  langs:
+  - csharp
+  - vb
+  name: InProcess
+  nameWithType: ClientState.InProcess
+  fullName: Clients.ClientState.InProcess
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: InProcess
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 22
+  namespace: Clients
+  summary: just walked in, waiting at the door for the player to click them
+  example: []
+  syntax:
+    content: InProcess = 0
+    return:
+      type: Clients.ClientState
+- uid: Clients.ClientState.Waiting
+  commentId: F:Clients.ClientState.Waiting
+  id: Waiting
+  parent: Clients.ClientState
+  langs:
+  - csharp
+  - vb
+  name: Waiting
+  nameWithType: ClientState.Waiting
+  fullName: Clients.ClientState.Waiting
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Waiting
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 26
+  namespace: Clients
+  summary: sitting in the waiting area
+  example: []
+  syntax:
+    content: Waiting = 1
+    return:
+      type: Clients.ClientState
+- uid: Clients.ClientState.Assisted
+  commentId: F:Clients.ClientState.Assisted
+  id: Assisted
+  parent: Clients.ClientState
+  langs:
+  - csharp
+  - vb
+  name: Assisted
+  nameWithType: ClientState.Assisted
+  fullName: Clients.ClientState.Assisted
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Assisted
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 30
+  namespace: Clients
+  summary: in a consultation with a researcher
+  example: []
+  syntax:
+    content: Assisted = 2
+    return:
+      type: Clients.ClientState
+- uid: Clients.ClientState.Returning
+  commentId: F:Clients.ClientState.Returning
+  id: Returning
+  parent: Clients.ClientState
+  langs:
+  - csharp
+  - vb
+  name: Returning
+  nameWithType: ClientState.Returning
+  fullName: Clients.ClientState.Returning
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Returning
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 34
+  namespace: Clients
+  summary: told to come back tomorrow
+  example: []
+  syntax:
+    content: Returning = 3
+    return:
+      type: Clients.ClientState
+- uid: Clients.ClientState.Completed
+  commentId: F:Clients.ClientState.Completed
+  id: Completed
+  parent: Clients.ClientState
+  langs:
+  - csharp
+  - vb
+  name: Completed
+  nameWithType: ClientState.Completed
+  fullName: Clients.ClientState.Completed
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Completed
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 38
+  namespace: Clients
+  summary: done (consultation finished or request rejected)
+  example: []
+  syntax:
+    content: Completed = 4
+    return:
+      type: Clients.ClientState
+- uid: Clients.ClientState.LeftDissatisfied
+  commentId: F:Clients.ClientState.LeftDissatisfied
+  id: LeftDissatisfied
+  parent: Clients.ClientState
+  langs:
+  - csharp
+  - vb
+  name: LeftDissatisfied
+  nameWithType: ClientState.LeftDissatisfied
+  fullName: Clients.ClientState.LeftDissatisfied
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: LeftDissatisfied
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 42
+  namespace: Clients
+  summary: patience ran out
+  example: []
+  syntax:
+    content: LeftDissatisfied = 5
+    return:
+      type: Clients.ClientState
+- uid: Clients.ClientState.Following
+  commentId: F:Clients.ClientState.Following
+  id: Following
+  parent: Clients.ClientState
+  langs:
+  - csharp
+  - vb
+  name: Following
+  nameWithType: ClientState.Following
+  fullName: Clients.ClientState.Following
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Following
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 46
+  namespace: Clients
+  summary: following the player
+  example: []
+  syntax:
+    content: Following = 6
+    return:
+      type: Clients.ClientState
+- uid: Clients.ClientState.ResearchDone
+  commentId: F:Clients.ClientState.ResearchDone
+  id: ResearchDone
+  parent: Clients.ClientState
+  langs:
+  - csharp
+  - vb
+  name: ResearchDone
+  nameWithType: ClientState.ResearchDone
+  fullName: Clients.ClientState.ResearchDone
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ResearchDone
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 47
+  namespace: Clients
+  syntax:
+    content: ResearchDone = 7
+    return:
+      type: Clients.ClientState
+references:
+- uid: Clients
+  commentId: N:Clients
+  href: Clients.html
+  name: Clients
+  nameWithType: Clients
+  fullName: Clients
+- uid: Clients.ClientState
+  commentId: T:Clients.ClientState
+  parent: Clients
+  href: Clients.ClientState.html
+  name: ClientState
+  nameWithType: ClientState
+  fullName: Clients.ClientState

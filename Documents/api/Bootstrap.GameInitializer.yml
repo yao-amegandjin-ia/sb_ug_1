@@ -1,0 +1,58 @@
+### YamlMime:ManagedReference
+items:
+- uid: Bootstrap.GameInitializer
+  commentId: T:Bootstrap.GameInitializer
+  id: GameInitializer
+  parent: Bootstrap
+  children: []
+  langs:
+  - csharp
+  - vb
+  name: GameInitializer
+  nameWithType: GameInitializer
+  fullName: Bootstrap.GameInitializer
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/GameInitializer.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: GameInitializer
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/GameInitializer.cs
+    startLine: 18
+  namespace: Bootstrap
+  summary: >-
+    Runs at the start of the game
+
+    Acts as a controller for the game
+  example: []
+  syntax:
+    content: 'public class GameInitializer : MonoBehaviour'
+    content.vb: Public Class GameInitializer Inherits MonoBehaviour
+  inheritance:
+  - System.Object
+references:
+- uid: Bootstrap
+  commentId: N:Bootstrap
+  href: Bootstrap.html
+  name: Bootstrap
+  nameWithType: Bootstrap
+  fullName: Bootstrap
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System

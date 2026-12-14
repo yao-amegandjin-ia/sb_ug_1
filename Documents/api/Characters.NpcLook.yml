@@ -1,0 +1,1017 @@
+### YamlMime:ManagedReference
+items:
+- uid: Characters.NpcLook
+  commentId: T:Characters.NpcLook
+  id: NpcLook
+  parent: Characters
+  children:
+  - Characters.NpcLook.#ctor(System.Int32,System.Int32,System.Int32,System.Int32,System.Int32)
+  - Characters.NpcLook.Equals(Characters.NpcLook)
+  - Characters.NpcLook.Equals(System.Object)
+  - Characters.NpcLook.FromList(System.Collections.Generic.IReadOnlyList{System.Int32})
+  - Characters.NpcLook.GetHashCode
+  - Characters.NpcLook.ToList
+  - Characters.NpcLook.ToString
+  - Characters.NpcLook.body
+  - Characters.NpcLook.bodyType
+  - Characters.NpcLook.hair
+  - Characters.NpcLook.pants
+  - Characters.NpcLook.shirt
+  langs:
+  - csharp
+  - vb
+  name: NpcLook
+  nameWithType: NpcLook
+  fullName: Characters.NpcLook
+  type: Struct
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/NpcLook.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: NpcLook
+    path: ../Research Frenzy!/Assets/Scripts/Characters/NpcLook.cs
+    startLine: 18
+  namespace: Characters
+  summary: >-
+    WHICH parts an NPC is wearing. Five numbers: the body type (Female / Male) and one per layer.
+
+    bodyType picks an entry in the NpcPartLibrary's Body Types list. The other four are positions in THAT type's
+
+    lists (body 0 = the first Body of that type, and so on), so a male body only ever gets male hair and clothes.
+  remarks: >-
+    It's a struct (a value, like Vector3Int) on purpose:
+      - copying a researcher or client copies the look by value, so two of them never share one
+      - [Serializable] + public fields = it shows up in the Inspector as a foldout (Starting Researchers list)
+
+    The save file stores it as the existing "skin" list of ints, in this order: [body, hair, shirt, pants, bodyType].
+  example: []
+  syntax:
+    content: >-
+      [Serializable]
+
+      public struct NpcLook : IEquatable<NpcLook>
+    content.vb: >-
+      <Serializable>
+
+      Public Structure NpcLook Implements IEquatable(Of NpcLook)
+  implements:
+  - System.IEquatable{Characters.NpcLook}
+  inheritedMembers:
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  attributes:
+  - type: System.SerializableAttribute
+    ctor: System.SerializableAttribute.#ctor
+    arguments: []
+- uid: Characters.NpcLook.bodyType
+  commentId: F:Characters.NpcLook.bodyType
+  id: bodyType
+  parent: Characters.NpcLook
+  langs:
+  - csharp
+  - vb
+  name: bodyType
+  nameWithType: NpcLook.bodyType
+  fullName: Characters.NpcLook.bodyType
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/NpcLook.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: bodyType
+    path: ../Research Frenzy!/Assets/Scripts/Characters/NpcLook.cs
+    startLine: 24
+  namespace: Characters
+  syntax:
+    content: public int bodyType
+    return:
+      type: System.Int32
+    content.vb: Public bodyType As Integer
+- uid: Characters.NpcLook.body
+  commentId: F:Characters.NpcLook.body
+  id: body
+  parent: Characters.NpcLook
+  langs:
+  - csharp
+  - vb
+  name: body
+  nameWithType: NpcLook.body
+  fullName: Characters.NpcLook.body
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/NpcLook.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: body
+    path: ../Research Frenzy!/Assets/Scripts/Characters/NpcLook.cs
+    startLine: 28
+  namespace: Characters
+  summary: Position in that body type's Bodies list.
+  example: []
+  syntax:
+    content: public int body
+    return:
+      type: System.Int32
+    content.vb: Public body As Integer
+- uid: Characters.NpcLook.hair
+  commentId: F:Characters.NpcLook.hair
+  id: hair
+  parent: Characters.NpcLook
+  langs:
+  - csharp
+  - vb
+  name: hair
+  nameWithType: NpcLook.hair
+  fullName: Characters.NpcLook.hair
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/NpcLook.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: hair
+    path: ../Research Frenzy!/Assets/Scripts/Characters/NpcLook.cs
+    startLine: 32
+  namespace: Characters
+  summary: Position in that body type's Hair list.
+  example: []
+  syntax:
+    content: public int hair
+    return:
+      type: System.Int32
+    content.vb: Public hair As Integer
+- uid: Characters.NpcLook.shirt
+  commentId: F:Characters.NpcLook.shirt
+  id: shirt
+  parent: Characters.NpcLook
+  langs:
+  - csharp
+  - vb
+  name: shirt
+  nameWithType: NpcLook.shirt
+  fullName: Characters.NpcLook.shirt
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/NpcLook.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: shirt
+    path: ../Research Frenzy!/Assets/Scripts/Characters/NpcLook.cs
+    startLine: 36
+  namespace: Characters
+  summary: Position in that body type's Shirts list.
+  example: []
+  syntax:
+    content: public int shirt
+    return:
+      type: System.Int32
+    content.vb: Public shirt As Integer
+- uid: Characters.NpcLook.pants
+  commentId: F:Characters.NpcLook.pants
+  id: pants
+  parent: Characters.NpcLook
+  langs:
+  - csharp
+  - vb
+  name: pants
+  nameWithType: NpcLook.pants
+  fullName: Characters.NpcLook.pants
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/NpcLook.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: pants
+    path: ../Research Frenzy!/Assets/Scripts/Characters/NpcLook.cs
+    startLine: 40
+  namespace: Characters
+  summary: Position in that body type's Pants list.
+  example: []
+  syntax:
+    content: public int pants
+    return:
+      type: System.Int32
+    content.vb: Public pants As Integer
+- uid: Characters.NpcLook.#ctor(System.Int32,System.Int32,System.Int32,System.Int32,System.Int32)
+  commentId: M:Characters.NpcLook.#ctor(System.Int32,System.Int32,System.Int32,System.Int32,System.Int32)
+  id: '#ctor(System.Int32,System.Int32,System.Int32,System.Int32,System.Int32)'
+  parent: Characters.NpcLook
+  langs:
+  - csharp
+  - vb
+  name: NpcLook(int, int, int, int, int)
+  nameWithType: NpcLook.NpcLook(int, int, int, int, int)
+  fullName: Characters.NpcLook.NpcLook(int, int, int, int, int)
+  type: Constructor
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/NpcLook.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: .ctor
+    path: ../Research Frenzy!/Assets/Scripts/Characters/NpcLook.cs
+    startLine: 43
+  namespace: Characters
+  summary: Creates a look from part indexes in the NpcPartLibrary.
+  example: []
+  syntax:
+    content: public NpcLook(int body, int hair, int shirt, int pants, int bodyType = 0)
+    parameters:
+    - id: body
+      type: System.Int32
+    - id: hair
+      type: System.Int32
+    - id: shirt
+      type: System.Int32
+    - id: pants
+      type: System.Int32
+    - id: bodyType
+      type: System.Int32
+    content.vb: Public Sub New(body As Integer, hair As Integer, shirt As Integer, pants As Integer, bodyType As Integer = 0)
+  overload: Characters.NpcLook.#ctor*
+  nameWithType.vb: NpcLook.New(Integer, Integer, Integer, Integer, Integer)
+  fullName.vb: Characters.NpcLook.New(Integer, Integer, Integer, Integer, Integer)
+  name.vb: New(Integer, Integer, Integer, Integer, Integer)
+- uid: Characters.NpcLook.ToList
+  commentId: M:Characters.NpcLook.ToList
+  id: ToList
+  parent: Characters.NpcLook
+  langs:
+  - csharp
+  - vb
+  name: ToList()
+  nameWithType: NpcLook.ToList()
+  fullName: Characters.NpcLook.ToList()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/NpcLook.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ToList
+    path: ../Research Frenzy!/Assets/Scripts/Characters/NpcLook.cs
+    startLine: 53
+  namespace: Characters
+  summary: 'For the save file ("skin"): [body, hair, shirt, pants, bodyType].'
+  example: []
+  syntax:
+    content: public List<int> ToList()
+    return:
+      type: System.Collections.Generic.List{System.Int32}
+    content.vb: Public Function ToList() As List(Of Integer)
+  overload: Characters.NpcLook.ToList*
+- uid: Characters.NpcLook.FromList(System.Collections.Generic.IReadOnlyList{System.Int32})
+  commentId: M:Characters.NpcLook.FromList(System.Collections.Generic.IReadOnlyList{System.Int32})
+  id: FromList(System.Collections.Generic.IReadOnlyList{System.Int32})
+  parent: Characters.NpcLook
+  langs:
+  - csharp
+  - vb
+  name: FromList(IReadOnlyList<int>)
+  nameWithType: NpcLook.FromList(IReadOnlyList<int>)
+  fullName: Characters.NpcLook.FromList(System.Collections.Generic.IReadOnlyList<int>)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/NpcLook.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: FromList
+    path: ../Research Frenzy!/Assets/Scripts/Characters/NpcLook.cs
+    startLine: 59
+  namespace: Characters
+  summary: >-
+    From the save file. Missing numbers become 0, so old saves (3 or 4 numbers) and empty lists
+
+    still load; an old save without a body type becomes type 0. Out-of-range numbers are fine too: the library wraps them around.
+  example: []
+  syntax:
+    content: public static NpcLook FromList(IReadOnlyList<int> skin)
+    parameters:
+    - id: skin
+      type: System.Collections.Generic.IReadOnlyList{System.Int32}
+    return:
+      type: Characters.NpcLook
+    content.vb: Public Shared Function FromList(skin As IReadOnlyList(Of Integer)) As NpcLook
+  overload: Characters.NpcLook.FromList*
+  nameWithType.vb: NpcLook.FromList(IReadOnlyList(Of Integer))
+  fullName.vb: Characters.NpcLook.FromList(System.Collections.Generic.IReadOnlyList(Of Integer))
+  name.vb: FromList(IReadOnlyList(Of Integer))
+- uid: Characters.NpcLook.Equals(Characters.NpcLook)
+  commentId: M:Characters.NpcLook.Equals(Characters.NpcLook)
+  id: Equals(Characters.NpcLook)
+  parent: Characters.NpcLook
+  langs:
+  - csharp
+  - vb
+  name: Equals(NpcLook)
+  nameWithType: NpcLook.Equals(NpcLook)
+  fullName: Characters.NpcLook.Equals(Characters.NpcLook)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/NpcLook.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Equals
+    path: ../Research Frenzy!/Assets/Scripts/Characters/NpcLook.cs
+    startLine: 68
+  namespace: Characters
+  summary: so two looks can be compared (the ResearcherGenerator uses this to avoid twins)
+  example: []
+  syntax:
+    content: public bool Equals(NpcLook other)
+    parameters:
+    - id: other
+      type: Characters.NpcLook
+    return:
+      type: System.Boolean
+    content.vb: Public Function Equals(other As NpcLook) As Boolean
+  overload: Characters.NpcLook.Equals*
+  implements:
+  - System.IEquatable{Characters.NpcLook}.Equals(Characters.NpcLook)
+- uid: Characters.NpcLook.Equals(System.Object)
+  commentId: M:Characters.NpcLook.Equals(System.Object)
+  id: Equals(System.Object)
+  parent: Characters.NpcLook
+  langs:
+  - csharp
+  - vb
+  name: Equals(object)
+  nameWithType: NpcLook.Equals(object)
+  fullName: Characters.NpcLook.Equals(object)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/NpcLook.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Equals
+    path: ../Research Frenzy!/Assets/Scripts/Characters/NpcLook.cs
+    startLine: 72
+  namespace: Characters
+  summary: Indicates whether this instance and a specified object are equal.
+  example: []
+  syntax:
+    content: public override bool Equals(object obj)
+    parameters:
+    - id: obj
+      type: System.Object
+      description: The object to compare with the current instance.
+    return:
+      type: System.Boolean
+      description: <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> if <code class="paramref">obj</code> and this instance are the same type and represent the same value; otherwise, <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.
+    content.vb: Public Overrides Function Equals(obj As Object) As Boolean
+  overridden: System.ValueType.Equals(System.Object)
+  overload: Characters.NpcLook.Equals*
+  nameWithType.vb: NpcLook.Equals(Object)
+  fullName.vb: Characters.NpcLook.Equals(Object)
+  name.vb: Equals(Object)
+- uid: Characters.NpcLook.GetHashCode
+  commentId: M:Characters.NpcLook.GetHashCode
+  id: GetHashCode
+  parent: Characters.NpcLook
+  langs:
+  - csharp
+  - vb
+  name: GetHashCode()
+  nameWithType: NpcLook.GetHashCode()
+  fullName: Characters.NpcLook.GetHashCode()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/NpcLook.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: GetHashCode
+    path: ../Research Frenzy!/Assets/Scripts/Characters/NpcLook.cs
+    startLine: 75
+  namespace: Characters
+  summary: Returns the hash code for this instance.
+  example: []
+  syntax:
+    content: public override int GetHashCode()
+    return:
+      type: System.Int32
+      description: A 32-bit signed integer that is the hash code for this instance.
+    content.vb: Public Overrides Function GetHashCode() As Integer
+  overridden: System.ValueType.GetHashCode
+  overload: Characters.NpcLook.GetHashCode*
+- uid: Characters.NpcLook.ToString
+  commentId: M:Characters.NpcLook.ToString
+  id: ToString
+  parent: Characters.NpcLook
+  langs:
+  - csharp
+  - vb
+  name: ToString()
+  nameWithType: NpcLook.ToString()
+  fullName: Characters.NpcLook.ToString()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/NpcLook.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ToString
+    path: ../Research Frenzy!/Assets/Scripts/Characters/NpcLook.cs
+    startLine: 78
+  namespace: Characters
+  summary: Returns the fully qualified type name of this instance.
+  example: []
+  syntax:
+    content: public override string ToString()
+    return:
+      type: System.String
+      description: The fully qualified type name.
+    content.vb: Public Overrides Function ToString() As String
+  overridden: System.ValueType.ToString
+  overload: Characters.NpcLook.ToString*
+references:
+- uid: Characters
+  commentId: N:Characters
+  href: Characters.html
+  name: Characters
+  nameWithType: Characters
+  fullName: Characters
+- uid: System.IEquatable{Characters.NpcLook}
+  commentId: T:System.IEquatable{Characters.NpcLook}
+  parent: System
+  definition: System.IEquatable`1
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<NpcLook>
+  nameWithType: IEquatable<NpcLook>
+  fullName: System.IEquatable<Characters.NpcLook>
+  nameWithType.vb: IEquatable(Of NpcLook)
+  fullName.vb: System.IEquatable(Of Characters.NpcLook)
+  name.vb: IEquatable(Of NpcLook)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - uid: Characters.NpcLook
+    name: NpcLook
+    href: Characters.NpcLook.html
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Characters.NpcLook
+    name: NpcLook
+    href: Characters.NpcLook.html
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.IEquatable`1
+  commentId: T:System.IEquatable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<T>
+  nameWithType: IEquatable<T>
+  fullName: System.IEquatable<T>
+  nameWithType.vb: IEquatable(Of T)
+  fullName.vb: System.IEquatable(Of T)
+  name.vb: IEquatable(Of T)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: Characters.NpcLook.#ctor*
+  commentId: Overload:Characters.NpcLook.#ctor
+  href: Characters.NpcLook.html#Characters_NpcLook__ctor_System_Int32_System_Int32_System_Int32_System_Int32_System_Int32_
+  name: NpcLook
+  nameWithType: NpcLook.NpcLook
+  fullName: Characters.NpcLook.NpcLook
+  nameWithType.vb: NpcLook.New
+  fullName.vb: Characters.NpcLook.New
+  name.vb: New
+- uid: Characters.NpcLook.ToList*
+  commentId: Overload:Characters.NpcLook.ToList
+  href: Characters.NpcLook.html#Characters_NpcLook_ToList
+  name: ToList
+  nameWithType: NpcLook.ToList
+  fullName: Characters.NpcLook.ToList
+- uid: System.Collections.Generic.List{System.Int32}
+  commentId: T:System.Collections.Generic.List{System.Int32}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<int>
+  nameWithType: List<int>
+  fullName: System.Collections.Generic.List<int>
+  nameWithType.vb: List(Of Integer)
+  fullName.vb: System.Collections.Generic.List(Of Integer)
+  name.vb: List(Of Integer)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: System.Collections.Generic.List`1
+  commentId: T:System.Collections.Generic.List`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<T>
+  nameWithType: List<T>
+  fullName: System.Collections.Generic.List<T>
+  nameWithType.vb: List(Of T)
+  fullName.vb: System.Collections.Generic.List(Of T)
+  name.vb: List(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: Characters.NpcLook.FromList*
+  commentId: Overload:Characters.NpcLook.FromList
+  href: Characters.NpcLook.html#Characters_NpcLook_FromList_System_Collections_Generic_IReadOnlyList_System_Int32__
+  name: FromList
+  nameWithType: NpcLook.FromList
+  fullName: Characters.NpcLook.FromList
+- uid: System.Collections.Generic.IReadOnlyList{System.Int32}
+  commentId: T:System.Collections.Generic.IReadOnlyList{System.Int32}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<int>
+  nameWithType: IReadOnlyList<int>
+  fullName: System.Collections.Generic.IReadOnlyList<int>
+  nameWithType.vb: IReadOnlyList(Of Integer)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of Integer)
+  name.vb: IReadOnlyList(Of Integer)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: Characters.NpcLook
+  commentId: T:Characters.NpcLook
+  parent: Characters
+  href: Characters.NpcLook.html
+  name: NpcLook
+  nameWithType: NpcLook
+  fullName: Characters.NpcLook
+- uid: System.Collections.Generic.IReadOnlyList`1
+  commentId: T:System.Collections.Generic.IReadOnlyList`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<T>
+  nameWithType: IReadOnlyList<T>
+  fullName: System.Collections.Generic.IReadOnlyList<T>
+  nameWithType.vb: IReadOnlyList(Of T)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of T)
+  name.vb: IReadOnlyList(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: Characters.NpcLook.Equals*
+  commentId: Overload:Characters.NpcLook.Equals
+  href: Characters.NpcLook.html#Characters_NpcLook_Equals_Characters_NpcLook_
+  name: Equals
+  nameWithType: NpcLook.Equals
+  fullName: Characters.NpcLook.Equals
+- uid: System.IEquatable{Characters.NpcLook}.Equals(Characters.NpcLook)
+  commentId: M:System.IEquatable{Characters.NpcLook}.Equals(Characters.NpcLook)
+  parent: System.IEquatable{Characters.NpcLook}
+  definition: System.IEquatable`1.Equals(`0)
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1.equals
+  name: Equals(NpcLook)
+  nameWithType: IEquatable<NpcLook>.Equals(NpcLook)
+  fullName: System.IEquatable<Characters.NpcLook>.Equals(Characters.NpcLook)
+  nameWithType.vb: IEquatable(Of NpcLook).Equals(NpcLook)
+  fullName.vb: System.IEquatable(Of Characters.NpcLook).Equals(Characters.NpcLook)
+  spec.csharp:
+  - uid: System.IEquatable{Characters.NpcLook}.Equals(Characters.NpcLook)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1.equals
+  - name: (
+  - uid: Characters.NpcLook
+    name: NpcLook
+    href: Characters.NpcLook.html
+  - name: )
+  spec.vb:
+  - uid: System.IEquatable{Characters.NpcLook}.Equals(Characters.NpcLook)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1.equals
+  - name: (
+  - uid: Characters.NpcLook
+    name: NpcLook
+    href: Characters.NpcLook.html
+  - name: )
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: System.IEquatable`1.Equals(`0)
+  commentId: M:System.IEquatable`1.Equals(`0)
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1.equals
+  name: Equals(T)
+  nameWithType: IEquatable<T>.Equals(T)
+  fullName: System.IEquatable<T>.Equals(T)
+  nameWithType.vb: IEquatable(Of T).Equals(T)
+  fullName.vb: System.IEquatable(Of T).Equals(T)
+  spec.csharp:
+  - uid: System.IEquatable`1.Equals(`0)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1.equals
+  - name: (
+  - name: T
+  - name: )
+  spec.vb:
+  - uid: System.IEquatable`1.Equals(`0)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1.equals
+  - name: (
+  - name: T
+  - name: )
+- uid: System.ValueType.Equals(System.Object)
+  commentId: M:System.ValueType.Equals(System.Object)
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  name: Equals(object)
+  nameWithType: ValueType.Equals(object)
+  fullName: System.ValueType.Equals(object)
+  nameWithType.vb: ValueType.Equals(Object)
+  fullName.vb: System.ValueType.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.ValueType.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.ValueType
+  commentId: T:System.ValueType
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype
+  name: ValueType
+  nameWithType: ValueType
+  fullName: System.ValueType
+- uid: System.ValueType.GetHashCode
+  commentId: M:System.ValueType.GetHashCode
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  name: GetHashCode()
+  nameWithType: ValueType.GetHashCode()
+  fullName: System.ValueType.GetHashCode()
+  spec.csharp:
+  - uid: System.ValueType.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  - name: (
+  - name: )
+- uid: Characters.NpcLook.GetHashCode*
+  commentId: Overload:Characters.NpcLook.GetHashCode
+  href: Characters.NpcLook.html#Characters_NpcLook_GetHashCode
+  name: GetHashCode
+  nameWithType: NpcLook.GetHashCode
+  fullName: Characters.NpcLook.GetHashCode
+- uid: System.ValueType.ToString
+  commentId: M:System.ValueType.ToString
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  name: ToString()
+  nameWithType: ValueType.ToString()
+  fullName: System.ValueType.ToString()
+  spec.csharp:
+  - uid: System.ValueType.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  - name: (
+  - name: )
+- uid: Characters.NpcLook.ToString*
+  commentId: Overload:Characters.NpcLook.ToString
+  href: Characters.NpcLook.html#Characters_NpcLook_ToString
+  name: ToString
+  nameWithType: NpcLook.ToString
+  fullName: Characters.NpcLook.ToString
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String

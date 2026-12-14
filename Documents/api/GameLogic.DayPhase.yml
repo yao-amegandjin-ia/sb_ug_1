@@ -1,0 +1,180 @@
+### YamlMime:ManagedReference
+items:
+- uid: GameLogic.DayPhase
+  commentId: T:GameLogic.DayPhase
+  id: DayPhase
+  parent: GameLogic
+  children:
+  - GameLogic.DayPhase.Closing
+  - GameLogic.DayPhase.Ended
+  - GameLogic.DayPhase.NotStarted
+  - GameLogic.DayPhase.Running
+  - GameLogic.DayPhase.WrappingUp
+  langs:
+  - csharp
+  - vb
+  name: DayPhase
+  nameWithType: DayPhase
+  fullName: GameLogic.DayPhase
+  type: Enum
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Day/DayClock.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: DayPhase
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Day/DayClock.cs
+    startLine: 9
+  namespace: GameLogic
+  summary: >-
+    The part of the day the firm is in. One value instead of separate true/false flags, so impossible
+
+    combinations (closing but not running) can't happen.
+  example: []
+  syntax:
+    content: public enum DayPhase
+    content.vb: Public Enum DayPhase
+- uid: GameLogic.DayPhase.NotStarted
+  commentId: F:GameLogic.DayPhase.NotStarted
+  id: NotStarted
+  parent: GameLogic.DayPhase
+  langs:
+  - csharp
+  - vb
+  name: NotStarted
+  nameWithType: DayPhase.NotStarted
+  fullName: GameLogic.DayPhase.NotStarted
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Day/DayClock.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: NotStarted
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Day/DayClock.cs
+    startLine: 14
+  namespace: GameLogic
+  summary: before the first day of this session (the start screen)
+  example: []
+  syntax:
+    content: NotStarted = 0
+    return:
+      type: GameLogic.DayPhase
+- uid: GameLogic.DayPhase.Running
+  commentId: F:GameLogic.DayPhase.Running
+  id: Running
+  parent: GameLogic.DayPhase
+  langs:
+  - csharp
+  - vb
+  name: Running
+  nameWithType: DayPhase.Running
+  fullName: GameLogic.DayPhase.Running
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Day/DayClock.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Running
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Day/DayClock.cs
+    startLine: 18
+  namespace: GameLogic
+  summary: the timer is counting down and clients come in
+  example: []
+  syntax:
+    content: Running = 1
+    return:
+      type: GameLogic.DayPhase
+- uid: GameLogic.DayPhase.Closing
+  commentId: F:GameLogic.DayPhase.Closing
+  id: Closing
+  parent: GameLogic.DayPhase
+  langs:
+  - csharp
+  - vb
+  name: Closing
+  nameWithType: DayPhase.Closing
+  fullName: GameLogic.DayPhase.Closing
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Day/DayClock.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Closing
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Day/DayClock.cs
+    startLine: 22
+  namespace: GameLogic
+  summary: the timer ran out but clients are still in the firm. No one new comes in
+  example: []
+  syntax:
+    content: Closing = 2
+    return:
+      type: GameLogic.DayPhase
+- uid: GameLogic.DayPhase.WrappingUp
+  commentId: F:GameLogic.DayPhase.WrappingUp
+  id: WrappingUp
+  parent: GameLogic.DayPhase
+  langs:
+  - csharp
+  - vb
+  name: WrappingUp
+  nameWithType: DayPhase.WrappingUp
+  fullName: GameLogic.DayPhase.WrappingUp
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Day/DayClock.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: WrappingUp
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Day/DayClock.cs
+    startLine: 26
+  namespace: GameLogic
+  summary: EndDay is collecting the last research sessions for the player
+  example: []
+  syntax:
+    content: WrappingUp = 3
+    return:
+      type: GameLogic.DayPhase
+- uid: GameLogic.DayPhase.Ended
+  commentId: F:GameLogic.DayPhase.Ended
+  id: Ended
+  parent: GameLogic.DayPhase
+  langs:
+  - csharp
+  - vb
+  name: Ended
+  nameWithType: DayPhase.Ended
+  fullName: GameLogic.DayPhase.Ended
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Day/DayClock.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Ended
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Day/DayClock.cs
+    startLine: 30
+  namespace: GameLogic
+  summary: 'between days: the shop, the day summary, the game over screen or a quiz'
+  example: []
+  syntax:
+    content: Ended = 4
+    return:
+      type: GameLogic.DayPhase
+references:
+- uid: GameLogic
+  commentId: N:GameLogic
+  href: GameLogic.html
+  name: GameLogic
+  nameWithType: GameLogic
+  fullName: GameLogic
+- uid: GameLogic.DayPhase
+  commentId: T:GameLogic.DayPhase
+  parent: GameLogic
+  href: GameLogic.DayPhase.html
+  name: DayPhase
+  nameWithType: DayPhase
+  fullName: GameLogic.DayPhase

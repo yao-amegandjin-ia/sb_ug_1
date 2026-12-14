@@ -1,0 +1,954 @@
+### YamlMime:ManagedReference
+items:
+- uid: GameLogic.Controllers.ResearchController
+  commentId: T:GameLogic.Controllers.ResearchController
+  id: ResearchController
+  parent: GameLogic.Controllers
+  children:
+  - GameLogic.Controllers.ResearchController.#ctor(GameLogic.Controllers.ResearchController.Settings,GameLogic.Controllers.ClientController,Researchers.ResearcherGenerator,System.Action{GameLogic.ClientResult},System.Action{GameLogic.ResearcherLevelUp})
+  - GameLogic.Controllers.ResearchController.ActiveCount
+  - GameLogic.Controllers.ResearchController.CanCollect(Clients.Client)
+  - GameLogic.Controllers.ResearchController.CollectResearch(Clients.Client)
+  - GameLogic.Controllers.ResearchController.HandleResearchFinished(Clients.Client)
+  - GameLogic.Controllers.ResearchController.ResearchInstantly(Clients.Client,Researchers.Researcher,GameDataObjects.ResearchApproach,System.Int32)
+  - GameLogic.Controllers.ResearchController.ResearchStarted
+  - GameLogic.Controllers.ResearchController.StartResearch(Clients.Client,Researchers.Researcher,GameDataObjects.ResearchApproach,System.Int32)
+  - GameLogic.Controllers.ResearchController.UnlockedMethodCount(Researchers.ResearcherData)
+  - GameLogic.Controllers.ResearchController.WrapUpForDayEnd
+  langs:
+  - csharp
+  - vb
+  name: ResearchController
+  nameWithType: ResearchController
+  fullName: GameLogic.Controllers.ResearchController
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ResearchController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ResearchController
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ResearchController.cs
+    startLine: 21
+  namespace: GameLogic.Controllers
+  summary: Research sessions and researcher XP. A plain class, FirmController owns it.
+  remarks: >-
+    ResearchController - everything from MATCH until the client leaves with their result:
+
+    grading the match, the research session and its timer, collecting the result, and the researcher's XP and levels.
+
+    FirmController makes one, and the match screen reaches it as FirmController.Research.
+      MATCH            -&gt; StartResearch: grade both steps, work out the money and XP, start the session
+      timer runs out   -&gt; HandleResearchFinished (ClientController passes the client's event on): the client waits to be collected
+      player clicks    -&gt; CollectResearch: pay (through FirmController.FinishClient), give the XP, the client leaves
+      the day ends     -&gt; WrapUpForDayEnd: every session still going is finished and collected for the player
+  example: []
+  syntax:
+    content: public class ResearchController
+    content.vb: Public Class ResearchController
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: GameLogic.Controllers.ResearchController.ResearchStarted
+  commentId: E:GameLogic.Controllers.ResearchController.ResearchStarted
+  id: ResearchStarted
+  parent: GameLogic.Controllers.ResearchController
+  langs:
+  - csharp
+  - vb
+  name: ResearchStarted
+  nameWithType: ResearchController.ResearchStarted
+  fullName: GameLogic.Controllers.ResearchController.ResearchStarted
+  type: Event
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ResearchController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ResearchStarted
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ResearchController.cs
+    startLine: 50
+  namespace: GameLogic.Controllers
+  summary: MATCH was pressed and a research session started (the HUD's ONGOING goes up).
+  example: []
+  syntax:
+    content: public event Action<ResearchSession> ResearchStarted
+    return:
+      type: System.Action{GameLogic.ResearchSession}
+    content.vb: Public Event ResearchStarted As Action(Of ResearchSession)
+- uid: GameLogic.Controllers.ResearchController.#ctor(GameLogic.Controllers.ResearchController.Settings,GameLogic.Controllers.ClientController,Researchers.ResearcherGenerator,System.Action{GameLogic.ClientResult},System.Action{GameLogic.ResearcherLevelUp})
+  commentId: M:GameLogic.Controllers.ResearchController.#ctor(GameLogic.Controllers.ResearchController.Settings,GameLogic.Controllers.ClientController,Researchers.ResearcherGenerator,System.Action{GameLogic.ClientResult},System.Action{GameLogic.ResearcherLevelUp})
+  id: '#ctor(GameLogic.Controllers.ResearchController.Settings,GameLogic.Controllers.ClientController,Researchers.ResearcherGenerator,System.Action{GameLogic.ClientResult},System.Action{GameLogic.ResearcherLevelUp})'
+  parent: GameLogic.Controllers.ResearchController
+  langs:
+  - csharp
+  - vb
+  name: ResearchController(Settings, ClientController, ResearcherGenerator, Action<ClientResult>, Action<ResearcherLevelUp>)
+  nameWithType: ResearchController.ResearchController(ResearchController.Settings, ClientController, ResearcherGenerator, Action<ClientResult>, Action<ResearcherLevelUp>)
+  fullName: GameLogic.Controllers.ResearchController.ResearchController(GameLogic.Controllers.ResearchController.Settings, GameLogic.Controllers.ClientController, Researchers.ResearcherGenerator, System.Action<GameLogic.ClientResult>, System.Action<GameLogic.ResearcherLevelUp>)
+  type: Constructor
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ResearchController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: .ctor
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ResearchController.cs
+    startLine: 53
+  namespace: GameLogic.Controllers
+  summary: Built by FirmController.InitializeScene.
+  example: []
+  syntax:
+    content: public ResearchController(ResearchController.Settings settings, ClientController clients, ResearcherGenerator researcherGenerator, Action<ClientResult> finishClient, Action<ResearcherLevelUp> leveledUp)
+    parameters:
+    - id: settings
+      type: GameLogic.Controllers.ResearchController.Settings
+    - id: clients
+      type: GameLogic.Controllers.ClientController
+    - id: researcherGenerator
+      type: Researchers.ResearcherGenerator
+    - id: finishClient
+      type: System.Action{GameLogic.ClientResult}
+    - id: leveledUp
+      type: System.Action{GameLogic.ResearcherLevelUp}
+    content.vb: Public Sub New(settings As ResearchController.Settings, clients As ClientController, researcherGenerator As ResearcherGenerator, finishClient As Action(Of ClientResult), leveledUp As Action(Of ResearcherLevelUp))
+  overload: GameLogic.Controllers.ResearchController.#ctor*
+  nameWithType.vb: ResearchController.New(ResearchController.Settings, ClientController, ResearcherGenerator, Action(Of ClientResult), Action(Of ResearcherLevelUp))
+  fullName.vb: GameLogic.Controllers.ResearchController.New(GameLogic.Controllers.ResearchController.Settings, GameLogic.Controllers.ClientController, Researchers.ResearcherGenerator, System.Action(Of GameLogic.ClientResult), System.Action(Of GameLogic.ResearcherLevelUp))
+  name.vb: New(Settings, ClientController, ResearcherGenerator, Action(Of ClientResult), Action(Of ResearcherLevelUp))
+- uid: GameLogic.Controllers.ResearchController.ActiveCount
+  commentId: P:GameLogic.Controllers.ResearchController.ActiveCount
+  id: ActiveCount
+  parent: GameLogic.Controllers.ResearchController
+  langs:
+  - csharp
+  - vb
+  name: ActiveCount
+  nameWithType: ResearchController.ActiveCount
+  fullName: GameLogic.Controllers.ResearchController.ActiveCount
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ResearchController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ActiveCount
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ResearchController.cs
+    startLine: 64
+  namespace: GameLogic.Controllers
+  summary: Clients with a researcher right now, or waiting to be collected (the HUD's ONGOING).
+  example: []
+  syntax:
+    content: public int ActiveCount { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property ActiveCount As Integer
+  overload: GameLogic.Controllers.ResearchController.ActiveCount*
+- uid: GameLogic.Controllers.ResearchController.UnlockedMethodCount(Researchers.ResearcherData)
+  commentId: M:GameLogic.Controllers.ResearchController.UnlockedMethodCount(Researchers.ResearcherData)
+  id: UnlockedMethodCount(Researchers.ResearcherData)
+  parent: GameLogic.Controllers.ResearchController
+  langs:
+  - csharp
+  - vb
+  name: UnlockedMethodCount(ResearcherData)
+  nameWithType: ResearchController.UnlockedMethodCount(ResearcherData)
+  fullName: GameLogic.Controllers.ResearchController.UnlockedMethodCount(Researchers.ResearcherData)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ResearchController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: UnlockedMethodCount
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ResearchController.cs
+    startLine: 67
+  namespace: GameLogic.Controllers
+  summary: "How many of this researcher's methods can be used: one per level. The match screen greys out the rest."
+  example: []
+  syntax:
+    content: public int UnlockedMethodCount(ResearcherData researcher)
+    parameters:
+    - id: researcher
+      type: Researchers.ResearcherData
+    return:
+      type: System.Int32
+    content.vb: Public Function UnlockedMethodCount(researcher As ResearcherData) As Integer
+  overload: GameLogic.Controllers.ResearchController.UnlockedMethodCount*
+- uid: GameLogic.Controllers.ResearchController.StartResearch(Clients.Client,Researchers.Researcher,GameDataObjects.ResearchApproach,System.Int32)
+  commentId: M:GameLogic.Controllers.ResearchController.StartResearch(Clients.Client,Researchers.Researcher,GameDataObjects.ResearchApproach,System.Int32)
+  id: StartResearch(Clients.Client,Researchers.Researcher,GameDataObjects.ResearchApproach,System.Int32)
+  parent: GameLogic.Controllers.ResearchController
+  langs:
+  - csharp
+  - vb
+  name: StartResearch(Client, Researcher, ResearchApproach, int)
+  nameWithType: ResearchController.StartResearch(Client, Researcher, ResearchApproach, int)
+  fullName: GameLogic.Controllers.ResearchController.StartResearch(Clients.Client, Researchers.Researcher, GameDataObjects.ResearchApproach, int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ResearchController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: StartResearch
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ResearchController.cs
+    startLine: 79
+  namespace: GameLogic.Controllers
+  summary: >-
+    MATCH. Grades both steps (the approach, then the methodology), works out the money (Match Rewards table,
+
+    then the researcher's quality) and starts a research session. The researcher and the client are busy
+
+    until the timer ends; the length is Base Research Seconds shortened by the researcher's speed.
+  example: []
+  syntax:
+    content: public MatchGrade StartResearch(Client client, Researcher researcher, ResearchApproach approach, int methodologyId)
+    parameters:
+    - id: client
+      type: Clients.Client
+    - id: researcher
+      type: Researchers.Researcher
+    - id: approach
+      type: GameDataObjects.ResearchApproach
+    - id: methodologyId
+      type: System.Int32
+    return:
+      type: GameLogic.MatchGrade
+    content.vb: Public Function StartResearch(client As Client, researcher As Researcher, approach As ResearchApproach, methodologyId As Integer) As MatchGrade
+  overload: GameLogic.Controllers.ResearchController.StartResearch*
+  nameWithType.vb: ResearchController.StartResearch(Client, Researcher, ResearchApproach, Integer)
+  fullName.vb: GameLogic.Controllers.ResearchController.StartResearch(Clients.Client, Researchers.Researcher, GameDataObjects.ResearchApproach, Integer)
+  name.vb: StartResearch(Client, Researcher, ResearchApproach, Integer)
+- uid: GameLogic.Controllers.ResearchController.HandleResearchFinished(Clients.Client)
+  commentId: M:GameLogic.Controllers.ResearchController.HandleResearchFinished(Clients.Client)
+  id: HandleResearchFinished(Clients.Client)
+  parent: GameLogic.Controllers.ResearchController
+  langs:
+  - csharp
+  - vb
+  name: HandleResearchFinished(Client)
+  nameWithType: ResearchController.HandleResearchFinished(Client)
+  fullName: GameLogic.Controllers.ResearchController.HandleResearchFinished(Clients.Client)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ResearchController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: HandleResearchFinished
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ResearchController.cs
+    startLine: 151
+  namespace: GameLogic.Controllers
+  summary: >-
+    The research timer ran out (ClientController passes on the client's OnResearchFinished).
+
+    The client waits for the player to collect the result. The researcher stays Busy until then.
+  example: []
+  syntax:
+    content: public void HandleResearchFinished(Client client)
+    parameters:
+    - id: client
+      type: Clients.Client
+    content.vb: Public Sub HandleResearchFinished(client As Client)
+  overload: GameLogic.Controllers.ResearchController.HandleResearchFinished*
+- uid: GameLogic.Controllers.ResearchController.CanCollect(Clients.Client)
+  commentId: M:GameLogic.Controllers.ResearchController.CanCollect(Clients.Client)
+  id: CanCollect(Clients.Client)
+  parent: GameLogic.Controllers.ResearchController
+  langs:
+  - csharp
+  - vb
+  name: CanCollect(Client)
+  nameWithType: ResearchController.CanCollect(Client)
+  fullName: GameLogic.Controllers.ResearchController.CanCollect(Clients.Client)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ResearchController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: CanCollect
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ResearchController.cs
+    startLine: 182
+  namespace: GameLogic.Controllers
+  summary: True when this client's research is done and the player can collect it.
+  example: []
+  syntax:
+    content: public bool CanCollect(Client client)
+    parameters:
+    - id: client
+      type: Clients.Client
+    return:
+      type: System.Boolean
+    content.vb: Public Function CanCollect(client As Client) As Boolean
+  overload: GameLogic.Controllers.ResearchController.CanCollect*
+- uid: GameLogic.Controllers.ResearchController.CollectResearch(Clients.Client)
+  commentId: M:GameLogic.Controllers.ResearchController.CollectResearch(Clients.Client)
+  id: CollectResearch(Clients.Client)
+  parent: GameLogic.Controllers.ResearchController
+  langs:
+  - csharp
+  - vb
+  name: CollectResearch(Client)
+  nameWithType: ResearchController.CollectResearch(Client)
+  fullName: GameLogic.Controllers.ResearchController.CollectResearch(Clients.Client)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ResearchController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: CollectResearch
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ResearchController.cs
+    startLine: 191
+  namespace: GameLogic.Controllers
+  summary: >-
+    The player clicked a client whose research is done: pays the reward worked out at MATCH (0 if the match
+
+    was wrong), saves {request ID : methodology ID}, frees the researcher, and the client leaves.
+  example: []
+  syntax:
+    content: public void CollectResearch(Client client)
+    parameters:
+    - id: client
+      type: Clients.Client
+    content.vb: Public Sub CollectResearch(client As Client)
+  overload: GameLogic.Controllers.ResearchController.CollectResearch*
+- uid: GameLogic.Controllers.ResearchController.ResearchInstantly(Clients.Client,Researchers.Researcher,GameDataObjects.ResearchApproach,System.Int32)
+  commentId: M:GameLogic.Controllers.ResearchController.ResearchInstantly(Clients.Client,Researchers.Researcher,GameDataObjects.ResearchApproach,System.Int32)
+  id: ResearchInstantly(Clients.Client,Researchers.Researcher,GameDataObjects.ResearchApproach,System.Int32)
+  parent: GameLogic.Controllers.ResearchController
+  langs:
+  - csharp
+  - vb
+  name: ResearchInstantly(Client, Researcher, ResearchApproach, int)
+  nameWithType: ResearchController.ResearchInstantly(Client, Researcher, ResearchApproach, int)
+  fullName: GameLogic.Controllers.ResearchController.ResearchInstantly(Clients.Client, Researchers.Researcher, GameDataObjects.ResearchApproach, int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ResearchController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ResearchInstantly
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ResearchController.cs
+    startLine: 256
+  namespace: GameLogic.Controllers
+  summary: 'Debug only (DebugSkipDay): starts a session, then finishes and collects it straight away.'
+  example: []
+  syntax:
+    content: public void ResearchInstantly(Client client, Researcher researcher, ResearchApproach approach, int methodologyId)
+    parameters:
+    - id: client
+      type: Clients.Client
+    - id: researcher
+      type: Researchers.Researcher
+    - id: approach
+      type: GameDataObjects.ResearchApproach
+    - id: methodologyId
+      type: System.Int32
+    content.vb: Public Sub ResearchInstantly(client As Client, researcher As Researcher, approach As ResearchApproach, methodologyId As Integer)
+  overload: GameLogic.Controllers.ResearchController.ResearchInstantly*
+  nameWithType.vb: ResearchController.ResearchInstantly(Client, Researcher, ResearchApproach, Integer)
+  fullName.vb: GameLogic.Controllers.ResearchController.ResearchInstantly(Clients.Client, Researchers.Researcher, GameDataObjects.ResearchApproach, Integer)
+  name.vb: ResearchInstantly(Client, Researcher, ResearchApproach, Integer)
+- uid: GameLogic.Controllers.ResearchController.WrapUpForDayEnd
+  commentId: M:GameLogic.Controllers.ResearchController.WrapUpForDayEnd
+  id: WrapUpForDayEnd
+  parent: GameLogic.Controllers.ResearchController
+  langs:
+  - csharp
+  - vb
+  name: WrapUpForDayEnd()
+  nameWithType: ResearchController.WrapUpForDayEnd()
+  fullName: GameLogic.Controllers.ResearchController.WrapUpForDayEnd()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ResearchController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: WrapUpForDayEnd
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ResearchController.cs
+    startLine: 268
+  namespace: GameLogic.Controllers
+  summary: >-
+    Called by EndDay. Any session still running is finished early, and every finished one is collected for
+
+    the player, so the money is in today's summary and no researcher stays Busy into the next day.
+  example: []
+  syntax:
+    content: public void WrapUpForDayEnd()
+    content.vb: Public Sub WrapUpForDayEnd()
+  overload: GameLogic.Controllers.ResearchController.WrapUpForDayEnd*
+references:
+- uid: GameLogic.Controllers
+  commentId: N:GameLogic.Controllers
+  href: GameLogic.html
+  name: GameLogic.Controllers
+  nameWithType: GameLogic.Controllers
+  fullName: GameLogic.Controllers
+  spec.csharp:
+  - uid: GameLogic
+    name: GameLogic
+    href: GameLogic.html
+  - name: .
+  - uid: GameLogic.Controllers
+    name: Controllers
+    href: GameLogic.Controllers.html
+  spec.vb:
+  - uid: GameLogic
+    name: GameLogic
+    href: GameLogic.html
+  - name: .
+  - uid: GameLogic.Controllers
+    name: Controllers
+    href: GameLogic.Controllers.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.Action{GameLogic.ResearchSession}
+  commentId: T:System.Action{GameLogic.ResearchSession}
+  parent: System
+  definition: System.Action`1
+  href: https://learn.microsoft.com/dotnet/api/system.action-1
+  name: Action<ResearchSession>
+  nameWithType: Action<ResearchSession>
+  fullName: System.Action<GameLogic.ResearchSession>
+  nameWithType.vb: Action(Of ResearchSession)
+  fullName.vb: System.Action(Of GameLogic.ResearchSession)
+  name.vb: Action(Of ResearchSession)
+  spec.csharp:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - uid: GameLogic.ResearchSession
+    name: ResearchSession
+    href: GameLogic.ResearchSession.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: GameLogic.ResearchSession
+    name: ResearchSession
+    href: GameLogic.ResearchSession.html
+  - name: )
+- uid: System.Action`1
+  commentId: T:System.Action`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.action-1
+  name: Action<T>
+  nameWithType: Action<T>
+  fullName: System.Action<T>
+  nameWithType.vb: Action(Of T)
+  fullName.vb: System.Action(Of T)
+  name.vb: Action(Of T)
+  spec.csharp:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: GameLogic.Controllers.ResearchController.#ctor*
+  commentId: Overload:GameLogic.Controllers.ResearchController.#ctor
+  href: GameLogic.Controllers.ResearchController.html#GameLogic_Controllers_ResearchController__ctor_GameLogic_Controllers_ResearchController_Settings_GameLogic_Controllers_ClientController_Researchers_ResearcherGenerator_System_Action_GameLogic_ClientResult__System_Action_GameLogic_ResearcherLevelUp__
+  name: ResearchController
+  nameWithType: ResearchController.ResearchController
+  fullName: GameLogic.Controllers.ResearchController.ResearchController
+  nameWithType.vb: ResearchController.New
+  fullName.vb: GameLogic.Controllers.ResearchController.New
+  name.vb: New
+- uid: GameLogic.Controllers.ResearchController.Settings
+  commentId: T:GameLogic.Controllers.ResearchController.Settings
+  parent: GameLogic.Controllers
+  href: GameLogic.Controllers.ResearchController.html
+  name: ResearchController.Settings
+  nameWithType: ResearchController.Settings
+  fullName: GameLogic.Controllers.ResearchController.Settings
+  spec.csharp:
+  - uid: GameLogic.Controllers.ResearchController
+    name: ResearchController
+    href: GameLogic.Controllers.ResearchController.html
+  - name: .
+  - uid: GameLogic.Controllers.ResearchController.Settings
+    name: Settings
+    href: GameLogic.Controllers.ResearchController.Settings.html
+  spec.vb:
+  - uid: GameLogic.Controllers.ResearchController
+    name: ResearchController
+    href: GameLogic.Controllers.ResearchController.html
+  - name: .
+  - uid: GameLogic.Controllers.ResearchController.Settings
+    name: Settings
+    href: GameLogic.Controllers.ResearchController.Settings.html
+- uid: GameLogic.Controllers.ClientController
+  commentId: T:GameLogic.Controllers.ClientController
+  parent: GameLogic.Controllers
+  href: GameLogic.Controllers.ClientController.html
+  name: ClientController
+  nameWithType: ClientController
+  fullName: GameLogic.Controllers.ClientController
+- uid: Researchers.ResearcherGenerator
+  commentId: T:Researchers.ResearcherGenerator
+  parent: Researchers
+  href: Researchers.ResearcherGenerator.html
+  name: ResearcherGenerator
+  nameWithType: ResearcherGenerator
+  fullName: Researchers.ResearcherGenerator
+- uid: System.Action{GameLogic.ClientResult}
+  commentId: T:System.Action{GameLogic.ClientResult}
+  parent: System
+  definition: System.Action`1
+  href: https://learn.microsoft.com/dotnet/api/system.action-1
+  name: Action<ClientResult>
+  nameWithType: Action<ClientResult>
+  fullName: System.Action<GameLogic.ClientResult>
+  nameWithType.vb: Action(Of ClientResult)
+  fullName.vb: System.Action(Of GameLogic.ClientResult)
+  name.vb: Action(Of ClientResult)
+  spec.csharp:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - uid: GameLogic.ClientResult
+    name: ClientResult
+    href: GameLogic.ClientResult.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: GameLogic.ClientResult
+    name: ClientResult
+    href: GameLogic.ClientResult.html
+  - name: )
+- uid: System.Action{GameLogic.ResearcherLevelUp}
+  commentId: T:System.Action{GameLogic.ResearcherLevelUp}
+  parent: System
+  definition: System.Action`1
+  href: https://learn.microsoft.com/dotnet/api/system.action-1
+  name: Action<ResearcherLevelUp>
+  nameWithType: Action<ResearcherLevelUp>
+  fullName: System.Action<GameLogic.ResearcherLevelUp>
+  nameWithType.vb: Action(Of ResearcherLevelUp)
+  fullName.vb: System.Action(Of GameLogic.ResearcherLevelUp)
+  name.vb: Action(Of ResearcherLevelUp)
+  spec.csharp:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - uid: GameLogic.ResearcherLevelUp
+    name: ResearcherLevelUp
+    href: GameLogic.ResearcherLevelUp.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: GameLogic.ResearcherLevelUp
+    name: ResearcherLevelUp
+    href: GameLogic.ResearcherLevelUp.html
+  - name: )
+- uid: Researchers
+  commentId: N:Researchers
+  href: Researchers.html
+  name: Researchers
+  nameWithType: Researchers
+  fullName: Researchers
+- uid: GameLogic.Controllers.ResearchController.ActiveCount*
+  commentId: Overload:GameLogic.Controllers.ResearchController.ActiveCount
+  href: GameLogic.Controllers.ResearchController.html#GameLogic_Controllers_ResearchController_ActiveCount
+  name: ActiveCount
+  nameWithType: ResearchController.ActiveCount
+  fullName: GameLogic.Controllers.ResearchController.ActiveCount
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: GameLogic.Controllers.ResearchController.UnlockedMethodCount*
+  commentId: Overload:GameLogic.Controllers.ResearchController.UnlockedMethodCount
+  href: GameLogic.Controllers.ResearchController.html#GameLogic_Controllers_ResearchController_UnlockedMethodCount_Researchers_ResearcherData_
+  name: UnlockedMethodCount
+  nameWithType: ResearchController.UnlockedMethodCount
+  fullName: GameLogic.Controllers.ResearchController.UnlockedMethodCount
+- uid: Researchers.ResearcherData
+  commentId: T:Researchers.ResearcherData
+  parent: Researchers
+  href: Researchers.ResearcherData.html
+  name: ResearcherData
+  nameWithType: ResearcherData
+  fullName: Researchers.ResearcherData
+- uid: GameLogic.Controllers.ResearchController.StartResearch*
+  commentId: Overload:GameLogic.Controllers.ResearchController.StartResearch
+  href: GameLogic.Controllers.ResearchController.html#GameLogic_Controllers_ResearchController_StartResearch_Clients_Client_Researchers_Researcher_GameDataObjects_ResearchApproach_System_Int32_
+  name: StartResearch
+  nameWithType: ResearchController.StartResearch
+  fullName: GameLogic.Controllers.ResearchController.StartResearch
+- uid: Clients.Client
+  commentId: T:Clients.Client
+  parent: Clients
+  href: Clients.Client.html
+  name: Client
+  nameWithType: Client
+  fullName: Clients.Client
+- uid: Researchers.Researcher
+  commentId: T:Researchers.Researcher
+  parent: Researchers
+  href: Researchers.Researcher.html
+  name: Researcher
+  nameWithType: Researcher
+  fullName: Researchers.Researcher
+- uid: GameDataObjects.ResearchApproach
+  commentId: T:GameDataObjects.ResearchApproach
+  parent: GameDataObjects
+  href: GameDataObjects.ResearchApproach.html
+  name: ResearchApproach
+  nameWithType: ResearchApproach
+  fullName: GameDataObjects.ResearchApproach
+- uid: GameLogic.MatchGrade
+  commentId: T:GameLogic.MatchGrade
+  parent: GameLogic
+  href: GameLogic.MatchGrade.html
+  name: MatchGrade
+  nameWithType: MatchGrade
+  fullName: GameLogic.MatchGrade
+- uid: Clients
+  commentId: N:Clients
+  href: Clients.html
+  name: Clients
+  nameWithType: Clients
+  fullName: Clients
+- uid: GameDataObjects
+  commentId: N:GameDataObjects
+  href: GameDataObjects.html
+  name: GameDataObjects
+  nameWithType: GameDataObjects
+  fullName: GameDataObjects
+- uid: GameLogic
+  commentId: N:GameLogic
+  href: GameLogic.html
+  name: GameLogic
+  nameWithType: GameLogic
+  fullName: GameLogic
+- uid: GameLogic.Controllers.ResearchController.HandleResearchFinished*
+  commentId: Overload:GameLogic.Controllers.ResearchController.HandleResearchFinished
+  href: GameLogic.Controllers.ResearchController.html#GameLogic_Controllers_ResearchController_HandleResearchFinished_Clients_Client_
+  name: HandleResearchFinished
+  nameWithType: ResearchController.HandleResearchFinished
+  fullName: GameLogic.Controllers.ResearchController.HandleResearchFinished
+- uid: GameLogic.Controllers.ResearchController.CanCollect*
+  commentId: Overload:GameLogic.Controllers.ResearchController.CanCollect
+  href: GameLogic.Controllers.ResearchController.html#GameLogic_Controllers_ResearchController_CanCollect_Clients_Client_
+  name: CanCollect
+  nameWithType: ResearchController.CanCollect
+  fullName: GameLogic.Controllers.ResearchController.CanCollect
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: GameLogic.Controllers.ResearchController.CollectResearch*
+  commentId: Overload:GameLogic.Controllers.ResearchController.CollectResearch
+  href: GameLogic.Controllers.ResearchController.html#GameLogic_Controllers_ResearchController_CollectResearch_Clients_Client_
+  name: CollectResearch
+  nameWithType: ResearchController.CollectResearch
+  fullName: GameLogic.Controllers.ResearchController.CollectResearch
+- uid: GameLogic.Controllers.ResearchController.ResearchInstantly*
+  commentId: Overload:GameLogic.Controllers.ResearchController.ResearchInstantly
+  href: GameLogic.Controllers.ResearchController.html#GameLogic_Controllers_ResearchController_ResearchInstantly_Clients_Client_Researchers_Researcher_GameDataObjects_ResearchApproach_System_Int32_
+  name: ResearchInstantly
+  nameWithType: ResearchController.ResearchInstantly
+  fullName: GameLogic.Controllers.ResearchController.ResearchInstantly
+- uid: GameLogic.Controllers.ResearchController.WrapUpForDayEnd*
+  commentId: Overload:GameLogic.Controllers.ResearchController.WrapUpForDayEnd
+  href: GameLogic.Controllers.ResearchController.html#GameLogic_Controllers_ResearchController_WrapUpForDayEnd
+  name: WrapUpForDayEnd
+  nameWithType: ResearchController.WrapUpForDayEnd
+  fullName: GameLogic.Controllers.ResearchController.WrapUpForDayEnd

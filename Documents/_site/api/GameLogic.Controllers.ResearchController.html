@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class ResearchController | Research Frenzy </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class ResearchController | Research Frenzy ">
+      
+      <meta name="description" content="Research sessions and researcher XP. A plain class, FirmController owns it.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Research Frenzy">
+            Research Frenzy
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="GameLogic.Controllers.ResearchController">
+
+
+
+  <h1 id="GameLogic_Controllers_ResearchController" data-uid="GameLogic.Controllers.ResearchController" class="text-break">
+Class ResearchController  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="GameLogic.html">GameLogic</a>.<a class="xref" href="GameLogic.Controllers.html">Controllers</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>Research sessions and researcher XP. A plain class, FirmController owns it.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class ResearchController</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">ResearchController</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+  <h2 id="GameLogic_Controllers_ResearchController_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>ResearchController - everything from MATCH until the client leaves with their result:
+grading the match, the research session and its timer, collecting the result, and the researcher's XP and levels.
+FirmController makes one, and the match screen reaches it as FirmController.Research.
+MATCH            -&gt; StartResearch: grade both steps, work out the money and XP, start the session
+timer runs out   -&gt; HandleResearchFinished (ClientController passes the client's event on): the client waits to be collected
+player clicks    -&gt; CollectResearch: pay (through FirmController.FinishClient), give the XP, the client leaves
+the day ends     -&gt; WrapUpForDayEnd: every session still going is finished and collected for the player</p>
+</div>
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="GameLogic_Controllers_ResearchController__ctor_" data-uid="GameLogic.Controllers.ResearchController.#ctor*"></a>
+
+  <h3 id="GameLogic_Controllers_ResearchController__ctor_GameLogic_Controllers_ResearchController_Settings_GameLogic_Controllers_ClientController_Researchers_ResearcherGenerator_System_Action_GameLogic_ClientResult__System_Action_GameLogic_ResearcherLevelUp__" data-uid="GameLogic.Controllers.ResearchController.#ctor(GameLogic.Controllers.ResearchController.Settings,GameLogic.Controllers.ClientController,Researchers.ResearcherGenerator,System.Action{GameLogic.ClientResult},System.Action{GameLogic.ResearcherLevelUp})">
+  ResearchController(Settings, ClientController, ResearcherGenerator, Action&lt;ClientResult&gt;, Action&lt;ResearcherLevelUp&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Built by FirmController.InitializeScene.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ResearchController(ResearchController.Settings settings, ClientController clients, ResearcherGenerator researcherGenerator, Action&lt;ClientResult&gt; finishClient, Action&lt;ResearcherLevelUp&gt; leveledUp)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>settings</code> <a class="xref" href="GameLogic.Controllers.ResearchController.html">ResearchController</a>.<a class="xref" href="GameLogic.Controllers.ResearchController.Settings.html">Settings</a></dt>
+    <dd></dd>
+    <dt><code>clients</code> <a class="xref" href="GameLogic.Controllers.ClientController.html">ClientController</a></dt>
+    <dd></dd>
+    <dt><code>researcherGenerator</code> <a class="xref" href="Researchers.ResearcherGenerator.html">ResearcherGenerator</a></dt>
+    <dd></dd>
+    <dt><code>finishClient</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="GameLogic.ClientResult.html">ClientResult</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>leveledUp</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="GameLogic.ResearcherLevelUp.html">ResearcherLevelUp</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="GameLogic_Controllers_ResearchController_ActiveCount_" data-uid="GameLogic.Controllers.ResearchController.ActiveCount*"></a>
+
+  <h3 id="GameLogic_Controllers_ResearchController_ActiveCount" data-uid="GameLogic.Controllers.ResearchController.ActiveCount">
+  ActiveCount
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Clients with a researcher right now, or waiting to be collected (the HUD's ONGOING).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int ActiveCount { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="GameLogic_Controllers_ResearchController_CanCollect_" data-uid="GameLogic.Controllers.ResearchController.CanCollect*"></a>
+
+  <h3 id="GameLogic_Controllers_ResearchController_CanCollect_Clients_Client_" data-uid="GameLogic.Controllers.ResearchController.CanCollect(Clients.Client)">
+  CanCollect(Client)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True when this client's research is done and the player can collect it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool CanCollect(Client client)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>client</code> <a class="xref" href="Clients.Client.html">Client</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_ResearchController_CollectResearch_" data-uid="GameLogic.Controllers.ResearchController.CollectResearch*"></a>
+
+  <h3 id="GameLogic_Controllers_ResearchController_CollectResearch_Clients_Client_" data-uid="GameLogic.Controllers.ResearchController.CollectResearch(Clients.Client)">
+  CollectResearch(Client)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The player clicked a client whose research is done: pays the reward worked out at MATCH (0 if the match
+was wrong), saves {request ID : methodology ID}, frees the researcher, and the client leaves.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void CollectResearch(Client client)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>client</code> <a class="xref" href="Clients.Client.html">Client</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_ResearchController_HandleResearchFinished_" data-uid="GameLogic.Controllers.ResearchController.HandleResearchFinished*"></a>
+
+  <h3 id="GameLogic_Controllers_ResearchController_HandleResearchFinished_Clients_Client_" data-uid="GameLogic.Controllers.ResearchController.HandleResearchFinished(Clients.Client)">
+  HandleResearchFinished(Client)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The research timer ran out (ClientController passes on the client's OnResearchFinished).
+The client waits for the player to collect the result. The researcher stays Busy until then.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void HandleResearchFinished(Client client)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>client</code> <a class="xref" href="Clients.Client.html">Client</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_ResearchController_ResearchInstantly_" data-uid="GameLogic.Controllers.ResearchController.ResearchInstantly*"></a>
+
+  <h3 id="GameLogic_Controllers_ResearchController_ResearchInstantly_Clients_Client_Researchers_Researcher_GameDataObjects_ResearchApproach_System_Int32_" data-uid="GameLogic.Controllers.ResearchController.ResearchInstantly(Clients.Client,Researchers.Researcher,GameDataObjects.ResearchApproach,System.Int32)">
+  ResearchInstantly(Client, Researcher, ResearchApproach, int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Debug only (DebugSkipDay): starts a session, then finishes and collects it straight away.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ResearchInstantly(Client client, Researcher researcher, ResearchApproach approach, int methodologyId)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>client</code> <a class="xref" href="Clients.Client.html">Client</a></dt>
+    <dd></dd>
+    <dt><code>researcher</code> <a class="xref" href="Researchers.Researcher.html">Researcher</a></dt>
+    <dd></dd>
+    <dt><code>approach</code> <a class="xref" href="GameDataObjects.ResearchApproach.html">ResearchApproach</a></dt>
+    <dd></dd>
+    <dt><code>methodologyId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_ResearchController_StartResearch_" data-uid="GameLogic.Controllers.ResearchController.StartResearch*"></a>
+
+  <h3 id="GameLogic_Controllers_ResearchController_StartResearch_Clients_Client_Researchers_Researcher_GameDataObjects_ResearchApproach_System_Int32_" data-uid="GameLogic.Controllers.ResearchController.StartResearch(Clients.Client,Researchers.Researcher,GameDataObjects.ResearchApproach,System.Int32)">
+  StartResearch(Client, Researcher, ResearchApproach, int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>MATCH. Grades both steps (the approach, then the methodology), works out the money (Match Rewards table,
+then the researcher's quality) and starts a research session. The researcher and the client are busy
+until the timer ends; the length is Base Research Seconds shortened by the researcher's speed.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MatchGrade StartResearch(Client client, Researcher researcher, ResearchApproach approach, int methodologyId)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>client</code> <a class="xref" href="Clients.Client.html">Client</a></dt>
+    <dd></dd>
+    <dt><code>researcher</code> <a class="xref" href="Researchers.Researcher.html">Researcher</a></dt>
+    <dd></dd>
+    <dt><code>approach</code> <a class="xref" href="GameDataObjects.ResearchApproach.html">ResearchApproach</a></dt>
+    <dd></dd>
+    <dt><code>methodologyId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="GameLogic.MatchGrade.html">MatchGrade</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_ResearchController_UnlockedMethodCount_" data-uid="GameLogic.Controllers.ResearchController.UnlockedMethodCount*"></a>
+
+  <h3 id="GameLogic_Controllers_ResearchController_UnlockedMethodCount_Researchers_ResearcherData_" data-uid="GameLogic.Controllers.ResearchController.UnlockedMethodCount(Researchers.ResearcherData)">
+  UnlockedMethodCount(ResearcherData)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>How many of this researcher's methods can be used: one per level. The match screen greys out the rest.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int UnlockedMethodCount(ResearcherData researcher)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>researcher</code> <a class="xref" href="Researchers.ResearcherData.html">ResearcherData</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_ResearchController_WrapUpForDayEnd_" data-uid="GameLogic.Controllers.ResearchController.WrapUpForDayEnd*"></a>
+
+  <h3 id="GameLogic_Controllers_ResearchController_WrapUpForDayEnd" data-uid="GameLogic.Controllers.ResearchController.WrapUpForDayEnd">
+  WrapUpForDayEnd()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Called by EndDay. Any session still running is finished early, and every finished one is collected for
+the player, so the money is in today's summary and no researcher stays Busy into the next day.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void WrapUpForDayEnd()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="events">Events
+</h2>
+
+
+
+  <h3 id="GameLogic_Controllers_ResearchController_ResearchStarted" data-uid="GameLogic.Controllers.ResearchController.ResearchStarted">
+  ResearchStarted
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>MATCH was pressed and a research session started (the HUD's ONGOING goes up).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event Action&lt;ResearchSession&gt; ResearchStarted</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="GameLogic.ResearchSession.html">ResearchSession</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

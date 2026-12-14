@@ -1,0 +1,62 @@
+### YamlMime:ManagedReference
+items:
+- uid: UI.ButtonClickSound
+  commentId: T:UI.ButtonClickSound
+  id: ButtonClickSound
+  parent: UI
+  children: []
+  langs:
+  - csharp
+  - vb
+  name: ButtonClickSound
+  nameWithType: ButtonClickSound
+  fullName: UI.ButtonClickSound
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/ButtonClickSound.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ButtonClickSound
+    path: ../Research Frenzy!/Assets/Scripts/UI/ButtonClickSound.cs
+    startLine: 11
+  namespace: UI
+  summary: >-
+    Plays one click sound whenever a UI button is clicked, at the Clicks volume from the Sound panel.
+
+    Put it on the UIRoot object in the UI scene (next to UIInitializer), then drag a sound into Click Sound.
+
+    It adds its own AudioSource if the object doesn't have one.
+
+    ButtonClicks (in the same folder) is what notices the clicks; this only plays the sound.
+  example: []
+  syntax:
+    content: 'public class ButtonClickSound : MonoBehaviour'
+    content.vb: Public Class ButtonClickSound Inherits MonoBehaviour
+  inheritance:
+  - System.Object
+references:
+- uid: UI
+  commentId: N:UI
+  href: UI.html
+  name: UI
+  nameWithType: UI
+  fullName: UI
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System

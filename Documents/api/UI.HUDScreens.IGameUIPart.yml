@@ -1,0 +1,90 @@
+### YamlMime:ManagedReference
+items:
+- uid: UI.HUDScreens.IGameUIPart
+  commentId: T:UI.HUDScreens.IGameUIPart
+  id: IGameUIPart
+  parent: UI.HUDScreens
+  children:
+  - UI.HUDScreens.IGameUIPart.Bind(VisualElement)
+  langs:
+  - csharp
+  - vb
+  name: IGameUIPart
+  nameWithType: IGameUIPart
+  fullName: UI.HUDScreens.IGameUIPart
+  type: Interface
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/GameUIPanel.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: IGameUIPart
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/GameUIPanel.cs
+    startLine: 8
+  namespace: UI.HUDScreens
+  summary: anything on the GameUI object that needs the elements from GameUI.uxml
+  example: []
+  syntax:
+    content: public interface IGameUIPart
+    content.vb: Public Interface IGameUIPart
+- uid: UI.HUDScreens.IGameUIPart.Bind(VisualElement)
+  commentId: M:UI.HUDScreens.IGameUIPart.Bind(VisualElement)
+  id: Bind(VisualElement)
+  parent: UI.HUDScreens.IGameUIPart
+  langs:
+  - csharp
+  - vb
+  name: Bind(VisualElement)
+  nameWithType: IGameUIPart.Bind(VisualElement)
+  fullName: UI.HUDScreens.IGameUIPart.Bind(VisualElement)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/GameUIPanel.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Bind
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/GameUIPanel.cs
+    startLine: 10
+  namespace: UI.HUDScreens
+  syntax:
+    content: void Bind(VisualElement root)
+    parameters:
+    - id: root
+      type: VisualElement
+    content.vb: Sub Bind(root As VisualElement)
+  overload: UI.HUDScreens.IGameUIPart.Bind*
+references:
+- uid: UI.HUDScreens
+  commentId: N:UI.HUDScreens
+  href: UI.html
+  name: UI.HUDScreens
+  nameWithType: UI.HUDScreens
+  fullName: UI.HUDScreens
+  spec.csharp:
+  - uid: UI
+    name: UI
+    href: UI.html
+  - name: .
+  - uid: UI.HUDScreens
+    name: HUDScreens
+    href: UI.HUDScreens.html
+  spec.vb:
+  - uid: UI
+    name: UI
+    href: UI.html
+  - name: .
+  - uid: UI.HUDScreens
+    name: HUDScreens
+    href: UI.HUDScreens.html
+- uid: UI.HUDScreens.IGameUIPart.Bind*
+  commentId: Overload:UI.HUDScreens.IGameUIPart.Bind
+  href: UI.HUDScreens.IGameUIPart.html#UI_HUDScreens_IGameUIPart_Bind_VisualElement_
+  name: Bind
+  nameWithType: IGameUIPart.Bind
+  fullName: UI.HUDScreens.IGameUIPart.Bind
+- uid: VisualElement
+  isExternal: true
+  name: VisualElement
+  nameWithType: VisualElement
+  fullName: VisualElement

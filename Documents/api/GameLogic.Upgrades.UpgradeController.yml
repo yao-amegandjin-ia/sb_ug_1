@@ -1,0 +1,906 @@
+### YamlMime:ManagedReference
+items:
+- uid: GameLogic.Upgrades.UpgradeController
+  commentId: T:GameLogic.Upgrades.UpgradeController
+  id: UpgradeController
+  parent: GameLogic.Upgrades
+  children:
+  - GameLogic.Upgrades.UpgradeController.All
+  - GameLogic.Upgrades.UpgradeController.CanBuy(GameLogic.Upgrades.UpgradeDefinition)
+  - GameLogic.Upgrades.UpgradeController.ExtraDailyClients
+  - GameLogic.Upgrades.UpgradeController.ExtraDaySeconds
+  - GameLogic.Upgrades.UpgradeController.ExtraPatienceSeconds
+  - GameLogic.Upgrades.UpgradeController.ExtraWaitingSeats
+  - GameLogic.Upgrades.UpgradeController.GetLevel(GameLogic.Upgrades.UpgradeDefinition)
+  - GameLogic.Upgrades.UpgradeController.GetNextCost(GameLogic.Upgrades.UpgradeDefinition)
+  - GameLogic.Upgrades.UpgradeController.Initialize(Bootstrap.GameSystems,GameLogic.Controllers.MoneyController)
+  - GameLogic.Upgrades.UpgradeController.IsMaxed(GameLogic.Upgrades.UpgradeDefinition)
+  - GameLogic.Upgrades.UpgradeController.Refresh
+  - GameLogic.Upgrades.UpgradeController.Total(GameLogic.Upgrades.UpgradeEffect)
+  - GameLogic.Upgrades.UpgradeController.TryBuy(GameLogic.Upgrades.UpgradeDefinition)
+  - GameLogic.Upgrades.UpgradeController.UpgradePurchased
+  - GameLogic.Upgrades.UpgradeController.UpgradesChanged
+  langs:
+  - csharp
+  - vb
+  name: UpgradeController
+  nameWithType: UpgradeController
+  fullName: GameLogic.Upgrades.UpgradeController
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: UpgradeController
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeController.cs
+    startLine: 22
+  namespace: GameLogic.Upgrades
+  summary: >-
+    UpgradeController has the rules for buying upgrades and their effects.
+
+    Same object as FirmController.
+
+    Knows the upgrade assets in the list. How many levels the player has for each is kept in the save data
+
+    (PlayerData.OwnedUpgrades, through the DataManager), so there is only one copy of it.
+
+    The scripts that have the effect call here, so this doesn't change when new upgrade assets are added.
+  remarks: >-
+    UpgradeController - the rules for buying upgrades and the bonuses they give.
+
+    goes on the same GameObject as FirmController (Lab Systems, in the Research_Lab scene).
+
+    it knows the upgrade assets in its list. The levels the player owns are kept in the save data (DataManager).
+
+    the scripts that use a bonus ask for it (HUD for day time, ClientGenerator for patience, ...),
+
+    so this script never has to change when a new upgrade asset is added.
+  example: []
+  syntax:
+    content: 'public class UpgradeController : MonoBehaviour'
+    content.vb: Public Class UpgradeController Inherits MonoBehaviour
+  inheritance:
+  - System.Object
+- uid: GameLogic.Upgrades.UpgradeController.UpgradePurchased
+  commentId: E:GameLogic.Upgrades.UpgradeController.UpgradePurchased
+  id: UpgradePurchased
+  parent: GameLogic.Upgrades.UpgradeController
+  langs:
+  - csharp
+  - vb
+  name: UpgradePurchased
+  nameWithType: UpgradeController.UpgradePurchased
+  fullName: GameLogic.Upgrades.UpgradeController.UpgradePurchased
+  type: Event
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: UpgradePurchased
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeController.cs
+    startLine: 28
+  namespace: GameLogic.Upgrades
+  summary: An upgrade was bought. Gives the upgrade and its new level.
+  example: []
+  syntax:
+    content: public event Action<UpgradeDefinition, int> UpgradePurchased
+    return:
+      type: System.Action{GameLogic.Upgrades.UpgradeDefinition,System.Int32}
+    content.vb: Public Event UpgradePurchased As Action(Of UpgradeDefinition, Integer)
+- uid: GameLogic.Upgrades.UpgradeController.UpgradesChanged
+  commentId: E:GameLogic.Upgrades.UpgradeController.UpgradesChanged
+  id: UpgradesChanged
+  parent: GameLogic.Upgrades.UpgradeController
+  langs:
+  - csharp
+  - vb
+  name: UpgradesChanged
+  nameWithType: UpgradeController.UpgradesChanged
+  fullName: GameLogic.Upgrades.UpgradeController.UpgradesChanged
+  type: Event
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: UpgradesChanged
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeController.cs
+    startLine: 31
+  namespace: GameLogic.Upgrades
+  summary: Any level changed (bought, new game, continue, Restart Day). Listen to this to re-read a bonus.
+  example: []
+  syntax:
+    content: public event Action UpgradesChanged
+    return:
+      type: System.Action
+    content.vb: Public Event UpgradesChanged As Action
+- uid: GameLogic.Upgrades.UpgradeController.All
+  commentId: P:GameLogic.Upgrades.UpgradeController.All
+  id: All
+  parent: GameLogic.Upgrades.UpgradeController
+  langs:
+  - csharp
+  - vb
+  name: All
+  nameWithType: UpgradeController.All
+  fullName: GameLogic.Upgrades.UpgradeController.All
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: All
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeController.cs
+    startLine: 37
+  namespace: GameLogic.Upgrades
+  summary: Every upgrade in the shop.
+  example: []
+  syntax:
+    content: public IReadOnlyList<UpgradeDefinition> All { get; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyList{GameLogic.Upgrades.UpgradeDefinition}
+    content.vb: Public ReadOnly Property All As IReadOnlyList(Of UpgradeDefinition)
+  overload: GameLogic.Upgrades.UpgradeController.All*
+- uid: GameLogic.Upgrades.UpgradeController.Initialize(Bootstrap.GameSystems,GameLogic.Controllers.MoneyController)
+  commentId: M:GameLogic.Upgrades.UpgradeController.Initialize(Bootstrap.GameSystems,GameLogic.Controllers.MoneyController)
+  id: Initialize(Bootstrap.GameSystems,GameLogic.Controllers.MoneyController)
+  parent: GameLogic.Upgrades.UpgradeController
+  langs:
+  - csharp
+  - vb
+  name: Initialize(GameSystems, MoneyController)
+  nameWithType: UpgradeController.Initialize(GameSystems, MoneyController)
+  fullName: GameLogic.Upgrades.UpgradeController.Initialize(Bootstrap.GameSystems, GameLogic.Controllers.MoneyController)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Initialize
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeController.cs
+    startLine: 45
+  namespace: GameLogic.Upgrades
+  summary: FirmController.InitializeScene calls this, with the save data and its MoneyController.
+  example: []
+  syntax:
+    content: public void Initialize(GameSystems systems, MoneyController moneyController)
+    parameters:
+    - id: systems
+      type: Bootstrap.GameSystems
+    - id: moneyController
+      type: GameLogic.Controllers.MoneyController
+    content.vb: Public Sub Initialize(systems As GameSystems, moneyController As MoneyController)
+  overload: GameLogic.Upgrades.UpgradeController.Initialize*
+- uid: GameLogic.Upgrades.UpgradeController.GetLevel(GameLogic.Upgrades.UpgradeDefinition)
+  commentId: M:GameLogic.Upgrades.UpgradeController.GetLevel(GameLogic.Upgrades.UpgradeDefinition)
+  id: GetLevel(GameLogic.Upgrades.UpgradeDefinition)
+  parent: GameLogic.Upgrades.UpgradeController
+  langs:
+  - csharp
+  - vb
+  name: GetLevel(UpgradeDefinition)
+  nameWithType: UpgradeController.GetLevel(UpgradeDefinition)
+  fullName: GameLogic.Upgrades.UpgradeController.GetLevel(GameLogic.Upgrades.UpgradeDefinition)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: GetLevel
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeController.cs
+    startLine: 54
+  namespace: GameLogic.Upgrades
+  summary: The level owned, read from the save data. 0 if it isn't owned (or the game hasn't loaded yet).
+  example: []
+  syntax:
+    content: public int GetLevel(UpgradeDefinition upgrade)
+    parameters:
+    - id: upgrade
+      type: GameLogic.Upgrades.UpgradeDefinition
+    return:
+      type: System.Int32
+    content.vb: Public Function GetLevel(upgrade As UpgradeDefinition) As Integer
+  overload: GameLogic.Upgrades.UpgradeController.GetLevel*
+- uid: GameLogic.Upgrades.UpgradeController.IsMaxed(GameLogic.Upgrades.UpgradeDefinition)
+  commentId: M:GameLogic.Upgrades.UpgradeController.IsMaxed(GameLogic.Upgrades.UpgradeDefinition)
+  id: IsMaxed(GameLogic.Upgrades.UpgradeDefinition)
+  parent: GameLogic.Upgrades.UpgradeController
+  langs:
+  - csharp
+  - vb
+  name: IsMaxed(UpgradeDefinition)
+  nameWithType: UpgradeController.IsMaxed(UpgradeDefinition)
+  fullName: GameLogic.Upgrades.UpgradeController.IsMaxed(GameLogic.Upgrades.UpgradeDefinition)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: IsMaxed
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeController.cs
+    startLine: 62
+  namespace: GameLogic.Upgrades
+  summary: True if the upgrade is at its max level.
+  example: []
+  syntax:
+    content: public bool IsMaxed(UpgradeDefinition upgrade)
+    parameters:
+    - id: upgrade
+      type: GameLogic.Upgrades.UpgradeDefinition
+    return:
+      type: System.Boolean
+    content.vb: Public Function IsMaxed(upgrade As UpgradeDefinition) As Boolean
+  overload: GameLogic.Upgrades.UpgradeController.IsMaxed*
+- uid: GameLogic.Upgrades.UpgradeController.GetNextCost(GameLogic.Upgrades.UpgradeDefinition)
+  commentId: M:GameLogic.Upgrades.UpgradeController.GetNextCost(GameLogic.Upgrades.UpgradeDefinition)
+  id: GetNextCost(GameLogic.Upgrades.UpgradeDefinition)
+  parent: GameLogic.Upgrades.UpgradeController
+  langs:
+  - csharp
+  - vb
+  name: GetNextCost(UpgradeDefinition)
+  nameWithType: UpgradeController.GetNextCost(UpgradeDefinition)
+  fullName: GameLogic.Upgrades.UpgradeController.GetNextCost(GameLogic.Upgrades.UpgradeDefinition)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: GetNextCost
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeController.cs
+    startLine: 68
+  namespace: GameLogic.Upgrades
+  summary: Price of the next level, or 0 if it's maxed.
+  example: []
+  syntax:
+    content: public int GetNextCost(UpgradeDefinition upgrade)
+    parameters:
+    - id: upgrade
+      type: GameLogic.Upgrades.UpgradeDefinition
+    return:
+      type: System.Int32
+    content.vb: Public Function GetNextCost(upgrade As UpgradeDefinition) As Integer
+  overload: GameLogic.Upgrades.UpgradeController.GetNextCost*
+- uid: GameLogic.Upgrades.UpgradeController.CanBuy(GameLogic.Upgrades.UpgradeDefinition)
+  commentId: M:GameLogic.Upgrades.UpgradeController.CanBuy(GameLogic.Upgrades.UpgradeDefinition)
+  id: CanBuy(GameLogic.Upgrades.UpgradeDefinition)
+  parent: GameLogic.Upgrades.UpgradeController
+  langs:
+  - csharp
+  - vb
+  name: CanBuy(UpgradeDefinition)
+  nameWithType: UpgradeController.CanBuy(UpgradeDefinition)
+  fullName: GameLogic.Upgrades.UpgradeController.CanBuy(GameLogic.Upgrades.UpgradeDefinition)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: CanBuy
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeController.cs
+    startLine: 75
+  namespace: GameLogic.Upgrades
+  summary: True if the next level can be bought right now (not maxed and the player has the money).
+  example: []
+  syntax:
+    content: public bool CanBuy(UpgradeDefinition upgrade)
+    parameters:
+    - id: upgrade
+      type: GameLogic.Upgrades.UpgradeDefinition
+    return:
+      type: System.Boolean
+    content.vb: Public Function CanBuy(upgrade As UpgradeDefinition) As Boolean
+  overload: GameLogic.Upgrades.UpgradeController.CanBuy*
+- uid: GameLogic.Upgrades.UpgradeController.TryBuy(GameLogic.Upgrades.UpgradeDefinition)
+  commentId: M:GameLogic.Upgrades.UpgradeController.TryBuy(GameLogic.Upgrades.UpgradeDefinition)
+  id: TryBuy(GameLogic.Upgrades.UpgradeDefinition)
+  parent: GameLogic.Upgrades.UpgradeController
+  langs:
+  - csharp
+  - vb
+  name: TryBuy(UpgradeDefinition)
+  nameWithType: UpgradeController.TryBuy(UpgradeDefinition)
+  fullName: GameLogic.Upgrades.UpgradeController.TryBuy(GameLogic.Upgrades.UpgradeDefinition)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: TryBuy
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeController.cs
+    startLine: 83
+  namespace: GameLogic.Upgrades
+  summary: BUY. Takes the money and adds one level.
+  example: []
+  syntax:
+    content: public bool TryBuy(UpgradeDefinition upgrade)
+    parameters:
+    - id: upgrade
+      type: GameLogic.Upgrades.UpgradeDefinition
+    return:
+      type: System.Boolean
+      description: False if it's maxed or the player can't afford it.
+    content.vb: Public Function TryBuy(upgrade As UpgradeDefinition) As Boolean
+  overload: GameLogic.Upgrades.UpgradeController.TryBuy*
+- uid: GameLogic.Upgrades.UpgradeController.Total(GameLogic.Upgrades.UpgradeEffect)
+  commentId: M:GameLogic.Upgrades.UpgradeController.Total(GameLogic.Upgrades.UpgradeEffect)
+  id: Total(GameLogic.Upgrades.UpgradeEffect)
+  parent: GameLogic.Upgrades.UpgradeController
+  langs:
+  - csharp
+  - vb
+  name: Total(UpgradeEffect)
+  nameWithType: UpgradeController.Total(UpgradeEffect)
+  fullName: GameLogic.Upgrades.UpgradeController.Total(GameLogic.Upgrades.UpgradeEffect)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Total
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeController.cs
+    startLine: 105
+  namespace: GameLogic.Upgrades
+  summary: >-
+    Everything owned that has this effect, added up. Works for any effect, including ones added later.
+
+    e.g. Clock at level 2 with 5 per level: Total(DayLengthSeconds) = 10.
+  example: []
+  syntax:
+    content: public float Total(UpgradeEffect effect)
+    parameters:
+    - id: effect
+      type: GameLogic.Upgrades.UpgradeEffect
+    return:
+      type: System.Single
+    content.vb: Public Function Total(effect As UpgradeEffect) As Single
+  overload: GameLogic.Upgrades.UpgradeController.Total*
+- uid: GameLogic.Upgrades.UpgradeController.ExtraDaySeconds
+  commentId: P:GameLogic.Upgrades.UpgradeController.ExtraDaySeconds
+  id: ExtraDaySeconds
+  parent: GameLogic.Upgrades.UpgradeController
+  langs:
+  - csharp
+  - vb
+  name: ExtraDaySeconds
+  nameWithType: UpgradeController.ExtraDaySeconds
+  fullName: GameLogic.Upgrades.UpgradeController.ExtraDaySeconds
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ExtraDaySeconds
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeController.cs
+    startLine: 119
+  namespace: GameLogic.Upgrades
+  summary: shortcuts for the four effects that exist now, so callers don't have to round
+  example: []
+  syntax:
+    content: public float ExtraDaySeconds { get; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public ReadOnly Property ExtraDaySeconds As Single
+  overload: GameLogic.Upgrades.UpgradeController.ExtraDaySeconds*
+- uid: GameLogic.Upgrades.UpgradeController.ExtraDailyClients
+  commentId: P:GameLogic.Upgrades.UpgradeController.ExtraDailyClients
+  id: ExtraDailyClients
+  parent: GameLogic.Upgrades.UpgradeController
+  langs:
+  - csharp
+  - vb
+  name: ExtraDailyClients
+  nameWithType: UpgradeController.ExtraDailyClients
+  fullName: GameLogic.Upgrades.UpgradeController.ExtraDailyClients
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ExtraDailyClients
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeController.cs
+    startLine: 121
+  namespace: GameLogic.Upgrades
+  summary: Extra clients per day from upgrades.
+  example: []
+  syntax:
+    content: public int ExtraDailyClients { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property ExtraDailyClients As Integer
+  overload: GameLogic.Upgrades.UpgradeController.ExtraDailyClients*
+- uid: GameLogic.Upgrades.UpgradeController.ExtraWaitingSeats
+  commentId: P:GameLogic.Upgrades.UpgradeController.ExtraWaitingSeats
+  id: ExtraWaitingSeats
+  parent: GameLogic.Upgrades.UpgradeController
+  langs:
+  - csharp
+  - vb
+  name: ExtraWaitingSeats
+  nameWithType: UpgradeController.ExtraWaitingSeats
+  fullName: GameLogic.Upgrades.UpgradeController.ExtraWaitingSeats
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ExtraWaitingSeats
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeController.cs
+    startLine: 123
+  namespace: GameLogic.Upgrades
+  summary: Extra waiting room seats from upgrades.
+  example: []
+  syntax:
+    content: public int ExtraWaitingSeats { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property ExtraWaitingSeats As Integer
+  overload: GameLogic.Upgrades.UpgradeController.ExtraWaitingSeats*
+- uid: GameLogic.Upgrades.UpgradeController.ExtraPatienceSeconds
+  commentId: P:GameLogic.Upgrades.UpgradeController.ExtraPatienceSeconds
+  id: ExtraPatienceSeconds
+  parent: GameLogic.Upgrades.UpgradeController
+  langs:
+  - csharp
+  - vb
+  name: ExtraPatienceSeconds
+  nameWithType: UpgradeController.ExtraPatienceSeconds
+  fullName: GameLogic.Upgrades.UpgradeController.ExtraPatienceSeconds
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ExtraPatienceSeconds
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeController.cs
+    startLine: 125
+  namespace: GameLogic.Upgrades
+  summary: Extra seconds of client patience from upgrades.
+  example: []
+  syntax:
+    content: public float ExtraPatienceSeconds { get; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public ReadOnly Property ExtraPatienceSeconds As Single
+  overload: GameLogic.Upgrades.UpgradeController.ExtraPatienceSeconds*
+- uid: GameLogic.Upgrades.UpgradeController.Refresh
+  commentId: M:GameLogic.Upgrades.UpgradeController.Refresh
+  id: Refresh
+  parent: GameLogic.Upgrades.UpgradeController
+  langs:
+  - csharp
+  - vb
+  name: Refresh()
+  nameWithType: UpgradeController.Refresh()
+  fullName: GameLogic.Upgrades.UpgradeController.Refresh()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Refresh
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeController.cs
+    startLine: 133
+  namespace: GameLogic.Upgrades
+  summary: >-
+    Call after the levels in the save data were replaced all at once (new game, continue, Restart Day),
+
+    so everything that shows or uses a bonus re-reads it. Also warns about saved ids that match no asset.
+  example: []
+  syntax:
+    content: public void Refresh()
+    content.vb: Public Sub Refresh()
+  overload: GameLogic.Upgrades.UpgradeController.Refresh*
+references:
+- uid: GameLogic.Upgrades
+  commentId: N:GameLogic.Upgrades
+  href: GameLogic.html
+  name: GameLogic.Upgrades
+  nameWithType: GameLogic.Upgrades
+  fullName: GameLogic.Upgrades
+  spec.csharp:
+  - uid: GameLogic
+    name: GameLogic
+    href: GameLogic.html
+  - name: .
+  - uid: GameLogic.Upgrades
+    name: Upgrades
+    href: GameLogic.Upgrades.html
+  spec.vb:
+  - uid: GameLogic
+    name: GameLogic
+    href: GameLogic.html
+  - name: .
+  - uid: GameLogic.Upgrades
+    name: Upgrades
+    href: GameLogic.Upgrades.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.Action{GameLogic.Upgrades.UpgradeDefinition,System.Int32}
+  commentId: T:System.Action{GameLogic.Upgrades.UpgradeDefinition,System.Int32}
+  parent: System
+  definition: System.Action`2
+  href: https://learn.microsoft.com/dotnet/api/system.action-2
+  name: Action<UpgradeDefinition, int>
+  nameWithType: Action<UpgradeDefinition, int>
+  fullName: System.Action<GameLogic.Upgrades.UpgradeDefinition, int>
+  nameWithType.vb: Action(Of UpgradeDefinition, Integer)
+  fullName.vb: System.Action(Of GameLogic.Upgrades.UpgradeDefinition, Integer)
+  name.vb: Action(Of UpgradeDefinition, Integer)
+  spec.csharp:
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: <
+  - uid: GameLogic.Upgrades.UpgradeDefinition
+    name: UpgradeDefinition
+    href: GameLogic.Upgrades.UpgradeDefinition.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: '>'
+  spec.vb:
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: GameLogic.Upgrades.UpgradeDefinition
+    name: UpgradeDefinition
+    href: GameLogic.Upgrades.UpgradeDefinition.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: System.Action`2
+  commentId: T:System.Action`2
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.action-2
+  name: Action<T1, T2>
+  nameWithType: Action<T1, T2>
+  fullName: System.Action<T1, T2>
+  nameWithType.vb: Action(Of T1, T2)
+  fullName.vb: System.Action(Of T1, T2)
+  name.vb: Action(Of T1, T2)
+  spec.csharp:
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: <
+  - name: T1
+  - name: ','
+  - name: " "
+  - name: T2
+  - name: '>'
+  spec.vb:
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T1
+  - name: ','
+  - name: " "
+  - name: T2
+  - name: )
+- uid: System.Action
+  commentId: T:System.Action
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.action
+  name: Action
+  nameWithType: Action
+  fullName: System.Action
+- uid: GameLogic.Upgrades.UpgradeController.All*
+  commentId: Overload:GameLogic.Upgrades.UpgradeController.All
+  href: GameLogic.Upgrades.UpgradeController.html#GameLogic_Upgrades_UpgradeController_All
+  name: All
+  nameWithType: UpgradeController.All
+  fullName: GameLogic.Upgrades.UpgradeController.All
+- uid: System.Collections.Generic.IReadOnlyList{GameLogic.Upgrades.UpgradeDefinition}
+  commentId: T:System.Collections.Generic.IReadOnlyList{GameLogic.Upgrades.UpgradeDefinition}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<UpgradeDefinition>
+  nameWithType: IReadOnlyList<UpgradeDefinition>
+  fullName: System.Collections.Generic.IReadOnlyList<GameLogic.Upgrades.UpgradeDefinition>
+  nameWithType.vb: IReadOnlyList(Of UpgradeDefinition)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of GameLogic.Upgrades.UpgradeDefinition)
+  name.vb: IReadOnlyList(Of UpgradeDefinition)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: GameLogic.Upgrades.UpgradeDefinition
+    name: UpgradeDefinition
+    href: GameLogic.Upgrades.UpgradeDefinition.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: GameLogic.Upgrades.UpgradeDefinition
+    name: UpgradeDefinition
+    href: GameLogic.Upgrades.UpgradeDefinition.html
+  - name: )
+- uid: System.Collections.Generic.IReadOnlyList`1
+  commentId: T:System.Collections.Generic.IReadOnlyList`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<T>
+  nameWithType: IReadOnlyList<T>
+  fullName: System.Collections.Generic.IReadOnlyList<T>
+  nameWithType.vb: IReadOnlyList(Of T)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of T)
+  name.vb: IReadOnlyList(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: GameLogic.Upgrades.UpgradeController.Initialize*
+  commentId: Overload:GameLogic.Upgrades.UpgradeController.Initialize
+  href: GameLogic.Upgrades.UpgradeController.html#GameLogic_Upgrades_UpgradeController_Initialize_Bootstrap_GameSystems_GameLogic_Controllers_MoneyController_
+  name: Initialize
+  nameWithType: UpgradeController.Initialize
+  fullName: GameLogic.Upgrades.UpgradeController.Initialize
+- uid: Bootstrap.GameSystems
+  commentId: T:Bootstrap.GameSystems
+  parent: Bootstrap
+  href: Bootstrap.GameSystems.html
+  name: GameSystems
+  nameWithType: GameSystems
+  fullName: Bootstrap.GameSystems
+- uid: GameLogic.Controllers.MoneyController
+  commentId: T:GameLogic.Controllers.MoneyController
+  parent: GameLogic.Controllers
+  href: GameLogic.Controllers.MoneyController.html
+  name: MoneyController
+  nameWithType: MoneyController
+  fullName: GameLogic.Controllers.MoneyController
+- uid: Bootstrap
+  commentId: N:Bootstrap
+  href: Bootstrap.html
+  name: Bootstrap
+  nameWithType: Bootstrap
+  fullName: Bootstrap
+- uid: GameLogic.Controllers
+  commentId: N:GameLogic.Controllers
+  href: GameLogic.html
+  name: GameLogic.Controllers
+  nameWithType: GameLogic.Controllers
+  fullName: GameLogic.Controllers
+  spec.csharp:
+  - uid: GameLogic
+    name: GameLogic
+    href: GameLogic.html
+  - name: .
+  - uid: GameLogic.Controllers
+    name: Controllers
+    href: GameLogic.Controllers.html
+  spec.vb:
+  - uid: GameLogic
+    name: GameLogic
+    href: GameLogic.html
+  - name: .
+  - uid: GameLogic.Controllers
+    name: Controllers
+    href: GameLogic.Controllers.html
+- uid: GameLogic.Upgrades.UpgradeController.GetLevel*
+  commentId: Overload:GameLogic.Upgrades.UpgradeController.GetLevel
+  href: GameLogic.Upgrades.UpgradeController.html#GameLogic_Upgrades_UpgradeController_GetLevel_GameLogic_Upgrades_UpgradeDefinition_
+  name: GetLevel
+  nameWithType: UpgradeController.GetLevel
+  fullName: GameLogic.Upgrades.UpgradeController.GetLevel
+- uid: GameLogic.Upgrades.UpgradeDefinition
+  commentId: T:GameLogic.Upgrades.UpgradeDefinition
+  parent: GameLogic.Upgrades
+  href: GameLogic.Upgrades.UpgradeDefinition.html
+  name: UpgradeDefinition
+  nameWithType: UpgradeDefinition
+  fullName: GameLogic.Upgrades.UpgradeDefinition
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: GameLogic.Upgrades.UpgradeController.IsMaxed*
+  commentId: Overload:GameLogic.Upgrades.UpgradeController.IsMaxed
+  href: GameLogic.Upgrades.UpgradeController.html#GameLogic_Upgrades_UpgradeController_IsMaxed_GameLogic_Upgrades_UpgradeDefinition_
+  name: IsMaxed
+  nameWithType: UpgradeController.IsMaxed
+  fullName: GameLogic.Upgrades.UpgradeController.IsMaxed
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: GameLogic.Upgrades.UpgradeController.GetNextCost*
+  commentId: Overload:GameLogic.Upgrades.UpgradeController.GetNextCost
+  href: GameLogic.Upgrades.UpgradeController.html#GameLogic_Upgrades_UpgradeController_GetNextCost_GameLogic_Upgrades_UpgradeDefinition_
+  name: GetNextCost
+  nameWithType: UpgradeController.GetNextCost
+  fullName: GameLogic.Upgrades.UpgradeController.GetNextCost
+- uid: GameLogic.Upgrades.UpgradeController.CanBuy*
+  commentId: Overload:GameLogic.Upgrades.UpgradeController.CanBuy
+  href: GameLogic.Upgrades.UpgradeController.html#GameLogic_Upgrades_UpgradeController_CanBuy_GameLogic_Upgrades_UpgradeDefinition_
+  name: CanBuy
+  nameWithType: UpgradeController.CanBuy
+  fullName: GameLogic.Upgrades.UpgradeController.CanBuy
+- uid: GameLogic.Upgrades.UpgradeController.TryBuy*
+  commentId: Overload:GameLogic.Upgrades.UpgradeController.TryBuy
+  href: GameLogic.Upgrades.UpgradeController.html#GameLogic_Upgrades_UpgradeController_TryBuy_GameLogic_Upgrades_UpgradeDefinition_
+  name: TryBuy
+  nameWithType: UpgradeController.TryBuy
+  fullName: GameLogic.Upgrades.UpgradeController.TryBuy
+- uid: GameLogic.Upgrades.UpgradeController.Total*
+  commentId: Overload:GameLogic.Upgrades.UpgradeController.Total
+  href: GameLogic.Upgrades.UpgradeController.html#GameLogic_Upgrades_UpgradeController_Total_GameLogic_Upgrades_UpgradeEffect_
+  name: Total
+  nameWithType: UpgradeController.Total
+  fullName: GameLogic.Upgrades.UpgradeController.Total
+- uid: GameLogic.Upgrades.UpgradeEffect
+  commentId: T:GameLogic.Upgrades.UpgradeEffect
+  parent: GameLogic.Upgrades
+  href: GameLogic.Upgrades.UpgradeEffect.html
+  name: UpgradeEffect
+  nameWithType: UpgradeEffect
+  fullName: GameLogic.Upgrades.UpgradeEffect
+- uid: System.Single
+  commentId: T:System.Single
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.single
+  name: float
+  nameWithType: float
+  fullName: float
+  nameWithType.vb: Single
+  fullName.vb: Single
+  name.vb: Single
+- uid: GameLogic.Upgrades.UpgradeController.ExtraDaySeconds*
+  commentId: Overload:GameLogic.Upgrades.UpgradeController.ExtraDaySeconds
+  href: GameLogic.Upgrades.UpgradeController.html#GameLogic_Upgrades_UpgradeController_ExtraDaySeconds
+  name: ExtraDaySeconds
+  nameWithType: UpgradeController.ExtraDaySeconds
+  fullName: GameLogic.Upgrades.UpgradeController.ExtraDaySeconds
+- uid: GameLogic.Upgrades.UpgradeController.ExtraDailyClients*
+  commentId: Overload:GameLogic.Upgrades.UpgradeController.ExtraDailyClients
+  href: GameLogic.Upgrades.UpgradeController.html#GameLogic_Upgrades_UpgradeController_ExtraDailyClients
+  name: ExtraDailyClients
+  nameWithType: UpgradeController.ExtraDailyClients
+  fullName: GameLogic.Upgrades.UpgradeController.ExtraDailyClients
+- uid: GameLogic.Upgrades.UpgradeController.ExtraWaitingSeats*
+  commentId: Overload:GameLogic.Upgrades.UpgradeController.ExtraWaitingSeats
+  href: GameLogic.Upgrades.UpgradeController.html#GameLogic_Upgrades_UpgradeController_ExtraWaitingSeats
+  name: ExtraWaitingSeats
+  nameWithType: UpgradeController.ExtraWaitingSeats
+  fullName: GameLogic.Upgrades.UpgradeController.ExtraWaitingSeats
+- uid: GameLogic.Upgrades.UpgradeController.ExtraPatienceSeconds*
+  commentId: Overload:GameLogic.Upgrades.UpgradeController.ExtraPatienceSeconds
+  href: GameLogic.Upgrades.UpgradeController.html#GameLogic_Upgrades_UpgradeController_ExtraPatienceSeconds
+  name: ExtraPatienceSeconds
+  nameWithType: UpgradeController.ExtraPatienceSeconds
+  fullName: GameLogic.Upgrades.UpgradeController.ExtraPatienceSeconds
+- uid: GameLogic.Upgrades.UpgradeController.Refresh*
+  commentId: Overload:GameLogic.Upgrades.UpgradeController.Refresh
+  href: GameLogic.Upgrades.UpgradeController.html#GameLogic_Upgrades_UpgradeController_Refresh
+  name: Refresh
+  nameWithType: UpgradeController.Refresh
+  fullName: GameLogic.Upgrades.UpgradeController.Refresh

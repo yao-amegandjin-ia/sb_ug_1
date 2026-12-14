@@ -1,0 +1,92 @@
+### YamlMime:ManagedReference
+items:
+- uid: Interfaces.QuizType
+  commentId: T:Interfaces.QuizType
+  id: QuizType
+  parent: Interfaces
+  children:
+  - Interfaces.QuizType.MidGame
+  - Interfaces.QuizType.PostGame
+  langs:
+  - csharp
+  - vb
+  name: QuizType
+  nameWithType: QuizType
+  fullName: Interfaces.QuizType
+  type: Enum
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Interfaces/ISaveSystem.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: QuizType
+    path: ../Research Frenzy!/Assets/Scripts/Interfaces/ISaveSystem.cs
+    startLine: 41
+  namespace: Interfaces
+  summary: The two quizzes.
+  example: []
+  syntax:
+    content: public enum QuizType
+    content.vb: Public Enum QuizType
+- uid: Interfaces.QuizType.MidGame
+  commentId: F:Interfaces.QuizType.MidGame
+  id: MidGame
+  parent: Interfaces.QuizType
+  langs:
+  - csharp
+  - vb
+  name: MidGame
+  nameWithType: QuizType.MidGame
+  fullName: Interfaces.QuizType.MidGame
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Interfaces/ISaveSystem.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: MidGame
+    path: ../Research Frenzy!/Assets/Scripts/Interfaces/ISaveSystem.cs
+    startLine: 43
+  namespace: Interfaces
+  syntax:
+    content: MidGame = 0
+    return:
+      type: Interfaces.QuizType
+- uid: Interfaces.QuizType.PostGame
+  commentId: F:Interfaces.QuizType.PostGame
+  id: PostGame
+  parent: Interfaces.QuizType
+  langs:
+  - csharp
+  - vb
+  name: PostGame
+  nameWithType: QuizType.PostGame
+  fullName: Interfaces.QuizType.PostGame
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Interfaces/ISaveSystem.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: PostGame
+    path: ../Research Frenzy!/Assets/Scripts/Interfaces/ISaveSystem.cs
+    startLine: 44
+  namespace: Interfaces
+  syntax:
+    content: PostGame = 1
+    return:
+      type: Interfaces.QuizType
+references:
+- uid: Interfaces
+  commentId: N:Interfaces
+  href: Interfaces.html
+  name: Interfaces
+  nameWithType: Interfaces
+  fullName: Interfaces
+- uid: Interfaces.QuizType
+  commentId: T:Interfaces.QuizType
+  parent: Interfaces
+  href: Interfaces.QuizType.html
+  name: QuizType
+  nameWithType: QuizType
+  fullName: Interfaces.QuizType

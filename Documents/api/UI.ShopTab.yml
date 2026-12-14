@@ -1,0 +1,439 @@
+### YamlMime:ManagedReference
+items:
+- uid: UI.ShopTab
+  commentId: T:UI.ShopTab
+  id: ShopTab
+  parent: UI
+  children:
+  - UI.ShopTab.AddEmptyMessage(VisualElement,System.String)
+  - UI.ShopTab.Connect(GameLogic.Controllers.FirmController)
+  - UI.ShopTab.Fill(VisualElement)
+  - UI.ShopTab.Firm
+  - UI.ShopTab.Refresh
+  - UI.ShopTab.SetText(VisualElement,System.String,System.String)
+  - UI.ShopTab.Title
+  - UI.ShopTab.Upgrades
+  langs:
+  - csharp
+  - vb
+  name: ShopTab
+  nameWithType: ShopTab
+  fullName: UI.ShopTab
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopTab.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ShopTab
+    path: ../Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopTab.cs
+    startLine: 14
+  namespace: UI
+  summary: >-
+    Base class for one tab of the shop screen (Upgrades, Hire, ...).
+
+    put tab components on the same GameObject as the ShopScreen. the shop makes one tab button per component,
+
+    in the order they're listed in the Inspector, and opens on the first one.
+
+    to add a new tab later: make a class that extends ShopTab, write Fill(), and add it to the ShopUI object.
+  example: []
+  syntax:
+    content: 'public abstract class ShopTab : MonoBehaviour'
+    content.vb: Public MustInherit Class ShopTab Inherits MonoBehaviour
+  inheritance:
+  - System.Object
+  derivedClasses:
+  - UI.HireTab
+  - UI.UpgradesTab
+- uid: UI.ShopTab.Title
+  commentId: P:UI.ShopTab.Title
+  id: Title
+  parent: UI.ShopTab
+  langs:
+  - csharp
+  - vb
+  name: Title
+  nameWithType: ShopTab.Title
+  fullName: UI.ShopTab.Title
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopTab.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Title
+    path: ../Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopTab.cs
+    startLine: 24
+  namespace: UI
+  summary: Tab name shown in the shop.
+  example: []
+  syntax:
+    content: public string Title { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public ReadOnly Property Title As String
+  overload: UI.ShopTab.Title*
+- uid: UI.ShopTab.Fill(VisualElement)
+  commentId: M:UI.ShopTab.Fill(VisualElement)
+  id: Fill(VisualElement)
+  parent: UI.ShopTab
+  langs:
+  - csharp
+  - vb
+  name: Fill(VisualElement)
+  nameWithType: ShopTab.Fill(VisualElement)
+  fullName: UI.ShopTab.Fill(VisualElement)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopTab.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Fill
+    path: ../Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopTab.cs
+    startLine: 30
+  namespace: UI
+  summary: >-
+    Add this tab's cards to the list. The list is already empty. Runs when the tab is picked
+
+    and again after every Refresh(), so just build from the current game state each time.
+  example: []
+  syntax:
+    content: public abstract void Fill(VisualElement list)
+    parameters:
+    - id: list
+      type: VisualElement
+    content.vb: Public MustOverride Sub Fill(list As VisualElement)
+  overload: UI.ShopTab.Fill*
+- uid: UI.ShopTab.Refresh
+  commentId: M:UI.ShopTab.Refresh
+  id: Refresh
+  parent: UI.ShopTab
+  langs:
+  - csharp
+  - vb
+  name: Refresh()
+  nameWithType: ShopTab.Refresh()
+  fullName: UI.ShopTab.Refresh()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopTab.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Refresh
+    path: ../Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopTab.cs
+    startLine: 33
+  namespace: UI
+  summary: Call after something was bought or hired. Rebuilds the tab and keeps the scroll position.
+  example: []
+  syntax:
+    content: protected void Refresh()
+    content.vb: Protected Sub Refresh()
+  overload: UI.ShopTab.Refresh*
+- uid: UI.ShopTab.Connect(GameLogic.Controllers.FirmController)
+  commentId: M:UI.ShopTab.Connect(GameLogic.Controllers.FirmController)
+  id: Connect(GameLogic.Controllers.FirmController)
+  parent: UI.ShopTab
+  langs:
+  - csharp
+  - vb
+  name: Connect(FirmController)
+  nameWithType: ShopTab.Connect(FirmController)
+  fullName: UI.ShopTab.Connect(GameLogic.Controllers.FirmController)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopTab.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Connect
+    path: ../Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopTab.cs
+    startLine: 40
+  namespace: UI
+  summary: Hands the game rules to this tab. ShopScreen.Initialize(firm) calls this for every tab.
+  example: []
+  syntax:
+    content: public void Connect(FirmController firmController)
+    parameters:
+    - id: firmController
+      type: GameLogic.Controllers.FirmController
+    content.vb: Public Sub Connect(firmController As FirmController)
+  overload: UI.ShopTab.Connect*
+- uid: UI.ShopTab.Firm
+  commentId: P:UI.ShopTab.Firm
+  id: Firm
+  parent: UI.ShopTab
+  langs:
+  - csharp
+  - vb
+  name: Firm
+  nameWithType: ShopTab.Firm
+  fullName: UI.ShopTab.Firm
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopTab.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Firm
+    path: ../Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopTab.cs
+    startLine: 48
+  namespace: UI
+  summary: the game rules (on Lab Systems in the Research_Lab scene), from Connect
+  example: []
+  syntax:
+    content: protected FirmController Firm { get; }
+    parameters: []
+    return:
+      type: GameLogic.Controllers.FirmController
+    content.vb: Protected ReadOnly Property Firm As FirmController
+  overload: UI.ShopTab.Firm*
+- uid: UI.ShopTab.Upgrades
+  commentId: P:UI.ShopTab.Upgrades
+  id: Upgrades
+  parent: UI.ShopTab
+  langs:
+  - csharp
+  - vb
+  name: Upgrades
+  nameWithType: ShopTab.Upgrades
+  fullName: UI.ShopTab.Upgrades
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopTab.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Upgrades
+    path: ../Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopTab.cs
+    startLine: 60
+  namespace: UI
+  summary: the upgrades are on the same object as the FirmController
+  example: []
+  syntax:
+    content: protected UpgradeController Upgrades { get; }
+    parameters: []
+    return:
+      type: GameLogic.Upgrades.UpgradeController
+    content.vb: Protected ReadOnly Property Upgrades As UpgradeController
+  overload: UI.ShopTab.Upgrades*
+- uid: UI.ShopTab.SetText(VisualElement,System.String,System.String)
+  commentId: M:UI.ShopTab.SetText(VisualElement,System.String,System.String)
+  id: SetText(VisualElement,System.String,System.String)
+  parent: UI.ShopTab
+  langs:
+  - csharp
+  - vb
+  name: SetText(VisualElement, string, string)
+  nameWithType: ShopTab.SetText(VisualElement, string, string)
+  fullName: UI.ShopTab.SetText(VisualElement, string, string)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopTab.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: SetText
+    path: ../Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopTab.cs
+    startLine: 65
+  namespace: UI
+  summary: Sets the text of a label inside a card.
+  example: []
+  syntax:
+    content: protected static void SetText(VisualElement card, string elementName, string text)
+    parameters:
+    - id: card
+      type: VisualElement
+    - id: elementName
+      type: System.String
+    - id: text
+      type: System.String
+    content.vb: Protected Shared Sub SetText(card As VisualElement, elementName As String, text As String)
+  overload: UI.ShopTab.SetText*
+  nameWithType.vb: ShopTab.SetText(VisualElement, String, String)
+  fullName.vb: UI.ShopTab.SetText(VisualElement, String, String)
+  name.vb: SetText(VisualElement, String, String)
+- uid: UI.ShopTab.AddEmptyMessage(VisualElement,System.String)
+  commentId: M:UI.ShopTab.AddEmptyMessage(VisualElement,System.String)
+  id: AddEmptyMessage(VisualElement,System.String)
+  parent: UI.ShopTab
+  langs:
+  - csharp
+  - vb
+  name: AddEmptyMessage(VisualElement, string)
+  nameWithType: ShopTab.AddEmptyMessage(VisualElement, string)
+  fullName: UI.ShopTab.AddEmptyMessage(VisualElement, string)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopTab.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: AddEmptyMessage
+    path: ../Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopTab.cs
+    startLine: 74
+  namespace: UI
+  summary: the grey message shown when a tab has nothing in it
+  example: []
+  syntax:
+    content: protected static void AddEmptyMessage(VisualElement list, string text)
+    parameters:
+    - id: list
+      type: VisualElement
+    - id: text
+      type: System.String
+    content.vb: Protected Shared Sub AddEmptyMessage(list As VisualElement, text As String)
+  overload: UI.ShopTab.AddEmptyMessage*
+  nameWithType.vb: ShopTab.AddEmptyMessage(VisualElement, String)
+  fullName.vb: UI.ShopTab.AddEmptyMessage(VisualElement, String)
+  name.vb: AddEmptyMessage(VisualElement, String)
+references:
+- uid: UI
+  commentId: N:UI
+  href: UI.html
+  name: UI
+  nameWithType: UI
+  fullName: UI
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: UI.ShopTab.Title*
+  commentId: Overload:UI.ShopTab.Title
+  href: UI.ShopTab.html#UI_ShopTab_Title
+  name: Title
+  nameWithType: ShopTab.Title
+  fullName: UI.ShopTab.Title
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: UI.ShopTab.Fill*
+  commentId: Overload:UI.ShopTab.Fill
+  href: UI.ShopTab.html#UI_ShopTab_Fill_VisualElement_
+  name: Fill
+  nameWithType: ShopTab.Fill
+  fullName: UI.ShopTab.Fill
+- uid: VisualElement
+  isExternal: true
+  name: VisualElement
+  nameWithType: VisualElement
+  fullName: VisualElement
+- uid: UI.ShopTab.Refresh*
+  commentId: Overload:UI.ShopTab.Refresh
+  href: UI.ShopTab.html#UI_ShopTab_Refresh
+  name: Refresh
+  nameWithType: ShopTab.Refresh
+  fullName: UI.ShopTab.Refresh
+- uid: UI.ShopTab.Connect*
+  commentId: Overload:UI.ShopTab.Connect
+  href: UI.ShopTab.html#UI_ShopTab_Connect_GameLogic_Controllers_FirmController_
+  name: Connect
+  nameWithType: ShopTab.Connect
+  fullName: UI.ShopTab.Connect
+- uid: GameLogic.Controllers.FirmController
+  commentId: T:GameLogic.Controllers.FirmController
+  parent: GameLogic.Controllers
+  href: GameLogic.Controllers.FirmController.html
+  name: FirmController
+  nameWithType: FirmController
+  fullName: GameLogic.Controllers.FirmController
+- uid: GameLogic.Controllers
+  commentId: N:GameLogic.Controllers
+  href: GameLogic.html
+  name: GameLogic.Controllers
+  nameWithType: GameLogic.Controllers
+  fullName: GameLogic.Controllers
+  spec.csharp:
+  - uid: GameLogic
+    name: GameLogic
+    href: GameLogic.html
+  - name: .
+  - uid: GameLogic.Controllers
+    name: Controllers
+    href: GameLogic.Controllers.html
+  spec.vb:
+  - uid: GameLogic
+    name: GameLogic
+    href: GameLogic.html
+  - name: .
+  - uid: GameLogic.Controllers
+    name: Controllers
+    href: GameLogic.Controllers.html
+- uid: UI.ShopTab.Firm*
+  commentId: Overload:UI.ShopTab.Firm
+  href: UI.ShopTab.html#UI_ShopTab_Firm
+  name: Firm
+  nameWithType: ShopTab.Firm
+  fullName: UI.ShopTab.Firm
+- uid: UI.ShopTab.Upgrades*
+  commentId: Overload:UI.ShopTab.Upgrades
+  href: UI.ShopTab.html#UI_ShopTab_Upgrades
+  name: Upgrades
+  nameWithType: ShopTab.Upgrades
+  fullName: UI.ShopTab.Upgrades
+- uid: GameLogic.Upgrades.UpgradeController
+  commentId: T:GameLogic.Upgrades.UpgradeController
+  parent: GameLogic.Upgrades
+  href: GameLogic.Upgrades.UpgradeController.html
+  name: UpgradeController
+  nameWithType: UpgradeController
+  fullName: GameLogic.Upgrades.UpgradeController
+- uid: GameLogic.Upgrades
+  commentId: N:GameLogic.Upgrades
+  href: GameLogic.html
+  name: GameLogic.Upgrades
+  nameWithType: GameLogic.Upgrades
+  fullName: GameLogic.Upgrades
+  spec.csharp:
+  - uid: GameLogic
+    name: GameLogic
+    href: GameLogic.html
+  - name: .
+  - uid: GameLogic.Upgrades
+    name: Upgrades
+    href: GameLogic.Upgrades.html
+  spec.vb:
+  - uid: GameLogic
+    name: GameLogic
+    href: GameLogic.html
+  - name: .
+  - uid: GameLogic.Upgrades
+    name: Upgrades
+    href: GameLogic.Upgrades.html
+- uid: UI.ShopTab.SetText*
+  commentId: Overload:UI.ShopTab.SetText
+  href: UI.ShopTab.html#UI_ShopTab_SetText_VisualElement_System_String_System_String_
+  name: SetText
+  nameWithType: ShopTab.SetText
+  fullName: UI.ShopTab.SetText
+- uid: UI.ShopTab.AddEmptyMessage*
+  commentId: Overload:UI.ShopTab.AddEmptyMessage
+  href: UI.ShopTab.html#UI_ShopTab_AddEmptyMessage_VisualElement_System_String_
+  name: AddEmptyMessage
+  nameWithType: ShopTab.AddEmptyMessage
+  fullName: UI.ShopTab.AddEmptyMessage

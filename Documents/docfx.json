@@ -1,0 +1,62 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dotnet/docfx/main/schemas/docfx.schema.json",
+  "metadata": [
+    {
+      "src": [
+        {
+          "src": "../Research Frenzy!/Assets/Scripts",
+          "files": [
+            "**/*.cs"
+          ]
+        }
+      ],
+      "dest": "api",
+      "includePrivateMembers": false,
+      "namespaceLayout": "flattened",
+      "memberLayout": "samePage",
+      "properties": {
+        "DefineConstants": "UNITY_EDITOR"
+      },
+      "allowCompilationErrors": true
+    }
+  ],
+  "build": {
+    "content": [
+      {
+        "files": [
+          "api/**.yml",
+          "api/index.md"
+        ]
+      },
+      {
+        "files": [
+          "docs/**.md",
+          "docs/toc.yml",
+          "toc.yml",
+          "index.md"
+        ],
+        "exclude": [
+          "README.md"
+        ]
+      }
+    ],
+    "resource": [
+      {
+        "files": [
+          "images/**"
+        ]
+      }
+    ],
+    "output": "_site",
+    "template": [
+      "default",
+      "modern"
+    ],
+    "globalMetadata": {
+      "_appName": "Research Frenzy",
+      "_appTitle": "Research Frenzy",
+      "_enableSearch": true,
+      "_disableContribution": true
+    }
+  }
+}

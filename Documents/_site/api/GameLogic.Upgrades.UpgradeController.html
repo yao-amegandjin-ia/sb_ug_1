@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class UpgradeController | Research Frenzy </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class UpgradeController | Research Frenzy ">
+      
+      <meta name="description" content="UpgradeController has the rules for buying upgrades and their effects. Same object as FirmController. Knows the upgrade assets in the list. How many levels the player has for each is kept in the save data (PlayerData.OwnedUpgrades, through the DataManager), so there is only one copy of it. The scripts that have the effect call here, so this doesn&#39;t change when new upgrade assets are added.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Research Frenzy">
+            Research Frenzy
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="GameLogic.Upgrades.UpgradeController">
+
+
+
+  <h1 id="GameLogic_Upgrades_UpgradeController" data-uid="GameLogic.Upgrades.UpgradeController" class="text-break">
+Class UpgradeController  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="GameLogic.html">GameLogic</a>.<a class="xref" href="GameLogic.Upgrades.html">Upgrades</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>UpgradeController has the rules for buying upgrades and their effects.
+Same object as FirmController.
+Knows the upgrade assets in the list. How many levels the player has for each is kept in the save data
+(PlayerData.OwnedUpgrades, through the DataManager), so there is only one copy of it.
+The scripts that have the effect call here, so this doesn't change when new upgrade assets are added.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class UpgradeController : MonoBehaviour</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">UpgradeController</span></div>
+    </dd>
+  </dl>
+
+
+
+
+
+
+
+  <h2 id="GameLogic_Upgrades_UpgradeController_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>UpgradeController - the rules for buying upgrades and the bonuses they give.
+goes on the same GameObject as FirmController (Lab Systems, in the Research_Lab scene).
+it knows the upgrade assets in its list. The levels the player owns are kept in the save data (DataManager).
+the scripts that use a bonus ask for it (HUD for day time, ClientGenerator for patience, ...),
+so this script never has to change when a new upgrade asset is added.</p>
+</div>
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="GameLogic_Upgrades_UpgradeController_All_" data-uid="GameLogic.Upgrades.UpgradeController.All*"></a>
+
+  <h3 id="GameLogic_Upgrades_UpgradeController_All" data-uid="GameLogic.Upgrades.UpgradeController.All">
+  All
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Every upgrade in the shop.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;UpgradeDefinition&gt; All { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="GameLogic.Upgrades.UpgradeDefinition.html">UpgradeDefinition</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Upgrades_UpgradeController_ExtraDailyClients_" data-uid="GameLogic.Upgrades.UpgradeController.ExtraDailyClients*"></a>
+
+  <h3 id="GameLogic_Upgrades_UpgradeController_ExtraDailyClients" data-uid="GameLogic.Upgrades.UpgradeController.ExtraDailyClients">
+  ExtraDailyClients
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Extra clients per day from upgrades.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int ExtraDailyClients { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Upgrades_UpgradeController_ExtraDaySeconds_" data-uid="GameLogic.Upgrades.UpgradeController.ExtraDaySeconds*"></a>
+
+  <h3 id="GameLogic_Upgrades_UpgradeController_ExtraDaySeconds" data-uid="GameLogic.Upgrades.UpgradeController.ExtraDaySeconds">
+  ExtraDaySeconds
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>shortcuts for the four effects that exist now, so callers don't have to round</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float ExtraDaySeconds { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Upgrades_UpgradeController_ExtraPatienceSeconds_" data-uid="GameLogic.Upgrades.UpgradeController.ExtraPatienceSeconds*"></a>
+
+  <h3 id="GameLogic_Upgrades_UpgradeController_ExtraPatienceSeconds" data-uid="GameLogic.Upgrades.UpgradeController.ExtraPatienceSeconds">
+  ExtraPatienceSeconds
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Extra seconds of client patience from upgrades.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float ExtraPatienceSeconds { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Upgrades_UpgradeController_ExtraWaitingSeats_" data-uid="GameLogic.Upgrades.UpgradeController.ExtraWaitingSeats*"></a>
+
+  <h3 id="GameLogic_Upgrades_UpgradeController_ExtraWaitingSeats" data-uid="GameLogic.Upgrades.UpgradeController.ExtraWaitingSeats">
+  ExtraWaitingSeats
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Extra waiting room seats from upgrades.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int ExtraWaitingSeats { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="GameLogic_Upgrades_UpgradeController_CanBuy_" data-uid="GameLogic.Upgrades.UpgradeController.CanBuy*"></a>
+
+  <h3 id="GameLogic_Upgrades_UpgradeController_CanBuy_GameLogic_Upgrades_UpgradeDefinition_" data-uid="GameLogic.Upgrades.UpgradeController.CanBuy(GameLogic.Upgrades.UpgradeDefinition)">
+  CanBuy(UpgradeDefinition)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True if the next level can be bought right now (not maxed and the player has the money).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool CanBuy(UpgradeDefinition upgrade)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>upgrade</code> <a class="xref" href="GameLogic.Upgrades.UpgradeDefinition.html">UpgradeDefinition</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Upgrades_UpgradeController_GetLevel_" data-uid="GameLogic.Upgrades.UpgradeController.GetLevel*"></a>
+
+  <h3 id="GameLogic_Upgrades_UpgradeController_GetLevel_GameLogic_Upgrades_UpgradeDefinition_" data-uid="GameLogic.Upgrades.UpgradeController.GetLevel(GameLogic.Upgrades.UpgradeDefinition)">
+  GetLevel(UpgradeDefinition)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The level owned, read from the save data. 0 if it isn't owned (or the game hasn't loaded yet).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int GetLevel(UpgradeDefinition upgrade)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>upgrade</code> <a class="xref" href="GameLogic.Upgrades.UpgradeDefinition.html">UpgradeDefinition</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Upgrades_UpgradeController_GetNextCost_" data-uid="GameLogic.Upgrades.UpgradeController.GetNextCost*"></a>
+
+  <h3 id="GameLogic_Upgrades_UpgradeController_GetNextCost_GameLogic_Upgrades_UpgradeDefinition_" data-uid="GameLogic.Upgrades.UpgradeController.GetNextCost(GameLogic.Upgrades.UpgradeDefinition)">
+  GetNextCost(UpgradeDefinition)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Price of the next level, or 0 if it's maxed.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int GetNextCost(UpgradeDefinition upgrade)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>upgrade</code> <a class="xref" href="GameLogic.Upgrades.UpgradeDefinition.html">UpgradeDefinition</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Upgrades_UpgradeController_Initialize_" data-uid="GameLogic.Upgrades.UpgradeController.Initialize*"></a>
+
+  <h3 id="GameLogic_Upgrades_UpgradeController_Initialize_Bootstrap_GameSystems_GameLogic_Controllers_MoneyController_" data-uid="GameLogic.Upgrades.UpgradeController.Initialize(Bootstrap.GameSystems,GameLogic.Controllers.MoneyController)">
+  Initialize(GameSystems, MoneyController)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>FirmController.InitializeScene calls this, with the save data and its MoneyController.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Initialize(GameSystems systems, MoneyController moneyController)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>systems</code> <a class="xref" href="Bootstrap.GameSystems.html">GameSystems</a></dt>
+    <dd></dd>
+    <dt><code>moneyController</code> <a class="xref" href="GameLogic.Controllers.MoneyController.html">MoneyController</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Upgrades_UpgradeController_IsMaxed_" data-uid="GameLogic.Upgrades.UpgradeController.IsMaxed*"></a>
+
+  <h3 id="GameLogic_Upgrades_UpgradeController_IsMaxed_GameLogic_Upgrades_UpgradeDefinition_" data-uid="GameLogic.Upgrades.UpgradeController.IsMaxed(GameLogic.Upgrades.UpgradeDefinition)">
+  IsMaxed(UpgradeDefinition)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True if the upgrade is at its max level.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsMaxed(UpgradeDefinition upgrade)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>upgrade</code> <a class="xref" href="GameLogic.Upgrades.UpgradeDefinition.html">UpgradeDefinition</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Upgrades_UpgradeController_Refresh_" data-uid="GameLogic.Upgrades.UpgradeController.Refresh*"></a>
+
+  <h3 id="GameLogic_Upgrades_UpgradeController_Refresh" data-uid="GameLogic.Upgrades.UpgradeController.Refresh">
+  Refresh()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Call after the levels in the save data were replaced all at once (new game, continue, Restart Day),
+so everything that shows or uses a bonus re-reads it. Also warns about saved ids that match no asset.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Refresh()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Upgrades_UpgradeController_Total_" data-uid="GameLogic.Upgrades.UpgradeController.Total*"></a>
+
+  <h3 id="GameLogic_Upgrades_UpgradeController_Total_GameLogic_Upgrades_UpgradeEffect_" data-uid="GameLogic.Upgrades.UpgradeController.Total(GameLogic.Upgrades.UpgradeEffect)">
+  Total(UpgradeEffect)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Everything owned that has this effect, added up. Works for any effect, including ones added later.
+e.g. Clock at level 2 with 5 per level: Total(DayLengthSeconds) = 10.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float Total(UpgradeEffect effect)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>effect</code> <a class="xref" href="GameLogic.Upgrades.UpgradeEffect.html">UpgradeEffect</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Upgrades_UpgradeController_TryBuy_" data-uid="GameLogic.Upgrades.UpgradeController.TryBuy*"></a>
+
+  <h3 id="GameLogic_Upgrades_UpgradeController_TryBuy_GameLogic_Upgrades_UpgradeDefinition_" data-uid="GameLogic.Upgrades.UpgradeController.TryBuy(GameLogic.Upgrades.UpgradeDefinition)">
+  TryBuy(UpgradeDefinition)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>BUY. Takes the money and adds one level.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool TryBuy(UpgradeDefinition upgrade)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>upgrade</code> <a class="xref" href="GameLogic.Upgrades.UpgradeDefinition.html">UpgradeDefinition</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>False if it's maxed or the player can't afford it.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="events">Events
+</h2>
+
+
+
+  <h3 id="GameLogic_Upgrades_UpgradeController_UpgradePurchased" data-uid="GameLogic.Upgrades.UpgradeController.UpgradePurchased">
+  UpgradePurchased
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>An upgrade was bought. Gives the upgrade and its new level.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event Action&lt;UpgradeDefinition, int&gt; UpgradePurchased</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-2">Action</a>&lt;<a class="xref" href="GameLogic.Upgrades.UpgradeDefinition.html">UpgradeDefinition</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="GameLogic_Upgrades_UpgradeController_UpgradesChanged" data-uid="GameLogic.Upgrades.UpgradeController.UpgradesChanged">
+  UpgradesChanged
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Any level changed (bought, new game, continue, Restart Day). Listen to this to re-read a bonus.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event Action UpgradesChanged</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action">Action</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

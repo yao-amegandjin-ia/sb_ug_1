@@ -1,0 +1,909 @@
+### YamlMime:ManagedReference
+items:
+- uid: DataLogging.ClientLog
+  commentId: T:DataLogging.ClientLog
+  id: ClientLog
+  parent: DataLogging
+  children:
+  - DataLogging.ClientLog.Entered(Clients.ClientData)
+  - DataLogging.ClientLog.Following(Clients.ClientData)
+  - DataLogging.ClientLog.Greeted(Clients.ClientData)
+  - DataLogging.ClientLog.Lost(Clients.ClientData)
+  - DataLogging.ClientLog.MatchScreenClosed(Clients.ClientData,Researchers.ResearcherData,System.String)
+  - DataLogging.ClientLog.MatchScreenOpened(Clients.ClientData,Researchers.ResearcherData)
+  - DataLogging.ClientLog.Matched(Clients.ClientData,Researchers.ResearcherData,GameLogic.MatchGrade,System.Int32,System.Single)
+  - DataLogging.ClientLog.Reengaged(Clients.ClientData,System.Boolean)
+  - DataLogging.ClientLog.ResearchFinished(Clients.ClientData,Researchers.ResearcherData,System.String)
+  - DataLogging.ClientLog.SentHome(Clients.ClientData)
+  - DataLogging.ClientLog.SentToWaiting(Clients.ClientData,System.Boolean,System.Int32,System.Int32,System.String)
+  - DataLogging.ClientLog.StudyCollected(Clients.ClientData,GameLogic.MatchGrade,System.Int32)
+  - DataLogging.ClientLog.TurnedAway(Clients.ClientData,System.Boolean,System.Int32)
+  langs:
+  - csharp
+  - vb
+  name: ClientLog
+  nameWithType: ClientLog
+  fullName: DataLogging.ClientLog
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Events/ClientLog.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ClientLog
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Events/ClientLog.cs
+    startLine: 21
+  namespace: DataLogging
+  summary: "The PROCESS events: a client's path through the lab, with timestamps."
+  remarks: "  Client enters (wait start)                          -&gt; Entered       (client_enter)\r\n  Greeted by player (wait stop / greeting start)      -&gt; Greeted       (client_greeted)\r\n  Matched with researcher (greeting stop / researcher start)   -&gt; Matched (client_matched)\r\n  Finishes with researcher (researcher stop / post-research wait start) -&gt; ResearchFinished (research_finished)\r\n  Re-engaged by player (post-research wait stop / walkout start)       -&gt; Reengaged        (client_reengaged)\r\n  Client leaves (walkout stop)                        -&gt; StudyCollected / TurnedAway / SentHome / Lost (client_leave)\r\n\r\nPlus the steps in between: following the player, the waiting room, opening and closing the match screen.\r\nThe player's answers (right or wrong) are in AnswerLog. Stage tracking is in ClientVisits."
+  example: []
+  syntax:
+    content: public static class ClientLog
+    content.vb: Public Module ClientLog
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: DataLogging.ClientLog.Entered(Clients.ClientData)
+  commentId: M:DataLogging.ClientLog.Entered(Clients.ClientData)
+  id: Entered(Clients.ClientData)
+  parent: DataLogging.ClientLog
+  langs:
+  - csharp
+  - vb
+  name: Entered(ClientData)
+  nameWithType: ClientLog.Entered(ClientData)
+  fullName: DataLogging.ClientLog.Entered(Clients.ClientData)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Events/ClientLog.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Entered
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Events/ClientLog.cs
+    startLine: 24
+  namespace: DataLogging
+  summary: Client enters (wait starts). ClientController.LetNextClientIn.
+  example: []
+  syntax:
+    content: public static void Entered(ClientData client)
+    parameters:
+    - id: client
+      type: Clients.ClientData
+    content.vb: Public Shared Sub Entered(client As ClientData)
+  overload: DataLogging.ClientLog.Entered*
+- uid: DataLogging.ClientLog.Greeted(Clients.ClientData)
+  commentId: M:DataLogging.ClientLog.Greeted(Clients.ClientData)
+  id: Greeted(Clients.ClientData)
+  parent: DataLogging.ClientLog
+  langs:
+  - csharp
+  - vb
+  name: Greeted(ClientData)
+  nameWithType: ClientLog.Greeted(ClientData)
+  fullName: DataLogging.ClientLog.Greeted(Clients.ClientData)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Events/ClientLog.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Greeted
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Events/ClientLog.cs
+    startLine: 41
+  namespace: DataLogging
+  summary: >-
+    Client greeted by the player (wait stops / greeting starts): the request screen opened for them.
+
+    RequestScreen.Open. AnswerLog.QuestionPosted is called right after, since that's when their question shows.
+  example: []
+  syntax:
+    content: public static void Greeted(ClientData client)
+    parameters:
+    - id: client
+      type: Clients.ClientData
+    content.vb: Public Shared Sub Greeted(client As ClientData)
+  overload: DataLogging.ClientLog.Greeted*
+- uid: DataLogging.ClientLog.Following(Clients.ClientData)
+  commentId: M:DataLogging.ClientLog.Following(Clients.ClientData)
+  id: Following(Clients.ClientData)
+  parent: DataLogging.ClientLog
+  langs:
+  - csharp
+  - vb
+  name: Following(ClientData)
+  nameWithType: ClientLog.Following(ClientData)
+  fullName: DataLogging.ClientLog.Following(Clients.ClientData)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Events/ClientLog.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Following
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Events/ClientLog.cs
+    startLine: 58
+  namespace: DataLogging
+  summary: "\"We can help with that\": the client follows the player to a researcher. Part of the greeting stage."
+  example: []
+  syntax:
+    content: public static void Following(ClientData client)
+    parameters:
+    - id: client
+      type: Clients.ClientData
+    content.vb: Public Shared Sub Following(client As ClientData)
+  overload: DataLogging.ClientLog.Following*
+- uid: DataLogging.ClientLog.SentToWaiting(Clients.ClientData,System.Boolean,System.Int32,System.Int32,System.String)
+  commentId: M:DataLogging.ClientLog.SentToWaiting(Clients.ClientData,System.Boolean,System.Int32,System.Int32,System.String)
+  id: SentToWaiting(Clients.ClientData,System.Boolean,System.Int32,System.Int32,System.String)
+  parent: DataLogging.ClientLog
+  langs:
+  - csharp
+  - vb
+  name: SentToWaiting(ClientData, bool, int, int, string)
+  nameWithType: ClientLog.SentToWaiting(ClientData, bool, int, int, string)
+  fullName: DataLogging.ClientLog.SentToWaiting(Clients.ClientData, bool, int, int, string)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Events/ClientLog.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: SentToWaiting
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Events/ClientLog.cs
+    startLine: 72
+  namespace: DataLogging
+  summary: "\"Please wait\". seatFound false means every seat was taken, and the client is about to leave."
+  remarks: >-
+    sentBy: "player" = the player picked "Please wait",
+
+    "entrance_timeout" = nobody greeted them at the entrance in time, so they went by themselves
+  example: []
+  syntax:
+    content: public static void SentToWaiting(ClientData client, bool seatFound, int seatsUsed, int seatsTotal, string sentBy = "player")
+    parameters:
+    - id: client
+      type: Clients.ClientData
+    - id: seatFound
+      type: System.Boolean
+    - id: seatsUsed
+      type: System.Int32
+    - id: seatsTotal
+      type: System.Int32
+    - id: sentBy
+      type: System.String
+    content.vb: Public Shared Sub SentToWaiting(client As ClientData, seatFound As Boolean, seatsUsed As Integer, seatsTotal As Integer, sentBy As String = "player")
+  overload: DataLogging.ClientLog.SentToWaiting*
+  nameWithType.vb: ClientLog.SentToWaiting(ClientData, Boolean, Integer, Integer, String)
+  fullName.vb: DataLogging.ClientLog.SentToWaiting(Clients.ClientData, Boolean, Integer, Integer, String)
+  name.vb: SentToWaiting(ClientData, Boolean, Integer, Integer, String)
+- uid: DataLogging.ClientLog.MatchScreenOpened(Clients.ClientData,Researchers.ResearcherData)
+  commentId: M:DataLogging.ClientLog.MatchScreenOpened(Clients.ClientData,Researchers.ResearcherData)
+  id: MatchScreenOpened(Clients.ClientData,Researchers.ResearcherData)
+  parent: DataLogging.ClientLog
+  langs:
+  - csharp
+  - vb
+  name: MatchScreenOpened(ClientData, ResearcherData)
+  nameWithType: ClientLog.MatchScreenOpened(ClientData, ResearcherData)
+  fullName: DataLogging.ClientLog.MatchScreenOpened(Clients.ClientData, Researchers.ResearcherData)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Events/ClientLog.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: MatchScreenOpened
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Events/ClientLog.cs
+    startLine: 90
+  namespace: DataLogging
+  summary: 'The match screen opened: the player brought the following client to a researcher.'
+  example: []
+  syntax:
+    content: public static void MatchScreenOpened(ClientData client, ResearcherData researcher)
+    parameters:
+    - id: client
+      type: Clients.ClientData
+    - id: researcher
+      type: Researchers.ResearcherData
+    content.vb: Public Shared Sub MatchScreenOpened(client As ClientData, researcher As ResearcherData)
+  overload: DataLogging.ClientLog.MatchScreenOpened*
+- uid: DataLogging.ClientLog.MatchScreenClosed(Clients.ClientData,Researchers.ResearcherData,System.String)
+  commentId: M:DataLogging.ClientLog.MatchScreenClosed(Clients.ClientData,Researchers.ResearcherData,System.String)
+  id: MatchScreenClosed(Clients.ClientData,Researchers.ResearcherData,System.String)
+  parent: DataLogging.ClientLog
+  langs:
+  - csharp
+  - vb
+  name: MatchScreenClosed(ClientData, ResearcherData, string)
+  nameWithType: ClientLog.MatchScreenClosed(ClientData, ResearcherData, string)
+  fullName: DataLogging.ClientLog.MatchScreenClosed(Clients.ClientData, Researchers.ResearcherData, string)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Events/ClientLog.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: MatchScreenClosed
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Events/ClientLog.cs
+    startLine: 103
+  namespace: DataLogging
+  summary: 'The match screen closed without a match. how: "no_match" or "close_button".'
+  example: []
+  syntax:
+    content: public static void MatchScreenClosed(ClientData client, ResearcherData researcher, string how)
+    parameters:
+    - id: client
+      type: Clients.ClientData
+    - id: researcher
+      type: Researchers.ResearcherData
+    - id: how
+      type: System.String
+    content.vb: Public Shared Sub MatchScreenClosed(client As ClientData, researcher As ResearcherData, how As String)
+  overload: DataLogging.ClientLog.MatchScreenClosed*
+  nameWithType.vb: ClientLog.MatchScreenClosed(ClientData, ResearcherData, String)
+  fullName.vb: DataLogging.ClientLog.MatchScreenClosed(Clients.ClientData, Researchers.ResearcherData, String)
+  name.vb: MatchScreenClosed(ClientData, ResearcherData, String)
+- uid: DataLogging.ClientLog.Matched(Clients.ClientData,Researchers.ResearcherData,GameLogic.MatchGrade,System.Int32,System.Single)
+  commentId: M:DataLogging.ClientLog.Matched(Clients.ClientData,Researchers.ResearcherData,GameLogic.MatchGrade,System.Int32,System.Single)
+  id: Matched(Clients.ClientData,Researchers.ResearcherData,GameLogic.MatchGrade,System.Int32,System.Single)
+  parent: DataLogging.ClientLog
+  langs:
+  - csharp
+  - vb
+  name: Matched(ClientData, ResearcherData, MatchGrade, int, float)
+  nameWithType: ClientLog.Matched(ClientData, ResearcherData, MatchGrade, int, float)
+  fullName: DataLogging.ClientLog.Matched(Clients.ClientData, Researchers.ResearcherData, GameLogic.MatchGrade, int, float)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Events/ClientLog.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Matched
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Events/ClientLog.cs
+    startLine: 120
+  namespace: DataLogging
+  summary: >-
+    MATCH pressed (ResearchController.StartResearch, after AnswerLog.MatchAnswered). Logs client_matched
+
+    (greeting stops / researcher starts). reward is what collecting will pay (after quality),
+
+    researchSeconds how long the session lasts (after speed).
+  example: []
+  syntax:
+    content: public static void Matched(ClientData client, ResearcherData researcher, MatchGrade grade, int reward, float researchSeconds)
+    parameters:
+    - id: client
+      type: Clients.ClientData
+    - id: researcher
+      type: Researchers.ResearcherData
+    - id: grade
+      type: GameLogic.MatchGrade
+    - id: reward
+      type: System.Int32
+    - id: researchSeconds
+      type: System.Single
+    content.vb: Public Shared Sub Matched(client As ClientData, researcher As ResearcherData, grade As MatchGrade, reward As Integer, researchSeconds As Single)
+  overload: DataLogging.ClientLog.Matched*
+  nameWithType.vb: ClientLog.Matched(ClientData, ResearcherData, MatchGrade, Integer, Single)
+  fullName.vb: DataLogging.ClientLog.Matched(Clients.ClientData, Researchers.ResearcherData, GameLogic.MatchGrade, Integer, Single)
+  name.vb: Matched(ClientData, ResearcherData, MatchGrade, Integer, Single)
+- uid: DataLogging.ClientLog.ResearchFinished(Clients.ClientData,Researchers.ResearcherData,System.String)
+  commentId: M:DataLogging.ClientLog.ResearchFinished(Clients.ClientData,Researchers.ResearcherData,System.String)
+  id: ResearchFinished(Clients.ClientData,Researchers.ResearcherData,System.String)
+  parent: DataLogging.ClientLog
+  langs:
+  - csharp
+  - vb
+  name: ResearchFinished(ClientData, ResearcherData, string)
+  nameWithType: ClientLog.ResearchFinished(ClientData, ResearcherData, string)
+  fullName: DataLogging.ClientLog.ResearchFinished(Clients.ClientData, Researchers.ResearcherData, string)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Events/ClientLog.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ResearchFinished
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Events/ClientLog.cs
+    startLine: 142
+  namespace: DataLogging
+  summary: >-
+    The researcher finished (researcher stops / post-research wait starts). ResearchController.HandleResearchFinished.
+
+    endedBy: "timer" (the session ran its full length) or "day_end" (the day ended first, so it was cut short).
+  example: []
+  syntax:
+    content: public static void ResearchFinished(ClientData client, ResearcherData researcher, string endedBy)
+    parameters:
+    - id: client
+      type: Clients.ClientData
+    - id: researcher
+      type: Researchers.ResearcherData
+    - id: endedBy
+      type: System.String
+    content.vb: Public Shared Sub ResearchFinished(client As ClientData, researcher As ResearcherData, endedBy As String)
+  overload: DataLogging.ClientLog.ResearchFinished*
+  nameWithType.vb: ClientLog.ResearchFinished(ClientData, ResearcherData, String)
+  fullName.vb: DataLogging.ClientLog.ResearchFinished(Clients.ClientData, Researchers.ResearcherData, String)
+  name.vb: ResearchFinished(ClientData, ResearcherData, String)
+- uid: DataLogging.ClientLog.Reengaged(Clients.ClientData,System.Boolean)
+  commentId: M:DataLogging.ClientLog.Reengaged(Clients.ClientData,System.Boolean)
+  id: Reengaged(Clients.ClientData,System.Boolean)
+  parent: DataLogging.ClientLog
+  langs:
+  - csharp
+  - vb
+  name: Reengaged(ClientData, bool)
+  nameWithType: ClientLog.Reengaged(ClientData, bool)
+  fullName: DataLogging.ClientLog.Reengaged(Clients.ClientData, bool)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Events/ClientLog.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Reengaged
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Events/ClientLog.cs
+    startLine: 161
+  namespace: DataLogging
+  summary: >-
+    The player clicked the client to collect the result (post-research wait stops / walkout starts).
+
+    ResearchController.CollectResearch. autoCollected is true when the day ended (or DebugSkipDay ran) and the game collected it instead.
+  example: []
+  syntax:
+    content: public static void Reengaged(ClientData client, bool autoCollected)
+    parameters:
+    - id: client
+      type: Clients.ClientData
+    - id: autoCollected
+      type: System.Boolean
+    content.vb: Public Shared Sub Reengaged(client As ClientData, autoCollected As Boolean)
+  overload: DataLogging.ClientLog.Reengaged*
+  nameWithType.vb: ClientLog.Reengaged(ClientData, Boolean)
+  fullName.vb: DataLogging.ClientLog.Reengaged(Clients.ClientData, Boolean)
+  name.vb: Reengaged(ClientData, Boolean)
+- uid: DataLogging.ClientLog.StudyCollected(Clients.ClientData,GameLogic.MatchGrade,System.Int32)
+  commentId: M:DataLogging.ClientLog.StudyCollected(Clients.ClientData,GameLogic.MatchGrade,System.Int32)
+  id: StudyCollected(Clients.ClientData,GameLogic.MatchGrade,System.Int32)
+  parent: DataLogging.ClientLog
+  langs:
+  - csharp
+  - vb
+  name: StudyCollected(ClientData, MatchGrade, int)
+  nameWithType: ClientLog.StudyCollected(ClientData, MatchGrade, int)
+  fullName: DataLogging.ClientLog.StudyCollected(Clients.ClientData, GameLogic.MatchGrade, int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Events/ClientLog.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: StudyCollected
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Events/ClientLog.cs
+    startLine: 175
+  namespace: DataLogging
+  summary: The client leaves with their result (walkout stops). ResearchController.CollectResearch, right after Reengaged.
+  example: []
+  syntax:
+    content: public static void StudyCollected(ClientData client, MatchGrade grade, int reward)
+    parameters:
+    - id: client
+      type: Clients.ClientData
+    - id: grade
+      type: GameLogic.MatchGrade
+    - id: reward
+      type: System.Int32
+    content.vb: Public Shared Sub StudyCollected(client As ClientData, grade As MatchGrade, reward As Integer)
+  overload: DataLogging.ClientLog.StudyCollected*
+  nameWithType.vb: ClientLog.StudyCollected(ClientData, MatchGrade, Integer)
+  fullName.vb: DataLogging.ClientLog.StudyCollected(Clients.ClientData, GameLogic.MatchGrade, Integer)
+  name.vb: StudyCollected(ClientData, MatchGrade, Integer)
+- uid: DataLogging.ClientLog.TurnedAway(Clients.ClientData,System.Boolean,System.Int32)
+  commentId: M:DataLogging.ClientLog.TurnedAway(Clients.ClientData,System.Boolean,System.Int32)
+  id: TurnedAway(Clients.ClientData,System.Boolean,System.Int32)
+  parent: DataLogging.ClientLog
+  langs:
+  - csharp
+  - vb
+  name: TurnedAway(ClientData, bool, int)
+  nameWithType: ClientLog.TurnedAway(ClientData, bool, int)
+  fullName: DataLogging.ClientLog.TurnedAway(Clients.ClientData, bool, int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Events/ClientLog.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: TurnedAway
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Events/ClientLog.cs
+    startLine: 185
+  namespace: DataLogging
+  summary: "\"We can't help\": the client is turned away and leaves. ClientController.RejectRequest."
+  example: []
+  syntax:
+    content: public static void TurnedAway(ClientData client, bool wasCorrect, int reward)
+    parameters:
+    - id: client
+      type: Clients.ClientData
+    - id: wasCorrect
+      type: System.Boolean
+    - id: reward
+      type: System.Int32
+    content.vb: Public Shared Sub TurnedAway(client As ClientData, wasCorrect As Boolean, reward As Integer)
+  overload: DataLogging.ClientLog.TurnedAway*
+  nameWithType.vb: ClientLog.TurnedAway(ClientData, Boolean, Integer)
+  fullName.vb: DataLogging.ClientLog.TurnedAway(Clients.ClientData, Boolean, Integer)
+  name.vb: TurnedAway(ClientData, Boolean, Integer)
+- uid: DataLogging.ClientLog.SentHome(Clients.ClientData)
+  commentId: M:DataLogging.ClientLog.SentHome(Clients.ClientData)
+  id: SentHome(Clients.ClientData)
+  parent: DataLogging.ClientLog
+  langs:
+  - csharp
+  - vb
+  name: SentHome(ClientData)
+  nameWithType: ClientLog.SentHome(ClientData)
+  fullName: DataLogging.ClientLog.SentHome(Clients.ClientData)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Events/ClientLog.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: SentHome
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Events/ClientLog.cs
+    startLine: 196
+  namespace: DataLogging
+  summary: "\"Come back tomorrow\": the client leaves and comes back the next day (as a new visit)."
+  example: []
+  syntax:
+    content: public static void SentHome(ClientData client)
+    parameters:
+    - id: client
+      type: Clients.ClientData
+    content.vb: Public Shared Sub SentHome(client As ClientData)
+  overload: DataLogging.ClientLog.SentHome*
+- uid: DataLogging.ClientLog.Lost(Clients.ClientData)
+  commentId: M:DataLogging.ClientLog.Lost(Clients.ClientData)
+  id: Lost(Clients.ClientData)
+  parent: DataLogging.ClientLog
+  langs:
+  - csharp
+  - vb
+  name: Lost(ClientData)
+  nameWithType: ClientLog.Lost(ClientData)
+  fullName: DataLogging.ClientLog.Lost(Clients.ClientData)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Events/ClientLog.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Lost
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Events/ClientLog.cs
+    startLine: 206
+  namespace: DataLogging
+  summary: 'The client gave up: patience ran out, or they were asked to wait with no seat free.'
+  example: []
+  syntax:
+    content: public static void Lost(ClientData client)
+    parameters:
+    - id: client
+      type: Clients.ClientData
+    content.vb: Public Shared Sub Lost(client As ClientData)
+  overload: DataLogging.ClientLog.Lost*
+references:
+- uid: DataLogging
+  commentId: N:DataLogging
+  href: DataLogging.html
+  name: DataLogging
+  nameWithType: DataLogging
+  fullName: DataLogging
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: DataLogging.ClientLog.Entered*
+  commentId: Overload:DataLogging.ClientLog.Entered
+  href: DataLogging.ClientLog.html#DataLogging_ClientLog_Entered_Clients_ClientData_
+  name: Entered
+  nameWithType: ClientLog.Entered
+  fullName: DataLogging.ClientLog.Entered
+- uid: Clients.ClientData
+  commentId: T:Clients.ClientData
+  parent: Clients
+  href: Clients.ClientData.html
+  name: ClientData
+  nameWithType: ClientData
+  fullName: Clients.ClientData
+- uid: Clients
+  commentId: N:Clients
+  href: Clients.html
+  name: Clients
+  nameWithType: Clients
+  fullName: Clients
+- uid: DataLogging.ClientLog.Greeted*
+  commentId: Overload:DataLogging.ClientLog.Greeted
+  href: DataLogging.ClientLog.html#DataLogging_ClientLog_Greeted_Clients_ClientData_
+  name: Greeted
+  nameWithType: ClientLog.Greeted
+  fullName: DataLogging.ClientLog.Greeted
+- uid: DataLogging.ClientLog.Following*
+  commentId: Overload:DataLogging.ClientLog.Following
+  href: DataLogging.ClientLog.html#DataLogging_ClientLog_Following_Clients_ClientData_
+  name: Following
+  nameWithType: ClientLog.Following
+  fullName: DataLogging.ClientLog.Following
+- uid: DataLogging.ClientLog.SentToWaiting*
+  commentId: Overload:DataLogging.ClientLog.SentToWaiting
+  href: DataLogging.ClientLog.html#DataLogging_ClientLog_SentToWaiting_Clients_ClientData_System_Boolean_System_Int32_System_Int32_System_String_
+  name: SentToWaiting
+  nameWithType: ClientLog.SentToWaiting
+  fullName: DataLogging.ClientLog.SentToWaiting
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: DataLogging.ClientLog.MatchScreenOpened*
+  commentId: Overload:DataLogging.ClientLog.MatchScreenOpened
+  href: DataLogging.ClientLog.html#DataLogging_ClientLog_MatchScreenOpened_Clients_ClientData_Researchers_ResearcherData_
+  name: MatchScreenOpened
+  nameWithType: ClientLog.MatchScreenOpened
+  fullName: DataLogging.ClientLog.MatchScreenOpened
+- uid: Researchers.ResearcherData
+  commentId: T:Researchers.ResearcherData
+  parent: Researchers
+  href: Researchers.ResearcherData.html
+  name: ResearcherData
+  nameWithType: ResearcherData
+  fullName: Researchers.ResearcherData
+- uid: Researchers
+  commentId: N:Researchers
+  href: Researchers.html
+  name: Researchers
+  nameWithType: Researchers
+  fullName: Researchers
+- uid: DataLogging.ClientLog.MatchScreenClosed*
+  commentId: Overload:DataLogging.ClientLog.MatchScreenClosed
+  href: DataLogging.ClientLog.html#DataLogging_ClientLog_MatchScreenClosed_Clients_ClientData_Researchers_ResearcherData_System_String_
+  name: MatchScreenClosed
+  nameWithType: ClientLog.MatchScreenClosed
+  fullName: DataLogging.ClientLog.MatchScreenClosed
+- uid: DataLogging.ClientLog.Matched*
+  commentId: Overload:DataLogging.ClientLog.Matched
+  href: DataLogging.ClientLog.html#DataLogging_ClientLog_Matched_Clients_ClientData_Researchers_ResearcherData_GameLogic_MatchGrade_System_Int32_System_Single_
+  name: Matched
+  nameWithType: ClientLog.Matched
+  fullName: DataLogging.ClientLog.Matched
+- uid: GameLogic.MatchGrade
+  commentId: T:GameLogic.MatchGrade
+  parent: GameLogic
+  href: GameLogic.MatchGrade.html
+  name: MatchGrade
+  nameWithType: MatchGrade
+  fullName: GameLogic.MatchGrade
+- uid: System.Single
+  commentId: T:System.Single
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.single
+  name: float
+  nameWithType: float
+  fullName: float
+  nameWithType.vb: Single
+  fullName.vb: Single
+  name.vb: Single
+- uid: GameLogic
+  commentId: N:GameLogic
+  href: GameLogic.html
+  name: GameLogic
+  nameWithType: GameLogic
+  fullName: GameLogic
+- uid: DataLogging.ClientLog.ResearchFinished*
+  commentId: Overload:DataLogging.ClientLog.ResearchFinished
+  href: DataLogging.ClientLog.html#DataLogging_ClientLog_ResearchFinished_Clients_ClientData_Researchers_ResearcherData_System_String_
+  name: ResearchFinished
+  nameWithType: ClientLog.ResearchFinished
+  fullName: DataLogging.ClientLog.ResearchFinished
+- uid: DataLogging.ClientLog.Reengaged*
+  commentId: Overload:DataLogging.ClientLog.Reengaged
+  href: DataLogging.ClientLog.html#DataLogging_ClientLog_Reengaged_Clients_ClientData_System_Boolean_
+  name: Reengaged
+  nameWithType: ClientLog.Reengaged
+  fullName: DataLogging.ClientLog.Reengaged
+- uid: DataLogging.ClientLog.StudyCollected*
+  commentId: Overload:DataLogging.ClientLog.StudyCollected
+  href: DataLogging.ClientLog.html#DataLogging_ClientLog_StudyCollected_Clients_ClientData_GameLogic_MatchGrade_System_Int32_
+  name: StudyCollected
+  nameWithType: ClientLog.StudyCollected
+  fullName: DataLogging.ClientLog.StudyCollected
+- uid: DataLogging.ClientLog.TurnedAway*
+  commentId: Overload:DataLogging.ClientLog.TurnedAway
+  href: DataLogging.ClientLog.html#DataLogging_ClientLog_TurnedAway_Clients_ClientData_System_Boolean_System_Int32_
+  name: TurnedAway
+  nameWithType: ClientLog.TurnedAway
+  fullName: DataLogging.ClientLog.TurnedAway
+- uid: DataLogging.ClientLog.SentHome*
+  commentId: Overload:DataLogging.ClientLog.SentHome
+  href: DataLogging.ClientLog.html#DataLogging_ClientLog_SentHome_Clients_ClientData_
+  name: SentHome
+  nameWithType: ClientLog.SentHome
+  fullName: DataLogging.ClientLog.SentHome
+- uid: DataLogging.ClientLog.Lost*
+  commentId: Overload:DataLogging.ClientLog.Lost
+  href: DataLogging.ClientLog.html#DataLogging_ClientLog_Lost_Clients_ClientData_
+  name: Lost
+  nameWithType: ClientLog.Lost
+  fullName: DataLogging.ClientLog.Lost

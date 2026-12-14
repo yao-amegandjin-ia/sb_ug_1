@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Data logging | Research Frenzy </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Data logging | Research Frenzy ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Research Frenzy">
+            Research Frenzy
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="data-logging">Data logging</h1>
+
+<p>Research Frenzy records what the player does as a stream of events, for research on how players learn. This guide covers every event, where it is fired from, where the files end up, how to read them, and how to send the data to a server instead.</p>
+<p>The code is in <code>Assets/Scripts/DataLogging/</code>. Code comments call this page &quot;the Data Logging Guide (DATA_LOGGING.md)&quot;; this file replaces that older guide.</p>
+<h2 id="how-it-works">How it works</h2>
+<pre><code>game code ──► ClientLog / AnswerLog / DayLog / QuizLog / ResearcherLog / GameEndLog / SettingsLog
+                   │ build a Dictionary of fields
+                   ▼
+              GameLog.Emit()  ── wraps it in a LogEvent (the envelope) ──►  IDataLogSink
+                                                                            │
+                                                                            ▼
+                                                     JsonFileLogSink (today): DataLogs/session_&lt;id&gt;.jsonl
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>File</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GameLog</code></td>
+<td>Core/GameLog.cs</td>
+<td>Runs the session (start, end, pause), numbers every line, picks the sink in <code>CreateSink()</code></td>
+</tr>
+<tr>
+<td><code>LogEvent</code></td>
+<td>Core/LogEvent.cs</td>
+<td>One line: the envelope fields plus a <code>data</code> object</td>
+</tr>
+<tr>
+<td><code>ClientVisits</code></td>
+<td>Events/ClientVisits.cs</td>
+<td>Tracks each client's visit and the stage it is in, so events can say how long a stage took</td>
+</tr>
+<tr>
+<td>Event classes</td>
+<td>Events/*.cs</td>
+<td>One static class per topic. Each function is the only place its event is written</td>
+</tr>
+<tr>
+<td><code>IDataLogSink</code></td>
+<td>Storage/IDataLogSink.cs</td>
+<td>Where events go. <code>CompositeLogSink</code> sends to several sinks</td>
+</tr>
+<tr>
+<td><code>JsonFileLogSink</code></td>
+<td>Storage/JsonFileLogSink.cs</td>
+<td>The current sink: one JSON Lines file per session</td>
+</tr>
+<tr>
+<td><code>DataLogWebGL</code></td>
+<td>Storage/DataLogWebGL.cs</td>
+<td>C# side of <code>Assets/Plugins/WebGL/DataLogging.jslib</code>: IndexedDB sync, tab events, downloads. Does nothing outside WebGL</td>
+</tr>
+<tr>
+<td><code>DataLogRunner</code></td>
+<td>Core/DataLogRunner.cs</td>
+<td>Hidden <code>DontDestroyOnLoad</code> object: flushes every frame, ends the session on quit</td>
+</tr>
+<tr>
+<td><code>LoggerState</code></td>
+<td>Core/LoggerState.cs</td>
+<td><code>DataLogs/logger_state.json</code>: player id, open session, quiz attempt counts</td>
+</tr>
+<tr>
+<td><code>PreviousSessionCheck</code></td>
+<td>Core/PreviousSessionCheck.cs</td>
+<td>Writes <code>session_interrupted</code> for a session that never ended</td>
+</tr>
+<tr>
+<td><code>LogDownload</code> + <code>DataLogDownloadButton</code></td>
+<td>Storage/LogDownload.cs, UI/HUDScreens</td>
+<td>Download button for the logs (needed in WebGL)</td>
+</tr>
+</tbody>
+</table>
+<p>Rules the code follows:</p>
+<ul>
+<li>Logging never breaks the game. Every event function runs inside <code>GameLog.Safe</code>, which catches and warns.</li>
+<li>Nothing is logged outside a session. <code>GameInitializer</code> starts the session right after the save loads, before the scenes load, so the first client is logged.</li>
+<li><code>GameLog.Enabled = false</code> turns all logging off (for dev playtests that should not be in the data).</li>
+</ul>
+<h2 id="the-envelope">The envelope</h2>
+<p>Every line has the same outer fields. The event's own fields are in <code>data</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>event_id</code></td>
+<td>string</td>
+<td>Unique id (GUID, no dashes). Use it to drop duplicates</td>
+</tr>
+<tr>
+<td><code>session_id</code></td>
+<td>string</td>
+<td><code>yyyyMMdd-HHmmss-xxxxxx</code> (UTC start time + 6 random hex). One session = one file</td>
+</tr>
+<tr>
+<td><code>player_id</code></td>
+<td>string</td>
+<td>Anonymous GUID kept in <code>logger_state.json</code>. Same browser or computer = same id. Clearing site data resets it</td>
+</tr>
+<tr>
+<td><code>seq</code></td>
+<td>int</td>
+<td>1, 2, 3... within the session. Sort by this</td>
+</tr>
+<tr>
+<td><code>ts_utc</code></td>
+<td>string</td>
+<td>Real clock time, ISO 8601 UTC with milliseconds, e.g. <code>2026-11-17T22:07:13.481Z</code></td>
+</tr>
+<tr>
+<td><code>t</code></td>
+<td>number</td>
+<td>Seconds since the session started (real time, ignores pausing). <code>-1</code> on <code>session_interrupted</code></td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td>string</td>
+<td><code>session</code>, <code>day</code>, <code>process</code>, <code>learning</code>, <code>quiz</code>, <code>firm</code>, <code>game</code> or <code>settings</code></td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>string</td>
+<td>The event type (below)</td>
+</tr>
+<tr>
+<td><code>day</code></td>
+<td>int</td>
+<td>Game day. 0 before the lab scene has loaded</td>
+</tr>
+<tr>
+<td><code>day_time_left</code></td>
+<td>number</td>
+<td>Seconds left on the day timer</td>
+</tr>
+<tr>
+<td><code>build_version</code></td>
+<td>string</td>
+<td><code>Application.version</code> (Player Settings &gt; Version)</td>
+</tr>
+<tr>
+<td><code>schema_version</code></td>
+<td>int</td>
+<td><code>LogEvent.SchemaVersion</code>, currently 1. Bump it when a field changes meaning</td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td>object</td>
+<td>The event's own fields</td>
+</tr>
+</tbody>
+</table>
+<p>All durations are seconds rounded to 3 decimals.</p>
+<p>Example line:</p>
+<pre><code class="lang-json">{&quot;event_id&quot;:&quot;3f2c...&quot;,&quot;session_id&quot;:&quot;20261117-220713-a1b2c3&quot;,&quot;player_id&quot;:&quot;9d0e...&quot;,&quot;seq&quot;:42,&quot;ts_utc&quot;:&quot;2026-11-17T22:09:01.120Z&quot;,&quot;t&quot;:107.6,&quot;category&quot;:&quot;process&quot;,&quot;type&quot;:&quot;client_matched&quot;,&quot;day&quot;:2,&quot;day_time_left&quot;:118.4,&quot;build_version&quot;:&quot;0.1&quot;,&quot;schema_version&quot;:1,&quot;data&quot;:{&quot;visit_id&quot;:7,&quot;client_id&quot;:1012,&quot;request_id&quot;:14,&quot;client_name&quot;:&quot;Ana&quot;,&quot;visit_number&quot;:1,&quot;stage&quot;:&quot;with_researcher&quot;,&quot;previous_stage&quot;:&quot;greeting&quot;,&quot;previous_stage_seconds&quot;:21.35,&quot;researcher_id&quot;:2,&quot;researcher_speed&quot;:1,&quot;researcher_quality&quot;:1,&quot;research_seconds&quot;:20.0,&quot;expected_reward&quot;:100}}
+</code></pre>
+<h2 id="visits-and-stages">Visits and stages</h2>
+<p>Each time a client walks in is one <strong>visit</strong> with its own <code>visit_id</code>. <code>visit_number</code> is 1 the first time that request's client comes in this session, 2 when they return. A visit moves through these stages:</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Means</th>
+<th>Entered by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>waiting_at_door</code></td>
+<td>Walked in, waiting to be greeted</td>
+<td><code>client_enter</code></td>
+</tr>
+<tr>
+<td><code>greeting</code></td>
+<td>The player is talking to them or walking them over</td>
+<td><code>client_greeted</code></td>
+</tr>
+<tr>
+<td><code>waiting_room</code></td>
+<td>Sent to sit down, waiting to be greeted again</td>
+<td><code>client_sent_to_waiting</code> (seat found)</td>
+</tr>
+<tr>
+<td><code>with_researcher</code></td>
+<td>Matched, research running</td>
+<td><code>client_matched</code></td>
+</tr>
+<tr>
+<td><code>post_research_wait</code></td>
+<td>Research done, waiting to be collected</td>
+<td><code>research_finished</code></td>
+</tr>
+<tr>
+<td><code>walkout</code></td>
+<td>Collected, leaving</td>
+<td><code>client_reengaged</code></td>
+</tr>
+<tr>
+<td><code>left</code></td>
+<td>Gone</td>
+<td><code>client_leave</code></td>
+</tr>
+</tbody>
+</table>
+<p>Every <strong>process</strong> event starts with these fields: <code>visit_id</code>, <code>client_id</code>, <code>request_id</code>, <code>client_name</code>, <code>visit_number</code>, <code>stage</code>. An event that changes the stage also has <code>previous_stage</code> and <code>previous_stage_seconds</code> (how long the stage that just ended lasted).</p>
+<p>A visit ends with exactly one of <code>client_leave</code> or <code>client_interrupted</code>.</p>
+<h2 id="events">Events</h2>
+<p>&quot;Fired from&quot; names the method that calls the log function.</p>
+<h3 id="session">session</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Fired from</th>
+<th><code>data</code> fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>session_start</code></td>
+<td><code>GameLog.StartSession</code> (GameInitializer, after the save loads)</td>
+<td><code>platform</code>, <code>is_editor</code>, <code>unity_version</code>, <code>seed</code>, <code>sessions_started_on_this_device</code>, <code>previous_session_interrupted</code> (old session id or null)</td>
+</tr>
+<tr>
+<td><code>save_loaded</code></td>
+<td>Right after <code>session_start</code></td>
+<td><code>save_source</code> (<code>&quot;api&quot;</code> or <code>&quot;local&quot;</code>), <code>loaded_existing_progress</code>, <code>day</code>, <code>money</code>, <code>total_money_earned</code>, <code>requests_answered</code>, <code>upgrades_owned</code>, <code>researchers_hired</code></td>
+</tr>
+<tr>
+<td><code>game_start</code></td>
+<td><code>FirmController</code>: Start Day 1 (new game) or Continue</td>
+<td><code>new_game</code>, <code>starter_researcher_id</code>, <code>starter_researcher_name</code> (null on Continue), <code>hired_researcher_ids</code></td>
+</tr>
+<tr>
+<td><code>session_paused</code></td>
+<td>WebGL: tab hidden</td>
+<td>none. Flushed at once</td>
+</tr>
+<tr>
+<td><code>session_resumed</code></td>
+<td>WebGL: tab visible again</td>
+<td><code>paused_seconds</code></td>
+</tr>
+<tr>
+<td><code>session_reopened</code></td>
+<td>WebGL: the browser restored a &quot;closed&quot; page from its cache. The same session carries on</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>session_end</code></td>
+<td><code>GameLog.EndSession(reason)</code></td>
+<td><code>reason</code>, <code>session_seconds</code>, <code>events_logged</code></td>
+</tr>
+<tr>
+<td><code>session_interrupted</code></td>
+<td>Next startup, for a session with no <code>session_end</code></td>
+<td><code>reason</code> (<code>&quot;no_session_end&quot;</code>), <code>last_event_ts</code>, <code>last_event_type</code>, <code>detected_at_startup</code>. Written into the old session's file. <code>ts_utc</code> is when it was noticed, so use <code>last_event_ts</code> as the end time</td>
+</tr>
+</tbody>
+</table>
+<p><code>session_end</code> reasons (<code>EndReason</code>): <code>save_and_quit</code> (SAVE &amp; QUIT on the day summary, <code>UIInitializer</code>), <code>app_quit</code> (Editor Stop or desktop build closed, <code>DataLogRunner.OnApplicationQuit</code>), <code>page_closed</code> (WebGL tab closed, refreshed or navigated away), <code>game_complete</code> (Leave or Play Again on the final screen).</p>
+<h3 id="day">day</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Fired from</th>
+<th><code>data</code> fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>day_start</code></td>
+<td><code>FirmController</code> StartDay</td>
+<td><code>day</code>, <code>day_length_seconds</code>, <code>clients_planned</code>, <code>timer_mode</code>, <code>time_multiplier</code> (0 for no limit)</td>
+</tr>
+<tr>
+<td><code>day_closing</code></td>
+<td>Timer ran out with clients still in the lab. Nobody new comes in</td>
+<td><code>day</code>, <code>clients_in_lab</code>, <code>clients_never_came_in</code></td>
+</tr>
+<tr>
+<td><code>day_result</code></td>
+<td>Every day, just before <code>day_end</code></td>
+<td><code>day</code>, <code>end_reason</code>, <code>requests_total</code>, <code>requests_failed</code>, <code>requests_passed</code>, <code>fail_share</code>, <code>fail_share_for_game_over</code>, <code>best</code>, <code>good</code>, <code>wrong_method</code>, <code>correct_rejects</code>, <code>wrong_rejects</code>, <code>lost</code>, <code>unhelped_at_day_end</code>, <code>unhelped_count_as_failed</code>, <code>game_over</code>, <code>overtime_seconds</code>, <code>timer_mode</code></td>
+</tr>
+<tr>
+<td><code>day_end</code></td>
+<td><code>FirmController</code> EndDay</td>
+<td><code>day</code>, <code>reason</code> (<code>timer</code>, <code>no_clients_left</code>, <code>failed</code>, <code>other</code>), <code>money</code>, <code>total_money_earned</code>, <code>clients_still_in_lab</code> (list of <code>visit_id</code>, <code>client_id</code>, <code>request_id</code>, <code>stage</code>, <code>stage_seconds</code>)</td>
+</tr>
+<tr>
+<td><code>game_saved</code></td>
+<td>End-of-day save</td>
+<td><code>day</code>, <code>success</code>, <code>error</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>timer_mode</code> is <code>standard</code>, <code>extended</code> or <code>no_limit</code>.</p>
+<h3 id="process-a-clients-path-through-the-lab">process (a client's path through the lab)</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Fired from</th>
+<th>Extra <code>data</code> fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>client_enter</code></td>
+<td><code>ClientController</code> lets the next client in</td>
+<td><code>is_returning</code>, <code>patience_max</code></td>
+</tr>
+<tr>
+<td><code>client_greeted</code></td>
+<td><code>RequestScreen</code> opens for them</td>
+<td><code>greet_number</code>, <code>patience_left</code></td>
+</tr>
+<tr>
+<td><code>client_following</code></td>
+<td>&quot;We can help with that&quot;: follows the player</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>client_sent_to_waiting</code></td>
+<td>&quot;Please wait&quot;, or nobody greeted them at the entrance in time</td>
+<td><code>seat_found</code>, <code>seats_used</code>, <code>seats_total</code>, <code>sent_by</code> (<code>player</code> or <code>entrance_timeout</code>). With no seat, <code>client_leave</code> follows</td>
+</tr>
+<tr>
+<td><code>match_screen_opened</code></td>
+<td>Following client brought to a researcher</td>
+<td><code>researcher_id</code>, <code>researcher_name</code></td>
+</tr>
+<tr>
+<td><code>match_screen_closed</code></td>
+<td>Match screen closed without a match</td>
+<td><code>researcher_id</code>, <code>how</code> (<code>no_match</code> or <code>close_button</code>)</td>
+</tr>
+<tr>
+<td><code>client_matched</code></td>
+<td>MATCH pressed (<code>ResearchController.StartResearch</code>, after <code>match_answered</code>)</td>
+<td><code>researcher_id</code>, <code>researcher_speed</code>, <code>researcher_quality</code>, <code>research_seconds</code>, <code>expected_reward</code></td>
+</tr>
+<tr>
+<td><code>research_finished</code></td>
+<td>Research session ended</td>
+<td><code>researcher_id</code>, <code>ended_by</code> (<code>timer</code>, <code>day_end</code>, <code>debug_skip_day</code>), <code>research_seconds_planned</code></td>
+</tr>
+<tr>
+<td><code>client_reengaged</code></td>
+<td>Player clicked the client to collect, or the game collected at day end</td>
+<td><code>auto_collected_at_day_end</code></td>
+</tr>
+<tr>
+<td><code>client_leave</code></td>
+<td>End of every visit that isn't interrupted</td>
+<td><code>leave_reason</code>, <code>outcome</code>, <code>reward</code>, <code>time_in_lab_seconds</code></td>
+</tr>
+<tr>
+<td><code>client_interrupted</code></td>
+<td>The visit was cut off</td>
+<td><code>interrupted_by</code>, <code>stage_seconds</code>, <code>time_in_lab_seconds</code>, <code>patience_left</code></td>
+</tr>
+<tr>
+<td><code>client_untracked</code></td>
+<td>The log saw a client it never saw enter. A new visit is started for them</td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<p><code>client_leave</code> values:</p>
+<table>
+<thead>
+<tr>
+<th><code>leave_reason</code></th>
+<th><code>outcome</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>study_complete</code></td>
+<td><code>Best</code>, <code>Good</code> or <code>Wrong</code> (the methodology grade)</td>
+</tr>
+<tr>
+<td><code>turned_away</code></td>
+<td><code>CorrectReject</code> or <code>WrongReject</code></td>
+</tr>
+<tr>
+<td><code>return_tomorrow</code></td>
+<td><code>Returning</code> (they come back next day as a new visit)</td>
+</tr>
+<tr>
+<td><code>patience_ran_out</code></td>
+<td><code>Lost</code></td>
+</tr>
+<tr>
+<td><code>no_seat_in_waiting_room</code></td>
+<td><code>Lost</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>interrupted_by</code> is a session end reason, <code>save_loaded</code>, or <code>day_failed</code> (a game over throws everyone out).</p>
+<h3 id="learning-the-players-answers">learning (the player's answers)</h3>
+<p>The &quot;question&quot; is the client's request. <code>question_id</code> is the request id from <code>ResearchFrenzyRequests.csv</code>. These events share <code>visit_id</code> with the process events.</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Fired from</th>
+<th><code>data</code> fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>question_posted</code></td>
+<td><code>RequestScreen</code> opens, right after <code>client_greeted</code></td>
+<td><code>question_id</code>, <code>visit_id</code>, <code>client_id</code>, <code>times_posted</code>, <code>question_text</code></td>
+</tr>
+<tr>
+<td><code>question_answered</code></td>
+<td>&quot;We can help&quot; or &quot;We can't help&quot;</td>
+<td><code>question_id</code>, <code>visit_id</code>, <code>client_id</code>, <code>correct_answer</code>, <code>player_response</code> (both <code>can_help</code> / <code>cannot_help</code>), <code>is_correct</code>, <code>response_seconds</code></td>
+</tr>
+<tr>
+<td><code>question_dismissed</code></td>
+<td>Request screen closed with X</td>
+<td><code>question_id</code>, <code>visit_id</code>, <code>client_id</code>, <code>seconds_open</code></td>
+</tr>
+<tr>
+<td><code>approach_chosen</code></td>
+<td>Match step 1: approach picked, NEXT pressed</td>
+<td><code>question_id</code>, <code>visit_id</code>, <code>researcher_id</code>, <code>player_approach</code>, <code>correct_approach</code>, <code>is_correct</code></td>
+</tr>
+<tr>
+<td><code>match_answered</code></td>
+<td>MATCH pressed</td>
+<td>see below</td>
+</tr>
+</tbody>
+</table>
+<p><code>match_answered</code> fields:</p>
+<ul>
+<li>What was right: <code>correct_approach</code> (<code>Qualitative</code>, <code>Quantitative</code>, <code>MixedMethods</code> or <code>None</code>), <code>best_methodology_id</code>, <code>best_methodology_name</code>, <code>good_methodology_ids</code>, <code>possible_correct_researchers</code> (each: <code>researcher_id</code>, <code>researcher_name</code>, <code>fit</code> <code>best</code>/<code>good</code>, <code>methodology_id</code>, <code>was_available</code>, <code>level</code>; worked out before the client is assigned, using only each researcher's unlocked methods).</li>
+<li>What the player did: <code>player_researcher_id</code>, <code>player_researcher_name</code>, <code>player_approach</code>, <code>player_methodology_id</code>, <code>player_methodology_name</code>.</li>
+<li>How right: <code>approach_correct</code>, <code>methodology_grade</code> (<code>best</code>/<code>good</code>/<code>wrong</code>), <code>researcher_fit</code> (<code>best</code>/<code>good</code>/<code>none</code>), <code>reward</code>, <code>seconds_since_question_posted</code>.</li>
+<li>Always: <code>question_id</code>, <code>visit_id</code>, <code>client_id</code>.</li>
+</ul>
+<h3 id="quiz">quiz</h3>
+<p>Called from <code>QuizScreen</code>. <code>quiz_type</code> is <code>mid</code> or <code>post</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Fired from</th>
+<th><code>data</code> fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>quiz_start</code></td>
+<td>Quiz opens</td>
+<td><code>quiz_type</code>, <code>attempt_this_session</code>, <code>attempt_all_time</code>, <code>question_sequence</code> (question ids in order shown), <code>question_count</code>, <code>start_ts</code></td>
+</tr>
+<tr>
+<td><code>quiz_question_start</code></td>
+<td>A question appears (its start is the previous question's stop)</td>
+<td><code>quiz_type</code>, <code>attempt_this_session</code>, <code>question_id</code>, <code>position</code> (from 1), <code>start_ts</code></td>
+</tr>
+<tr>
+<td><code>quiz_question_answer</code></td>
+<td>Option picked</td>
+<td><code>quiz_type</code>, <code>attempt_this_session</code>, <code>question_id</code>, <code>position</code>, <code>start_ts</code>, <code>stop_ts</code>, <code>duration_seconds</code>, <code>correct_answer</code>, <code>correct_answer_text</code>, <code>player_response</code>, <code>player_response_text</code> (letters A, B, C...), <code>is_correct</code></td>
+</tr>
+<tr>
+<td><code>quiz_end</code></td>
+<td>Last question answered</td>
+<td><code>quiz_type</code>, <code>attempt_this_session</code>, <code>attempt_all_time</code>, <code>question_sequence</code>, <code>start_ts</code>, <code>stop_ts</code>, <code>duration_seconds</code>, <code>score_correct</code>, <code>score_total</code>, <code>score_percent</code>, <code>money_earned</code></td>
+</tr>
+<tr>
+<td><code>quiz_interrupted</code></td>
+<td>Session end, save loaded, failed day, or a quiz opened while another was open (<code>quiz_restarted</code>)</td>
+<td><code>interrupted_by</code>, <code>quiz_type</code>, <code>attempt_this_session</code>, <code>attempt_all_time</code>, <code>question_sequence</code>, <code>start_ts</code>, <code>duration_seconds</code>, <code>questions_answered</code>, <code>score_correct_so_far</code>, <code>current_question_id</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>attempt_all_time</code> is counted per device in <code>logger_state.json</code>.</p>
+<h3 id="firm">firm</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Fired from</th>
+<th><code>data</code> fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>researcher_hired</code></td>
+<td>HIRE in the shop (not the free starter)</td>
+<td><code>researcher_id</code>, <code>researcher_name</code>, <code>cubicle</code>, <code>cost</code>, <code>money_left</code>, <code>speed</code>, <code>quality</code>, <code>level</code></td>
+</tr>
+<tr>
+<td><code>researcher_xp</code></td>
+<td>A study is collected (logged even at 0 XP)</td>
+<td><code>researcher_id</code>, <code>researcher_name</code>, <code>client_id</code>, <code>question_id</code>, <code>xp_gained</code>, <code>xp_total</code>, <code>level_before</code>, <code>level_after</code></td>
+</tr>
+<tr>
+<td><code>researcher_level_up</code></td>
+<td>That XP reached a new level (one line per level)</td>
+<td><code>researcher_id</code>, <code>researcher_name</code>, <code>new_level</code>, <code>xp_total</code>, <code>unlocked_methodology_id</code>, <code>unlocked_methodology_name</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="game">game</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Fired from</th>
+<th><code>data</code> fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>game_over</code></td>
+<td>Day failed, after the rollback to the start of the day</td>
+<td><code>day</code>, <code>requests_total</code>, <code>requests_failed</code>, <code>fail_share</code>, <code>game_over_count</code> (including this one), <code>money_after_rollback</code></td>
+</tr>
+<tr>
+<td><code>game_over_choice</code></td>
+<td>Restart Day or Restart Game</td>
+<td><code>day</code>, <code>choice</code> (<code>restart_day</code> / <code>restart_game</code>), <code>game_over_count</code></td>
+</tr>
+<tr>
+<td><code>game_won</code></td>
+<td>Final quiz done</td>
+<td><code>total_days</code>, <code>requests_correct</code>, <code>requests_incorrect</code>, <code>quiz_correct</code>, <code>quiz_incorrect</code>, <code>game_over_count</code>, <code>score_total_money_earned</code>, <code>money_left</code></td>
+</tr>
+<tr>
+<td><code>final_screen_action</code></td>
+<td>A final screen button</td>
+<td><code>action</code> (<code>link</code>, <code>leave</code>, <code>play_again</code>), <code>url</code></td>
+</tr>
+</tbody>
+</table>
+<p>A failed day logs, in order: <code>day_result</code> (game_over true), <code>client_interrupted</code> for anyone still in the lab (<code>day_failed</code>), <code>day_end</code> (<code>failed</code>), <code>game_over</code>, <code>game_saved</code>, and later <code>game_over_choice</code>.</p>
+<h3 id="settings">settings</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Fired from</th>
+<th><code>data</code> fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>timer_mode_changed</code></td>
+<td><code>TimerOptionsPanel</code></td>
+<td><code>old_mode</code>, <code>new_mode</code>, <code>time_multiplier</code>, <code>opened_from</code> (<code>start_screen</code> / <code>hud</code>), <code>during_day</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="when-the-game-closes">When the game closes</h2>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SAVE &amp; QUIT</td>
+<td><code>session_end</code> (<code>save_and_quit</code>)</td>
+</tr>
+<tr>
+<td>Leave or Play Again on the final screen</td>
+<td><code>final_screen_action</code>, then <code>session_end</code> (<code>game_complete</code>)</td>
+</tr>
+<tr>
+<td>Editor Stop / desktop build closed</td>
+<td><code>DataLogRunner.OnApplicationQuit</code> writes <code>session_end</code> (<code>app_quit</code>)</td>
+</tr>
+<tr>
+<td>WebGL tab hidden</td>
+<td><code>session_paused</code>, flushed to IndexedDB at once. This is the most reliable warning a browser gives</td>
+</tr>
+<tr>
+<td>WebGL tab closed or refreshed</td>
+<td>The jslib page event calls <code>EndSession(page_closed)</code>. Browsers may kill the page first, so this can be lost</td>
+</tr>
+<tr>
+<td>Crash, killed tab, power cut</td>
+<td>Nothing at the time. The next startup writes <code>session_interrupted</code> into the old file</td>
+</tr>
+</tbody>
+</table>
+<p>Before a session ends, every open visit gets <code>client_interrupted</code> and an open quiz gets <code>quiz_interrupted</code>.</p>
+<h2 id="where-the-files-are">Where the files are</h2>
+<p>One file per session: <code>DataLogs/session_&lt;session_id&gt;.jsonl</code>, plus <code>DataLogs/logger_state.json</code>. The folder is <code>Application.persistentDataPath/DataLogs</code>, kept apart from the save.</p>
+<table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Location</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Editor, Windows build</td>
+<td><code>C:\Users\&lt;you&gt;\AppData\LocalLow\&lt;Company&gt;\&lt;Product&gt;\DataLogs</code></td>
+</tr>
+<tr>
+<td>WebGL</td>
+<td>Inside the browser's IndexedDB (Unity maps <code>persistentDataPath</code> there). The player can't open it</td>
+</tr>
+</tbody>
+</table>
+<p>In WebGL, Unity writes to an in-memory copy first. <code>JsonFileLogSink.Flush</code> asks the browser to copy it to IndexedDB (<code>DataLogWebGL.SyncFiles</code>): at most every 2 seconds normally, at once for forced flushes (session end, quiz end, tab hidden, day start and result, game events).</p>
+<h3 id="getting-the-files-out">Getting the files out</h3>
+<ul>
+<li>Editor or desktop: open the folder above.</li>
+<li>WebGL: the <code>DataLogDownloadButton</code> on the GameUI object adds a download button. It downloads <code>research_frenzy_logs_all.jsonl</code> (every session on this device) or, with <strong>All Sessions</strong> unticked, <code>research_frenzy_session_&lt;id&gt;.jsonl</code>. Untick <strong>Show Button</strong> before giving the game to real players.</li>
+</ul>
+<h3 id="loading-the-data">Loading the data</h3>
+<p>JSON Lines (one object per line) means a file cut off mid-session is still readable up to its last line.</p>
+<pre><code class="lang-python">import pandas as pd
+df = pd.read_json(&quot;research_frenzy_logs_all.jsonl&quot;, lines=True)
+df = df.sort_values([&quot;session_id&quot;, &quot;seq&quot;]).drop_duplicates(&quot;event_id&quot;)
+data = pd.json_normalize(df[&quot;data&quot;])          # one column per data field
+events = pd.concat([df.drop(columns=&quot;data&quot;), data], axis=1)
+</code></pre>
+<pre><code class="lang-sql">-- DuckDB
+SELECT type, count(*) FROM read_json_auto('DataLogs/*.jsonl') GROUP BY type;
+</code></pre>
+<h2 id="sending-the-data-to-a-server">Sending the data to a server</h2>
+<p>Only one line of game code needs to change. Everything else already goes through <code>IDataLogSink</code>.</p>
+<p><strong>1. Write a sink.</strong> Add <code>Assets/Scripts/DataLogging/Storage/ApiLogSink.cs</code> implementing <code>IDataLogSink</code>:</p>
+<ul>
+<li><code>Write(LogEvent e)</code>: add <code>e</code> to a <code>List&lt;LogEvent&gt;</code> buffer. Don't send one request per event.</li>
+<li><code>Flush(bool force)</code>: when <code>force</code> is true, or enough time or events have built up, POST the buffer as a JSON array (<code>JsonConvert.SerializeObject(buffer)</code>, envelope field names already snake_case) with <code>UnityWebRequest</code>, for example to <code>POST /sessions/{session_id}/events</code>. Clear the buffer only after a 2xx. Use <code>UnityWebRequest</code> with <code>SendWebRequest()</code> and handle the result in a callback or coroutine; never block the main thread (WebGL can't).</li>
+<li><code>Describe()</code>: return the URL, for the startup Console line.</li>
+<li>Never throw. Catch and <code>Debug.LogWarning</code>, like <code>JsonFileLogSink</code>.</li>
+</ul>
+<p><strong>2. Plug it in.</strong> In <code>GameLog.CreateSink()</code> (Core/GameLog.cs, marked &quot;SWAP POINT&quot;), return the new sink. Keep the files as an offline backup:</p>
+<pre><code class="lang-csharp">private static IDataLogSink CreateSink()
+{
+    return new CompositeLogSink(new JsonFileLogSink(), new ApiLogSink(&quot;https://your-server.example/events&quot;));
+}
+</code></pre>
+<p><strong>3. Server side.</strong> <code>event_id</code> is unique, so the server can ignore an event it already has when a batch is retried. A table that fits the envelope:</p>
+<pre><code class="lang-sql">CREATE TABLE events (
+  event_id TEXT PRIMARY KEY, session_id TEXT, player_id TEXT, seq INT, ts_utc TIMESTAMPTZ, t DOUBLE PRECISION,
+  category TEXT, type TEXT, day INT, day_time_left REAL, build_version TEXT, schema_version INT, data JSONB
+);
+</code></pre>
+<p>Things to know when you do this:</p>
+<ul>
+<li><strong>The tab closing.</strong> A request started while the page unloads is often cancelled. Flush on <code>session_paused</code> (tab hidden, already a forced flush), and treat the files as the fallback. For the very last batch, <code>navigator.sendBeacon</code> from a jslib function is the reliable option in browsers.</li>
+<li><strong>CORS.</strong> A WebGL build calls the API from the page's origin, so the server must allow it.</li>
+<li><strong>Player id.</strong> With a login, use the server's player id instead of <code>logger_state.json</code>'s. <code>LoggerState</code>'s comments say which of its jobs the server can take over (quiz attempt counts, the open-session marker).</li>
+<li><strong>Interrupted sessions.</strong> The server can mark a session interrupted when it gets no <code>session_end</code> after a while, instead of relying on the next startup.</li>
+<li><strong>Same API as the saves.</strong> The save system's base URL is set on <code>GameInitializer</code> (<code>apiBaseUrl</code>, placeholder <code>http://localhost:8080</code>). The events endpoint does not exist on the server yet; see <a href="api.html">api.md</a> for the save endpoints.</li>
+</ul>
+<h2 id="adding-an-event">Adding an event</h2>
+<ol>
+<li>Add a function to the right class in <code>Events/</code> (or a new static class). Wrap the body in <code>GameLog.Safe(() =&gt; ...)</code>.</li>
+<li>Build a <code>Dictionary&lt;string, object&gt;</code> with snake_case keys and call <code>GameLog.Emit(category, type, data)</code>. Pass <code>force: true</code> if losing it on a tab close would matter.</li>
+<li>For client events, start from <code>ClientVisits.Fields(client, ClientVisits.Get(client))</code>, and use <code>ClientVisits.ChangeStage</code> if the visit moves on.</li>
+<li>Call it from the game code, with a <code>// DATA LOG &lt;type&gt;</code> comment like the existing calls, so they can be found with a search.</li>
+<li>Add it to this page. If you change what an existing field means, bump <code>LogEvent.SchemaVersion</code>.</li>
+</ol>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

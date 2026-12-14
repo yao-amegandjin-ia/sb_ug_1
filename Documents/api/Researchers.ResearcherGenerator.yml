@@ -1,0 +1,659 @@
+### YamlMime:ManagedReference
+items:
+- uid: Researchers.ResearcherGenerator
+  commentId: T:Researchers.ResearcherGenerator
+  id: ResearcherGenerator
+  parent: Researchers
+  children:
+  - Researchers.ResearcherGenerator.Generate
+  - Researchers.ResearcherGenerator.GetById(System.Int32)
+  - Researchers.ResearcherGenerator.GetHiredResearchers
+  - Researchers.ResearcherGenerator.GetStarter(System.Int32)
+  - Researchers.ResearcherGenerator.GetUnhired
+  - Researchers.ResearcherGenerator.Initialize(System.Collections.Generic.IReadOnlyList{Researchers.ResearcherData})
+  - Researchers.ResearcherGenerator.IsStarter(Researchers.ResearcherData)
+  - Researchers.ResearcherGenerator.Researchers
+  - Researchers.ResearcherGenerator.StarterExperience
+  - Researchers.ResearcherGenerator.StartingResearchers
+  langs:
+  - csharp
+  - vb
+  name: ResearcherGenerator
+  nameWithType: ResearcherGenerator
+  fullName: Researchers.ResearcherGenerator
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherGenerator.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ResearcherGenerator
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherGenerator.cs
+    startLine: 18
+  namespace: Researchers
+  summary: >-
+    Generates the starting pool of researchers from the game seed.
+
+    This only creates the data object, not game object.
+
+    The starting researchers are the "Starting Researchers" list in this component's
+
+    Inspector (name, description, speed, quality, methodologies in unlock order, look = positions in the NPC Part Library). The start screen shows the same list.
+
+    They're added after the random pool, so their IDs are researcherCount + 1, + 2, ...
+
+    (9 and 10 with the default 8).
+  example: []
+  syntax:
+    content: 'public class ResearcherGenerator : MonoBehaviour'
+    content.vb: Public Class ResearcherGenerator Inherits MonoBehaviour
+  inheritance:
+  - System.Object
+- uid: Researchers.ResearcherGenerator.StartingResearchers
+  commentId: P:Researchers.ResearcherGenerator.StartingResearchers
+  id: StartingResearchers
+  parent: Researchers.ResearcherGenerator
+  langs:
+  - csharp
+  - vb
+  name: StartingResearchers
+  nameWithType: ResearcherGenerator.StartingResearchers
+  fullName: Researchers.ResearcherGenerator.StartingResearchers
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherGenerator.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: StartingResearchers
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherGenerator.cs
+    startLine: 70
+  namespace: Researchers
+  summary: The starters, in Inspector order (= the order of the start screen cards).
+  example: []
+  syntax:
+    content: public IReadOnlyList<StarterResearcher> StartingResearchers { get; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyList{Researchers.StarterResearcher}
+    content.vb: Public ReadOnly Property StartingResearchers As IReadOnlyList(Of StarterResearcher)
+  overload: Researchers.ResearcherGenerator.StartingResearchers*
+- uid: Researchers.ResearcherGenerator.StarterExperience
+  commentId: P:Researchers.ResearcherGenerator.StarterExperience
+  id: StarterExperience
+  parent: Researchers.ResearcherGenerator
+  langs:
+  - csharp
+  - vb
+  name: StarterExperience
+  nameWithType: ResearcherGenerator.StarterExperience
+  fullName: Researchers.ResearcherGenerator.StarterExperience
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherGenerator.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: StarterExperience
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherGenerator.cs
+    startLine: 73
+  namespace: Researchers
+  summary: XP the starters begin with (Starter Experience in the Inspector). The start screen cards use it.
+  example: []
+  syntax:
+    content: public int StarterExperience { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property StarterExperience As Integer
+  overload: Researchers.ResearcherGenerator.StarterExperience*
+- uid: Researchers.ResearcherGenerator.Researchers
+  commentId: P:Researchers.ResearcherGenerator.Researchers
+  id: Researchers
+  parent: Researchers.ResearcherGenerator
+  langs:
+  - csharp
+  - vb
+  name: Researchers
+  nameWithType: ResearcherGenerator.Researchers
+  fullName: Researchers.ResearcherGenerator.Researchers
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherGenerator.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Researchers
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherGenerator.cs
+    startLine: 87
+  namespace: Researchers
+  summary: Every researcher, hired or for hire.
+  example: []
+  syntax:
+    content: public IReadOnlyList<ResearcherData> Researchers { get; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyList{Researchers.ResearcherData}
+    content.vb: Public ReadOnly Property Researchers As IReadOnlyList(Of ResearcherData)
+  overload: Researchers.ResearcherGenerator.Researchers*
+- uid: Researchers.ResearcherGenerator.Initialize(System.Collections.Generic.IReadOnlyList{Researchers.ResearcherData})
+  commentId: M:Researchers.ResearcherGenerator.Initialize(System.Collections.Generic.IReadOnlyList{Researchers.ResearcherData})
+  id: Initialize(System.Collections.Generic.IReadOnlyList{Researchers.ResearcherData})
+  parent: Researchers.ResearcherGenerator
+  langs:
+  - csharp
+  - vb
+  name: Initialize(IReadOnlyList<ResearcherData>)
+  nameWithType: ResearcherGenerator.Initialize(IReadOnlyList<ResearcherData>)
+  fullName: Researchers.ResearcherGenerator.Initialize(System.Collections.Generic.IReadOnlyList<Researchers.ResearcherData>)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherGenerator.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Initialize
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherGenerator.cs
+    startLine: 90
+  namespace: Researchers
+  summary: Gives the generator a read-only view of DataManager's researchers.
+  example: []
+  syntax:
+    content: public void Initialize(IReadOnlyList<ResearcherData> researchers)
+    parameters:
+    - id: researchers
+      type: System.Collections.Generic.IReadOnlyList{Researchers.ResearcherData}
+    content.vb: Public Sub Initialize(researchers As IReadOnlyList(Of ResearcherData))
+  overload: Researchers.ResearcherGenerator.Initialize*
+  nameWithType.vb: ResearcherGenerator.Initialize(IReadOnlyList(Of ResearcherData))
+  fullName.vb: Researchers.ResearcherGenerator.Initialize(System.Collections.Generic.IReadOnlyList(Of Researchers.ResearcherData))
+  name.vb: Initialize(IReadOnlyList(Of ResearcherData))
+- uid: Researchers.ResearcherGenerator.Generate
+  commentId: M:Researchers.ResearcherGenerator.Generate
+  id: Generate
+  parent: Researchers.ResearcherGenerator
+  langs:
+  - csharp
+  - vb
+  name: Generate()
+  nameWithType: ResearcherGenerator.Generate()
+  fullName: Researchers.ResearcherGenerator.Generate()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherGenerator.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Generate
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherGenerator.cs
+    startLine: 102
+  namespace: Researchers
+  summary: Creates a fresh set of researcher data from the seed (random pool, then the starters).
+  example: []
+  syntax:
+    content: public List<ResearcherData> Generate()
+    return:
+      type: System.Collections.Generic.List{Researchers.ResearcherData}
+    content.vb: Public Function Generate() As List(Of ResearcherData)
+  overload: Researchers.ResearcherGenerator.Generate*
+- uid: Researchers.ResearcherGenerator.GetStarter(System.Int32)
+  commentId: M:Researchers.ResearcherGenerator.GetStarter(System.Int32)
+  id: GetStarter(System.Int32)
+  parent: Researchers.ResearcherGenerator
+  langs:
+  - csharp
+  - vb
+  name: GetStarter(int)
+  nameWithType: ResearcherGenerator.GetStarter(int)
+  fullName: Researchers.ResearcherGenerator.GetStarter(int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherGenerator.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: GetStarter
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherGenerator.cs
+    startLine: 169
+  namespace: Researchers
+  summary: The researcher made from a start screen card (0 = the first entry in Starting Researchers), or null.
+  example: []
+  syntax:
+    content: public ResearcherData GetStarter(int starterIndex)
+    parameters:
+    - id: starterIndex
+      type: System.Int32
+    return:
+      type: Researchers.ResearcherData
+    content.vb: Public Function GetStarter(starterIndex As Integer) As ResearcherData
+  overload: Researchers.ResearcherGenerator.GetStarter*
+  nameWithType.vb: ResearcherGenerator.GetStarter(Integer)
+  fullName.vb: Researchers.ResearcherGenerator.GetStarter(Integer)
+  name.vb: GetStarter(Integer)
+- uid: Researchers.ResearcherGenerator.IsStarter(Researchers.ResearcherData)
+  commentId: M:Researchers.ResearcherGenerator.IsStarter(Researchers.ResearcherData)
+  id: IsStarter(Researchers.ResearcherData)
+  parent: Researchers.ResearcherGenerator
+  langs:
+  - csharp
+  - vb
+  name: IsStarter(ResearcherData)
+  nameWithType: ResearcherGenerator.IsStarter(ResearcherData)
+  fullName: Researchers.ResearcherGenerator.IsStarter(Researchers.ResearcherData)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherGenerator.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: IsStarter
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherGenerator.cs
+    startLine: 176
+  namespace: Researchers
+  summary: True for researchers made from the Starting Researchers list (ResearcherData.IsStarter, kept in the save).
+  example: []
+  syntax:
+    content: public bool IsStarter(ResearcherData researcher)
+    parameters:
+    - id: researcher
+      type: Researchers.ResearcherData
+    return:
+      type: System.Boolean
+    content.vb: Public Function IsStarter(researcher As ResearcherData) As Boolean
+  overload: Researchers.ResearcherGenerator.IsStarter*
+- uid: Researchers.ResearcherGenerator.GetById(System.Int32)
+  commentId: M:Researchers.ResearcherGenerator.GetById(System.Int32)
+  id: GetById(System.Int32)
+  parent: Researchers.ResearcherGenerator
+  langs:
+  - csharp
+  - vb
+  name: GetById(int)
+  nameWithType: ResearcherGenerator.GetById(int)
+  fullName: Researchers.ResearcherGenerator.GetById(int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherGenerator.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: GetById
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherGenerator.cs
+    startLine: 189
+  namespace: Researchers
+  summary: Finds a researcher by ID, or null.
+  example: []
+  syntax:
+    content: public ResearcherData GetById(int id)
+    parameters:
+    - id: id
+      type: System.Int32
+    return:
+      type: Researchers.ResearcherData
+    content.vb: Public Function GetById(id As Integer) As ResearcherData
+  overload: Researchers.ResearcherGenerator.GetById*
+  nameWithType.vb: ResearcherGenerator.GetById(Integer)
+  fullName.vb: Researchers.ResearcherGenerator.GetById(Integer)
+  name.vb: GetById(Integer)
+- uid: Researchers.ResearcherGenerator.GetHiredResearchers
+  commentId: M:Researchers.ResearcherGenerator.GetHiredResearchers
+  id: GetHiredResearchers
+  parent: Researchers.ResearcherGenerator
+  langs:
+  - csharp
+  - vb
+  name: GetHiredResearchers()
+  nameWithType: ResearcherGenerator.GetHiredResearchers()
+  fullName: Researchers.ResearcherGenerator.GetHiredResearchers()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherGenerator.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: GetHiredResearchers
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherGenerator.cs
+    startLine: 197
+  namespace: Researchers
+  summary: The hired researchers.
+  example: []
+  syntax:
+    content: public List<ResearcherData> GetHiredResearchers()
+    return:
+      type: System.Collections.Generic.List{Researchers.ResearcherData}
+    content.vb: Public Function GetHiredResearchers() As List(Of ResearcherData)
+  overload: Researchers.ResearcherGenerator.GetHiredResearchers*
+- uid: Researchers.ResearcherGenerator.GetUnhired
+  commentId: M:Researchers.ResearcherGenerator.GetUnhired
+  id: GetUnhired
+  parent: Researchers.ResearcherGenerator
+  langs:
+  - csharp
+  - vb
+  name: GetUnhired()
+  nameWithType: ResearcherGenerator.GetUnhired()
+  fullName: Researchers.ResearcherGenerator.GetUnhired()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherGenerator.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: GetUnhired
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherGenerator.cs
+    startLine: 211
+  namespace: Researchers
+  summary: Researchers who haven't been hired yet.
+  example: []
+  syntax:
+    content: public List<ResearcherData> GetUnhired()
+    return:
+      type: System.Collections.Generic.List{Researchers.ResearcherData}
+    content.vb: Public Function GetUnhired() As List(Of ResearcherData)
+  overload: Researchers.ResearcherGenerator.GetUnhired*
+references:
+- uid: Researchers
+  commentId: N:Researchers
+  href: Researchers.html
+  name: Researchers
+  nameWithType: Researchers
+  fullName: Researchers
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Researchers.ResearcherGenerator.StartingResearchers*
+  commentId: Overload:Researchers.ResearcherGenerator.StartingResearchers
+  href: Researchers.ResearcherGenerator.html#Researchers_ResearcherGenerator_StartingResearchers
+  name: StartingResearchers
+  nameWithType: ResearcherGenerator.StartingResearchers
+  fullName: Researchers.ResearcherGenerator.StartingResearchers
+- uid: System.Collections.Generic.IReadOnlyList{Researchers.StarterResearcher}
+  commentId: T:System.Collections.Generic.IReadOnlyList{Researchers.StarterResearcher}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<StarterResearcher>
+  nameWithType: IReadOnlyList<StarterResearcher>
+  fullName: System.Collections.Generic.IReadOnlyList<Researchers.StarterResearcher>
+  nameWithType.vb: IReadOnlyList(Of StarterResearcher)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of Researchers.StarterResearcher)
+  name.vb: IReadOnlyList(Of StarterResearcher)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: Researchers.StarterResearcher
+    name: StarterResearcher
+    href: Researchers.StarterResearcher.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Researchers.StarterResearcher
+    name: StarterResearcher
+    href: Researchers.StarterResearcher.html
+  - name: )
+- uid: System.Collections.Generic.IReadOnlyList`1
+  commentId: T:System.Collections.Generic.IReadOnlyList`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<T>
+  nameWithType: IReadOnlyList<T>
+  fullName: System.Collections.Generic.IReadOnlyList<T>
+  nameWithType.vb: IReadOnlyList(Of T)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of T)
+  name.vb: IReadOnlyList(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: Researchers.ResearcherGenerator.StarterExperience*
+  commentId: Overload:Researchers.ResearcherGenerator.StarterExperience
+  href: Researchers.ResearcherGenerator.html#Researchers_ResearcherGenerator_StarterExperience
+  name: StarterExperience
+  nameWithType: ResearcherGenerator.StarterExperience
+  fullName: Researchers.ResearcherGenerator.StarterExperience
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: Researchers.ResearcherGenerator.Researchers*
+  commentId: Overload:Researchers.ResearcherGenerator.Researchers
+  href: Researchers.ResearcherGenerator.html#Researchers_ResearcherGenerator_Researchers
+  name: Researchers
+  nameWithType: ResearcherGenerator.Researchers
+  fullName: Researchers.ResearcherGenerator.Researchers
+- uid: System.Collections.Generic.IReadOnlyList{Researchers.ResearcherData}
+  commentId: T:System.Collections.Generic.IReadOnlyList{Researchers.ResearcherData}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<ResearcherData>
+  nameWithType: IReadOnlyList<ResearcherData>
+  fullName: System.Collections.Generic.IReadOnlyList<Researchers.ResearcherData>
+  nameWithType.vb: IReadOnlyList(Of ResearcherData)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of Researchers.ResearcherData)
+  name.vb: IReadOnlyList(Of ResearcherData)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: Researchers.ResearcherData
+    name: ResearcherData
+    href: Researchers.ResearcherData.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Researchers.ResearcherData
+    name: ResearcherData
+    href: Researchers.ResearcherData.html
+  - name: )
+- uid: Researchers.ResearcherGenerator.Initialize*
+  commentId: Overload:Researchers.ResearcherGenerator.Initialize
+  href: Researchers.ResearcherGenerator.html#Researchers_ResearcherGenerator_Initialize_System_Collections_Generic_IReadOnlyList_Researchers_ResearcherData__
+  name: Initialize
+  nameWithType: ResearcherGenerator.Initialize
+  fullName: Researchers.ResearcherGenerator.Initialize
+- uid: Researchers.ResearcherGenerator.Generate*
+  commentId: Overload:Researchers.ResearcherGenerator.Generate
+  href: Researchers.ResearcherGenerator.html#Researchers_ResearcherGenerator_Generate
+  name: Generate
+  nameWithType: ResearcherGenerator.Generate
+  fullName: Researchers.ResearcherGenerator.Generate
+- uid: System.Collections.Generic.List{Researchers.ResearcherData}
+  commentId: T:System.Collections.Generic.List{Researchers.ResearcherData}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<ResearcherData>
+  nameWithType: List<ResearcherData>
+  fullName: System.Collections.Generic.List<Researchers.ResearcherData>
+  nameWithType.vb: List(Of ResearcherData)
+  fullName.vb: System.Collections.Generic.List(Of Researchers.ResearcherData)
+  name.vb: List(Of ResearcherData)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: Researchers.ResearcherData
+    name: ResearcherData
+    href: Researchers.ResearcherData.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Researchers.ResearcherData
+    name: ResearcherData
+    href: Researchers.ResearcherData.html
+  - name: )
+- uid: System.Collections.Generic.List`1
+  commentId: T:System.Collections.Generic.List`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<T>
+  nameWithType: List<T>
+  fullName: System.Collections.Generic.List<T>
+  nameWithType.vb: List(Of T)
+  fullName.vb: System.Collections.Generic.List(Of T)
+  name.vb: List(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: Researchers.ResearcherGenerator.GetStarter*
+  commentId: Overload:Researchers.ResearcherGenerator.GetStarter
+  href: Researchers.ResearcherGenerator.html#Researchers_ResearcherGenerator_GetStarter_System_Int32_
+  name: GetStarter
+  nameWithType: ResearcherGenerator.GetStarter
+  fullName: Researchers.ResearcherGenerator.GetStarter
+- uid: Researchers.ResearcherData
+  commentId: T:Researchers.ResearcherData
+  parent: Researchers
+  href: Researchers.ResearcherData.html
+  name: ResearcherData
+  nameWithType: ResearcherData
+  fullName: Researchers.ResearcherData
+- uid: Researchers.ResearcherGenerator.IsStarter*
+  commentId: Overload:Researchers.ResearcherGenerator.IsStarter
+  href: Researchers.ResearcherGenerator.html#Researchers_ResearcherGenerator_IsStarter_Researchers_ResearcherData_
+  name: IsStarter
+  nameWithType: ResearcherGenerator.IsStarter
+  fullName: Researchers.ResearcherGenerator.IsStarter
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: Researchers.ResearcherGenerator.GetById*
+  commentId: Overload:Researchers.ResearcherGenerator.GetById
+  href: Researchers.ResearcherGenerator.html#Researchers_ResearcherGenerator_GetById_System_Int32_
+  name: GetById
+  nameWithType: ResearcherGenerator.GetById
+  fullName: Researchers.ResearcherGenerator.GetById
+- uid: Researchers.ResearcherGenerator.GetHiredResearchers*
+  commentId: Overload:Researchers.ResearcherGenerator.GetHiredResearchers
+  href: Researchers.ResearcherGenerator.html#Researchers_ResearcherGenerator_GetHiredResearchers
+  name: GetHiredResearchers
+  nameWithType: ResearcherGenerator.GetHiredResearchers
+  fullName: Researchers.ResearcherGenerator.GetHiredResearchers
+- uid: Researchers.ResearcherGenerator.GetUnhired*
+  commentId: Overload:Researchers.ResearcherGenerator.GetUnhired
+  href: Researchers.ResearcherGenerator.html#Researchers_ResearcherGenerator_GetUnhired
+  name: GetUnhired
+  nameWithType: ResearcherGenerator.GetUnhired
+  fullName: Researchers.ResearcherGenerator.GetUnhired

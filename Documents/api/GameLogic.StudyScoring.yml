@@ -1,0 +1,507 @@
+### YamlMime:ManagedReference
+items:
+- uid: GameLogic.StudyScoring
+  commentId: T:GameLogic.StudyScoring
+  id: StudyScoring
+  parent: GameLogic
+  children:
+  - GameLogic.StudyScoring.Grade(GameDataObjects.RequestData,GameDataObjects.ResearchApproach,System.Int32)
+  - GameLogic.StudyScoring.IsCorrectApproach(GameDataObjects.RequestData,GameDataObjects.ResearchApproach)
+  - GameLogic.StudyScoring.IsCorrectReject(GameDataObjects.RequestData)
+  - GameLogic.StudyScoring.Score(GameDataObjects.RequestData,System.Int32)
+  langs:
+  - csharp
+  - vb
+  name: StudyScoring
+  nameWithType: StudyScoring
+  fullName: GameLogic.StudyScoring
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: StudyScoring
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+    startLine: 159
+  namespace: GameLogic
+  summary: >-
+    The rules for grading the player's answers. Plain functions with no Unity objects,
+
+    so FirmController, a results screen or a test can all use them.
+  example: []
+  syntax:
+    content: public static class StudyScoring
+    content.vb: Public Module StudyScoring
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: GameLogic.StudyScoring.Grade(GameDataObjects.RequestData,GameDataObjects.ResearchApproach,System.Int32)
+  commentId: M:GameLogic.StudyScoring.Grade(GameDataObjects.RequestData,GameDataObjects.ResearchApproach,System.Int32)
+  id: Grade(GameDataObjects.RequestData,GameDataObjects.ResearchApproach,System.Int32)
+  parent: GameLogic.StudyScoring
+  langs:
+  - csharp
+  - vb
+  name: Grade(RequestData, ResearchApproach, int)
+  nameWithType: StudyScoring.Grade(RequestData, ResearchApproach, int)
+  fullName: GameLogic.StudyScoring.Grade(GameDataObjects.RequestData, GameDataObjects.ResearchApproach, int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Grade
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+    startLine: 162
+  namespace: GameLogic
+  summary: Grades both steps of a match at once.
+  example: []
+  syntax:
+    content: public static MatchGrade Grade(RequestData request, ResearchApproach approach, int methodologyId)
+    parameters:
+    - id: request
+      type: GameDataObjects.RequestData
+    - id: approach
+      type: GameDataObjects.ResearchApproach
+    - id: methodologyId
+      type: System.Int32
+    return:
+      type: GameLogic.MatchGrade
+    content.vb: Public Shared Function Grade(request As RequestData, approach As ResearchApproach, methodologyId As Integer) As MatchGrade
+  overload: GameLogic.StudyScoring.Grade*
+  nameWithType.vb: StudyScoring.Grade(RequestData, ResearchApproach, Integer)
+  fullName.vb: GameLogic.StudyScoring.Grade(GameDataObjects.RequestData, GameDataObjects.ResearchApproach, Integer)
+  name.vb: Grade(RequestData, ResearchApproach, Integer)
+- uid: GameLogic.StudyScoring.Score(GameDataObjects.RequestData,System.Int32)
+  commentId: M:GameLogic.StudyScoring.Score(GameDataObjects.RequestData,System.Int32)
+  id: Score(GameDataObjects.RequestData,System.Int32)
+  parent: GameLogic.StudyScoring
+  langs:
+  - csharp
+  - vb
+  name: Score(RequestData, int)
+  nameWithType: StudyScoring.Score(RequestData, int)
+  fullName: GameLogic.StudyScoring.Score(GameDataObjects.RequestData, int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Score
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+    startLine: 170
+  namespace: GameLogic
+  summary: 'Grades step two: the methodology (an ID from the methodologies spreadsheet) the player matched a request with.'
+  example: []
+  syntax:
+    content: public static StudyOutcome Score(RequestData request, int methodologyId)
+    parameters:
+    - id: request
+      type: GameDataObjects.RequestData
+    - id: methodologyId
+      type: System.Int32
+    return:
+      type: GameLogic.StudyOutcome
+    content.vb: Public Shared Function Score(request As RequestData, methodologyId As Integer) As StudyOutcome
+  overload: GameLogic.StudyScoring.Score*
+  nameWithType.vb: StudyScoring.Score(RequestData, Integer)
+  fullName.vb: GameLogic.StudyScoring.Score(GameDataObjects.RequestData, Integer)
+  name.vb: Score(RequestData, Integer)
+- uid: GameLogic.StudyScoring.IsCorrectApproach(GameDataObjects.RequestData,GameDataObjects.ResearchApproach)
+  commentId: M:GameLogic.StudyScoring.IsCorrectApproach(GameDataObjects.RequestData,GameDataObjects.ResearchApproach)
+  id: IsCorrectApproach(GameDataObjects.RequestData,GameDataObjects.ResearchApproach)
+  parent: GameLogic.StudyScoring
+  langs:
+  - csharp
+  - vb
+  name: IsCorrectApproach(RequestData, ResearchApproach)
+  nameWithType: StudyScoring.IsCorrectApproach(RequestData, ResearchApproach)
+  fullName: GameLogic.StudyScoring.IsCorrectApproach(GameDataObjects.RequestData, GameDataObjects.ResearchApproach)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: IsCorrectApproach
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+    startLine: 179
+  namespace: GameLogic
+  summary: 'Step one: true if the player picked the right approach (quantitative / qualitative / mixed).'
+  example: []
+  syntax:
+    content: public static bool IsCorrectApproach(RequestData request, ResearchApproach picked)
+    parameters:
+    - id: request
+      type: GameDataObjects.RequestData
+    - id: picked
+      type: GameDataObjects.ResearchApproach
+    return:
+      type: System.Boolean
+    content.vb: Public Shared Function IsCorrectApproach(request As RequestData, picked As ResearchApproach) As Boolean
+  overload: GameLogic.StudyScoring.IsCorrectApproach*
+- uid: GameLogic.StudyScoring.IsCorrectReject(GameDataObjects.RequestData)
+  commentId: M:GameLogic.StudyScoring.IsCorrectReject(GameDataObjects.RequestData)
+  id: IsCorrectReject(GameDataObjects.RequestData)
+  parent: GameLogic.StudyScoring
+  langs:
+  - csharp
+  - vb
+  name: IsCorrectReject(RequestData)
+  nameWithType: StudyScoring.IsCorrectReject(RequestData)
+  fullName: GameLogic.StudyScoring.IsCorrectReject(GameDataObjects.RequestData)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: IsCorrectReject
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+    startLine: 185
+  namespace: GameLogic
+  summary: True when "We can't help" was the right call, because the request can't be researched.
+  example: []
+  syntax:
+    content: public static bool IsCorrectReject(RequestData request)
+    parameters:
+    - id: request
+      type: GameDataObjects.RequestData
+    return:
+      type: System.Boolean
+    content.vb: Public Shared Function IsCorrectReject(request As RequestData) As Boolean
+  overload: GameLogic.StudyScoring.IsCorrectReject*
+references:
+- uid: GameLogic
+  commentId: N:GameLogic
+  href: GameLogic.html
+  name: GameLogic
+  nameWithType: GameLogic
+  fullName: GameLogic
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: GameLogic.StudyScoring.Grade*
+  commentId: Overload:GameLogic.StudyScoring.Grade
+  href: GameLogic.StudyScoring.html#GameLogic_StudyScoring_Grade_GameDataObjects_RequestData_GameDataObjects_ResearchApproach_System_Int32_
+  name: Grade
+  nameWithType: StudyScoring.Grade
+  fullName: GameLogic.StudyScoring.Grade
+- uid: GameDataObjects.RequestData
+  commentId: T:GameDataObjects.RequestData
+  parent: GameDataObjects
+  href: GameDataObjects.RequestData.html
+  name: RequestData
+  nameWithType: RequestData
+  fullName: GameDataObjects.RequestData
+- uid: GameDataObjects.ResearchApproach
+  commentId: T:GameDataObjects.ResearchApproach
+  parent: GameDataObjects
+  href: GameDataObjects.ResearchApproach.html
+  name: ResearchApproach
+  nameWithType: ResearchApproach
+  fullName: GameDataObjects.ResearchApproach
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: GameLogic.MatchGrade
+  commentId: T:GameLogic.MatchGrade
+  parent: GameLogic
+  href: GameLogic.MatchGrade.html
+  name: MatchGrade
+  nameWithType: MatchGrade
+  fullName: GameLogic.MatchGrade
+- uid: GameDataObjects
+  commentId: N:GameDataObjects
+  href: GameDataObjects.html
+  name: GameDataObjects
+  nameWithType: GameDataObjects
+  fullName: GameDataObjects
+- uid: GameLogic.StudyScoring.Score*
+  commentId: Overload:GameLogic.StudyScoring.Score
+  href: GameLogic.StudyScoring.html#GameLogic_StudyScoring_Score_GameDataObjects_RequestData_System_Int32_
+  name: Score
+  nameWithType: StudyScoring.Score
+  fullName: GameLogic.StudyScoring.Score
+- uid: GameLogic.StudyOutcome
+  commentId: T:GameLogic.StudyOutcome
+  parent: GameLogic
+  href: GameLogic.StudyOutcome.html
+  name: StudyOutcome
+  nameWithType: StudyOutcome
+  fullName: GameLogic.StudyOutcome
+- uid: GameLogic.StudyScoring.IsCorrectApproach*
+  commentId: Overload:GameLogic.StudyScoring.IsCorrectApproach
+  href: GameLogic.StudyScoring.html#GameLogic_StudyScoring_IsCorrectApproach_GameDataObjects_RequestData_GameDataObjects_ResearchApproach_
+  name: IsCorrectApproach
+  nameWithType: StudyScoring.IsCorrectApproach
+  fullName: GameLogic.StudyScoring.IsCorrectApproach
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: GameLogic.StudyScoring.IsCorrectReject*
+  commentId: Overload:GameLogic.StudyScoring.IsCorrectReject
+  href: GameLogic.StudyScoring.html#GameLogic_StudyScoring_IsCorrectReject_GameDataObjects_RequestData_
+  name: IsCorrectReject
+  nameWithType: StudyScoring.IsCorrectReject
+  fullName: GameLogic.StudyScoring.IsCorrectReject

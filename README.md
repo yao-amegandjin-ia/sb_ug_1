@@ -1,93 +1,59 @@
-# sb_ug_1
-
-
-
-## Getting started
-
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1.git
-git branch -M main
-git push -uf origin main
-```
-
-## Integrate with your tools
-
-* [Set up project integrations](https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1/-/settings/integrations)
-
-## Collaborate with your team
-
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
+# Research Frenzy
 
 ## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+Research Frenzy is a single-player Unity game, built for WebGL, in which the player runs a research consulting firm.
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+Clients will enter the lab with a request, where the player will interact with them to view their request. The player decides if that request is researchable. If it is researchable, the player is able to take the client to a hired researcher that specializes in different methodologies. The player will first select the research **approach** (Quantitative, Qualititative, or Mixed Methods) and a **methodology** / research type that the hired researcher knows. The client will then be assigned to the researcher for some time, until the request is resolved and the player can go collect the money if they answered correctly. 
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+The game is measured in days, with 7 days in total. Each increasing day adds more clients to answer, along with adding some additional time. A day ends when there are no more clients for the day or the day timer ends. After a day ends, the player can buy upgrades or hire researchers to help them succeed in future days. Players save at the end of the day, where they can choose to save and quit, or save and continue.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+If half or more of a day's requests fail, the player has failed and a Game Over screen will pop up. The player can either restart the day, or restart the whole game, whichever they prefer. 
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+## Quick start
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+1. Open the project folder in Unity Hub with **Unity 6000.6.0f1** .
+2. Open any scene and press **Play**. An Editor hook always starts Play Mode from `Assets/Scenes/Bootstrap.unity`.
+3. Pick a starter researcher on the start screen and press **START**.
+4. Click a client at the entrance, choose **We can help**, walk them to a researcher, click the researcher and make a match.
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+The save goes to `Assets/LocalSaves/save.json`; delete it to start clean.
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+## Technologies used
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+| Category | Technology |
+|---|---|
+| Engine | Unity 6000.6.0f1 (`Awaitable`, UI Toolkit `PanelRenderer`), Universal Render Pipeline |
+| Language | C# (one assembly, `GameScripts.asmdef`, assembly name `NewAssembly`) |
+| UI | UI Toolkit: UXML layouts + USS styles |
+| Serialization | Newtonsoft.Json |
+| Build target | WebGL (Editor and desktop for development) |
+| Browser glue | `SaveStorage.jslib` (localStorage), `DataLogging.jslib` (IndexedDB sync, downloads) |
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+## Quick installation
 
-## License
-For open source projects, say how it is licensed.
+1. Clone the GitHub repository and open the folder in Unity Hub with Unity 6000.6.0f1 and the WebGL Build Support module.
+2. Let Unity import packages, then press Play from any scene.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+## API reference
+
+Every public and protected class and member in `Assets/Scripts` has a `///` XML doc comment. [DocFX](https://dotnet.github.io/docfx/) turns them, together with the guides in `docs/`, into one website:
+
+The documentation lives in the `Documents` folder, next to the Unity project rather than inside it:
+
+```
+EUReCA Game Development/
+├── Documents/            this documentation: README.md, docs/, docfx.json, api/, _site/
+└── Research Frenzy!/     the Unity project (DocFX reads ../Research Frenzy!/Assets/Scripts)
+```
+
+You need the .NET 8 SDK. Then, from the `Documents` folder:
+
+```bash
+dotnet tool install -g docfx --version 2.78.3   # once (newer DocFX needs a newer .NET)
+docfx docfx.json --serve --port 8090             # builds api/ and _site/, serves on http://localhost:8090
+```
+
+Port 8090 keeps clear of the save API on 8080. A built copy is in `_site/` (open it through any web server, e.g. `python -m http.server 8090` inside `_site`). Rebuild after changing comments or guides. DocFX reads the `.cs` files directly without Unity's DLLs, so `docfx.json` sets `allowCompilationErrors`: the build prints "UnityEngine could not be found" errors, but the pages are complete; Unity types such as `MonoBehaviour` just aren't linked. The `api/*.yml` files and `_site/` are generated. In your IDE the same comments show as tooltips.
+
+If the Unity project folder is renamed or moved, change the `src` path in `docfx.json`.

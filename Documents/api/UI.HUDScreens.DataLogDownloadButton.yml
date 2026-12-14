@@ -1,0 +1,223 @@
+### YamlMime:ManagedReference
+items:
+- uid: UI.HUDScreens.DataLogDownloadButton
+  commentId: T:UI.HUDScreens.DataLogDownloadButton
+  id: DataLogDownloadButton
+  parent: UI.HUDScreens
+  children:
+  - UI.HUDScreens.DataLogDownloadButton.Bind(VisualElement)
+  - UI.HUDScreens.DataLogDownloadButton.allSessions
+  - UI.HUDScreens.DataLogDownloadButton.showButton
+  langs:
+  - csharp
+  - vb
+  name: DataLogDownloadButton
+  nameWithType: DataLogDownloadButton
+  fullName: UI.HUDScreens.DataLogDownloadButton
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/DataLogDownloadButton.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: DataLogDownloadButton
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/DataLogDownloadButton.cs
+    startLine: 12
+  namespace: UI.HUDScreens
+  summary: >-
+    OPTIONAL. Add it to the GameUI object (next to HUD, QuizScreen...) to get a
+
+    "Download Logs" button under the other demo buttons. In a WebGL build it downloads every session's log
+
+    as one .jsonl file. In the Editor it prints where the DataLogs folder is.
+
+    Handy for playtests while there's no server collecting the logs. Remove it (or untick showButton) for real players.
+  example: []
+  syntax:
+    content: 'public class DataLogDownloadButton : MonoBehaviour, IGameUIPart'
+    content.vb: Public Class DataLogDownloadButton Inherits MonoBehaviour Implements IGameUIPart
+  inheritance:
+  - System.Object
+  implements:
+  - UI.HUDScreens.IGameUIPart
+- uid: UI.HUDScreens.DataLogDownloadButton.showButton
+  commentId: F:UI.HUDScreens.DataLogDownloadButton.showButton
+  id: showButton
+  parent: UI.HUDScreens.DataLogDownloadButton
+  langs:
+  - csharp
+  - vb
+  name: showButton
+  nameWithType: DataLogDownloadButton.showButton
+  fullName: UI.HUDScreens.DataLogDownloadButton.showButton
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/DataLogDownloadButton.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: showButton
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/DataLogDownloadButton.cs
+    startLine: 15
+  namespace: UI.HUDScreens
+  summary: Untick to hide the button for real players.
+  example: []
+  syntax:
+    content: public bool showButton
+    return:
+      type: System.Boolean
+    content.vb: Public showButton As Boolean
+- uid: UI.HUDScreens.DataLogDownloadButton.allSessions
+  commentId: F:UI.HUDScreens.DataLogDownloadButton.allSessions
+  id: allSessions
+  parent: UI.HUDScreens.DataLogDownloadButton
+  langs:
+  - csharp
+  - vb
+  name: allSessions
+  nameWithType: DataLogDownloadButton.allSessions
+  fullName: UI.HUDScreens.DataLogDownloadButton.allSessions
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/DataLogDownloadButton.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: allSessions
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/DataLogDownloadButton.cs
+    startLine: 17
+  namespace: UI.HUDScreens
+  summary: 'True: download every session on this device. False: only this one.'
+  example: []
+  syntax:
+    content: public bool allSessions
+    return:
+      type: System.Boolean
+    content.vb: Public allSessions As Boolean
+- uid: UI.HUDScreens.DataLogDownloadButton.Bind(VisualElement)
+  commentId: M:UI.HUDScreens.DataLogDownloadButton.Bind(VisualElement)
+  id: Bind(VisualElement)
+  parent: UI.HUDScreens.DataLogDownloadButton
+  langs:
+  - csharp
+  - vb
+  name: Bind(VisualElement)
+  nameWithType: DataLogDownloadButton.Bind(VisualElement)
+  fullName: UI.HUDScreens.DataLogDownloadButton.Bind(VisualElement)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/DataLogDownloadButton.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Bind
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/DataLogDownloadButton.cs
+    startLine: 22
+  namespace: UI.HUDScreens
+  summary: called by GameUIPanel once the UI has loaded (and again if it reloads)
+  example: []
+  syntax:
+    content: public void Bind(VisualElement root)
+    parameters:
+    - id: root
+      type: VisualElement
+    content.vb: Public Sub Bind(root As VisualElement)
+  overload: UI.HUDScreens.DataLogDownloadButton.Bind*
+  implements:
+  - UI.HUDScreens.IGameUIPart.Bind(VisualElement)
+references:
+- uid: UI.HUDScreens
+  commentId: N:UI.HUDScreens
+  href: UI.html
+  name: UI.HUDScreens
+  nameWithType: UI.HUDScreens
+  fullName: UI.HUDScreens
+  spec.csharp:
+  - uid: UI
+    name: UI
+    href: UI.html
+  - name: .
+  - uid: UI.HUDScreens
+    name: HUDScreens
+    href: UI.HUDScreens.html
+  spec.vb:
+  - uid: UI
+    name: UI
+    href: UI.html
+  - name: .
+  - uid: UI.HUDScreens
+    name: HUDScreens
+    href: UI.HUDScreens.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: UI.HUDScreens.IGameUIPart
+  commentId: T:UI.HUDScreens.IGameUIPart
+  parent: UI.HUDScreens
+  href: UI.HUDScreens.IGameUIPart.html
+  name: IGameUIPart
+  nameWithType: IGameUIPart
+  fullName: UI.HUDScreens.IGameUIPart
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: UI.HUDScreens.DataLogDownloadButton.Bind*
+  commentId: Overload:UI.HUDScreens.DataLogDownloadButton.Bind
+  href: UI.HUDScreens.DataLogDownloadButton.html#UI_HUDScreens_DataLogDownloadButton_Bind_VisualElement_
+  name: Bind
+  nameWithType: DataLogDownloadButton.Bind
+  fullName: UI.HUDScreens.DataLogDownloadButton.Bind
+- uid: UI.HUDScreens.IGameUIPart.Bind(VisualElement)
+  commentId: M:UI.HUDScreens.IGameUIPart.Bind(VisualElement)
+  parent: UI.HUDScreens.IGameUIPart
+  isExternal: true
+  href: UI.HUDScreens.IGameUIPart.html#UI_HUDScreens_IGameUIPart_Bind_VisualElement_
+  name: Bind(VisualElement)
+  nameWithType: IGameUIPart.Bind(VisualElement)
+  fullName: UI.HUDScreens.IGameUIPart.Bind(VisualElement)
+  spec.csharp:
+  - uid: UI.HUDScreens.IGameUIPart.Bind(VisualElement)
+    name: Bind
+    href: UI.HUDScreens.IGameUIPart.html#UI_HUDScreens_IGameUIPart_Bind_VisualElement_
+  - name: (
+  - uid: VisualElement
+    name: VisualElement
+    isExternal: true
+  - name: )
+  spec.vb:
+  - uid: UI.HUDScreens.IGameUIPart.Bind(VisualElement)
+    name: Bind
+    href: UI.HUDScreens.IGameUIPart.html#UI_HUDScreens_IGameUIPart_Bind_VisualElement_
+  - name: (
+  - uid: VisualElement
+    name: VisualElement
+    isExternal: true
+  - name: )
+- uid: VisualElement
+  isExternal: true
+  name: VisualElement
+  nameWithType: VisualElement
+  fullName: VisualElement

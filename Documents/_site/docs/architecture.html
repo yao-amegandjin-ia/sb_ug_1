@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Architecture | Research Frenzy </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Architecture | Research Frenzy ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Research Frenzy">
+            Research Frenzy
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="architecture">Architecture</h1>
+
+<h2 id="general-design">General design</h2>
+<p>The game is three Unity scenes loaded additively at startup, plus a set of plain C# objects that hold the rules.</p>
+<table>
+<thead>
+<tr>
+<th>Scene</th>
+<th>Owns</th>
+<th>Entry component</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Bootstrap</code></td>
+<td>Everything that outlives a scene: the seed, the save (<code>DataManager</code>), the data log session</td>
+<td><code>GameInitializer</code></td>
+</tr>
+<tr>
+<td><code>Research_Lab</code></td>
+<td>The game rules, the lab's characters and cubicles</td>
+<td><code>FirmController</code> (on <strong>Lab Systems</strong>), an <code>ISceneInitializable</code></td>
+</tr>
+<tr>
+<td><code>UI</code></td>
+<td>Every screen; no rules</td>
+<td><code>UIInitializer</code> (on <strong>UIRoot</strong>), an <code>ISceneInitializable</code></td>
+</tr>
+</tbody>
+</table>
+<pre><code>Bootstrap scene                Research_Lab scene                 UI scene
+GameInitializer ──(1)──────▶  FirmController ──────(2)────────▶ UIInitializer
+  │                            ├─ DayClock          ◀──(3)──▶    GameUI panels (HUD, summary, quiz…)
+  ▼                            ├─ ClientController  ◀──(3)──▶    ModalScreen popups (request, match…)
+DataManager                    ├─ ResearchController             ShopScreen (Upgrades, Hire tabs)
+  │                            ├─ MoneyController
+  ▼                            └─ UpgradeController
+Save system (Local or API)
+GameLog (static data log)
+
+(1) InitializeScene(GameSystems) on both scenes   (2) UIInitializer.SendFirm(firm)
+(3) screens call controller methods and subscribe to controller events
+</code></pre>
+<h2 id="main-components">Main components</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Kind</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GameInitializer</code></td>
+<td>MonoBehaviour</td>
+<td>Sets the seed, picks the save backend, creates <code>DataManager</code>, starts the log, loads the scenes, wires them</td>
+</tr>
+<tr>
+<td><code>SceneLoader</code></td>
+<td>class</td>
+<td>Loads <code>UI</code>, waits (max 300 frames) for <code>GameUIPanel.IsReady</code> so the start screen is drawn first, then loads <code>Research_Lab</code> and makes it active</td>
+</tr>
+<tr>
+<td><code>GameSystems</code></td>
+<td>class</td>
+<td>Container passed to every scene: <code>DataManager</code>, <code>SceneLoader</code></td>
+</tr>
+<tr>
+<td><code>DataManager</code></td>
+<td>class</td>
+<td>The only owner of <code>SaveData</code>. Reads all config CSVs once. Exposes a read-only view (<code>PlayerDataReadonly</code>)</td>
+</tr>
+<tr>
+<td><code>FirmController</code></td>
+<td>MonoBehaviour</td>
+<td>All Inspector tuning, the day-to-day flow (start, update, end, next, restart, win), hiring, saving</td>
+</tr>
+<tr>
+<td><code>DayClock</code></td>
+<td>class</td>
+<td>Day timer and <code>DayPhase</code> (<code>NotStarted → Running → Closing → WrappingUp → Ended</code>)</td>
+</tr>
+<tr>
+<td><code>ClientController</code></td>
+<td>class</td>
+<td>Clients before a researcher: arrivals, entrance, waiting room, following, reject, come back tomorrow, lost</td>
+</tr>
+<tr>
+<td><code>ResearchController</code></td>
+<td>class</td>
+<td>MATCH grading and pricing, research sessions, collecting, researcher XP and level-ups</td>
+</tr>
+<tr>
+<td><code>MoneyController</code></td>
+<td>class</td>
+<td>The only path for money changes; <code>MoneyChanged(delta)</code></td>
+</tr>
+<tr>
+<td><code>UpgradeController</code></td>
+<td>MonoBehaviour</td>
+<td>Upgrade purchases and their summed effects (<code>Total(UpgradeEffect)</code>)</td>
+</tr>
+<tr>
+<td><code>UIInitializer</code></td>
+<td>MonoBehaviour</td>
+<td>Screen order between days; subscribes UI to firm events</td>
+</tr>
+<tr>
+<td><code>GameLog</code> + event classes</td>
+<td>static</td>
+<td>Research data log</td>
+</tr>
+</tbody>
+</table>
+<h2 id="system-flow">System flow</h2>
+<h3 id="startup">Startup</h3>
+<ol>
+<li><code>GameInitializer.Awake</code> sets <code>GameSeed</code> (Inspector override or random).</li>
+<li><code>GameInitializer.Start</code> builds <code>SaveSystem</code> (API) or <code>LocalSaveSystem</code>; API failure falls back to local.</li>
+<li><code>DataManager.CreateAsync</code> loads the save (or a fresh day 1) and parses <code>Resources/Config/*.csv</code>.</li>
+<li><code>GameLog.StartSession</code> opens the session's log file.</li>
+<li><code>SceneLoader.AddScenes</code> loads <code>UI</code>, then <code>Research_Lab</code>.</li>
+<li><code>FirmController.InitializeScene</code> creates the controllers and generators; <code>UIInitializer.InitializeScene</code> binds screens; <code>UIInitializer.SendFirm(firm)</code> connects them.</li>
+<li>Any exception is logged in red and the scenes are not left half-wired.</li>
+</ol>
+<h3 id="a-day">A day</h3>
+<pre><code>OnGameStarted / ContinueSavedGame
+  → StartDay        (clock starts, Today = new DayResult, day-start snapshot taken)
+  → Update          (DayClock.Tick, let next client in every secondsBetweenClients)
+  → EndDay          (wrap up sessions, count unhelped, decide game over)
+      ├─ DayEnded   → UIInitializer: shop → day summary (save) → [mid quiz after day 4] → NextDay
+      └─ DayFailed  → rollback to day start → game over screen → RestartDay / Restart Game
+  … after day 7: summary → final quiz → WinGame → game summary → final screen
+</code></pre>
+<h3 id="a-client">A client</h3>
+<pre><code>enter (entrance) ─▶ greeted ─▶ RequestScreen
+   ├─ Deny ─▶ ClientController.RejectRequest ─▶ FinishClient
+   └─ Accept ─▶ ReferralScreen
+         ├─ help ─▶ TakeOnClient (follows player) ─▶ click researcher ─▶ MethodMatchScreen
+         │            ─▶ ResearchController.StartResearch ─▶ timer ─▶ ResearchDone ─▶ player collects ─▶ FinishClient
+         ├─ wait ─▶ SendToWaitingRoom (patience drains here; full room = leaves)
+         └─ tomorrow ─▶ SendHomeUntilTomorrow (saved as a returning client)
+patience runs out ─▶ Lost ─▶ FinishClient
+</code></pre>
+<p>Every finished client lands in <code>FirmController.FinishClient(ClientResult)</code>: record the answer (<code>DataManager.RecordStudy</code>, true only the first time), pay once (<code>MoneyController.Earn</code>), add to <code>Today</code>, count for the game summary, raise <code>ClientResolved</code>.</p>
+<h2 id="patterns">Patterns</h2>
+<ul>
+<li><strong>Composition root:</strong> <code>GameInitializer</code> + <code>ISceneInitializable</code> replaces singletons and <code>FindObjectOfType</code>. Scenes get dependencies handed in.</li>
+<li><strong>Coordinator + plain-class services:</strong> <code>FirmController</code> is the only MonoBehaviour with rules; the controllers are plain C# so they carry no scene state and can be tested.</li>
+<li><strong>Data/body split:</strong> <code>ClientData</code> / <code>ResearcherData</code> are serializable state; <code>Client</code> / <code>Researcher</code> are scene bodies. A client can be generated, saved or returning without existing in the scene.</li>
+<li><strong>Events out, calls in:</strong> screens call controller methods; controllers announce changes with C# events. Controllers never open screens.</li>
+<li><strong>Single source of truth:</strong> money and progress live only in <code>SaveData</code>; <code>DayResult</code> is the one record of a day; <code>DayResult.IsFailure</code> is the one rule for a failed request.</li>
+<li><strong>Adapter for persistence:</strong> <code>ISaveSystem</code> (what) over <code>ISaveStorage</code> (where), with <code>SaveDataMapper</code> converting to the API DTO shape.</li>
+<li><strong>Sink for logging:</strong> <code>IDataLogSink</code> decouples event creation from storage.</li>
+</ul>
+<h2 id="data-storage">Data storage</h2>
+<p>There is no database in the client. Persistence is:</p>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Store</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Game save</td>
+<td><code>save.json</code> via <code>FileSaveStorage</code> (Editor/desktop) or <code>localStorage</code> (WebGL), or the REST save API</td>
+</tr>
+<tr>
+<td>Player preferences (timer mode, volumes)</td>
+<td><code>PlayerPrefs</code></td>
+</tr>
+<tr>
+<td>Research data log</td>
+<td><code>persistentDataPath/DataLogs/session_&lt;id&gt;.jsonl</code> (IndexedDB in WebGL)</td>
+</tr>
+<tr>
+<td>Game content</td>
+<td><code>Resources/Config/*.csv</code>, packed in the build</td>
+</tr>
+</tbody>
+</table>
+<p>The REST save API is backed by a server-side database (Spring Boot); its schema is outside this project. See <a href="api.html">api.md</a>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

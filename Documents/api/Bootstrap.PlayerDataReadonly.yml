@@ -1,0 +1,874 @@
+### YamlMime:ManagedReference
+items:
+- uid: Bootstrap.PlayerDataReadonly
+  commentId: T:Bootstrap.PlayerDataReadonly
+  id: PlayerDataReadonly
+  parent: Bootstrap
+  children:
+  - Bootstrap.PlayerDataReadonly.CurrentDay
+  - Bootstrap.PlayerDataReadonly.CurrentMoney
+  - Bootstrap.PlayerDataReadonly.GameOverCount
+  - Bootstrap.PlayerDataReadonly.GameOverPending
+  - Bootstrap.PlayerDataReadonly.MidGameQuizTaken
+  - Bootstrap.PlayerDataReadonly.OwnedUpgrades
+  - Bootstrap.PlayerDataReadonly.QuizCorrect
+  - Bootstrap.PlayerDataReadonly.QuizIncorrect
+  - Bootstrap.PlayerDataReadonly.RequestsCorrect
+  - Bootstrap.PlayerDataReadonly.RequestsIncorrect
+  - Bootstrap.PlayerDataReadonly.Studies
+  - Bootstrap.PlayerDataReadonly.TotalMoneyEarned
+  langs:
+  - csharp
+  - vb
+  name: PlayerDataReadonly
+  nameWithType: PlayerDataReadonly
+  fullName: Bootstrap.PlayerDataReadonly
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: PlayerDataReadonly
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 355
+  namespace: Bootstrap
+  summary: Live read-only player data.
+  example: []
+  syntax:
+    content: public sealed class PlayerDataReadonly
+    content.vb: Public NotInheritable Class PlayerDataReadonly
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: Bootstrap.PlayerDataReadonly.CurrentMoney
+  commentId: P:Bootstrap.PlayerDataReadonly.CurrentMoney
+  id: CurrentMoney
+  parent: Bootstrap.PlayerDataReadonly
+  langs:
+  - csharp
+  - vb
+  name: CurrentMoney
+  nameWithType: PlayerDataReadonly.CurrentMoney
+  fullName: Bootstrap.PlayerDataReadonly.CurrentMoney
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: CurrentMoney
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 359
+  namespace: Bootstrap
+  summary: Money the player has right now.
+  example: []
+  syntax:
+    content: public int CurrentMoney { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property CurrentMoney As Integer
+  overload: Bootstrap.PlayerDataReadonly.CurrentMoney*
+- uid: Bootstrap.PlayerDataReadonly.TotalMoneyEarned
+  commentId: P:Bootstrap.PlayerDataReadonly.TotalMoneyEarned
+  id: TotalMoneyEarned
+  parent: Bootstrap.PlayerDataReadonly
+  langs:
+  - csharp
+  - vb
+  name: TotalMoneyEarned
+  nameWithType: PlayerDataReadonly.TotalMoneyEarned
+  fullName: Bootstrap.PlayerDataReadonly.TotalMoneyEarned
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: TotalMoneyEarned
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 361
+  namespace: Bootstrap
+  summary: All money earned this game, before spending.
+  example: []
+  syntax:
+    content: public int TotalMoneyEarned { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property TotalMoneyEarned As Integer
+  overload: Bootstrap.PlayerDataReadonly.TotalMoneyEarned*
+- uid: Bootstrap.PlayerDataReadonly.CurrentDay
+  commentId: P:Bootstrap.PlayerDataReadonly.CurrentDay
+  id: CurrentDay
+  parent: Bootstrap.PlayerDataReadonly
+  langs:
+  - csharp
+  - vb
+  name: CurrentDay
+  nameWithType: PlayerDataReadonly.CurrentDay
+  fullName: Bootstrap.PlayerDataReadonly.CurrentDay
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: CurrentDay
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 363
+  namespace: Bootstrap
+  summary: The day being played, starting at 1.
+  example: []
+  syntax:
+    content: public int CurrentDay { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property CurrentDay As Integer
+  overload: Bootstrap.PlayerDataReadonly.CurrentDay*
+- uid: Bootstrap.PlayerDataReadonly.MidGameQuizTaken
+  commentId: P:Bootstrap.PlayerDataReadonly.MidGameQuizTaken
+  id: MidGameQuizTaken
+  parent: Bootstrap.PlayerDataReadonly
+  langs:
+  - csharp
+  - vb
+  name: MidGameQuizTaken
+  nameWithType: PlayerDataReadonly.MidGameQuizTaken
+  fullName: Bootstrap.PlayerDataReadonly.MidGameQuizTaken
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: MidGameQuizTaken
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 365
+  namespace: Bootstrap
+  summary: True once the mid-game quiz has been answered, so it isn't shown again after a load.
+  example: []
+  syntax:
+    content: public bool MidGameQuizTaken { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property MidGameQuizTaken As Boolean
+  overload: Bootstrap.PlayerDataReadonly.MidGameQuizTaken*
+- uid: Bootstrap.PlayerDataReadonly.GameOverCount
+  commentId: P:Bootstrap.PlayerDataReadonly.GameOverCount
+  id: GameOverCount
+  parent: Bootstrap.PlayerDataReadonly
+  langs:
+  - csharp
+  - vb
+  name: GameOverCount
+  nameWithType: PlayerDataReadonly.GameOverCount
+  fullName: Bootstrap.PlayerDataReadonly.GameOverCount
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: GameOverCount
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 367
+  namespace: Bootstrap
+  summary: How many days have ended in a game over.
+  example: []
+  syntax:
+    content: public int GameOverCount { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property GameOverCount As Integer
+  overload: Bootstrap.PlayerDataReadonly.GameOverCount*
+- uid: Bootstrap.PlayerDataReadonly.GameOverPending
+  commentId: P:Bootstrap.PlayerDataReadonly.GameOverPending
+  id: GameOverPending
+  parent: Bootstrap.PlayerDataReadonly
+  langs:
+  - csharp
+  - vb
+  name: GameOverPending
+  nameWithType: PlayerDataReadonly.GameOverPending
+  fullName: Bootstrap.PlayerDataReadonly.GameOverPending
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: GameOverPending
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 369
+  namespace: Bootstrap
+  summary: True if the game was saved or closed on the game over screen. The start screen sends the player back to that choice.
+  example: []
+  syntax:
+    content: public bool GameOverPending { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property GameOverPending As Boolean
+  overload: Bootstrap.PlayerDataReadonly.GameOverPending*
+- uid: Bootstrap.PlayerDataReadonly.RequestsCorrect
+  commentId: P:Bootstrap.PlayerDataReadonly.RequestsCorrect
+  id: RequestsCorrect
+  parent: Bootstrap.PlayerDataReadonly
+  langs:
+  - csharp
+  - vb
+  name: RequestsCorrect
+  nameWithType: PlayerDataReadonly.RequestsCorrect
+  fullName: Bootstrap.PlayerDataReadonly.RequestsCorrect
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: RequestsCorrect
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 371
+  namespace: Bootstrap
+  summary: Requests handled correctly (good matches and correct rejections).
+  example: []
+  syntax:
+    content: public int RequestsCorrect { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property RequestsCorrect As Integer
+  overload: Bootstrap.PlayerDataReadonly.RequestsCorrect*
+- uid: Bootstrap.PlayerDataReadonly.RequestsIncorrect
+  commentId: P:Bootstrap.PlayerDataReadonly.RequestsIncorrect
+  id: RequestsIncorrect
+  parent: Bootstrap.PlayerDataReadonly
+  langs:
+  - csharp
+  - vb
+  name: RequestsIncorrect
+  nameWithType: PlayerDataReadonly.RequestsIncorrect
+  fullName: Bootstrap.PlayerDataReadonly.RequestsIncorrect
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: RequestsIncorrect
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 373
+  namespace: Bootstrap
+  summary: Requests handled wrongly (wrong matches and wrong rejections).
+  example: []
+  syntax:
+    content: public int RequestsIncorrect { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property RequestsIncorrect As Integer
+  overload: Bootstrap.PlayerDataReadonly.RequestsIncorrect*
+- uid: Bootstrap.PlayerDataReadonly.QuizCorrect
+  commentId: P:Bootstrap.PlayerDataReadonly.QuizCorrect
+  id: QuizCorrect
+  parent: Bootstrap.PlayerDataReadonly
+  langs:
+  - csharp
+  - vb
+  name: QuizCorrect
+  nameWithType: PlayerDataReadonly.QuizCorrect
+  fullName: Bootstrap.PlayerDataReadonly.QuizCorrect
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: QuizCorrect
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 375
+  namespace: Bootstrap
+  summary: Quiz questions answered correctly, both quizzes together.
+  example: []
+  syntax:
+    content: public int QuizCorrect { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property QuizCorrect As Integer
+  overload: Bootstrap.PlayerDataReadonly.QuizCorrect*
+- uid: Bootstrap.PlayerDataReadonly.QuizIncorrect
+  commentId: P:Bootstrap.PlayerDataReadonly.QuizIncorrect
+  id: QuizIncorrect
+  parent: Bootstrap.PlayerDataReadonly
+  langs:
+  - csharp
+  - vb
+  name: QuizIncorrect
+  nameWithType: PlayerDataReadonly.QuizIncorrect
+  fullName: Bootstrap.PlayerDataReadonly.QuizIncorrect
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: QuizIncorrect
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 377
+  namespace: Bootstrap
+  summary: Quiz questions answered wrongly, both quizzes together.
+  example: []
+  syntax:
+    content: public int QuizIncorrect { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property QuizIncorrect As Integer
+  overload: Bootstrap.PlayerDataReadonly.QuizIncorrect*
+- uid: Bootstrap.PlayerDataReadonly.Studies
+  commentId: P:Bootstrap.PlayerDataReadonly.Studies
+  id: Studies
+  parent: Bootstrap.PlayerDataReadonly
+  langs:
+  - csharp
+  - vb
+  name: Studies
+  nameWithType: PlayerDataReadonly.Studies
+  fullName: Bootstrap.PlayerDataReadonly.Studies
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Studies
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 379
+  namespace: Bootstrap
+  summary: Every request the player has answered, by request id, with the methodology and approach they picked.
+  example: []
+  syntax:
+    content: public IReadOnlyDictionary<int, StudyRecord> Studies { get; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyDictionary{System.Int32,GameDataObjects.StudyRecord}
+    content.vb: Public ReadOnly Property Studies As IReadOnlyDictionary(Of Integer, StudyRecord)
+  overload: Bootstrap.PlayerDataReadonly.Studies*
+- uid: Bootstrap.PlayerDataReadonly.OwnedUpgrades
+  commentId: P:Bootstrap.PlayerDataReadonly.OwnedUpgrades
+  id: OwnedUpgrades
+  parent: Bootstrap.PlayerDataReadonly
+  langs:
+  - csharp
+  - vb
+  name: OwnedUpgrades
+  nameWithType: PlayerDataReadonly.OwnedUpgrades
+  fullName: Bootstrap.PlayerDataReadonly.OwnedUpgrades
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: OwnedUpgrades
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 381
+  namespace: Bootstrap
+  summary: Upgrade levels owned, by upgrade id (as a string, for JSON).
+  example: []
+  syntax:
+    content: public IReadOnlyDictionary<string, int> OwnedUpgrades { get; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyDictionary{System.String,System.Int32}
+    content.vb: Public ReadOnly Property OwnedUpgrades As IReadOnlyDictionary(Of String, Integer)
+  overload: Bootstrap.PlayerDataReadonly.OwnedUpgrades*
+references:
+- uid: Bootstrap
+  commentId: N:Bootstrap
+  href: Bootstrap.html
+  name: Bootstrap
+  nameWithType: Bootstrap
+  fullName: Bootstrap
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Bootstrap.PlayerDataReadonly.CurrentMoney*
+  commentId: Overload:Bootstrap.PlayerDataReadonly.CurrentMoney
+  href: Bootstrap.PlayerDataReadonly.html#Bootstrap_PlayerDataReadonly_CurrentMoney
+  name: CurrentMoney
+  nameWithType: PlayerDataReadonly.CurrentMoney
+  fullName: Bootstrap.PlayerDataReadonly.CurrentMoney
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: Bootstrap.PlayerDataReadonly.TotalMoneyEarned*
+  commentId: Overload:Bootstrap.PlayerDataReadonly.TotalMoneyEarned
+  href: Bootstrap.PlayerDataReadonly.html#Bootstrap_PlayerDataReadonly_TotalMoneyEarned
+  name: TotalMoneyEarned
+  nameWithType: PlayerDataReadonly.TotalMoneyEarned
+  fullName: Bootstrap.PlayerDataReadonly.TotalMoneyEarned
+- uid: Bootstrap.PlayerDataReadonly.CurrentDay*
+  commentId: Overload:Bootstrap.PlayerDataReadonly.CurrentDay
+  href: Bootstrap.PlayerDataReadonly.html#Bootstrap_PlayerDataReadonly_CurrentDay
+  name: CurrentDay
+  nameWithType: PlayerDataReadonly.CurrentDay
+  fullName: Bootstrap.PlayerDataReadonly.CurrentDay
+- uid: Bootstrap.PlayerDataReadonly.MidGameQuizTaken*
+  commentId: Overload:Bootstrap.PlayerDataReadonly.MidGameQuizTaken
+  href: Bootstrap.PlayerDataReadonly.html#Bootstrap_PlayerDataReadonly_MidGameQuizTaken
+  name: MidGameQuizTaken
+  nameWithType: PlayerDataReadonly.MidGameQuizTaken
+  fullName: Bootstrap.PlayerDataReadonly.MidGameQuizTaken
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: Bootstrap.PlayerDataReadonly.GameOverCount*
+  commentId: Overload:Bootstrap.PlayerDataReadonly.GameOverCount
+  href: Bootstrap.PlayerDataReadonly.html#Bootstrap_PlayerDataReadonly_GameOverCount
+  name: GameOverCount
+  nameWithType: PlayerDataReadonly.GameOverCount
+  fullName: Bootstrap.PlayerDataReadonly.GameOverCount
+- uid: Bootstrap.PlayerDataReadonly.GameOverPending*
+  commentId: Overload:Bootstrap.PlayerDataReadonly.GameOverPending
+  href: Bootstrap.PlayerDataReadonly.html#Bootstrap_PlayerDataReadonly_GameOverPending
+  name: GameOverPending
+  nameWithType: PlayerDataReadonly.GameOverPending
+  fullName: Bootstrap.PlayerDataReadonly.GameOverPending
+- uid: Bootstrap.PlayerDataReadonly.RequestsCorrect*
+  commentId: Overload:Bootstrap.PlayerDataReadonly.RequestsCorrect
+  href: Bootstrap.PlayerDataReadonly.html#Bootstrap_PlayerDataReadonly_RequestsCorrect
+  name: RequestsCorrect
+  nameWithType: PlayerDataReadonly.RequestsCorrect
+  fullName: Bootstrap.PlayerDataReadonly.RequestsCorrect
+- uid: Bootstrap.PlayerDataReadonly.RequestsIncorrect*
+  commentId: Overload:Bootstrap.PlayerDataReadonly.RequestsIncorrect
+  href: Bootstrap.PlayerDataReadonly.html#Bootstrap_PlayerDataReadonly_RequestsIncorrect
+  name: RequestsIncorrect
+  nameWithType: PlayerDataReadonly.RequestsIncorrect
+  fullName: Bootstrap.PlayerDataReadonly.RequestsIncorrect
+- uid: Bootstrap.PlayerDataReadonly.QuizCorrect*
+  commentId: Overload:Bootstrap.PlayerDataReadonly.QuizCorrect
+  href: Bootstrap.PlayerDataReadonly.html#Bootstrap_PlayerDataReadonly_QuizCorrect
+  name: QuizCorrect
+  nameWithType: PlayerDataReadonly.QuizCorrect
+  fullName: Bootstrap.PlayerDataReadonly.QuizCorrect
+- uid: Bootstrap.PlayerDataReadonly.QuizIncorrect*
+  commentId: Overload:Bootstrap.PlayerDataReadonly.QuizIncorrect
+  href: Bootstrap.PlayerDataReadonly.html#Bootstrap_PlayerDataReadonly_QuizIncorrect
+  name: QuizIncorrect
+  nameWithType: PlayerDataReadonly.QuizIncorrect
+  fullName: Bootstrap.PlayerDataReadonly.QuizIncorrect
+- uid: Bootstrap.PlayerDataReadonly.Studies*
+  commentId: Overload:Bootstrap.PlayerDataReadonly.Studies
+  href: Bootstrap.PlayerDataReadonly.html#Bootstrap_PlayerDataReadonly_Studies
+  name: Studies
+  nameWithType: PlayerDataReadonly.Studies
+  fullName: Bootstrap.PlayerDataReadonly.Studies
+- uid: System.Collections.Generic.IReadOnlyDictionary{System.Int32,GameDataObjects.StudyRecord}
+  commentId: T:System.Collections.Generic.IReadOnlyDictionary{System.Int32,GameDataObjects.StudyRecord}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyDictionary`2
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2
+  name: IReadOnlyDictionary<int, StudyRecord>
+  nameWithType: IReadOnlyDictionary<int, StudyRecord>
+  fullName: System.Collections.Generic.IReadOnlyDictionary<int, GameDataObjects.StudyRecord>
+  nameWithType.vb: IReadOnlyDictionary(Of Integer, StudyRecord)
+  fullName.vb: System.Collections.Generic.IReadOnlyDictionary(Of Integer, GameDataObjects.StudyRecord)
+  name.vb: IReadOnlyDictionary(Of Integer, StudyRecord)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyDictionary`2
+    name: IReadOnlyDictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2
+  - name: <
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: GameDataObjects.StudyRecord
+    name: StudyRecord
+    href: GameDataObjects.StudyRecord.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyDictionary`2
+    name: IReadOnlyDictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: GameDataObjects.StudyRecord
+    name: StudyRecord
+    href: GameDataObjects.StudyRecord.html
+  - name: )
+- uid: System.Collections.Generic.IReadOnlyDictionary`2
+  commentId: T:System.Collections.Generic.IReadOnlyDictionary`2
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2
+  name: IReadOnlyDictionary<TKey, TValue>
+  nameWithType: IReadOnlyDictionary<TKey, TValue>
+  fullName: System.Collections.Generic.IReadOnlyDictionary<TKey, TValue>
+  nameWithType.vb: IReadOnlyDictionary(Of TKey, TValue)
+  fullName.vb: System.Collections.Generic.IReadOnlyDictionary(Of TKey, TValue)
+  name.vb: IReadOnlyDictionary(Of TKey, TValue)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyDictionary`2
+    name: IReadOnlyDictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2
+  - name: <
+  - name: TKey
+  - name: ','
+  - name: " "
+  - name: TValue
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyDictionary`2
+    name: IReadOnlyDictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TKey
+  - name: ','
+  - name: " "
+  - name: TValue
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: Bootstrap.PlayerDataReadonly.OwnedUpgrades*
+  commentId: Overload:Bootstrap.PlayerDataReadonly.OwnedUpgrades
+  href: Bootstrap.PlayerDataReadonly.html#Bootstrap_PlayerDataReadonly_OwnedUpgrades
+  name: OwnedUpgrades
+  nameWithType: PlayerDataReadonly.OwnedUpgrades
+  fullName: Bootstrap.PlayerDataReadonly.OwnedUpgrades
+- uid: System.Collections.Generic.IReadOnlyDictionary{System.String,System.Int32}
+  commentId: T:System.Collections.Generic.IReadOnlyDictionary{System.String,System.Int32}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyDictionary`2
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2
+  name: IReadOnlyDictionary<string, int>
+  nameWithType: IReadOnlyDictionary<string, int>
+  fullName: System.Collections.Generic.IReadOnlyDictionary<string, int>
+  nameWithType.vb: IReadOnlyDictionary(Of String, Integer)
+  fullName.vb: System.Collections.Generic.IReadOnlyDictionary(Of String, Integer)
+  name.vb: IReadOnlyDictionary(Of String, Integer)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyDictionary`2
+    name: IReadOnlyDictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyDictionary`2
+    name: IReadOnlyDictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )

@@ -1,0 +1,569 @@
+### YamlMime:ManagedReference
+items:
+- uid: Clients.ClientGenerator
+  commentId: T:Clients.ClientGenerator
+  id: ClientGenerator
+  parent: Clients
+  children:
+  - Clients.ClientGenerator.CalculateClientCount(System.Int32,System.Int32)
+  - Clients.ClientGenerator.CreateClientForRequest(System.Int32)
+  - Clients.ClientGenerator.ExtraPatience
+  - Clients.ClientGenerator.Initialize(System.Collections.Generic.IEnumerable{GameDataObjects.RequestData})
+  - Clients.ClientGenerator.PlanDay(System.Int32,System.Int32,System.Collections.Generic.IEnumerable{System.Int32},System.Collections.Generic.IEnumerable{Clients.ClientData},Researchers.ResearcherData)
+  langs:
+  - csharp
+  - vb
+  name: ClientGenerator
+  nameWithType: ClientGenerator
+  fullName: Clients.ClientGenerator
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientGenerator.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ClientGenerator
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientGenerator.cs
+    startLine: 20
+  namespace: Clients
+  summary: >-
+    This generates the clients for the day. It generates ClientData, which is solely data.
+
+    The game object is created with the ClientSpawner.
+
+    Results depend on game seed, day number and upgrade bonus.
+
+    We track used requests, which are requests that have been answered or ones that are returning.
+
+
+    This is done by shuffling requestIds using the game seed in a 'deck'.
+
+    The start of a round deals the first N requests in the deck that aren't in the used list.
+
+    Looks come from the seed and request ID, so returning clients can be built off of those.
+  example: []
+  syntax:
+    content: 'public class ClientGenerator : MonoBehaviour'
+    content.vb: Public Class ClientGenerator Inherits MonoBehaviour
+  inheritance:
+  - System.Object
+- uid: Clients.ClientGenerator.ExtraPatience
+  commentId: P:Clients.ClientGenerator.ExtraPatience
+  id: ExtraPatience
+  parent: Clients.ClientGenerator
+  langs:
+  - csharp
+  - vb
+  name: ExtraPatience
+  nameWithType: ClientGenerator.ExtraPatience
+  fullName: Clients.ClientGenerator.ExtraPatience
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientGenerator.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ExtraPatience
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientGenerator.cs
+    startLine: 40
+  namespace: Clients
+  summary: >-
+    Seconds added to every new client's patience.
+
+    FirmController sets this from the UpgradeController, so this script doesn't need to know about upgrades.
+  example: []
+  syntax:
+    content: public float ExtraPatience { get; set; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property ExtraPatience As Single
+  overload: Clients.ClientGenerator.ExtraPatience*
+- uid: Clients.ClientGenerator.Initialize(System.Collections.Generic.IEnumerable{GameDataObjects.RequestData})
+  commentId: M:Clients.ClientGenerator.Initialize(System.Collections.Generic.IEnumerable{GameDataObjects.RequestData})
+  id: Initialize(System.Collections.Generic.IEnumerable{GameDataObjects.RequestData})
+  parent: Clients.ClientGenerator
+  langs:
+  - csharp
+  - vb
+  name: Initialize(IEnumerable<RequestData>)
+  nameWithType: ClientGenerator.Initialize(IEnumerable<RequestData>)
+  fullName: Clients.ClientGenerator.Initialize(System.Collections.Generic.IEnumerable<GameDataObjects.RequestData>)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientGenerator.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Initialize
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientGenerator.cs
+    startLine: 53
+  namespace: Clients
+  summary: Call once at startup with the requests from the DataManager (RequestList.Requests).
+  example: []
+  syntax:
+    content: public void Initialize(IEnumerable<RequestData> requests)
+    parameters:
+    - id: requests
+      type: System.Collections.Generic.IEnumerable{GameDataObjects.RequestData}
+    content.vb: Public Sub Initialize(requests As IEnumerable(Of RequestData))
+  overload: Clients.ClientGenerator.Initialize*
+  nameWithType.vb: ClientGenerator.Initialize(IEnumerable(Of RequestData))
+  fullName.vb: Clients.ClientGenerator.Initialize(System.Collections.Generic.IEnumerable(Of GameDataObjects.RequestData))
+  name.vb: Initialize(IEnumerable(Of RequestData))
+- uid: Clients.ClientGenerator.PlanDay(System.Int32,System.Int32,System.Collections.Generic.IEnumerable{System.Int32},System.Collections.Generic.IEnumerable{Clients.ClientData},Researchers.ResearcherData)
+  commentId: M:Clients.ClientGenerator.PlanDay(System.Int32,System.Int32,System.Collections.Generic.IEnumerable{System.Int32},System.Collections.Generic.IEnumerable{Clients.ClientData},Researchers.ResearcherData)
+  id: PlanDay(System.Int32,System.Int32,System.Collections.Generic.IEnumerable{System.Int32},System.Collections.Generic.IEnumerable{Clients.ClientData},Researchers.ResearcherData)
+  parent: Clients.ClientGenerator
+  langs:
+  - csharp
+  - vb
+  name: PlanDay(int, int, IEnumerable<int>, IEnumerable<ClientData>, ResearcherData)
+  nameWithType: ClientGenerator.PlanDay(int, int, IEnumerable<int>, IEnumerable<ClientData>, ResearcherData)
+  fullName: Clients.ClientGenerator.PlanDay(int, int, System.Collections.Generic.IEnumerable<int>, System.Collections.Generic.IEnumerable<Clients.ClientData>, Researchers.ResearcherData)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientGenerator.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: PlanDay
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientGenerator.cs
+    startLine: 95
+  namespace: Clients
+  summary: >-
+    Everyone who comes in on a day: the new clients, then the returning clients (from day 2), rebuilt from their
+
+    request so they look the same as before. FirmController calls this at the start of each day.
+      extraClients      more new clients from upgrades
+      usedRequestIds    requests that won't show again (answered, or coming back as a returning client).
+                        To get the same clients when a save loads, pass the list from the START of that day
+      scriptedStarter   day 1 only: the starter researcher to build the scripted first day around (GenerateFirstDay).
+                        Null gives a normal random day 1
+  example: []
+  syntax:
+    content: public List<ClientData> PlanDay(int day, int extraClients, IEnumerable<int> usedRequestIds, IEnumerable<ClientData> returningClients, ResearcherData scriptedStarter = null)
+    parameters:
+    - id: day
+      type: System.Int32
+    - id: extraClients
+      type: System.Int32
+    - id: usedRequestIds
+      type: System.Collections.Generic.IEnumerable{System.Int32}
+    - id: returningClients
+      type: System.Collections.Generic.IEnumerable{Clients.ClientData}
+    - id: scriptedStarter
+      type: Researchers.ResearcherData
+    return:
+      type: System.Collections.Generic.List{Clients.ClientData}
+    content.vb: Public Function PlanDay(day As Integer, extraClients As Integer, usedRequestIds As IEnumerable(Of Integer), returningClients As IEnumerable(Of ClientData), scriptedStarter As ResearcherData = Nothing) As List(Of ClientData)
+  overload: Clients.ClientGenerator.PlanDay*
+  nameWithType.vb: ClientGenerator.PlanDay(Integer, Integer, IEnumerable(Of Integer), IEnumerable(Of ClientData), ResearcherData)
+  fullName.vb: Clients.ClientGenerator.PlanDay(Integer, Integer, System.Collections.Generic.IEnumerable(Of Integer), System.Collections.Generic.IEnumerable(Of Clients.ClientData), Researchers.ResearcherData)
+  name.vb: PlanDay(Integer, Integer, IEnumerable(Of Integer), IEnumerable(Of ClientData), ResearcherData)
+- uid: Clients.ClientGenerator.CreateClientForRequest(System.Int32)
+  commentId: M:Clients.ClientGenerator.CreateClientForRequest(System.Int32)
+  id: CreateClientForRequest(System.Int32)
+  parent: Clients.ClientGenerator
+  langs:
+  - csharp
+  - vb
+  name: CreateClientForRequest(int)
+  nameWithType: ClientGenerator.CreateClientForRequest(int)
+  fullName: Clients.ClientGenerator.CreateClientForRequest(int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientGenerator.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: CreateClientForRequest
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientGenerator.cs
+    startLine: 201
+  namespace: Clients
+  summary: >-
+    Builds the client for one request. Always the same result for the same seed and request,
+
+    whatever the day. Use this to bring back a returning client, or to rebuild any client
+
+    from just their request ID. Returns null if the request doesn't exist.
+  example: []
+  syntax:
+    content: public ClientData CreateClientForRequest(int requestId)
+    parameters:
+    - id: requestId
+      type: System.Int32
+    return:
+      type: Clients.ClientData
+    content.vb: Public Function CreateClientForRequest(requestId As Integer) As ClientData
+  overload: Clients.ClientGenerator.CreateClientForRequest*
+  nameWithType.vb: ClientGenerator.CreateClientForRequest(Integer)
+  fullName.vb: Clients.ClientGenerator.CreateClientForRequest(Integer)
+  name.vb: CreateClientForRequest(Integer)
+- uid: Clients.ClientGenerator.CalculateClientCount(System.Int32,System.Int32)
+  commentId: M:Clients.ClientGenerator.CalculateClientCount(System.Int32,System.Int32)
+  id: CalculateClientCount(System.Int32,System.Int32)
+  parent: Clients.ClientGenerator
+  langs:
+  - csharp
+  - vb
+  name: CalculateClientCount(int, int)
+  nameWithType: ClientGenerator.CalculateClientCount(int, int)
+  fullName: Clients.ClientGenerator.CalculateClientCount(int, int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientGenerator.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: CalculateClientCount
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientGenerator.cs
+    startLine: 227
+  namespace: Clients
+  summary: >-
+    Calculates the client count for a day.
+
+    upgrade bonus comes from upgrades.
+
+    This does not include returning clients, these are done separately.
+
+    Day 3 with 1 upgrade bonus client and 2 returning clients is 7 + 1 + 2 = 10 in total.
+  example: []
+  syntax:
+    content: public int CalculateClientCount(int day, int upgradeBonus = 0)
+    parameters:
+    - id: day
+      type: System.Int32
+    - id: upgradeBonus
+      type: System.Int32
+    return:
+      type: System.Int32
+    content.vb: Public Function CalculateClientCount(day As Integer, upgradeBonus As Integer = 0) As Integer
+  overload: Clients.ClientGenerator.CalculateClientCount*
+  nameWithType.vb: ClientGenerator.CalculateClientCount(Integer, Integer)
+  fullName.vb: Clients.ClientGenerator.CalculateClientCount(Integer, Integer)
+  name.vb: CalculateClientCount(Integer, Integer)
+references:
+- uid: Clients
+  commentId: N:Clients
+  href: Clients.html
+  name: Clients
+  nameWithType: Clients
+  fullName: Clients
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Clients.ClientGenerator.ExtraPatience*
+  commentId: Overload:Clients.ClientGenerator.ExtraPatience
+  href: Clients.ClientGenerator.html#Clients_ClientGenerator_ExtraPatience
+  name: ExtraPatience
+  nameWithType: ClientGenerator.ExtraPatience
+  fullName: Clients.ClientGenerator.ExtraPatience
+- uid: System.Single
+  commentId: T:System.Single
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.single
+  name: float
+  nameWithType: float
+  fullName: float
+  nameWithType.vb: Single
+  fullName.vb: Single
+  name.vb: Single
+- uid: Clients.ClientGenerator.Initialize*
+  commentId: Overload:Clients.ClientGenerator.Initialize
+  href: Clients.ClientGenerator.html#Clients_ClientGenerator_Initialize_System_Collections_Generic_IEnumerable_GameDataObjects_RequestData__
+  name: Initialize
+  nameWithType: ClientGenerator.Initialize
+  fullName: Clients.ClientGenerator.Initialize
+- uid: System.Collections.Generic.IEnumerable{GameDataObjects.RequestData}
+  commentId: T:System.Collections.Generic.IEnumerable{GameDataObjects.RequestData}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IEnumerable`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<RequestData>
+  nameWithType: IEnumerable<RequestData>
+  fullName: System.Collections.Generic.IEnumerable<GameDataObjects.RequestData>
+  nameWithType.vb: IEnumerable(Of RequestData)
+  fullName.vb: System.Collections.Generic.IEnumerable(Of GameDataObjects.RequestData)
+  name.vb: IEnumerable(Of RequestData)
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - uid: GameDataObjects.RequestData
+    name: RequestData
+    href: GameDataObjects.RequestData.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: GameDataObjects.RequestData
+    name: RequestData
+    href: GameDataObjects.RequestData.html
+  - name: )
+- uid: System.Collections.Generic.IEnumerable`1
+  commentId: T:System.Collections.Generic.IEnumerable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<T>
+  nameWithType: IEnumerable<T>
+  fullName: System.Collections.Generic.IEnumerable<T>
+  nameWithType.vb: IEnumerable(Of T)
+  fullName.vb: System.Collections.Generic.IEnumerable(Of T)
+  name.vb: IEnumerable(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: Clients.ClientGenerator.PlanDay*
+  commentId: Overload:Clients.ClientGenerator.PlanDay
+  href: Clients.ClientGenerator.html#Clients_ClientGenerator_PlanDay_System_Int32_System_Int32_System_Collections_Generic_IEnumerable_System_Int32__System_Collections_Generic_IEnumerable_Clients_ClientData__Researchers_ResearcherData_
+  name: PlanDay
+  nameWithType: ClientGenerator.PlanDay
+  fullName: Clients.ClientGenerator.PlanDay
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: System.Collections.Generic.IEnumerable{System.Int32}
+  commentId: T:System.Collections.Generic.IEnumerable{System.Int32}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IEnumerable`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<int>
+  nameWithType: IEnumerable<int>
+  fullName: System.Collections.Generic.IEnumerable<int>
+  nameWithType.vb: IEnumerable(Of Integer)
+  fullName.vb: System.Collections.Generic.IEnumerable(Of Integer)
+  name.vb: IEnumerable(Of Integer)
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: System.Collections.Generic.IEnumerable{Clients.ClientData}
+  commentId: T:System.Collections.Generic.IEnumerable{Clients.ClientData}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IEnumerable`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<ClientData>
+  nameWithType: IEnumerable<ClientData>
+  fullName: System.Collections.Generic.IEnumerable<Clients.ClientData>
+  nameWithType.vb: IEnumerable(Of ClientData)
+  fullName.vb: System.Collections.Generic.IEnumerable(Of Clients.ClientData)
+  name.vb: IEnumerable(Of ClientData)
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - uid: Clients.ClientData
+    name: ClientData
+    href: Clients.ClientData.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Clients.ClientData
+    name: ClientData
+    href: Clients.ClientData.html
+  - name: )
+- uid: Researchers.ResearcherData
+  commentId: T:Researchers.ResearcherData
+  parent: Researchers
+  href: Researchers.ResearcherData.html
+  name: ResearcherData
+  nameWithType: ResearcherData
+  fullName: Researchers.ResearcherData
+- uid: System.Collections.Generic.List{Clients.ClientData}
+  commentId: T:System.Collections.Generic.List{Clients.ClientData}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<ClientData>
+  nameWithType: List<ClientData>
+  fullName: System.Collections.Generic.List<Clients.ClientData>
+  nameWithType.vb: List(Of ClientData)
+  fullName.vb: System.Collections.Generic.List(Of Clients.ClientData)
+  name.vb: List(Of ClientData)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: Clients.ClientData
+    name: ClientData
+    href: Clients.ClientData.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Clients.ClientData
+    name: ClientData
+    href: Clients.ClientData.html
+  - name: )
+- uid: Researchers
+  commentId: N:Researchers
+  href: Researchers.html
+  name: Researchers
+  nameWithType: Researchers
+  fullName: Researchers
+- uid: System.Collections.Generic.List`1
+  commentId: T:System.Collections.Generic.List`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<T>
+  nameWithType: List<T>
+  fullName: System.Collections.Generic.List<T>
+  nameWithType.vb: List(Of T)
+  fullName.vb: System.Collections.Generic.List(Of T)
+  name.vb: List(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: Clients.ClientGenerator.CreateClientForRequest*
+  commentId: Overload:Clients.ClientGenerator.CreateClientForRequest
+  href: Clients.ClientGenerator.html#Clients_ClientGenerator_CreateClientForRequest_System_Int32_
+  name: CreateClientForRequest
+  nameWithType: ClientGenerator.CreateClientForRequest
+  fullName: Clients.ClientGenerator.CreateClientForRequest
+- uid: Clients.ClientData
+  commentId: T:Clients.ClientData
+  parent: Clients
+  href: Clients.ClientData.html
+  name: ClientData
+  nameWithType: ClientData
+  fullName: Clients.ClientData
+- uid: Clients.ClientGenerator.CalculateClientCount*
+  commentId: Overload:Clients.ClientGenerator.CalculateClientCount
+  href: Clients.ClientGenerator.html#Clients_ClientGenerator_CalculateClientCount_System_Int32_System_Int32_
+  name: CalculateClientCount
+  nameWithType: ClientGenerator.CalculateClientCount
+  fullName: Clients.ClientGenerator.CalculateClientCount

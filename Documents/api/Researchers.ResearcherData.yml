@@ -1,0 +1,1486 @@
+### YamlMime:ManagedReference
+items:
+- uid: Researchers.ResearcherData
+  commentId: T:Researchers.ResearcherData
+  id: ResearcherData
+  parent: Researchers
+  children:
+  - Researchers.ResearcherData.AddExperience(System.Int32)
+  - Researchers.ResearcherData.Appearance
+  - Researchers.ResearcherData.AssignClient(System.Int32)
+  - Researchers.ResearcherData.CanUseMethodology(System.Int32)
+  - Researchers.ResearcherData.CurrentClientId
+  - Researchers.ResearcherData.CurrentState
+  - Researchers.ResearcherData.Experience
+  - Researchers.ResearcherData.FinishAssignment(System.Int32)
+  - Researchers.ResearcherData.GetAdjustedDuration(System.Single)
+  - Researchers.ResearcherData.Id
+  - Researchers.ResearcherData.Init(System.Int32,System.String,Characters.NpcLook,System.Int32,System.Int32,System.Int32,System.Collections.Generic.IEnumerable{System.Int32},System.Int32,System.Boolean)
+  - Researchers.ResearcherData.IsAvailable
+  - Researchers.ResearcherData.IsMaxLevel
+  - Researchers.ResearcherData.IsPurchased
+  - Researchers.ResearcherData.IsStarter
+  - Researchers.ResearcherData.KnownMethodologyIds
+  - Researchers.ResearcherData.Level
+  - Researchers.ResearcherData.MethodologyUnlockedAt(System.Int32)
+  - Researchers.ResearcherData.Name
+  - Researchers.ResearcherData.NextLevelExperience
+  - Researchers.ResearcherData.Position
+  - Researchers.ResearcherData.Purchase(System.Int32)
+  - Researchers.ResearcherData.Quality
+  - Researchers.ResearcherData.Speed
+  - Researchers.ResearcherData.UnlockedMethodCount
+  langs:
+  - csharp
+  - vb
+  name: ResearcherData
+  nameWithType: ResearcherData
+  fullName: Researchers.ResearcherData
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ResearcherData
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+    startLine: 25
+  namespace: Researchers
+  summary: >-
+    The purpose of this class is to have the data for a researcher.
+
+    This contains the basic data points and some game logic, but does NOT have the game object.
+
+    This is needed so that we can track what researchers exist, but they don't need to be
+
+    instantiated yet.
+
+    The Researcher.cs script houses a ResearcherData object, and that script will be associated with a prefab.
+
+    This way, we can generate the Data for researchers, but don't have to spawn them in until they are purchased.
+  example: []
+  syntax:
+    content: >-
+      [Serializable]
+
+      public class ResearcherData
+    content.vb: >-
+      <Serializable>
+
+      Public Class ResearcherData
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+  attributes:
+  - type: System.SerializableAttribute
+    ctor: System.SerializableAttribute.#ctor
+    arguments: []
+- uid: Researchers.ResearcherData.Name
+  commentId: P:Researchers.ResearcherData.Name
+  id: Name
+  parent: Researchers.ResearcherData
+  langs:
+  - csharp
+  - vb
+  name: Name
+  nameWithType: ResearcherData.Name
+  fullName: Researchers.ResearcherData.Name
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Name
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+    startLine: 59
+  namespace: Researchers
+  summary: Properties
+  example: []
+  syntax:
+    content: public string Name { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public ReadOnly Property Name As String
+  overload: Researchers.ResearcherData.Name*
+- uid: Researchers.ResearcherData.Id
+  commentId: P:Researchers.ResearcherData.Id
+  id: Id
+  parent: Researchers.ResearcherData
+  langs:
+  - csharp
+  - vb
+  name: Id
+  nameWithType: ResearcherData.Id
+  fullName: Researchers.ResearcherData.Id
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Id
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+    startLine: 61
+  namespace: Researchers
+  summary: Unique id.
+  example: []
+  syntax:
+    content: public int Id { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property Id As Integer
+  overload: Researchers.ResearcherData.Id*
+- uid: Researchers.ResearcherData.IsStarter
+  commentId: P:Researchers.ResearcherData.IsStarter
+  id: IsStarter
+  parent: Researchers.ResearcherData
+  langs:
+  - csharp
+  - vb
+  name: IsStarter
+  nameWithType: ResearcherData.IsStarter
+  fullName: Researchers.ResearcherData.IsStarter
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: IsStarter
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+    startLine: 63
+  namespace: Researchers
+  summary: True for the researcher picked on the start screen.
+  example: []
+  syntax:
+    content: public bool IsStarter { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property IsStarter As Boolean
+  overload: Researchers.ResearcherData.IsStarter*
+- uid: Researchers.ResearcherData.Appearance
+  commentId: P:Researchers.ResearcherData.Appearance
+  id: Appearance
+  parent: Researchers.ResearcherData
+  langs:
+  - csharp
+  - vb
+  name: Appearance
+  nameWithType: ResearcherData.Appearance
+  fullName: Researchers.ResearcherData.Appearance
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Appearance
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+    startLine: 65
+  namespace: Researchers
+  summary: How they look.
+  example: []
+  syntax:
+    content: public NpcLook Appearance { get; }
+    parameters: []
+    return:
+      type: Characters.NpcLook
+    content.vb: Public ReadOnly Property Appearance As NpcLook
+  overload: Researchers.ResearcherData.Appearance*
+- uid: Researchers.ResearcherData.Experience
+  commentId: P:Researchers.ResearcherData.Experience
+  id: Experience
+  parent: Researchers.ResearcherData
+  langs:
+  - csharp
+  - vb
+  name: Experience
+  nameWithType: ResearcherData.Experience
+  fullName: Researchers.ResearcherData.Experience
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Experience
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+    startLine: 67
+  namespace: Researchers
+  summary: XP points.
+  example: []
+  syntax:
+    content: public int Experience { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property Experience As Integer
+  overload: Researchers.ResearcherData.Experience*
+- uid: Researchers.ResearcherData.Speed
+  commentId: P:Researchers.ResearcherData.Speed
+  id: Speed
+  parent: Researchers.ResearcherData
+  langs:
+  - csharp
+  - vb
+  name: Speed
+  nameWithType: ResearcherData.Speed
+  fullName: Researchers.ResearcherData.Speed
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Speed
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+    startLine: 69
+  namespace: Researchers
+  summary: Speed level. Higher is faster research.
+  example: []
+  syntax:
+    content: public int Speed { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property Speed As Integer
+  overload: Researchers.ResearcherData.Speed*
+- uid: Researchers.ResearcherData.Quality
+  commentId: P:Researchers.ResearcherData.Quality
+  id: Quality
+  parent: Researchers.ResearcherData
+  langs:
+  - csharp
+  - vb
+  name: Quality
+  nameWithType: ResearcherData.Quality
+  fullName: Researchers.ResearcherData.Quality
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Quality
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+    startLine: 71
+  namespace: Researchers
+  summary: Quality level. Higher pays more.
+  example: []
+  syntax:
+    content: public int Quality { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property Quality As Integer
+  overload: Researchers.ResearcherData.Quality*
+- uid: Researchers.ResearcherData.KnownMethodologyIds
+  commentId: P:Researchers.ResearcherData.KnownMethodologyIds
+  id: KnownMethodologyIds
+  parent: Researchers.ResearcherData
+  langs:
+  - csharp
+  - vb
+  name: KnownMethodologyIds
+  nameWithType: ResearcherData.KnownMethodologyIds
+  fullName: Researchers.ResearcherData.KnownMethodologyIds
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: KnownMethodologyIds
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+    startLine: 73
+  namespace: Researchers
+  summary: Methodology ids they can do.
+  example: []
+  syntax:
+    content: public IReadOnlyList<int> KnownMethodologyIds { get; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyList{System.Int32}
+    content.vb: Public ReadOnly Property KnownMethodologyIds As IReadOnlyList(Of Integer)
+  overload: Researchers.ResearcherData.KnownMethodologyIds*
+- uid: Researchers.ResearcherData.Position
+  commentId: P:Researchers.ResearcherData.Position
+  id: Position
+  parent: Researchers.ResearcherData
+  langs:
+  - csharp
+  - vb
+  name: Position
+  nameWithType: ResearcherData.Position
+  fullName: Researchers.ResearcherData.Position
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Position
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+    startLine: 75
+  namespace: Researchers
+  summary: Cubicle number, 0 when not hired.
+  example: []
+  syntax:
+    content: public int Position { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property Position As Integer
+  overload: Researchers.ResearcherData.Position*
+- uid: Researchers.ResearcherData.CurrentState
+  commentId: P:Researchers.ResearcherData.CurrentState
+  id: CurrentState
+  parent: Researchers.ResearcherData
+  langs:
+  - csharp
+  - vb
+  name: CurrentState
+  nameWithType: ResearcherData.CurrentState
+  fullName: Researchers.ResearcherData.CurrentState
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: CurrentState
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+    startLine: 77
+  namespace: Researchers
+  summary: What they are doing now.
+  example: []
+  syntax:
+    content: public ResearcherState CurrentState { get; }
+    parameters: []
+    return:
+      type: Researchers.ResearcherState
+    content.vb: Public ReadOnly Property CurrentState As ResearcherState
+  overload: Researchers.ResearcherData.CurrentState*
+- uid: Researchers.ResearcherData.CurrentClientId
+  commentId: P:Researchers.ResearcherData.CurrentClientId
+  id: CurrentClientId
+  parent: Researchers.ResearcherData
+  langs:
+  - csharp
+  - vb
+  name: CurrentClientId
+  nameWithType: ResearcherData.CurrentClientId
+  fullName: Researchers.ResearcherData.CurrentClientId
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: CurrentClientId
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+    startLine: 79
+  namespace: Researchers
+  summary: The client they're working for, or -1.
+  example: []
+  syntax:
+    content: public int CurrentClientId { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property CurrentClientId As Integer
+  overload: Researchers.ResearcherData.CurrentClientId*
+- uid: Researchers.ResearcherData.IsPurchased
+  commentId: P:Researchers.ResearcherData.IsPurchased
+  id: IsPurchased
+  parent: Researchers.ResearcherData
+  langs:
+  - csharp
+  - vb
+  name: IsPurchased
+  nameWithType: ResearcherData.IsPurchased
+  fullName: Researchers.ResearcherData.IsPurchased
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: IsPurchased
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+    startLine: 82
+  namespace: Researchers
+  summary: True if hired.
+  example: []
+  syntax:
+    content: public bool IsPurchased { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property IsPurchased As Boolean
+  overload: Researchers.ResearcherData.IsPurchased*
+- uid: Researchers.ResearcherData.IsAvailable
+  commentId: P:Researchers.ResearcherData.IsAvailable
+  id: IsAvailable
+  parent: Researchers.ResearcherData
+  langs:
+  - csharp
+  - vb
+  name: IsAvailable
+  nameWithType: ResearcherData.IsAvailable
+  fullName: Researchers.ResearcherData.IsAvailable
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: IsAvailable
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+    startLine: 84
+  namespace: Researchers
+  summary: True if hired and free to take a client.
+  example: []
+  syntax:
+    content: public bool IsAvailable { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property IsAvailable As Boolean
+  overload: Researchers.ResearcherData.IsAvailable*
+- uid: Researchers.ResearcherData.Level
+  commentId: P:Researchers.ResearcherData.Level
+  id: Level
+  parent: Researchers.ResearcherData
+  langs:
+  - csharp
+  - vb
+  name: Level
+  nameWithType: ResearcherData.Level
+  fullName: Researchers.ResearcherData.Level
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Level
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+    startLine: 87
+  namespace: Researchers
+  summary: '1 to 4, worked out from Experience (ResearcherLevels: 2 XP = level 2, 5 = 3, 10 = 4).'
+  example: []
+  syntax:
+    content: public int Level { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property Level As Integer
+  overload: Researchers.ResearcherData.Level*
+- uid: Researchers.ResearcherData.IsMaxLevel
+  commentId: P:Researchers.ResearcherData.IsMaxLevel
+  id: IsMaxLevel
+  parent: Researchers.ResearcherData
+  langs:
+  - csharp
+  - vb
+  name: IsMaxLevel
+  nameWithType: ResearcherData.IsMaxLevel
+  fullName: Researchers.ResearcherData.IsMaxLevel
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: IsMaxLevel
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+    startLine: 90
+  namespace: Researchers
+  summary: 'True at level 4: no more methodologies to unlock.'
+  example: []
+  syntax:
+    content: public bool IsMaxLevel { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property IsMaxLevel As Boolean
+  overload: Researchers.ResearcherData.IsMaxLevel*
+- uid: Researchers.ResearcherData.NextLevelExperience
+  commentId: P:Researchers.ResearcherData.NextLevelExperience
+  id: NextLevelExperience
+  parent: Researchers.ResearcherData
+  langs:
+  - csharp
+  - vb
+  name: NextLevelExperience
+  nameWithType: ResearcherData.NextLevelExperience
+  fullName: Researchers.ResearcherData.NextLevelExperience
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: NextLevelExperience
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+    startLine: 93
+  namespace: Researchers
+  summary: XP needed for the next level (e.g. 5 while at level 2), or -1 at the max level.
+  example: []
+  syntax:
+    content: public int NextLevelExperience { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property NextLevelExperience As Integer
+  overload: Researchers.ResearcherData.NextLevelExperience*
+- uid: Researchers.ResearcherData.UnlockedMethodCount
+  commentId: P:Researchers.ResearcherData.UnlockedMethodCount
+  id: UnlockedMethodCount
+  parent: Researchers.ResearcherData
+  langs:
+  - csharp
+  - vb
+  name: UnlockedMethodCount
+  nameWithType: ResearcherData.UnlockedMethodCount
+  fullName: Researchers.ResearcherData.UnlockedMethodCount
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: UnlockedMethodCount
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+    startLine: 99
+  namespace: Researchers
+  summary: >-
+    How many methodologies can be used: one per level, from the start of KnownMethodologyIds.
+
+    The list's order is the unlock order (index 0 at level 1). Never more than they know.
+  example: []
+  syntax:
+    content: public int UnlockedMethodCount { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property UnlockedMethodCount As Integer
+  overload: Researchers.ResearcherData.UnlockedMethodCount*
+- uid: Researchers.ResearcherData.CanUseMethodology(System.Int32)
+  commentId: M:Researchers.ResearcherData.CanUseMethodology(System.Int32)
+  id: CanUseMethodology(System.Int32)
+  parent: Researchers.ResearcherData
+  langs:
+  - csharp
+  - vb
+  name: CanUseMethodology(int)
+  nameWithType: ResearcherData.CanUseMethodology(int)
+  fullName: Researchers.ResearcherData.CanUseMethodology(int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: CanUseMethodology
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+    startLine: 102
+  namespace: Researchers
+  summary: True if this methodology is one they know AND have unlocked.
+  example: []
+  syntax:
+    content: public bool CanUseMethodology(int methodologyId)
+    parameters:
+    - id: methodologyId
+      type: System.Int32
+    return:
+      type: System.Boolean
+    content.vb: Public Function CanUseMethodology(methodologyId As Integer) As Boolean
+  overload: Researchers.ResearcherData.CanUseMethodology*
+  nameWithType.vb: ResearcherData.CanUseMethodology(Integer)
+  fullName.vb: Researchers.ResearcherData.CanUseMethodology(Integer)
+  name.vb: CanUseMethodology(Integer)
+- uid: Researchers.ResearcherData.MethodologyUnlockedAt(System.Int32)
+  commentId: M:Researchers.ResearcherData.MethodologyUnlockedAt(System.Int32)
+  id: MethodologyUnlockedAt(System.Int32)
+  parent: Researchers.ResearcherData
+  langs:
+  - csharp
+  - vb
+  name: MethodologyUnlockedAt(int)
+  nameWithType: ResearcherData.MethodologyUnlockedAt(int)
+  fullName: Researchers.ResearcherData.MethodologyUnlockedAt(int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: MethodologyUnlockedAt
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+    startLine: 109
+  namespace: Researchers
+  summary: The methodology a level unlocks (level 2 -&gt; KnownMethodologyIds[1]), or 0 if they don't know that many.
+  example: []
+  syntax:
+    content: public int MethodologyUnlockedAt(int level)
+    parameters:
+    - id: level
+      type: System.Int32
+    return:
+      type: System.Int32
+    content.vb: Public Function MethodologyUnlockedAt(level As Integer) As Integer
+  overload: Researchers.ResearcherData.MethodologyUnlockedAt*
+  nameWithType.vb: ResearcherData.MethodologyUnlockedAt(Integer)
+  fullName.vb: Researchers.ResearcherData.MethodologyUnlockedAt(Integer)
+  name.vb: MethodologyUnlockedAt(Integer)
+- uid: Researchers.ResearcherData.Init(System.Int32,System.String,Characters.NpcLook,System.Int32,System.Int32,System.Int32,System.Collections.Generic.IEnumerable{System.Int32},System.Int32,System.Boolean)
+  commentId: M:Researchers.ResearcherData.Init(System.Int32,System.String,Characters.NpcLook,System.Int32,System.Int32,System.Int32,System.Collections.Generic.IEnumerable{System.Int32},System.Int32,System.Boolean)
+  id: Init(System.Int32,System.String,Characters.NpcLook,System.Int32,System.Int32,System.Int32,System.Collections.Generic.IEnumerable{System.Int32},System.Int32,System.Boolean)
+  parent: Researchers.ResearcherData
+  langs:
+  - csharp
+  - vb
+  name: Init(int, string, NpcLook, int, int, int, IEnumerable<int>, int, bool)
+  nameWithType: ResearcherData.Init(int, string, NpcLook, int, int, int, IEnumerable<int>, int, bool)
+  fullName: Researchers.ResearcherData.Init(int, string, Characters.NpcLook, int, int, int, System.Collections.Generic.IEnumerable<int>, int, bool)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Init
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+    startLine: 118
+  namespace: Researchers
+  summary: Sets up a researcher's data in code (e.g. when generating from a hiring pool).
+  example: []
+  syntax:
+    content: public void Init(int newId, string newName, NpcLook newAppearance, int newExperience, int newSpeed, int newQuality, IEnumerable<int> methodologies = null, int newPosition = 0, bool starter = false)
+    parameters:
+    - id: newId
+      type: System.Int32
+    - id: newName
+      type: System.String
+    - id: newAppearance
+      type: Characters.NpcLook
+    - id: newExperience
+      type: System.Int32
+    - id: newSpeed
+      type: System.Int32
+    - id: newQuality
+      type: System.Int32
+    - id: methodologies
+      type: System.Collections.Generic.IEnumerable{System.Int32}
+    - id: newPosition
+      type: System.Int32
+    - id: starter
+      type: System.Boolean
+    content.vb: Public Sub Init(newId As Integer, newName As String, newAppearance As NpcLook, newExperience As Integer, newSpeed As Integer, newQuality As Integer, methodologies As IEnumerable(Of Integer) = Nothing, newPosition As Integer = 0, starter As Boolean = False)
+  overload: Researchers.ResearcherData.Init*
+  nameWithType.vb: ResearcherData.Init(Integer, String, NpcLook, Integer, Integer, Integer, IEnumerable(Of Integer), Integer, Boolean)
+  fullName.vb: Researchers.ResearcherData.Init(Integer, String, Characters.NpcLook, Integer, Integer, Integer, System.Collections.Generic.IEnumerable(Of Integer), Integer, Boolean)
+  name.vb: Init(Integer, String, NpcLook, Integer, Integer, Integer, IEnumerable(Of Integer), Integer, Boolean)
+- uid: Researchers.ResearcherData.Purchase(System.Int32)
+  commentId: M:Researchers.ResearcherData.Purchase(System.Int32)
+  id: Purchase(System.Int32)
+  parent: Researchers.ResearcherData
+  langs:
+  - csharp
+  - vb
+  name: Purchase(int)
+  nameWithType: ResearcherData.Purchase(int)
+  fullName: Researchers.ResearcherData.Purchase(int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Purchase
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+    startLine: 140
+  namespace: Researchers
+  summary: Buys the researcher and places them in the given cubicle (must be &gt;= 1).
+  example: []
+  syntax:
+    content: public bool Purchase(int cubicle)
+    parameters:
+    - id: cubicle
+      type: System.Int32
+    return:
+      type: System.Boolean
+    content.vb: Public Function Purchase(cubicle As Integer) As Boolean
+  overload: Researchers.ResearcherData.Purchase*
+  nameWithType.vb: ResearcherData.Purchase(Integer)
+  fullName.vb: Researchers.ResearcherData.Purchase(Integer)
+  name.vb: Purchase(Integer)
+- uid: Researchers.ResearcherData.AddExperience(System.Int32)
+  commentId: M:Researchers.ResearcherData.AddExperience(System.Int32)
+  id: AddExperience(System.Int32)
+  parent: Researchers.ResearcherData
+  langs:
+  - csharp
+  - vb
+  name: AddExperience(int)
+  nameWithType: ResearcherData.AddExperience(int)
+  fullName: Researchers.ResearcherData.AddExperience(int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: AddExperience
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+    startLine: 151
+  namespace: Researchers
+  summary: Experience. Level reads experience, so adding XP is all it takes to level up.
+  example: []
+  syntax:
+    content: public void AddExperience(int amount)
+    parameters:
+    - id: amount
+      type: System.Int32
+    content.vb: Public Sub AddExperience(amount As Integer)
+  overload: Researchers.ResearcherData.AddExperience*
+  nameWithType.vb: ResearcherData.AddExperience(Integer)
+  fullName.vb: Researchers.ResearcherData.AddExperience(Integer)
+  name.vb: AddExperience(Integer)
+- uid: Researchers.ResearcherData.AssignClient(System.Int32)
+  commentId: M:Researchers.ResearcherData.AssignClient(System.Int32)
+  id: AssignClient(System.Int32)
+  parent: Researchers.ResearcherData
+  langs:
+  - csharp
+  - vb
+  name: AssignClient(int)
+  nameWithType: ResearcherData.AssignClient(int)
+  fullName: Researchers.ResearcherData.AssignClient(int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: AssignClient
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+    startLine: 158
+  namespace: Researchers
+  summary: Begins assisting a client. Fails if not purchased or already busy.
+  example: []
+  syntax:
+    content: public bool AssignClient(int clientId)
+    parameters:
+    - id: clientId
+      type: System.Int32
+    return:
+      type: System.Boolean
+    content.vb: Public Function AssignClient(clientId As Integer) As Boolean
+  overload: Researchers.ResearcherData.AssignClient*
+  nameWithType.vb: ResearcherData.AssignClient(Integer)
+  fullName.vb: Researchers.ResearcherData.AssignClient(Integer)
+  name.vb: AssignClient(Integer)
+- uid: Researchers.ResearcherData.FinishAssignment(System.Int32)
+  commentId: M:Researchers.ResearcherData.FinishAssignment(System.Int32)
+  id: FinishAssignment(System.Int32)
+  parent: Researchers.ResearcherData
+  langs:
+  - csharp
+  - vb
+  name: FinishAssignment(int)
+  nameWithType: ResearcherData.FinishAssignment(int)
+  fullName: Researchers.ResearcherData.FinishAssignment(int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: FinishAssignment
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+    startLine: 167
+  namespace: Researchers
+  summary: Finishes the current assignment, adds the XP it earned and returns the researcher to Available.
+  example: []
+  syntax:
+    content: public void FinishAssignment(int experienceGained = 0)
+    parameters:
+    - id: experienceGained
+      type: System.Int32
+    content.vb: Public Sub FinishAssignment(experienceGained As Integer = 0)
+  overload: Researchers.ResearcherData.FinishAssignment*
+  nameWithType.vb: ResearcherData.FinishAssignment(Integer)
+  fullName.vb: Researchers.ResearcherData.FinishAssignment(Integer)
+  name.vb: FinishAssignment(Integer)
+- uid: Researchers.ResearcherData.GetAdjustedDuration(System.Single)
+  commentId: M:Researchers.ResearcherData.GetAdjustedDuration(System.Single)
+  id: GetAdjustedDuration(System.Single)
+  parent: Researchers.ResearcherData
+  langs:
+  - csharp
+  - vb
+  name: GetAdjustedDuration(float)
+  nameWithType: ResearcherData.GetAdjustedDuration(float)
+  fullName: Researchers.ResearcherData.GetAdjustedDuration(float)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: GetAdjustedDuration
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherData.cs
+    startLine: 182
+  namespace: Researchers
+  summary: >-
+    Duration of a task after applying this researcher's speed.
+
+    Higher speed finishes quicker.
+  example: []
+  syntax:
+    content: public float GetAdjustedDuration(float baseDuration)
+    parameters:
+    - id: baseDuration
+      type: System.Single
+    return:
+      type: System.Single
+    content.vb: Public Function GetAdjustedDuration(baseDuration As Single) As Single
+  overload: Researchers.ResearcherData.GetAdjustedDuration*
+  nameWithType.vb: ResearcherData.GetAdjustedDuration(Single)
+  fullName.vb: Researchers.ResearcherData.GetAdjustedDuration(Single)
+  name.vb: GetAdjustedDuration(Single)
+references:
+- uid: Researchers
+  commentId: N:Researchers
+  href: Researchers.html
+  name: Researchers
+  nameWithType: Researchers
+  fullName: Researchers
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Researchers.ResearcherData.Name*
+  commentId: Overload:Researchers.ResearcherData.Name
+  href: Researchers.ResearcherData.html#Researchers_ResearcherData_Name
+  name: Name
+  nameWithType: ResearcherData.Name
+  fullName: Researchers.ResearcherData.Name
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: Researchers.ResearcherData.Id*
+  commentId: Overload:Researchers.ResearcherData.Id
+  href: Researchers.ResearcherData.html#Researchers_ResearcherData_Id
+  name: Id
+  nameWithType: ResearcherData.Id
+  fullName: Researchers.ResearcherData.Id
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: Researchers.ResearcherData.IsStarter*
+  commentId: Overload:Researchers.ResearcherData.IsStarter
+  href: Researchers.ResearcherData.html#Researchers_ResearcherData_IsStarter
+  name: IsStarter
+  nameWithType: ResearcherData.IsStarter
+  fullName: Researchers.ResearcherData.IsStarter
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: Researchers.ResearcherData.Appearance*
+  commentId: Overload:Researchers.ResearcherData.Appearance
+  href: Researchers.ResearcherData.html#Researchers_ResearcherData_Appearance
+  name: Appearance
+  nameWithType: ResearcherData.Appearance
+  fullName: Researchers.ResearcherData.Appearance
+- uid: Characters.NpcLook
+  commentId: T:Characters.NpcLook
+  parent: Characters
+  href: Characters.NpcLook.html
+  name: NpcLook
+  nameWithType: NpcLook
+  fullName: Characters.NpcLook
+- uid: Characters
+  commentId: N:Characters
+  href: Characters.html
+  name: Characters
+  nameWithType: Characters
+  fullName: Characters
+- uid: Researchers.ResearcherData.Experience*
+  commentId: Overload:Researchers.ResearcherData.Experience
+  href: Researchers.ResearcherData.html#Researchers_ResearcherData_Experience
+  name: Experience
+  nameWithType: ResearcherData.Experience
+  fullName: Researchers.ResearcherData.Experience
+- uid: Researchers.ResearcherData.Speed*
+  commentId: Overload:Researchers.ResearcherData.Speed
+  href: Researchers.ResearcherData.html#Researchers_ResearcherData_Speed
+  name: Speed
+  nameWithType: ResearcherData.Speed
+  fullName: Researchers.ResearcherData.Speed
+- uid: Researchers.ResearcherData.Quality*
+  commentId: Overload:Researchers.ResearcherData.Quality
+  href: Researchers.ResearcherData.html#Researchers_ResearcherData_Quality
+  name: Quality
+  nameWithType: ResearcherData.Quality
+  fullName: Researchers.ResearcherData.Quality
+- uid: Researchers.ResearcherData.KnownMethodologyIds*
+  commentId: Overload:Researchers.ResearcherData.KnownMethodologyIds
+  href: Researchers.ResearcherData.html#Researchers_ResearcherData_KnownMethodologyIds
+  name: KnownMethodologyIds
+  nameWithType: ResearcherData.KnownMethodologyIds
+  fullName: Researchers.ResearcherData.KnownMethodologyIds
+- uid: System.Collections.Generic.IReadOnlyList{System.Int32}
+  commentId: T:System.Collections.Generic.IReadOnlyList{System.Int32}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<int>
+  nameWithType: IReadOnlyList<int>
+  fullName: System.Collections.Generic.IReadOnlyList<int>
+  nameWithType.vb: IReadOnlyList(Of Integer)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of Integer)
+  name.vb: IReadOnlyList(Of Integer)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: System.Collections.Generic.IReadOnlyList`1
+  commentId: T:System.Collections.Generic.IReadOnlyList`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<T>
+  nameWithType: IReadOnlyList<T>
+  fullName: System.Collections.Generic.IReadOnlyList<T>
+  nameWithType.vb: IReadOnlyList(Of T)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of T)
+  name.vb: IReadOnlyList(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: Researchers.ResearcherData.Position*
+  commentId: Overload:Researchers.ResearcherData.Position
+  href: Researchers.ResearcherData.html#Researchers_ResearcherData_Position
+  name: Position
+  nameWithType: ResearcherData.Position
+  fullName: Researchers.ResearcherData.Position
+- uid: Researchers.ResearcherData.CurrentState*
+  commentId: Overload:Researchers.ResearcherData.CurrentState
+  href: Researchers.ResearcherData.html#Researchers_ResearcherData_CurrentState
+  name: CurrentState
+  nameWithType: ResearcherData.CurrentState
+  fullName: Researchers.ResearcherData.CurrentState
+- uid: Researchers.ResearcherState
+  commentId: T:Researchers.ResearcherState
+  parent: Researchers
+  href: Researchers.ResearcherState.html
+  name: ResearcherState
+  nameWithType: ResearcherState
+  fullName: Researchers.ResearcherState
+- uid: Researchers.ResearcherData.CurrentClientId*
+  commentId: Overload:Researchers.ResearcherData.CurrentClientId
+  href: Researchers.ResearcherData.html#Researchers_ResearcherData_CurrentClientId
+  name: CurrentClientId
+  nameWithType: ResearcherData.CurrentClientId
+  fullName: Researchers.ResearcherData.CurrentClientId
+- uid: Researchers.ResearcherData.IsPurchased*
+  commentId: Overload:Researchers.ResearcherData.IsPurchased
+  href: Researchers.ResearcherData.html#Researchers_ResearcherData_IsPurchased
+  name: IsPurchased
+  nameWithType: ResearcherData.IsPurchased
+  fullName: Researchers.ResearcherData.IsPurchased
+- uid: Researchers.ResearcherData.IsAvailable*
+  commentId: Overload:Researchers.ResearcherData.IsAvailable
+  href: Researchers.ResearcherData.html#Researchers_ResearcherData_IsAvailable
+  name: IsAvailable
+  nameWithType: ResearcherData.IsAvailable
+  fullName: Researchers.ResearcherData.IsAvailable
+- uid: Researchers.ResearcherData.Level*
+  commentId: Overload:Researchers.ResearcherData.Level
+  href: Researchers.ResearcherData.html#Researchers_ResearcherData_Level
+  name: Level
+  nameWithType: ResearcherData.Level
+  fullName: Researchers.ResearcherData.Level
+- uid: Researchers.ResearcherData.IsMaxLevel*
+  commentId: Overload:Researchers.ResearcherData.IsMaxLevel
+  href: Researchers.ResearcherData.html#Researchers_ResearcherData_IsMaxLevel
+  name: IsMaxLevel
+  nameWithType: ResearcherData.IsMaxLevel
+  fullName: Researchers.ResearcherData.IsMaxLevel
+- uid: Researchers.ResearcherData.NextLevelExperience*
+  commentId: Overload:Researchers.ResearcherData.NextLevelExperience
+  href: Researchers.ResearcherData.html#Researchers_ResearcherData_NextLevelExperience
+  name: NextLevelExperience
+  nameWithType: ResearcherData.NextLevelExperience
+  fullName: Researchers.ResearcherData.NextLevelExperience
+- uid: Researchers.ResearcherData.UnlockedMethodCount*
+  commentId: Overload:Researchers.ResearcherData.UnlockedMethodCount
+  href: Researchers.ResearcherData.html#Researchers_ResearcherData_UnlockedMethodCount
+  name: UnlockedMethodCount
+  nameWithType: ResearcherData.UnlockedMethodCount
+  fullName: Researchers.ResearcherData.UnlockedMethodCount
+- uid: Researchers.ResearcherData.CanUseMethodology*
+  commentId: Overload:Researchers.ResearcherData.CanUseMethodology
+  href: Researchers.ResearcherData.html#Researchers_ResearcherData_CanUseMethodology_System_Int32_
+  name: CanUseMethodology
+  nameWithType: ResearcherData.CanUseMethodology
+  fullName: Researchers.ResearcherData.CanUseMethodology
+- uid: Researchers.ResearcherData.MethodologyUnlockedAt*
+  commentId: Overload:Researchers.ResearcherData.MethodologyUnlockedAt
+  href: Researchers.ResearcherData.html#Researchers_ResearcherData_MethodologyUnlockedAt_System_Int32_
+  name: MethodologyUnlockedAt
+  nameWithType: ResearcherData.MethodologyUnlockedAt
+  fullName: Researchers.ResearcherData.MethodologyUnlockedAt
+- uid: Researchers.ResearcherData.Init*
+  commentId: Overload:Researchers.ResearcherData.Init
+  href: Researchers.ResearcherData.html#Researchers_ResearcherData_Init_System_Int32_System_String_Characters_NpcLook_System_Int32_System_Int32_System_Int32_System_Collections_Generic_IEnumerable_System_Int32__System_Int32_System_Boolean_
+  name: Init
+  nameWithType: ResearcherData.Init
+  fullName: Researchers.ResearcherData.Init
+- uid: System.Collections.Generic.IEnumerable{System.Int32}
+  commentId: T:System.Collections.Generic.IEnumerable{System.Int32}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IEnumerable`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<int>
+  nameWithType: IEnumerable<int>
+  fullName: System.Collections.Generic.IEnumerable<int>
+  nameWithType.vb: IEnumerable(Of Integer)
+  fullName.vb: System.Collections.Generic.IEnumerable(Of Integer)
+  name.vb: IEnumerable(Of Integer)
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: System.Collections.Generic.IEnumerable`1
+  commentId: T:System.Collections.Generic.IEnumerable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<T>
+  nameWithType: IEnumerable<T>
+  fullName: System.Collections.Generic.IEnumerable<T>
+  nameWithType.vb: IEnumerable(Of T)
+  fullName.vb: System.Collections.Generic.IEnumerable(Of T)
+  name.vb: IEnumerable(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: Researchers.ResearcherData.Purchase*
+  commentId: Overload:Researchers.ResearcherData.Purchase
+  href: Researchers.ResearcherData.html#Researchers_ResearcherData_Purchase_System_Int32_
+  name: Purchase
+  nameWithType: ResearcherData.Purchase
+  fullName: Researchers.ResearcherData.Purchase
+- uid: Researchers.ResearcherData.AddExperience*
+  commentId: Overload:Researchers.ResearcherData.AddExperience
+  href: Researchers.ResearcherData.html#Researchers_ResearcherData_AddExperience_System_Int32_
+  name: AddExperience
+  nameWithType: ResearcherData.AddExperience
+  fullName: Researchers.ResearcherData.AddExperience
+- uid: Researchers.ResearcherData.AssignClient*
+  commentId: Overload:Researchers.ResearcherData.AssignClient
+  href: Researchers.ResearcherData.html#Researchers_ResearcherData_AssignClient_System_Int32_
+  name: AssignClient
+  nameWithType: ResearcherData.AssignClient
+  fullName: Researchers.ResearcherData.AssignClient
+- uid: Researchers.ResearcherData.FinishAssignment*
+  commentId: Overload:Researchers.ResearcherData.FinishAssignment
+  href: Researchers.ResearcherData.html#Researchers_ResearcherData_FinishAssignment_System_Int32_
+  name: FinishAssignment
+  nameWithType: ResearcherData.FinishAssignment
+  fullName: Researchers.ResearcherData.FinishAssignment
+- uid: Researchers.ResearcherData.GetAdjustedDuration*
+  commentId: Overload:Researchers.ResearcherData.GetAdjustedDuration
+  href: Researchers.ResearcherData.html#Researchers_ResearcherData_GetAdjustedDuration_System_Single_
+  name: GetAdjustedDuration
+  nameWithType: ResearcherData.GetAdjustedDuration
+  fullName: Researchers.ResearcherData.GetAdjustedDuration
+- uid: System.Single
+  commentId: T:System.Single
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.single
+  name: float
+  nameWithType: float
+  fullName: float
+  nameWithType.vb: Single
+  fullName.vb: Single
+  name.vb: Single

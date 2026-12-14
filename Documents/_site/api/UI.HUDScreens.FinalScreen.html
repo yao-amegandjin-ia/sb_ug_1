@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class FinalScreen | Research Frenzy </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class FinalScreen | Research Frenzy ">
+      
+      <meta name="description" content="Goes on the GameUI object. Its elements are in GameUI.uxml (&amp;quot;final-screen&amp;quot;). The very last screen, after the game summary: a title, some text tying back to the game, a hyperlink, and LEAVE / PLAY AGAIN at the bottom.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Research Frenzy">
+            Research Frenzy
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="UI.HUDScreens.FinalScreen">
+
+
+
+  <h1 id="UI_HUDScreens_FinalScreen" data-uid="UI.HUDScreens.FinalScreen" class="text-break">
+Class FinalScreen  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="UI.html">UI</a>.<a class="xref" href="UI.HUDScreens.html">HUDScreens</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>Goes on the GameUI object. Its elements are in GameUI.uxml (&quot;final-screen&quot;).
+The very last screen, after the game summary: a title, some text tying back to the game, a hyperlink,
+and LEAVE / PLAY AGAIN at the bottom.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class FinalScreen : GamePanel, IGameUIPart</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="UI.HUDScreens.GameUIPart.html">GameUIPart</a></div>
+      <div><a class="xref" href="UI.HUDScreens.GamePanel.html">GamePanel</a></div>
+      <div><span class="xref">FinalScreen</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="UI.HUDScreens.IGameUIPart.html">IGameUIPart</a></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="UI.HUDScreens.GamePanel.html#UI_HUDScreens_GamePanel_PausesGame">GamePanel.PausesGame</a>
+    </div>
+    <div>
+      <a class="xref" href="UI.HUDScreens.GamePanel.html#UI_HUDScreens_GamePanel_Panel">GamePanel.Panel</a>
+    </div>
+    <div>
+      <a class="xref" href="UI.HUDScreens.GamePanel.html#UI_HUDScreens_GamePanel_IsOpen">GamePanel.IsOpen</a>
+    </div>
+    <div>
+      <a class="xref" href="UI.HUDScreens.GamePanel.html#UI_HUDScreens_GamePanel_OnBind_VisualElement_">GamePanel.OnBind(VisualElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="UI.HUDScreens.GamePanel.html#UI_HUDScreens_GamePanel_OnHidden">GamePanel.OnHidden()</a>
+    </div>
+    <div>
+      <a class="xref" href="UI.HUDScreens.GamePanel.html#UI_HUDScreens_GamePanel_Show">GamePanel.Show()</a>
+    </div>
+    <div>
+      <a class="xref" href="UI.HUDScreens.GamePanel.html#UI_HUDScreens_GamePanel_Close">GamePanel.Close()</a>
+    </div>
+    <div>
+      <a class="xref" href="UI.HUDScreens.GamePanel.html#UI_HUDScreens_GamePanel_OnDisable">GamePanel.OnDisable()</a>
+    </div>
+    <div>
+      <a class="xref" href="UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_Root">GameUIPart.Root</a>
+    </div>
+    <div>
+      <a class="xref" href="UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_Bind_VisualElement_">GameUIPart.Bind(VisualElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_Find__1_System_String_">GameUIPart.Find&lt;T&gt;(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_HookButton_System_String_System_Action_">GameUIPart.HookButton(string, Action)</a>
+    </div>
+  </dd></dl>
+
+
+
+
+  <h2 id="UI_HUDScreens_FinalScreen_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>EVERYTHING ON IT IS SET ON THIS COMPONENT'S INSPECTOR: the title, the text, the link's words and address,
+and the two button names. Change them there (even in Play mode: OnValidate shows the change straight away).</p>
+<p>The link uses Application.OpenURL, which opens a new browser tab in a WebGL build (and the default browser on
+desktop). The buttons only fire events; UIInitializer logs them and leaves / starts again.</p>
+</div>
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="UI_HUDScreens_FinalScreen_LeaveUrl_" data-uid="UI.HUDScreens.FinalScreen.LeaveUrl*"></a>
+
+  <h3 id="UI_HUDScreens_FinalScreen_LeaveUrl" data-uid="UI.HUDScreens.FinalScreen.LeaveUrl">
+  LeaveUrl
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The page opened by the Leave button.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string LeaveUrl { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="UI_HUDScreens_FinalScreen_PanelName_" data-uid="UI.HUDScreens.FinalScreen.PanelName*"></a>
+
+  <h3 id="UI_HUDScreens_FinalScreen_PanelName" data-uid="UI.HUDScreens.FinalScreen.PanelName">
+  PanelName
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The name of this panel's element in GameUI.uxml, e.g. &quot;codex&quot;.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override string PanelName { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="UI_HUDScreens_FinalScreen_BindPanel_" data-uid="UI.HUDScreens.FinalScreen.BindPanel*"></a>
+
+  <h3 id="UI_HUDScreens_FinalScreen_BindPanel_VisualElement_" data-uid="UI.HUDScreens.FinalScreen.BindPanel(VisualElement)">
+  BindPanel(VisualElement)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Look up the panel's elements and hook up its buttons. Panel and Root are already set.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override void BindPanel(VisualElement root)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>root</code> <span class="xref">VisualElement</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="UI_HUDScreens_FinalScreen_OnShown_" data-uid="UI.HUDScreens.FinalScreen.OnShown*"></a>
+
+  <h3 id="UI_HUDScreens_FinalScreen_OnShown" data-uid="UI.HUDScreens.FinalScreen.OnShown">
+  OnShown()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The panel just opened (or the UI reloaded while it was open). Fill in what it shows here.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override void OnShown()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="UI_HUDScreens_FinalScreen_Open_" data-uid="UI.HUDScreens.FinalScreen.Open*"></a>
+
+  <h3 id="UI_HUDScreens_FinalScreen_Open" data-uid="UI.HUDScreens.FinalScreen.Open">
+  Open()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Shows the final screen.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Open()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="events">Events
+</h2>
+
+
+
+  <h3 id="UI_HUDScreens_FinalScreen_LeaveClicked" data-uid="UI.HUDScreens.FinalScreen.LeaveClicked">
+  LeaveClicked
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>LEAVE was pressed.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event Action LeaveClicked</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action">Action</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="UI_HUDScreens_FinalScreen_LinkClicked" data-uid="UI.HUDScreens.FinalScreen.LinkClicked">
+  LinkClicked
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The link was clicked (gives the address). UIInitializer logs it; this script opens it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event Action&lt;string&gt; LinkClicked</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="UI_HUDScreens_FinalScreen_PlayAgainClicked" data-uid="UI.HUDScreens.FinalScreen.PlayAgainClicked">
+  PlayAgainClicked
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>PLAY AGAIN was pressed.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event Action PlayAgainClicked</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action">Action</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

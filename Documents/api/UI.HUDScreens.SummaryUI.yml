@@ -1,0 +1,653 @@
+### YamlMime:ManagedReference
+items:
+- uid: UI.HUDScreens.SummaryUI
+  commentId: T:UI.HUDScreens.SummaryUI
+  id: SummaryUI
+  parent: UI.HUDScreens
+  children:
+  - UI.HUDScreens.SummaryUI.AnswerRow(System.String,System.String,System.Int32)
+  - UI.HUDScreens.SummaryUI.Card(System.String,System.String,VisualElement@)
+  - UI.HUDScreens.SummaryUI.FormatTime(System.Int32)
+  - UI.HUDScreens.SummaryUI.Money(System.Int32)
+  - UI.HUDScreens.SummaryUI.Tag(System.String,System.String)
+  - UI.HUDScreens.SummaryUI.Text(System.String,System.String)
+  - UI.HUDScreens.SummaryUI.Tile(System.String,System.String,System.String)
+  langs:
+  - csharp
+  - vb
+  name: SummaryUI
+  nameWithType: SummaryUI
+  fullName: UI.HUDScreens.SummaryUI
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/SummaryUI.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: SummaryUI
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/SummaryUI.cs
+    startLine: 16
+  namespace: UI.HUDScreens
+  summary: >-
+    Builds the pieces the results screens share, so each screen only says WHAT to show.
+
+    The day summary, the quiz results, the game over screen and the game summary all use the same tiles, cards and
+
+    answer rows (the summary-tile, study-card and answer-row classes in GameUI.uss).
+  remarks: >-
+    Tile       a big number with a small label under it ("3" / "BEST"), coloured by a class (best, good, wrong, lost)
+
+    Card       a white card with a title on the left and a row of tags on the right
+
+    Tag        a coloured result tag ("BEST METHOD", "CORRECT")
+
+    AnswerRow  "YOUR ANSWER  [5] Survey" (the badge is only there when there's a methodology)
+
+    Money / FormatTime   "$1,250" and "2:05", written the same way everywhere
+  example: []
+  syntax:
+    content: public static class SummaryUI
+    content.vb: Public Module SummaryUI
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: UI.HUDScreens.SummaryUI.Text(System.String,System.String)
+  commentId: M:UI.HUDScreens.SummaryUI.Text(System.String,System.String)
+  id: Text(System.String,System.String)
+  parent: UI.HUDScreens.SummaryUI
+  langs:
+  - csharp
+  - vb
+  name: Text(string, string)
+  nameWithType: SummaryUI.Text(string, string)
+  fullName: UI.HUDScreens.SummaryUI.Text(string, string)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/SummaryUI.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Text
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/SummaryUI.cs
+    startLine: 19
+  namespace: UI.HUDScreens
+  summary: A label with one USS class. Most of the pieces below are made of these.
+  example: []
+  syntax:
+    content: public static Label Text(string text, string className)
+    parameters:
+    - id: text
+      type: System.String
+    - id: className
+      type: System.String
+    return:
+      type: Label
+    content.vb: Public Shared Function Text(text As String, className As String) As Label
+  overload: UI.HUDScreens.SummaryUI.Text*
+  nameWithType.vb: SummaryUI.Text(String, String)
+  fullName.vb: UI.HUDScreens.SummaryUI.Text(String, String)
+  name.vb: Text(String, String)
+- uid: UI.HUDScreens.SummaryUI.Tile(System.String,System.String,System.String)
+  commentId: M:UI.HUDScreens.SummaryUI.Tile(System.String,System.String,System.String)
+  id: Tile(System.String,System.String,System.String)
+  parent: UI.HUDScreens.SummaryUI
+  langs:
+  - csharp
+  - vb
+  name: Tile(string, string, string)
+  nameWithType: SummaryUI.Tile(string, string, string)
+  fullName: UI.HUDScreens.SummaryUI.Tile(string, string, string)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/SummaryUI.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Tile
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/SummaryUI.cs
+    startLine: 27
+  namespace: UI.HUDScreens
+  summary: 'A summary tile: the value big, the label small under it. colorClass is best, good, wrong or lost.'
+  example: []
+  syntax:
+    content: public static VisualElement Tile(string label, string value, string colorClass)
+    parameters:
+    - id: label
+      type: System.String
+    - id: value
+      type: System.String
+    - id: colorClass
+      type: System.String
+    return:
+      type: VisualElement
+    content.vb: Public Shared Function Tile(label As String, value As String, colorClass As String) As VisualElement
+  overload: UI.HUDScreens.SummaryUI.Tile*
+  nameWithType.vb: SummaryUI.Tile(String, String, String)
+  fullName.vb: UI.HUDScreens.SummaryUI.Tile(String, String, String)
+  name.vb: Tile(String, String, String)
+- uid: UI.HUDScreens.SummaryUI.Card(System.String,System.String,VisualElement@)
+  commentId: M:UI.HUDScreens.SummaryUI.Card(System.String,System.String,VisualElement@)
+  id: Card(System.String,System.String,VisualElement@)
+  parent: UI.HUDScreens.SummaryUI
+  langs:
+  - csharp
+  - vb
+  name: Card(string, string, out VisualElement)
+  nameWithType: SummaryUI.Card(string, string, out VisualElement)
+  fullName: UI.HUDScreens.SummaryUI.Card(string, string, out VisualElement)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/SummaryUI.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Card
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/SummaryUI.cs
+    startLine: 42
+  namespace: UI.HUDScreens
+  summary: >-
+    A result card with its top row: the title on the left, and an empty box on the right (given back as right)
+
+    for the tags, money, time... rightClass is the USS class of that box (study-tags or quiz-card-right).
+
+    Add the rest of the card (problem text, answer rows) to the card that comes back.
+  example: []
+  syntax:
+    content: public static VisualElement Card(string title, string rightClass, out VisualElement right)
+    parameters:
+    - id: title
+      type: System.String
+    - id: rightClass
+      type: System.String
+    - id: right
+      type: VisualElement
+    return:
+      type: VisualElement
+    content.vb: Public Shared Function Card(title As String, rightClass As String, right As VisualElement) As VisualElement
+  overload: UI.HUDScreens.SummaryUI.Card*
+  nameWithType.vb: SummaryUI.Card(String, String, VisualElement)
+  fullName.vb: UI.HUDScreens.SummaryUI.Card(String, String, VisualElement)
+  name.vb: Card(String, String, VisualElement)
+- uid: UI.HUDScreens.SummaryUI.Tag(System.String,System.String)
+  commentId: M:UI.HUDScreens.SummaryUI.Tag(System.String,System.String)
+  id: Tag(System.String,System.String)
+  parent: UI.HUDScreens.SummaryUI
+  langs:
+  - csharp
+  - vb
+  name: Tag(string, string)
+  nameWithType: SummaryUI.Tag(string, string)
+  fullName: UI.HUDScreens.SummaryUI.Tag(string, string)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/SummaryUI.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Tag
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/SummaryUI.cs
+    startLine: 60
+  namespace: UI.HUDScreens
+  summary: A coloured tag, e.g. "BEST METHOD". colorClass is best, good, wrong or lost.
+  example: []
+  syntax:
+    content: public static Label Tag(string text, string colorClass)
+    parameters:
+    - id: text
+      type: System.String
+    - id: colorClass
+      type: System.String
+    return:
+      type: Label
+    content.vb: Public Shared Function Tag(text As String, colorClass As String) As Label
+  overload: UI.HUDScreens.SummaryUI.Tag*
+  nameWithType.vb: SummaryUI.Tag(String, String)
+  fullName.vb: UI.HUDScreens.SummaryUI.Tag(String, String)
+  name.vb: Tag(String, String)
+- uid: UI.HUDScreens.SummaryUI.AnswerRow(System.String,System.String,System.Int32)
+  commentId: M:UI.HUDScreens.SummaryUI.AnswerRow(System.String,System.String,System.Int32)
+  id: AnswerRow(System.String,System.String,System.Int32)
+  parent: UI.HUDScreens.SummaryUI
+  langs:
+  - csharp
+  - vb
+  name: AnswerRow(string, string, int)
+  nameWithType: SummaryUI.AnswerRow(string, string, int)
+  fullName: UI.HUDScreens.SummaryUI.AnswerRow(string, string, int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/SummaryUI.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: AnswerRow
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/SummaryUI.cs
+    startLine: 68
+  namespace: UI.HUDScreens
+  summary: "\"YOUR ANSWER  [5]  Survey\". methodId above 0 adds the methodology's number badge."
+  example: []
+  syntax:
+    content: public static VisualElement AnswerRow(string label, string text, int methodId = 0)
+    parameters:
+    - id: label
+      type: System.String
+    - id: text
+      type: System.String
+    - id: methodId
+      type: System.Int32
+    return:
+      type: VisualElement
+    content.vb: Public Shared Function AnswerRow(label As String, text As String, methodId As Integer = 0) As VisualElement
+  overload: UI.HUDScreens.SummaryUI.AnswerRow*
+  nameWithType.vb: SummaryUI.AnswerRow(String, String, Integer)
+  fullName.vb: UI.HUDScreens.SummaryUI.AnswerRow(String, String, Integer)
+  name.vb: AnswerRow(String, String, Integer)
+- uid: UI.HUDScreens.SummaryUI.Money(System.Int32)
+  commentId: M:UI.HUDScreens.SummaryUI.Money(System.Int32)
+  id: Money(System.Int32)
+  parent: UI.HUDScreens.SummaryUI
+  langs:
+  - csharp
+  - vb
+  name: Money(int)
+  nameWithType: SummaryUI.Money(int)
+  fullName: UI.HUDScreens.SummaryUI.Money(int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/SummaryUI.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Money
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/SummaryUI.cs
+    startLine: 86
+  namespace: UI.HUDScreens
+  summary: "\"$1,250\""
+  example: []
+  syntax:
+    content: public static string Money(int amount)
+    parameters:
+    - id: amount
+      type: System.Int32
+    return:
+      type: System.String
+    content.vb: Public Shared Function Money(amount As Integer) As String
+  overload: UI.HUDScreens.SummaryUI.Money*
+  nameWithType.vb: SummaryUI.Money(Integer)
+  fullName.vb: UI.HUDScreens.SummaryUI.Money(Integer)
+  name.vb: Money(Integer)
+- uid: UI.HUDScreens.SummaryUI.FormatTime(System.Int32)
+  commentId: M:UI.HUDScreens.SummaryUI.FormatTime(System.Int32)
+  id: FormatTime(System.Int32)
+  parent: UI.HUDScreens.SummaryUI
+  langs:
+  - csharp
+  - vb
+  name: FormatTime(int)
+  nameWithType: SummaryUI.FormatTime(int)
+  fullName: UI.HUDScreens.SummaryUI.FormatTime(int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/SummaryUI.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: FormatTime
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/SummaryUI.cs
+    startLine: 89
+  namespace: UI.HUDScreens
+  summary: "\"2:05\" from 125 seconds. Round the seconds first the way the screen needs (up for a countdown)."
+  example: []
+  syntax:
+    content: public static string FormatTime(int totalSeconds)
+    parameters:
+    - id: totalSeconds
+      type: System.Int32
+    return:
+      type: System.String
+    content.vb: Public Shared Function FormatTime(totalSeconds As Integer) As String
+  overload: UI.HUDScreens.SummaryUI.FormatTime*
+  nameWithType.vb: SummaryUI.FormatTime(Integer)
+  fullName.vb: UI.HUDScreens.SummaryUI.FormatTime(Integer)
+  name.vb: FormatTime(Integer)
+references:
+- uid: UI.HUDScreens
+  commentId: N:UI.HUDScreens
+  href: UI.html
+  name: UI.HUDScreens
+  nameWithType: UI.HUDScreens
+  fullName: UI.HUDScreens
+  spec.csharp:
+  - uid: UI
+    name: UI
+    href: UI.html
+  - name: .
+  - uid: UI.HUDScreens
+    name: HUDScreens
+    href: UI.HUDScreens.html
+  spec.vb:
+  - uid: UI
+    name: UI
+    href: UI.html
+  - name: .
+  - uid: UI.HUDScreens
+    name: HUDScreens
+    href: UI.HUDScreens.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: UI.HUDScreens.SummaryUI.Text*
+  commentId: Overload:UI.HUDScreens.SummaryUI.Text
+  href: UI.HUDScreens.SummaryUI.html#UI_HUDScreens_SummaryUI_Text_System_String_System_String_
+  name: Text
+  nameWithType: SummaryUI.Text
+  fullName: UI.HUDScreens.SummaryUI.Text
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: Label
+  isExternal: true
+  name: Label
+  nameWithType: Label
+  fullName: Label
+- uid: UI.HUDScreens.SummaryUI.Tile*
+  commentId: Overload:UI.HUDScreens.SummaryUI.Tile
+  href: UI.HUDScreens.SummaryUI.html#UI_HUDScreens_SummaryUI_Tile_System_String_System_String_System_String_
+  name: Tile
+  nameWithType: SummaryUI.Tile
+  fullName: UI.HUDScreens.SummaryUI.Tile
+- uid: VisualElement
+  isExternal: true
+  name: VisualElement
+  nameWithType: VisualElement
+  fullName: VisualElement
+- uid: UI.HUDScreens.SummaryUI.Card*
+  commentId: Overload:UI.HUDScreens.SummaryUI.Card
+  href: UI.HUDScreens.SummaryUI.html#UI_HUDScreens_SummaryUI_Card_System_String_System_String_VisualElement__
+  name: Card
+  nameWithType: SummaryUI.Card
+  fullName: UI.HUDScreens.SummaryUI.Card
+- uid: UI.HUDScreens.SummaryUI.Tag*
+  commentId: Overload:UI.HUDScreens.SummaryUI.Tag
+  href: UI.HUDScreens.SummaryUI.html#UI_HUDScreens_SummaryUI_Tag_System_String_System_String_
+  name: Tag
+  nameWithType: SummaryUI.Tag
+  fullName: UI.HUDScreens.SummaryUI.Tag
+- uid: UI.HUDScreens.SummaryUI.AnswerRow*
+  commentId: Overload:UI.HUDScreens.SummaryUI.AnswerRow
+  href: UI.HUDScreens.SummaryUI.html#UI_HUDScreens_SummaryUI_AnswerRow_System_String_System_String_System_Int32_
+  name: AnswerRow
+  nameWithType: SummaryUI.AnswerRow
+  fullName: UI.HUDScreens.SummaryUI.AnswerRow
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: UI.HUDScreens.SummaryUI.Money*
+  commentId: Overload:UI.HUDScreens.SummaryUI.Money
+  href: UI.HUDScreens.SummaryUI.html#UI_HUDScreens_SummaryUI_Money_System_Int32_
+  name: Money
+  nameWithType: SummaryUI.Money
+  fullName: UI.HUDScreens.SummaryUI.Money
+- uid: UI.HUDScreens.SummaryUI.FormatTime*
+  commentId: Overload:UI.HUDScreens.SummaryUI.FormatTime
+  href: UI.HUDScreens.SummaryUI.html#UI_HUDScreens_SummaryUI_FormatTime_System_Int32_
+  name: FormatTime
+  nameWithType: SummaryUI.FormatTime
+  fullName: UI.HUDScreens.SummaryUI.FormatTime

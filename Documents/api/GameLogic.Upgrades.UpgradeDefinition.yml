@@ -1,0 +1,458 @@
+### YamlMime:ManagedReference
+items:
+- uid: GameLogic.Upgrades.UpgradeDefinition
+  commentId: T:GameLogic.Upgrades.UpgradeDefinition
+  id: UpgradeDefinition
+  parent: GameLogic.Upgrades
+  children:
+  - GameLogic.Upgrades.UpgradeDefinition.AmountAt(System.Int32)
+  - GameLogic.Upgrades.UpgradeDefinition.AmountPerLevel
+  - GameLogic.Upgrades.UpgradeDefinition.CostForNextLevel(System.Int32)
+  - GameLogic.Upgrades.UpgradeDefinition.Description
+  - GameLogic.Upgrades.UpgradeDefinition.DisplayName
+  - GameLogic.Upgrades.UpgradeDefinition.Effect
+  - GameLogic.Upgrades.UpgradeDefinition.Icon
+  - GameLogic.Upgrades.UpgradeDefinition.Id
+  - GameLogic.Upgrades.UpgradeDefinition.MaxLevel
+  langs:
+  - csharp
+  - vb
+  name: UpgradeDefinition
+  nameWithType: UpgradeDefinition
+  fullName: GameLogic.Upgrades.UpgradeDefinition
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeDefinition.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: UpgradeDefinition
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeDefinition.cs
+    startLine: 11
+  namespace: GameLogic.Upgrades
+  summary: >-
+    UpgradeDefinition allows for modular upgrades to be added.
+
+    This sets up one upgrade the player can buy and saves it as an asset.
+
+
+    To make an upgrade: Create &gt; Research Frenzy &gt; Upgrade, then fill in data points.
+
+    Then, add to Upgrades list in the controller.
+  example: []
+  syntax:
+    content: 'public class UpgradeDefinition : ScriptableObject'
+    content.vb: Public Class UpgradeDefinition Inherits ScriptableObject
+  inheritance:
+  - System.Object
+- uid: GameLogic.Upgrades.UpgradeDefinition.Id
+  commentId: P:GameLogic.Upgrades.UpgradeDefinition.Id
+  id: Id
+  parent: GameLogic.Upgrades.UpgradeDefinition
+  langs:
+  - csharp
+  - vb
+  name: Id
+  nameWithType: UpgradeDefinition.Id
+  fullName: GameLogic.Upgrades.UpgradeDefinition.Id
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeDefinition.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Id
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeDefinition.cs
+    startLine: 37
+  namespace: GameLogic.Upgrades
+  summary: falls back to the asset's file name if the Id box was left empty
+  example: []
+  syntax:
+    content: public string Id { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public ReadOnly Property Id As String
+  overload: GameLogic.Upgrades.UpgradeDefinition.Id*
+- uid: GameLogic.Upgrades.UpgradeDefinition.DisplayName
+  commentId: P:GameLogic.Upgrades.UpgradeDefinition.DisplayName
+  id: DisplayName
+  parent: GameLogic.Upgrades.UpgradeDefinition
+  langs:
+  - csharp
+  - vb
+  name: DisplayName
+  nameWithType: UpgradeDefinition.DisplayName
+  fullName: GameLogic.Upgrades.UpgradeDefinition.DisplayName
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeDefinition.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: DisplayName
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeDefinition.cs
+    startLine: 39
+  namespace: GameLogic.Upgrades
+  summary: Name shown in the shop.
+  example: []
+  syntax:
+    content: public string DisplayName { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public ReadOnly Property DisplayName As String
+  overload: GameLogic.Upgrades.UpgradeDefinition.DisplayName*
+- uid: GameLogic.Upgrades.UpgradeDefinition.Description
+  commentId: P:GameLogic.Upgrades.UpgradeDefinition.Description
+  id: Description
+  parent: GameLogic.Upgrades.UpgradeDefinition
+  langs:
+  - csharp
+  - vb
+  name: Description
+  nameWithType: UpgradeDefinition.Description
+  fullName: GameLogic.Upgrades.UpgradeDefinition.Description
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeDefinition.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Description
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeDefinition.cs
+    startLine: 41
+  namespace: GameLogic.Upgrades
+  summary: Text shown in the shop.
+  example: []
+  syntax:
+    content: public string Description { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public ReadOnly Property Description As String
+  overload: GameLogic.Upgrades.UpgradeDefinition.Description*
+- uid: GameLogic.Upgrades.UpgradeDefinition.Icon
+  commentId: P:GameLogic.Upgrades.UpgradeDefinition.Icon
+  id: Icon
+  parent: GameLogic.Upgrades.UpgradeDefinition
+  langs:
+  - csharp
+  - vb
+  name: Icon
+  nameWithType: UpgradeDefinition.Icon
+  fullName: GameLogic.Upgrades.UpgradeDefinition.Icon
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeDefinition.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Icon
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeDefinition.cs
+    startLine: 43
+  namespace: GameLogic.Upgrades
+  summary: Shop icon.
+  example: []
+  syntax:
+    content: public Sprite Icon { get; }
+    parameters: []
+    return:
+      type: Sprite
+    content.vb: Public ReadOnly Property Icon As Sprite
+  overload: GameLogic.Upgrades.UpgradeDefinition.Icon*
+- uid: GameLogic.Upgrades.UpgradeDefinition.MaxLevel
+  commentId: P:GameLogic.Upgrades.UpgradeDefinition.MaxLevel
+  id: MaxLevel
+  parent: GameLogic.Upgrades.UpgradeDefinition
+  langs:
+  - csharp
+  - vb
+  name: MaxLevel
+  nameWithType: UpgradeDefinition.MaxLevel
+  fullName: GameLogic.Upgrades.UpgradeDefinition.MaxLevel
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeDefinition.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: MaxLevel
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeDefinition.cs
+    startLine: 45
+  namespace: GameLogic.Upgrades
+  summary: Highest level that can be bought.
+  example: []
+  syntax:
+    content: public int MaxLevel { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property MaxLevel As Integer
+  overload: GameLogic.Upgrades.UpgradeDefinition.MaxLevel*
+- uid: GameLogic.Upgrades.UpgradeDefinition.Effect
+  commentId: P:GameLogic.Upgrades.UpgradeDefinition.Effect
+  id: Effect
+  parent: GameLogic.Upgrades.UpgradeDefinition
+  langs:
+  - csharp
+  - vb
+  name: Effect
+  nameWithType: UpgradeDefinition.Effect
+  fullName: GameLogic.Upgrades.UpgradeDefinition.Effect
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeDefinition.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Effect
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeDefinition.cs
+    startLine: 47
+  namespace: GameLogic.Upgrades
+  summary: What it changes.
+  example: []
+  syntax:
+    content: public UpgradeEffect Effect { get; }
+    parameters: []
+    return:
+      type: GameLogic.Upgrades.UpgradeEffect
+    content.vb: Public ReadOnly Property Effect As UpgradeEffect
+  overload: GameLogic.Upgrades.UpgradeDefinition.Effect*
+- uid: GameLogic.Upgrades.UpgradeDefinition.AmountPerLevel
+  commentId: P:GameLogic.Upgrades.UpgradeDefinition.AmountPerLevel
+  id: AmountPerLevel
+  parent: GameLogic.Upgrades.UpgradeDefinition
+  langs:
+  - csharp
+  - vb
+  name: AmountPerLevel
+  nameWithType: UpgradeDefinition.AmountPerLevel
+  fullName: GameLogic.Upgrades.UpgradeDefinition.AmountPerLevel
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeDefinition.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: AmountPerLevel
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeDefinition.cs
+    startLine: 49
+  namespace: GameLogic.Upgrades
+  summary: How much each level adds.
+  example: []
+  syntax:
+    content: public float AmountPerLevel { get; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public ReadOnly Property AmountPerLevel As Single
+  overload: GameLogic.Upgrades.UpgradeDefinition.AmountPerLevel*
+- uid: GameLogic.Upgrades.UpgradeDefinition.CostForNextLevel(System.Int32)
+  commentId: M:GameLogic.Upgrades.UpgradeDefinition.CostForNextLevel(System.Int32)
+  id: CostForNextLevel(System.Int32)
+  parent: GameLogic.Upgrades.UpgradeDefinition
+  langs:
+  - csharp
+  - vb
+  name: CostForNextLevel(int)
+  nameWithType: UpgradeDefinition.CostForNextLevel(int)
+  fullName: GameLogic.Upgrades.UpgradeDefinition.CostForNextLevel(int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeDefinition.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: CostForNextLevel
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeDefinition.cs
+    startLine: 52
+  namespace: GameLogic.Upgrades
+  summary: Price to go from currentLevel to currentLevel + 1.
+  example: []
+  syntax:
+    content: public int CostForNextLevel(int currentLevel)
+    parameters:
+    - id: currentLevel
+      type: System.Int32
+    return:
+      type: System.Int32
+    content.vb: Public Function CostForNextLevel(currentLevel As Integer) As Integer
+  overload: GameLogic.Upgrades.UpgradeDefinition.CostForNextLevel*
+  nameWithType.vb: UpgradeDefinition.CostForNextLevel(Integer)
+  fullName.vb: GameLogic.Upgrades.UpgradeDefinition.CostForNextLevel(Integer)
+  name.vb: CostForNextLevel(Integer)
+- uid: GameLogic.Upgrades.UpgradeDefinition.AmountAt(System.Int32)
+  commentId: M:GameLogic.Upgrades.UpgradeDefinition.AmountAt(System.Int32)
+  id: AmountAt(System.Int32)
+  parent: GameLogic.Upgrades.UpgradeDefinition
+  langs:
+  - csharp
+  - vb
+  name: AmountAt(int)
+  nameWithType: UpgradeDefinition.AmountAt(int)
+  fullName: GameLogic.Upgrades.UpgradeDefinition.AmountAt(int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeDefinition.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: AmountAt
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeDefinition.cs
+    startLine: 58
+  namespace: GameLogic.Upgrades
+  summary: The total bonus at this many levels, e.g. Clock at level 3 = 15 seconds.
+  example: []
+  syntax:
+    content: public float AmountAt(int level)
+    parameters:
+    - id: level
+      type: System.Int32
+    return:
+      type: System.Single
+    content.vb: Public Function AmountAt(level As Integer) As Single
+  overload: GameLogic.Upgrades.UpgradeDefinition.AmountAt*
+  nameWithType.vb: UpgradeDefinition.AmountAt(Integer)
+  fullName.vb: GameLogic.Upgrades.UpgradeDefinition.AmountAt(Integer)
+  name.vb: AmountAt(Integer)
+references:
+- uid: GameLogic.Upgrades
+  commentId: N:GameLogic.Upgrades
+  href: GameLogic.html
+  name: GameLogic.Upgrades
+  nameWithType: GameLogic.Upgrades
+  fullName: GameLogic.Upgrades
+  spec.csharp:
+  - uid: GameLogic
+    name: GameLogic
+    href: GameLogic.html
+  - name: .
+  - uid: GameLogic.Upgrades
+    name: Upgrades
+    href: GameLogic.Upgrades.html
+  spec.vb:
+  - uid: GameLogic
+    name: GameLogic
+    href: GameLogic.html
+  - name: .
+  - uid: GameLogic.Upgrades
+    name: Upgrades
+    href: GameLogic.Upgrades.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: GameLogic.Upgrades.UpgradeDefinition.Id*
+  commentId: Overload:GameLogic.Upgrades.UpgradeDefinition.Id
+  href: GameLogic.Upgrades.UpgradeDefinition.html#GameLogic_Upgrades_UpgradeDefinition_Id
+  name: Id
+  nameWithType: UpgradeDefinition.Id
+  fullName: GameLogic.Upgrades.UpgradeDefinition.Id
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: GameLogic.Upgrades.UpgradeDefinition.DisplayName*
+  commentId: Overload:GameLogic.Upgrades.UpgradeDefinition.DisplayName
+  href: GameLogic.Upgrades.UpgradeDefinition.html#GameLogic_Upgrades_UpgradeDefinition_DisplayName
+  name: DisplayName
+  nameWithType: UpgradeDefinition.DisplayName
+  fullName: GameLogic.Upgrades.UpgradeDefinition.DisplayName
+- uid: GameLogic.Upgrades.UpgradeDefinition.Description*
+  commentId: Overload:GameLogic.Upgrades.UpgradeDefinition.Description
+  href: GameLogic.Upgrades.UpgradeDefinition.html#GameLogic_Upgrades_UpgradeDefinition_Description
+  name: Description
+  nameWithType: UpgradeDefinition.Description
+  fullName: GameLogic.Upgrades.UpgradeDefinition.Description
+- uid: GameLogic.Upgrades.UpgradeDefinition.Icon*
+  commentId: Overload:GameLogic.Upgrades.UpgradeDefinition.Icon
+  href: GameLogic.Upgrades.UpgradeDefinition.html#GameLogic_Upgrades_UpgradeDefinition_Icon
+  name: Icon
+  nameWithType: UpgradeDefinition.Icon
+  fullName: GameLogic.Upgrades.UpgradeDefinition.Icon
+- uid: Sprite
+  isExternal: true
+  name: Sprite
+  nameWithType: Sprite
+  fullName: Sprite
+- uid: GameLogic.Upgrades.UpgradeDefinition.MaxLevel*
+  commentId: Overload:GameLogic.Upgrades.UpgradeDefinition.MaxLevel
+  href: GameLogic.Upgrades.UpgradeDefinition.html#GameLogic_Upgrades_UpgradeDefinition_MaxLevel
+  name: MaxLevel
+  nameWithType: UpgradeDefinition.MaxLevel
+  fullName: GameLogic.Upgrades.UpgradeDefinition.MaxLevel
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: GameLogic.Upgrades.UpgradeDefinition.Effect*
+  commentId: Overload:GameLogic.Upgrades.UpgradeDefinition.Effect
+  href: GameLogic.Upgrades.UpgradeDefinition.html#GameLogic_Upgrades_UpgradeDefinition_Effect
+  name: Effect
+  nameWithType: UpgradeDefinition.Effect
+  fullName: GameLogic.Upgrades.UpgradeDefinition.Effect
+- uid: GameLogic.Upgrades.UpgradeEffect
+  commentId: T:GameLogic.Upgrades.UpgradeEffect
+  parent: GameLogic.Upgrades
+  href: GameLogic.Upgrades.UpgradeEffect.html
+  name: UpgradeEffect
+  nameWithType: UpgradeEffect
+  fullName: GameLogic.Upgrades.UpgradeEffect
+- uid: GameLogic.Upgrades.UpgradeDefinition.AmountPerLevel*
+  commentId: Overload:GameLogic.Upgrades.UpgradeDefinition.AmountPerLevel
+  href: GameLogic.Upgrades.UpgradeDefinition.html#GameLogic_Upgrades_UpgradeDefinition_AmountPerLevel
+  name: AmountPerLevel
+  nameWithType: UpgradeDefinition.AmountPerLevel
+  fullName: GameLogic.Upgrades.UpgradeDefinition.AmountPerLevel
+- uid: System.Single
+  commentId: T:System.Single
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.single
+  name: float
+  nameWithType: float
+  fullName: float
+  nameWithType.vb: Single
+  fullName.vb: Single
+  name.vb: Single
+- uid: GameLogic.Upgrades.UpgradeDefinition.CostForNextLevel*
+  commentId: Overload:GameLogic.Upgrades.UpgradeDefinition.CostForNextLevel
+  href: GameLogic.Upgrades.UpgradeDefinition.html#GameLogic_Upgrades_UpgradeDefinition_CostForNextLevel_System_Int32_
+  name: CostForNextLevel
+  nameWithType: UpgradeDefinition.CostForNextLevel
+  fullName: GameLogic.Upgrades.UpgradeDefinition.CostForNextLevel
+- uid: GameLogic.Upgrades.UpgradeDefinition.AmountAt*
+  commentId: Overload:GameLogic.Upgrades.UpgradeDefinition.AmountAt
+  href: GameLogic.Upgrades.UpgradeDefinition.html#GameLogic_Upgrades_UpgradeDefinition_AmountAt_System_Int32_
+  name: AmountAt
+  nameWithType: UpgradeDefinition.AmountAt
+  fullName: GameLogic.Upgrades.UpgradeDefinition.AmountAt

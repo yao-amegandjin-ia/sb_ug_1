@@ -1,0 +1,345 @@
+### YamlMime:ManagedReference
+items:
+- uid: UI.HUDScreens.GameUIPart
+  commentId: T:UI.HUDScreens.GameUIPart
+  id: GameUIPart
+  parent: UI.HUDScreens
+  children:
+  - UI.HUDScreens.GameUIPart.Bind(VisualElement)
+  - UI.HUDScreens.GameUIPart.Find``1(System.String)
+  - UI.HUDScreens.GameUIPart.HookButton(System.String,System.Action)
+  - UI.HUDScreens.GameUIPart.OnBind(VisualElement)
+  - UI.HUDScreens.GameUIPart.Root
+  langs:
+  - csharp
+  - vb
+  name: GameUIPart
+  nameWithType: GameUIPart
+  fullName: UI.HUDScreens.GameUIPart
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/GamePanel.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: GameUIPart
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/GamePanel.cs
+    startLine: 7
+  namespace: UI.HUDScreens
+  summary: A script that reads elements from GameUI.uxml. See the notes at the top of this file.
+  example: []
+  syntax:
+    content: 'public abstract class GameUIPart : MonoBehaviour, IGameUIPart'
+    content.vb: Public MustInherit Class GameUIPart Inherits MonoBehaviour Implements IGameUIPart
+  inheritance:
+  - System.Object
+  derivedClasses:
+  - UI.HUDScreens.GamePanel
+  - UI.HUDScreens.HUD
+  implements:
+  - UI.HUDScreens.IGameUIPart
+- uid: UI.HUDScreens.GameUIPart.Root
+  commentId: P:UI.HUDScreens.GameUIPart.Root
+  id: Root
+  parent: UI.HUDScreens.GameUIPart
+  langs:
+  - csharp
+  - vb
+  name: Root
+  nameWithType: GameUIPart.Root
+  fullName: UI.HUDScreens.GameUIPart.Root
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/GamePanel.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Root
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/GamePanel.cs
+    startLine: 10
+  namespace: UI.HUDScreens
+  summary: The root of GameUI.uxml. Null until the UI has loaded.
+  example: []
+  syntax:
+    content: protected VisualElement Root { get; }
+    parameters: []
+    return:
+      type: VisualElement
+    content.vb: Protected Property Root As VisualElement
+  overload: UI.HUDScreens.GameUIPart.Root*
+- uid: UI.HUDScreens.GameUIPart.Bind(VisualElement)
+  commentId: M:UI.HUDScreens.GameUIPart.Bind(VisualElement)
+  id: Bind(VisualElement)
+  parent: UI.HUDScreens.GameUIPart
+  langs:
+  - csharp
+  - vb
+  name: Bind(VisualElement)
+  nameWithType: GameUIPart.Bind(VisualElement)
+  fullName: UI.HUDScreens.GameUIPart.Bind(VisualElement)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/GamePanel.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Bind
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/GamePanel.cs
+    startLine: 15
+  namespace: UI.HUDScreens
+  summary: called by GameUIPanel once the UI has loaded (and again if it reloads)
+  example: []
+  syntax:
+    content: public void Bind(VisualElement root)
+    parameters:
+    - id: root
+      type: VisualElement
+    content.vb: Public Sub Bind(root As VisualElement)
+  overload: UI.HUDScreens.GameUIPart.Bind*
+  implements:
+  - UI.HUDScreens.IGameUIPart.Bind(VisualElement)
+- uid: UI.HUDScreens.GameUIPart.OnBind(VisualElement)
+  commentId: M:UI.HUDScreens.GameUIPart.OnBind(VisualElement)
+  id: OnBind(VisualElement)
+  parent: UI.HUDScreens.GameUIPart
+  langs:
+  - csharp
+  - vb
+  name: OnBind(VisualElement)
+  nameWithType: GameUIPart.OnBind(VisualElement)
+  fullName: UI.HUDScreens.GameUIPart.OnBind(VisualElement)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/GamePanel.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: OnBind
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/GamePanel.cs
+    startLine: 22
+  namespace: UI.HUDScreens
+  summary: Look up elements and hook up buttons here. Root is already set.
+  example: []
+  syntax:
+    content: protected abstract void OnBind(VisualElement root)
+    parameters:
+    - id: root
+      type: VisualElement
+    content.vb: Protected MustOverride Sub OnBind(root As VisualElement)
+  overload: UI.HUDScreens.GameUIPart.OnBind*
+- uid: UI.HUDScreens.GameUIPart.Find``1(System.String)
+  commentId: M:UI.HUDScreens.GameUIPart.Find``1(System.String)
+  id: Find``1(System.String)
+  parent: UI.HUDScreens.GameUIPart
+  langs:
+  - csharp
+  - vb
+  name: Find<T>(string)
+  nameWithType: GameUIPart.Find<T>(string)
+  fullName: UI.HUDScreens.GameUIPart.Find<T>(string)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/GamePanel.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Find
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/GamePanel.cs
+    startLine: 25
+  namespace: UI.HUDScreens
+  summary: Root.Q&lt;T&gt;(name), with a warning that names the missing element instead of an error later.
+  example: []
+  syntax:
+    content: 'protected T Find<T>(string elementName) where T : VisualElement'
+    parameters:
+    - id: elementName
+      type: System.String
+    typeParameters:
+    - id: T
+    return:
+      type: '{T}'
+    content.vb: Protected Function Find(Of T As VisualElement)(elementName As String) As T
+  overload: UI.HUDScreens.GameUIPart.Find*
+  nameWithType.vb: GameUIPart.Find(Of T)(String)
+  fullName.vb: UI.HUDScreens.GameUIPart.Find(Of T)(String)
+  name.vb: Find(Of T)(String)
+- uid: UI.HUDScreens.GameUIPart.HookButton(System.String,System.Action)
+  commentId: M:UI.HUDScreens.GameUIPart.HookButton(System.String,System.Action)
+  id: HookButton(System.String,System.Action)
+  parent: UI.HUDScreens.GameUIPart
+  langs:
+  - csharp
+  - vb
+  name: HookButton(string, Action)
+  nameWithType: GameUIPart.HookButton(string, Action)
+  fullName: UI.HUDScreens.GameUIPart.HookButton(string, System.Action)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/GamePanel.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: HookButton
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/GamePanel.cs
+    startLine: 34
+  namespace: UI.HUDScreens
+  summary: Finds a button and runs onClick when it's clicked. Returns the button (null if it's missing).
+  example: []
+  syntax:
+    content: protected Button HookButton(string buttonName, Action onClick)
+    parameters:
+    - id: buttonName
+      type: System.String
+    - id: onClick
+      type: System.Action
+    return:
+      type: Button
+    content.vb: Protected Function HookButton(buttonName As String, onClick As Action) As Button
+  overload: UI.HUDScreens.GameUIPart.HookButton*
+  nameWithType.vb: GameUIPart.HookButton(String, Action)
+  fullName.vb: UI.HUDScreens.GameUIPart.HookButton(String, System.Action)
+  name.vb: HookButton(String, Action)
+references:
+- uid: UI.HUDScreens
+  commentId: N:UI.HUDScreens
+  href: UI.html
+  name: UI.HUDScreens
+  nameWithType: UI.HUDScreens
+  fullName: UI.HUDScreens
+  spec.csharp:
+  - uid: UI
+    name: UI
+    href: UI.html
+  - name: .
+  - uid: UI.HUDScreens
+    name: HUDScreens
+    href: UI.HUDScreens.html
+  spec.vb:
+  - uid: UI
+    name: UI
+    href: UI.html
+  - name: .
+  - uid: UI.HUDScreens
+    name: HUDScreens
+    href: UI.HUDScreens.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: UI.HUDScreens.IGameUIPart
+  commentId: T:UI.HUDScreens.IGameUIPart
+  parent: UI.HUDScreens
+  href: UI.HUDScreens.IGameUIPart.html
+  name: IGameUIPart
+  nameWithType: IGameUIPart
+  fullName: UI.HUDScreens.IGameUIPart
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: UI.HUDScreens.GameUIPart.Root*
+  commentId: Overload:UI.HUDScreens.GameUIPart.Root
+  href: UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_Root
+  name: Root
+  nameWithType: GameUIPart.Root
+  fullName: UI.HUDScreens.GameUIPart.Root
+- uid: VisualElement
+  isExternal: true
+  name: VisualElement
+  nameWithType: VisualElement
+  fullName: VisualElement
+- uid: UI.HUDScreens.GameUIPart.Bind*
+  commentId: Overload:UI.HUDScreens.GameUIPart.Bind
+  href: UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_Bind_VisualElement_
+  name: Bind
+  nameWithType: GameUIPart.Bind
+  fullName: UI.HUDScreens.GameUIPart.Bind
+- uid: UI.HUDScreens.IGameUIPart.Bind(VisualElement)
+  commentId: M:UI.HUDScreens.IGameUIPart.Bind(VisualElement)
+  parent: UI.HUDScreens.IGameUIPart
+  isExternal: true
+  href: UI.HUDScreens.IGameUIPart.html#UI_HUDScreens_IGameUIPart_Bind_VisualElement_
+  name: Bind(VisualElement)
+  nameWithType: IGameUIPart.Bind(VisualElement)
+  fullName: UI.HUDScreens.IGameUIPart.Bind(VisualElement)
+  spec.csharp:
+  - uid: UI.HUDScreens.IGameUIPart.Bind(VisualElement)
+    name: Bind
+    href: UI.HUDScreens.IGameUIPart.html#UI_HUDScreens_IGameUIPart_Bind_VisualElement_
+  - name: (
+  - uid: VisualElement
+    name: VisualElement
+    isExternal: true
+  - name: )
+  spec.vb:
+  - uid: UI.HUDScreens.IGameUIPart.Bind(VisualElement)
+    name: Bind
+    href: UI.HUDScreens.IGameUIPart.html#UI_HUDScreens_IGameUIPart_Bind_VisualElement_
+  - name: (
+  - uid: VisualElement
+    name: VisualElement
+    isExternal: true
+  - name: )
+- uid: UI.HUDScreens.GameUIPart.OnBind*
+  commentId: Overload:UI.HUDScreens.GameUIPart.OnBind
+  href: UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_OnBind_VisualElement_
+  name: OnBind
+  nameWithType: GameUIPart.OnBind
+  fullName: UI.HUDScreens.GameUIPart.OnBind
+- uid: UI.HUDScreens.GameUIPart.Find*
+  commentId: Overload:UI.HUDScreens.GameUIPart.Find
+  href: UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_Find__1_System_String_
+  name: Find
+  nameWithType: GameUIPart.Find
+  fullName: UI.HUDScreens.GameUIPart.Find
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: '{T}'
+  commentId: '!:T'
+  definition: T
+  name: T
+  nameWithType: T
+  fullName: T
+- uid: T
+  name: T
+  nameWithType: T
+  fullName: T
+- uid: UI.HUDScreens.GameUIPart.HookButton*
+  commentId: Overload:UI.HUDScreens.GameUIPart.HookButton
+  href: UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_HookButton_System_String_System_Action_
+  name: HookButton
+  nameWithType: GameUIPart.HookButton
+  fullName: UI.HUDScreens.GameUIPart.HookButton
+- uid: System.Action
+  commentId: T:System.Action
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.action
+  name: Action
+  nameWithType: Action
+  fullName: System.Action
+- uid: Button
+  commentId: '!:Button'
+  isExternal: true
+  name: Button
+  nameWithType: Button
+  fullName: Button

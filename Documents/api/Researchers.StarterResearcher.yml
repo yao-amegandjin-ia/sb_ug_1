@@ -1,0 +1,783 @@
+### YamlMime:ManagedReference
+items:
+- uid: Researchers.StarterResearcher
+  commentId: T:Researchers.StarterResearcher
+  id: StarterResearcher
+  parent: Researchers
+  children:
+  - Researchers.StarterResearcher.#ctor
+  - Researchers.StarterResearcher.#ctor(System.String,System.Int32,System.Int32,Characters.NpcLook,System.String[])
+  - Researchers.StarterResearcher.GetMethodologyIds(System.Boolean)
+  - Researchers.StarterResearcher.appearance
+  - Researchers.StarterResearcher.methodologies
+  - Researchers.StarterResearcher.name
+  - Researchers.StarterResearcher.quality
+  - Researchers.StarterResearcher.speed
+  langs:
+  - csharp
+  - vb
+  name: StarterResearcher
+  nameWithType: StarterResearcher
+  fullName: Researchers.StarterResearcher
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/StarterResearcher.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: StarterResearcher
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/StarterResearcher.cs
+    startLine: 19
+  namespace: Researchers
+  summary: >-
+    One starting researcher the player can pick on the start screen.
+
+    You edit these in the Inspector: ResearcherGenerator component -&gt; "Starting Researchers" list.
+
+    [Serializable] is what makes a plain class like this show up there as a foldout with its fields,
+
+    the same trick as the Match Rewards / Match Experience tables (MatchTable) on FirmController.
+  remarks: >-
+    Two scripts read the same list, so they can't disagree:
+      StartScreen         - draws one card per entry
+      ResearcherGenerator - makes the ResearcherData for each entry (ID = Researcher Count + 1 + position in the list)
+  example: []
+  syntax:
+    content: >-
+      [Serializable]
+
+      public class StarterResearcher
+    content.vb: >-
+      <Serializable>
+
+      Public Class StarterResearcher
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+  attributes:
+  - type: System.SerializableAttribute
+    ctor: System.SerializableAttribute.#ctor
+    arguments: []
+- uid: Researchers.StarterResearcher.name
+  commentId: F:Researchers.StarterResearcher.name
+  id: name
+  parent: Researchers.StarterResearcher
+  langs:
+  - csharp
+  - vb
+  name: name
+  nameWithType: StarterResearcher.name
+  fullName: Researchers.StarterResearcher.name
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/StarterResearcher.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: name
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/StarterResearcher.cs
+    startLine: 24
+  namespace: Researchers
+  summary: Name shown on the start screen.
+  example: []
+  syntax:
+    content: public string name
+    return:
+      type: System.String
+    content.vb: Public name As String
+- uid: Researchers.StarterResearcher.speed
+  commentId: F:Researchers.StarterResearcher.speed
+  id: speed
+  parent: Researchers.StarterResearcher
+  langs:
+  - csharp
+  - vb
+  name: speed
+  nameWithType: StarterResearcher.speed
+  fullName: Researchers.StarterResearcher.speed
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/StarterResearcher.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: speed
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/StarterResearcher.cs
+    startLine: 28
+  namespace: Researchers
+  summary: Speed level, 1 to 3. Higher finishes research quicker.
+  example: []
+  syntax:
+    content: >-
+      [Range]
+
+      public int speed
+    return:
+      type: System.Int32
+    content.vb: >-
+      <Range>
+
+      Public speed As Integer
+- uid: Researchers.StarterResearcher.quality
+  commentId: F:Researchers.StarterResearcher.quality
+  id: quality
+  parent: Researchers.StarterResearcher
+  langs:
+  - csharp
+  - vb
+  name: quality
+  nameWithType: StarterResearcher.quality
+  fullName: Researchers.StarterResearcher.quality
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/StarterResearcher.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: quality
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/StarterResearcher.cs
+    startLine: 32
+  namespace: Researchers
+  summary: Quality level, 1 to 3. Higher pays more.
+  example: []
+  syntax:
+    content: >-
+      [Range]
+
+      public int quality
+    return:
+      type: System.Int32
+    content.vb: >-
+      <Range>
+
+      Public quality As Integer
+- uid: Researchers.StarterResearcher.methodologies
+  commentId: F:Researchers.StarterResearcher.methodologies
+  id: methodologies
+  parent: Researchers.StarterResearcher
+  langs:
+  - csharp
+  - vb
+  name: methodologies
+  nameWithType: StarterResearcher.methodologies
+  fullName: Researchers.StarterResearcher.methodologies
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/StarterResearcher.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: methodologies
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/StarterResearcher.cs
+    startLine: 38
+  namespace: Researchers
+  syntax:
+    content: public List<string> methodologies
+    return:
+      type: System.Collections.Generic.List{System.String}
+    content.vb: Public methodologies As List(Of String)
+- uid: Researchers.StarterResearcher.appearance
+  commentId: F:Researchers.StarterResearcher.appearance
+  id: appearance
+  parent: Researchers.StarterResearcher
+  langs:
+  - csharp
+  - vb
+  name: appearance
+  nameWithType: StarterResearcher.appearance
+  fullName: Researchers.StarterResearcher.appearance
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/StarterResearcher.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: appearance
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/StarterResearcher.cs
+    startLine: 42
+  namespace: Researchers
+  summary: How they look.
+  example: []
+  syntax:
+    content: public NpcLook appearance
+    return:
+      type: Characters.NpcLook
+    content.vb: Public appearance As NpcLook
+- uid: Researchers.StarterResearcher.#ctor
+  commentId: M:Researchers.StarterResearcher.#ctor
+  id: '#ctor'
+  parent: Researchers.StarterResearcher
+  langs:
+  - csharp
+  - vb
+  name: StarterResearcher()
+  nameWithType: StarterResearcher.StarterResearcher()
+  fullName: Researchers.StarterResearcher.StarterResearcher()
+  type: Constructor
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/StarterResearcher.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: .ctor
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/StarterResearcher.cs
+    startLine: 47
+  namespace: Researchers
+  summary: Unity needs a parameterless constructor to make new entries when you press + in the Inspector
+  example: []
+  syntax:
+    content: public StarterResearcher()
+    content.vb: Public Sub New()
+  overload: Researchers.StarterResearcher.#ctor*
+  nameWithType.vb: StarterResearcher.New()
+  fullName.vb: Researchers.StarterResearcher.New()
+  name.vb: New()
+- uid: Researchers.StarterResearcher.#ctor(System.String,System.Int32,System.Int32,Characters.NpcLook,System.String[])
+  commentId: M:Researchers.StarterResearcher.#ctor(System.String,System.Int32,System.Int32,Characters.NpcLook,System.String[])
+  id: '#ctor(System.String,System.Int32,System.Int32,Characters.NpcLook,System.String[])'
+  parent: Researchers.StarterResearcher
+  langs:
+  - csharp
+  - vb
+  name: StarterResearcher(string, int, int, NpcLook, params string[])
+  nameWithType: StarterResearcher.StarterResearcher(string, int, int, NpcLook, params string[])
+  fullName: Researchers.StarterResearcher.StarterResearcher(string, int, int, Characters.NpcLook, params string[])
+  type: Constructor
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/StarterResearcher.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: .ctor
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/StarterResearcher.cs
+    startLine: 52
+  namespace: Researchers
+  summary: a quick way to fill in the defaults in ResearcherGenerator
+  example: []
+  syntax:
+    content: public StarterResearcher(string name, int speed, int quality, NpcLook appearance, params string[] methodologies)
+    parameters:
+    - id: name
+      type: System.String
+    - id: speed
+      type: System.Int32
+    - id: quality
+      type: System.Int32
+    - id: appearance
+      type: Characters.NpcLook
+    - id: methodologies
+      type: System.String[]
+    content.vb: Public Sub New(name As String, speed As Integer, quality As Integer, appearance As NpcLook, ParamArray methodologies As String())
+  overload: Researchers.StarterResearcher.#ctor*
+  nameWithType.vb: StarterResearcher.New(String, Integer, Integer, NpcLook, ParamArray String())
+  fullName.vb: Researchers.StarterResearcher.New(String, Integer, Integer, Characters.NpcLook, ParamArray String())
+  name.vb: New(String, Integer, Integer, NpcLook, ParamArray String())
+- uid: Researchers.StarterResearcher.GetMethodologyIds(System.Boolean)
+  commentId: M:Researchers.StarterResearcher.GetMethodologyIds(System.Boolean)
+  id: GetMethodologyIds(System.Boolean)
+  parent: Researchers.StarterResearcher
+  langs:
+  - csharp
+  - vb
+  name: GetMethodologyIds(bool)
+  nameWithType: StarterResearcher.GetMethodologyIds(bool)
+  fullName: Researchers.StarterResearcher.GetMethodologyIds(bool)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/StarterResearcher.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: GetMethodologyIds
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/StarterResearcher.cs
+    startLine: 66
+  namespace: Researchers
+  summary: >-
+    The methodology names turned into IDs, in unlock order, using the same forgiving matching as the requests
+
+    spreadsheet ("Field", "field research" and "2" all find Field Research). Names that don't match are left out,
+
+    with a Console warning when warn is true. Duplicates are left out too.
+  example: []
+  syntax:
+    content: public List<int> GetMethodologyIds(bool warn = false)
+    parameters:
+    - id: warn
+      type: System.Boolean
+    return:
+      type: System.Collections.Generic.List{System.Int32}
+    content.vb: Public Function GetMethodologyIds(warn As Boolean = False) As List(Of Integer)
+  overload: Researchers.StarterResearcher.GetMethodologyIds*
+  nameWithType.vb: StarterResearcher.GetMethodologyIds(Boolean)
+  fullName.vb: Researchers.StarterResearcher.GetMethodologyIds(Boolean)
+  name.vb: GetMethodologyIds(Boolean)
+references:
+- uid: Researchers
+  commentId: N:Researchers
+  href: Researchers.html
+  name: Researchers
+  nameWithType: Researchers
+  fullName: Researchers
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: System.Collections.Generic.List{System.String}
+  commentId: T:System.Collections.Generic.List{System.String}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<string>
+  nameWithType: List<string>
+  fullName: System.Collections.Generic.List<string>
+  nameWithType.vb: List(Of String)
+  fullName.vb: System.Collections.Generic.List(Of String)
+  name.vb: List(Of String)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: System.Collections.Generic.List`1
+  commentId: T:System.Collections.Generic.List`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<T>
+  nameWithType: List<T>
+  fullName: System.Collections.Generic.List<T>
+  nameWithType.vb: List(Of T)
+  fullName.vb: System.Collections.Generic.List(Of T)
+  name.vb: List(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: Characters.NpcLook
+  commentId: T:Characters.NpcLook
+  parent: Characters
+  href: Characters.NpcLook.html
+  name: NpcLook
+  nameWithType: NpcLook
+  fullName: Characters.NpcLook
+- uid: Characters
+  commentId: N:Characters
+  href: Characters.html
+  name: Characters
+  nameWithType: Characters
+  fullName: Characters
+- uid: Researchers.StarterResearcher.#ctor*
+  commentId: Overload:Researchers.StarterResearcher.#ctor
+  href: Researchers.StarterResearcher.html#Researchers_StarterResearcher__ctor
+  name: StarterResearcher
+  nameWithType: StarterResearcher.StarterResearcher
+  fullName: Researchers.StarterResearcher.StarterResearcher
+  nameWithType.vb: StarterResearcher.New
+  fullName.vb: Researchers.StarterResearcher.New
+  name.vb: New
+- uid: System.String[]
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string[]
+  nameWithType: string[]
+  fullName: string[]
+  nameWithType.vb: String()
+  fullName.vb: String()
+  name.vb: String()
+  spec.csharp:
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '['
+  - name: ']'
+  spec.vb:
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: (
+  - name: )
+- uid: Researchers.StarterResearcher.GetMethodologyIds*
+  commentId: Overload:Researchers.StarterResearcher.GetMethodologyIds
+  href: Researchers.StarterResearcher.html#Researchers_StarterResearcher_GetMethodologyIds_System_Boolean_
+  name: GetMethodologyIds
+  nameWithType: StarterResearcher.GetMethodologyIds
+  fullName: Researchers.StarterResearcher.GetMethodologyIds
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: System.Collections.Generic.List{System.Int32}
+  commentId: T:System.Collections.Generic.List{System.Int32}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<int>
+  nameWithType: List<int>
+  fullName: System.Collections.Generic.List<int>
+  nameWithType.vb: List(Of Integer)
+  fullName.vb: System.Collections.Generic.List(Of Integer)
+  name.vb: List(Of Integer)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )

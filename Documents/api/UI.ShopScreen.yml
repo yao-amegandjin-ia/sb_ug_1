@@ -1,0 +1,963 @@
+### YamlMime:ManagedReference
+items:
+- uid: UI.ShopScreen
+  commentId: T:UI.ShopScreen
+  id: ShopScreen
+  parent: UI
+  children:
+  - UI.ShopScreen.Awake
+  - UI.ShopScreen.BindUI(VisualElement)
+  - UI.ShopScreen.ClosedAtDayEnd
+  - UI.ShopScreen.Initialize(Bootstrap.GameSystems)
+  - UI.ShopScreen.Initialize(GameLogic.Controllers.FirmController)
+  - UI.ShopScreen.OnDestroy
+  - UI.ShopScreen.OnHidden
+  - UI.ShopScreen.OnShown
+  - UI.ShopScreen.Open
+  - UI.ShopScreen.Open(System.Int32)
+  - UI.ShopScreen.OpenAtDayEnd(System.Int32)
+  - UI.ShopScreen.Open``1
+  - UI.ShopScreen.Refresh
+  - UI.ShopScreen.Toggle
+  langs:
+  - csharp
+  - vb
+  name: ShopScreen
+  nameWithType: ShopScreen
+  fullName: UI.ShopScreen
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopScreen.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ShopScreen
+    path: ../Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopScreen.cs
+    startLine: 19
+  namespace: UI
+  summary: >-
+    Goes on the ShopUI object in the UI scene (PanelRenderer with ShopScreen.uxml).
+
+    one window with a tab button for every ShopTab component on this same GameObject (Upgrades, Hire, ...).
+
+    it always opens on the first tab. buying or hiring doesn't close it, the tab just rebuilds.
+
+    the player leaves with the CLOSE button. for now the HUD's Upgrades button opens it.
+
+    Opens when a day ends (OpenAtDayEnd), before the day summary. Then the close button
+
+    says "DAY SUMMARY" and closing the shop fires ClosedAtDayEnd, which UIInitializer turns into the day summary.
+  example: []
+  syntax:
+    content: 'public class ShopScreen : ModalScreen'
+    content.vb: Public Class ShopScreen Inherits ModalScreen
+  inheritance:
+  - System.Object
+  - UI.ClientScreens.ModalScreen
+  inheritedMembers:
+  - UI.ClientScreens.ModalScreen.Root
+  - UI.ClientScreens.ModalScreen.IsReady
+  - UI.ClientScreens.ModalScreen.IsOpen
+  - UI.ClientScreens.ModalScreen.Connect(GameLogic.Controllers.FirmController)
+  - UI.ClientScreens.ModalScreen.Firm
+  - UI.ClientScreens.ModalScreen.ShouldAutoClose
+  - UI.ClientScreens.ModalScreen.Update
+  - UI.ClientScreens.ModalScreen.Show
+  - UI.ClientScreens.ModalScreen.Close
+  - UI.ClientScreens.ModalScreen.Find``1(System.String)
+  - UI.ClientScreens.ModalScreen.HookButton(System.String,System.Action)
+- uid: UI.ShopScreen.ClosedAtDayEnd
+  commentId: E:UI.ShopScreen.ClosedAtDayEnd
+  id: ClosedAtDayEnd
+  parent: UI.ShopScreen
+  langs:
+  - csharp
+  - vb
+  name: ClosedAtDayEnd
+  nameWithType: ShopScreen.ClosedAtDayEnd
+  fullName: UI.ShopScreen.ClosedAtDayEnd
+  type: Event
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopScreen.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ClosedAtDayEnd
+    path: ../Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopScreen.cs
+    startLine: 36
+  namespace: UI
+  summary: >-
+    The shop that opened at the end of a day was closed (DAY SUMMARY / close). UIInitializer opens the day summary on this.
+
+    Not fired when the shop is opened and closed in the middle of a day.
+  example: []
+  syntax:
+    content: public event Action ClosedAtDayEnd
+    return:
+      type: System.Action
+    content.vb: Public Event ClosedAtDayEnd As Action
+- uid: UI.ShopScreen.Awake
+  commentId: M:UI.ShopScreen.Awake
+  id: Awake
+  parent: UI.ShopScreen
+  langs:
+  - csharp
+  - vb
+  name: Awake()
+  nameWithType: ShopScreen.Awake()
+  fullName: UI.ShopScreen.Awake()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopScreen.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Awake
+    path: ../Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopScreen.cs
+    startLine: 46
+  namespace: UI
+  summary: Hooks up the UI reload callback. Call base.Awake() when overriding.
+  example: []
+  syntax:
+    content: protected override void Awake()
+    content.vb: Protected Overrides Sub Awake()
+  overridden: UI.ClientScreens.ModalScreen.Awake
+  overload: UI.ShopScreen.Awake*
+- uid: UI.ShopScreen.Initialize(Bootstrap.GameSystems)
+  commentId: M:UI.ShopScreen.Initialize(Bootstrap.GameSystems)
+  id: Initialize(Bootstrap.GameSystems)
+  parent: UI.ShopScreen
+  langs:
+  - csharp
+  - vb
+  name: Initialize(GameSystems)
+  nameWithType: ShopScreen.Initialize(GameSystems)
+  fullName: UI.ShopScreen.Initialize(Bootstrap.GameSystems)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopScreen.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Initialize
+    path: ../Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopScreen.cs
+    startLine: 56
+  namespace: UI
+  summary: Called by UIInitializer with the game systems.
+  example: []
+  syntax:
+    content: public void Initialize(GameSystems systems)
+    parameters:
+    - id: systems
+      type: Bootstrap.GameSystems
+    content.vb: Public Sub Initialize(systems As GameSystems)
+  overload: UI.ShopScreen.Initialize*
+- uid: UI.ShopScreen.Initialize(GameLogic.Controllers.FirmController)
+  commentId: M:UI.ShopScreen.Initialize(GameLogic.Controllers.FirmController)
+  id: Initialize(GameLogic.Controllers.FirmController)
+  parent: UI.ShopScreen
+  langs:
+  - csharp
+  - vb
+  name: Initialize(FirmController)
+  nameWithType: ShopScreen.Initialize(FirmController)
+  fullName: UI.ShopScreen.Initialize(GameLogic.Controllers.FirmController)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopScreen.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Initialize
+    path: ../Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopScreen.cs
+    startLine: 62
+  namespace: UI
+  summary: UIInitializer.SendFirm calls this once the lab scene is up. The tabs get the same FirmController.
+  example: []
+  syntax:
+    content: public void Initialize(FirmController firm)
+    parameters:
+    - id: firm
+      type: GameLogic.Controllers.FirmController
+    content.vb: Public Sub Initialize(firm As FirmController)
+  overload: UI.ShopScreen.Initialize*
+- uid: UI.ShopScreen.OnDestroy
+  commentId: M:UI.ShopScreen.OnDestroy
+  id: OnDestroy
+  parent: UI.ShopScreen
+  langs:
+  - csharp
+  - vb
+  name: OnDestroy()
+  nameWithType: ShopScreen.OnDestroy()
+  fullName: UI.ShopScreen.OnDestroy()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopScreen.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: OnDestroy
+    path: ../Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopScreen.cs
+    startLine: 75
+  namespace: UI
+  summary: Unhooks the UI reload callback. Call base.OnDestroy() when overriding.
+  example: []
+  syntax:
+    content: protected override void OnDestroy()
+    content.vb: Protected Overrides Sub OnDestroy()
+  overridden: UI.ClientScreens.ModalScreen.OnDestroy
+  overload: UI.ShopScreen.OnDestroy*
+- uid: UI.ShopScreen.BindUI(VisualElement)
+  commentId: M:UI.ShopScreen.BindUI(VisualElement)
+  id: BindUI(VisualElement)
+  parent: UI.ShopScreen
+  langs:
+  - csharp
+  - vb
+  name: BindUI(VisualElement)
+  nameWithType: ShopScreen.BindUI(VisualElement)
+  fullName: UI.ShopScreen.BindUI(VisualElement)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopScreen.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: BindUI
+    path: ../Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopScreen.cs
+    startLine: 82
+  namespace: UI
+  summary: look up elements and hook up buttons. Root is already set when this runs
+  example: []
+  syntax:
+    content: protected override void BindUI(VisualElement root)
+    parameters:
+    - id: root
+      type: VisualElement
+    content.vb: Protected Overrides Sub BindUI(root As VisualElement)
+  overridden: UI.ClientScreens.ModalScreen.BindUI(VisualElement)
+  overload: UI.ShopScreen.BindUI*
+- uid: UI.ShopScreen.Open
+  commentId: M:UI.ShopScreen.Open
+  id: Open
+  parent: UI.ShopScreen
+  langs:
+  - csharp
+  - vb
+  name: Open()
+  nameWithType: ShopScreen.Open()
+  fullName: UI.ShopScreen.Open()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopScreen.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Open
+    path: ../Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopScreen.cs
+    startLine: 118
+  namespace: UI
+  summary: Opens on the first tab (Upgrades).
+  example: []
+  syntax:
+    content: public void Open()
+    content.vb: Public Sub Open()
+  overload: UI.ShopScreen.Open*
+- uid: UI.ShopScreen.OpenAtDayEnd(System.Int32)
+  commentId: M:UI.ShopScreen.OpenAtDayEnd(System.Int32)
+  id: OpenAtDayEnd(System.Int32)
+  parent: UI.ShopScreen
+  langs:
+  - csharp
+  - vb
+  name: OpenAtDayEnd(int)
+  nameWithType: ShopScreen.OpenAtDayEnd(int)
+  fullName: UI.ShopScreen.OpenAtDayEnd(int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopScreen.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: OpenAtDayEnd
+    path: ../Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopScreen.cs
+    startLine: 124
+  namespace: UI
+  summary: >-
+    Opens the shop as the first screen after a day ends (before the day summary). It opens on the Upgrades tab,
+
+    the close button says "DAY SUMMARY", and closing it fires ClosedAtDayEnd.
+  example: []
+  syntax:
+    content: public void OpenAtDayEnd(int day)
+    parameters:
+    - id: day
+      type: System.Int32
+    content.vb: Public Sub OpenAtDayEnd(day As Integer)
+  overload: UI.ShopScreen.OpenAtDayEnd*
+  nameWithType.vb: ShopScreen.OpenAtDayEnd(Integer)
+  fullName.vb: UI.ShopScreen.OpenAtDayEnd(Integer)
+  name.vb: OpenAtDayEnd(Integer)
+- uid: UI.ShopScreen.OnHidden
+  commentId: M:UI.ShopScreen.OnHidden
+  id: OnHidden
+  parent: UI.ShopScreen
+  langs:
+  - csharp
+  - vb
+  name: OnHidden()
+  nameWithType: ShopScreen.OnHidden()
+  fullName: UI.ShopScreen.OnHidden()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopScreen.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: OnHidden
+    path: ../Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopScreen.cs
+    startLine: 133
+  namespace: UI
+  summary: the screen just closed. forget whatever it was showing
+  example: []
+  syntax:
+    content: protected override void OnHidden()
+    content.vb: Protected Overrides Sub OnHidden()
+  overridden: UI.ClientScreens.ModalScreen.OnHidden
+  overload: UI.ShopScreen.OnHidden*
+- uid: UI.ShopScreen.Open(System.Int32)
+  commentId: M:UI.ShopScreen.Open(System.Int32)
+  id: Open(System.Int32)
+  parent: UI.ShopScreen
+  langs:
+  - csharp
+  - vb
+  name: Open(int)
+  nameWithType: ShopScreen.Open(int)
+  fullName: UI.ShopScreen.Open(int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopScreen.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Open
+    path: ../Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopScreen.cs
+    startLine: 152
+  namespace: UI
+  summary: Opens on a tab, counted from 0 in the order the tab components are listed.
+  example: []
+  syntax:
+    content: public void Open(int tabIndex)
+    parameters:
+    - id: tabIndex
+      type: System.Int32
+    content.vb: Public Sub Open(tabIndex As Integer)
+  overload: UI.ShopScreen.Open*
+  nameWithType.vb: ShopScreen.Open(Integer)
+  fullName.vb: UI.ShopScreen.Open(Integer)
+  name.vb: Open(Integer)
+- uid: UI.ShopScreen.Open``1
+  commentId: M:UI.ShopScreen.Open``1
+  id: Open``1
+  parent: UI.ShopScreen
+  langs:
+  - csharp
+  - vb
+  name: Open<T>()
+  nameWithType: ShopScreen.Open<T>()
+  fullName: UI.ShopScreen.Open<T>()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopScreen.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Open
+    path: ../Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopScreen.cs
+    startLine: 159
+  namespace: UI
+  summary: Opens on the first tab of this type
+  example: []
+  syntax:
+    content: 'public void Open<T>() where T : ShopTab'
+    typeParameters:
+    - id: T
+    content.vb: Public Sub Open(Of T As ShopTab)()
+  overload: UI.ShopScreen.Open*
+  nameWithType.vb: ShopScreen.Open(Of T)()
+  fullName.vb: UI.ShopScreen.Open(Of T)()
+  name.vb: Open(Of T)()
+- uid: UI.ShopScreen.Toggle
+  commentId: M:UI.ShopScreen.Toggle
+  id: Toggle
+  parent: UI.ShopScreen
+  langs:
+  - csharp
+  - vb
+  name: Toggle()
+  nameWithType: ShopScreen.Toggle()
+  fullName: UI.ShopScreen.Toggle()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopScreen.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Toggle
+    path: ../Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopScreen.cs
+    startLine: 168
+  namespace: UI
+  summary: the HUD's Upgrades button calls this
+  example: []
+  syntax:
+    content: public void Toggle()
+    content.vb: Public Sub Toggle()
+  overload: UI.ShopScreen.Toggle*
+- uid: UI.ShopScreen.OnShown
+  commentId: M:UI.ShopScreen.OnShown
+  id: OnShown
+  parent: UI.ShopScreen
+  langs:
+  - csharp
+  - vb
+  name: OnShown()
+  nameWithType: ShopScreen.OnShown()
+  fullName: UI.ShopScreen.OnShown()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopScreen.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: OnShown
+    path: ../Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopScreen.cs
+    startLine: 175
+  namespace: UI
+  summary: the screen just became visible (or the UI reloaded while it was open). fill in the data here
+  example: []
+  syntax:
+    content: protected override void OnShown()
+    content.vb: Protected Overrides Sub OnShown()
+  overridden: UI.ClientScreens.ModalScreen.OnShown
+  overload: UI.ShopScreen.OnShown*
+- uid: UI.ShopScreen.Refresh
+  commentId: M:UI.ShopScreen.Refresh
+  id: Refresh
+  parent: UI.ShopScreen
+  langs:
+  - csharp
+  - vb
+  name: Refresh()
+  nameWithType: ShopScreen.Refresh()
+  fullName: UI.ShopScreen.Refresh()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopScreen.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Refresh
+    path: ../Research Frenzy!/Assets/Scripts/UI/ShopScreens/ShopScreen.cs
+    startLine: 194
+  namespace: UI
+  summary: Rebuilds the open tab with the latest money and levels. Tabs call this after a purchase.
+  example: []
+  syntax:
+    content: public void Refresh()
+    content.vb: Public Sub Refresh()
+  overload: UI.ShopScreen.Refresh*
+references:
+- uid: UI
+  commentId: N:UI
+  href: UI.html
+  name: UI
+  nameWithType: UI
+  fullName: UI
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: UI.ClientScreens.ModalScreen
+  commentId: T:UI.ClientScreens.ModalScreen
+  parent: UI.ClientScreens
+  href: UI.ClientScreens.ModalScreen.html
+  name: ModalScreen
+  nameWithType: ModalScreen
+  fullName: UI.ClientScreens.ModalScreen
+- uid: UI.ClientScreens.ModalScreen.Root
+  commentId: P:UI.ClientScreens.ModalScreen.Root
+  parent: UI.ClientScreens.ModalScreen
+  href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_Root
+  name: Root
+  nameWithType: ModalScreen.Root
+  fullName: UI.ClientScreens.ModalScreen.Root
+- uid: UI.ClientScreens.ModalScreen.IsReady
+  commentId: P:UI.ClientScreens.ModalScreen.IsReady
+  parent: UI.ClientScreens.ModalScreen
+  href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_IsReady
+  name: IsReady
+  nameWithType: ModalScreen.IsReady
+  fullName: UI.ClientScreens.ModalScreen.IsReady
+- uid: UI.ClientScreens.ModalScreen.IsOpen
+  commentId: P:UI.ClientScreens.ModalScreen.IsOpen
+  parent: UI.ClientScreens.ModalScreen
+  href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_IsOpen
+  name: IsOpen
+  nameWithType: ModalScreen.IsOpen
+  fullName: UI.ClientScreens.ModalScreen.IsOpen
+- uid: UI.ClientScreens.ModalScreen.Connect(GameLogic.Controllers.FirmController)
+  commentId: M:UI.ClientScreens.ModalScreen.Connect(GameLogic.Controllers.FirmController)
+  parent: UI.ClientScreens.ModalScreen
+  href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_Connect_GameLogic_Controllers_FirmController_
+  name: Connect(FirmController)
+  nameWithType: ModalScreen.Connect(FirmController)
+  fullName: UI.ClientScreens.ModalScreen.Connect(GameLogic.Controllers.FirmController)
+  spec.csharp:
+  - uid: UI.ClientScreens.ModalScreen.Connect(GameLogic.Controllers.FirmController)
+    name: Connect
+    href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_Connect_GameLogic_Controllers_FirmController_
+  - name: (
+  - uid: GameLogic.Controllers.FirmController
+    name: FirmController
+    href: GameLogic.Controllers.FirmController.html
+  - name: )
+  spec.vb:
+  - uid: UI.ClientScreens.ModalScreen.Connect(GameLogic.Controllers.FirmController)
+    name: Connect
+    href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_Connect_GameLogic_Controllers_FirmController_
+  - name: (
+  - uid: GameLogic.Controllers.FirmController
+    name: FirmController
+    href: GameLogic.Controllers.FirmController.html
+  - name: )
+- uid: UI.ClientScreens.ModalScreen.Firm
+  commentId: P:UI.ClientScreens.ModalScreen.Firm
+  parent: UI.ClientScreens.ModalScreen
+  href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_Firm
+  name: Firm
+  nameWithType: ModalScreen.Firm
+  fullName: UI.ClientScreens.ModalScreen.Firm
+- uid: UI.ClientScreens.ModalScreen.ShouldAutoClose
+  commentId: M:UI.ClientScreens.ModalScreen.ShouldAutoClose
+  parent: UI.ClientScreens.ModalScreen
+  href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_ShouldAutoClose
+  name: ShouldAutoClose()
+  nameWithType: ModalScreen.ShouldAutoClose()
+  fullName: UI.ClientScreens.ModalScreen.ShouldAutoClose()
+  spec.csharp:
+  - uid: UI.ClientScreens.ModalScreen.ShouldAutoClose
+    name: ShouldAutoClose
+    href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_ShouldAutoClose
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: UI.ClientScreens.ModalScreen.ShouldAutoClose
+    name: ShouldAutoClose
+    href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_ShouldAutoClose
+  - name: (
+  - name: )
+- uid: UI.ClientScreens.ModalScreen.Update
+  commentId: M:UI.ClientScreens.ModalScreen.Update
+  parent: UI.ClientScreens.ModalScreen
+  href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_Update
+  name: Update()
+  nameWithType: ModalScreen.Update()
+  fullName: UI.ClientScreens.ModalScreen.Update()
+  spec.csharp:
+  - uid: UI.ClientScreens.ModalScreen.Update
+    name: Update
+    href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_Update
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: UI.ClientScreens.ModalScreen.Update
+    name: Update
+    href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_Update
+  - name: (
+  - name: )
+- uid: UI.ClientScreens.ModalScreen.Show
+  commentId: M:UI.ClientScreens.ModalScreen.Show
+  parent: UI.ClientScreens.ModalScreen
+  href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_Show
+  name: Show()
+  nameWithType: ModalScreen.Show()
+  fullName: UI.ClientScreens.ModalScreen.Show()
+  spec.csharp:
+  - uid: UI.ClientScreens.ModalScreen.Show
+    name: Show
+    href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_Show
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: UI.ClientScreens.ModalScreen.Show
+    name: Show
+    href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_Show
+  - name: (
+  - name: )
+- uid: UI.ClientScreens.ModalScreen.Close
+  commentId: M:UI.ClientScreens.ModalScreen.Close
+  parent: UI.ClientScreens.ModalScreen
+  href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_Close
+  name: Close()
+  nameWithType: ModalScreen.Close()
+  fullName: UI.ClientScreens.ModalScreen.Close()
+  spec.csharp:
+  - uid: UI.ClientScreens.ModalScreen.Close
+    name: Close
+    href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_Close
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: UI.ClientScreens.ModalScreen.Close
+    name: Close
+    href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_Close
+  - name: (
+  - name: )
+- uid: UI.ClientScreens.ModalScreen.Find``1(System.String)
+  commentId: M:UI.ClientScreens.ModalScreen.Find``1(System.String)
+  parent: UI.ClientScreens.ModalScreen
+  isExternal: true
+  href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_Find__1_System_String_
+  name: Find<T>(string)
+  nameWithType: ModalScreen.Find<T>(string)
+  fullName: UI.ClientScreens.ModalScreen.Find<T>(string)
+  nameWithType.vb: ModalScreen.Find(Of T)(String)
+  fullName.vb: UI.ClientScreens.ModalScreen.Find(Of T)(String)
+  name.vb: Find(Of T)(String)
+  spec.csharp:
+  - uid: UI.ClientScreens.ModalScreen.Find``1(System.String)
+    name: Find
+    href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_Find__1_System_String_
+  - name: <
+  - name: T
+  - name: '>'
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: UI.ClientScreens.ModalScreen.Find``1(System.String)
+    name: Find
+    href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_Find__1_System_String_
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: UI.ClientScreens.ModalScreen.HookButton(System.String,System.Action)
+  commentId: M:UI.ClientScreens.ModalScreen.HookButton(System.String,System.Action)
+  parent: UI.ClientScreens.ModalScreen
+  isExternal: true
+  href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_HookButton_System_String_System_Action_
+  name: HookButton(string, Action)
+  nameWithType: ModalScreen.HookButton(string, Action)
+  fullName: UI.ClientScreens.ModalScreen.HookButton(string, System.Action)
+  nameWithType.vb: ModalScreen.HookButton(String, Action)
+  fullName.vb: UI.ClientScreens.ModalScreen.HookButton(String, System.Action)
+  name.vb: HookButton(String, Action)
+  spec.csharp:
+  - uid: UI.ClientScreens.ModalScreen.HookButton(System.String,System.Action)
+    name: HookButton
+    href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_HookButton_System_String_System_Action_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Action
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action
+  - name: )
+  spec.vb:
+  - uid: UI.ClientScreens.ModalScreen.HookButton(System.String,System.Action)
+    name: HookButton
+    href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_HookButton_System_String_System_Action_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Action
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: UI.ClientScreens
+  commentId: N:UI.ClientScreens
+  href: UI.html
+  name: UI.ClientScreens
+  nameWithType: UI.ClientScreens
+  fullName: UI.ClientScreens
+  spec.csharp:
+  - uid: UI
+    name: UI
+    href: UI.html
+  - name: .
+  - uid: UI.ClientScreens
+    name: ClientScreens
+    href: UI.ClientScreens.html
+  spec.vb:
+  - uid: UI
+    name: UI
+    href: UI.html
+  - name: .
+  - uid: UI.ClientScreens
+    name: ClientScreens
+    href: UI.ClientScreens.html
+- uid: System.Action
+  commentId: T:System.Action
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.action
+  name: Action
+  nameWithType: Action
+  fullName: System.Action
+- uid: UI.ClientScreens.ModalScreen.Awake
+  commentId: M:UI.ClientScreens.ModalScreen.Awake
+  parent: UI.ClientScreens.ModalScreen
+  href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_Awake
+  name: Awake()
+  nameWithType: ModalScreen.Awake()
+  fullName: UI.ClientScreens.ModalScreen.Awake()
+  spec.csharp:
+  - uid: UI.ClientScreens.ModalScreen.Awake
+    name: Awake
+    href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_Awake
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: UI.ClientScreens.ModalScreen.Awake
+    name: Awake
+    href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_Awake
+  - name: (
+  - name: )
+- uid: UI.ShopScreen.Awake*
+  commentId: Overload:UI.ShopScreen.Awake
+  href: UI.ShopScreen.html#UI_ShopScreen_Awake
+  name: Awake
+  nameWithType: ShopScreen.Awake
+  fullName: UI.ShopScreen.Awake
+- uid: UI.ShopScreen.Initialize*
+  commentId: Overload:UI.ShopScreen.Initialize
+  href: UI.ShopScreen.html#UI_ShopScreen_Initialize_Bootstrap_GameSystems_
+  name: Initialize
+  nameWithType: ShopScreen.Initialize
+  fullName: UI.ShopScreen.Initialize
+- uid: Bootstrap.GameSystems
+  commentId: T:Bootstrap.GameSystems
+  parent: Bootstrap
+  href: Bootstrap.GameSystems.html
+  name: GameSystems
+  nameWithType: GameSystems
+  fullName: Bootstrap.GameSystems
+- uid: Bootstrap
+  commentId: N:Bootstrap
+  href: Bootstrap.html
+  name: Bootstrap
+  nameWithType: Bootstrap
+  fullName: Bootstrap
+- uid: GameLogic.Controllers.FirmController
+  commentId: T:GameLogic.Controllers.FirmController
+  parent: GameLogic.Controllers
+  href: GameLogic.Controllers.FirmController.html
+  name: FirmController
+  nameWithType: FirmController
+  fullName: GameLogic.Controllers.FirmController
+- uid: GameLogic.Controllers
+  commentId: N:GameLogic.Controllers
+  href: GameLogic.html
+  name: GameLogic.Controllers
+  nameWithType: GameLogic.Controllers
+  fullName: GameLogic.Controllers
+  spec.csharp:
+  - uid: GameLogic
+    name: GameLogic
+    href: GameLogic.html
+  - name: .
+  - uid: GameLogic.Controllers
+    name: Controllers
+    href: GameLogic.Controllers.html
+  spec.vb:
+  - uid: GameLogic
+    name: GameLogic
+    href: GameLogic.html
+  - name: .
+  - uid: GameLogic.Controllers
+    name: Controllers
+    href: GameLogic.Controllers.html
+- uid: UI.ClientScreens.ModalScreen.OnDestroy
+  commentId: M:UI.ClientScreens.ModalScreen.OnDestroy
+  parent: UI.ClientScreens.ModalScreen
+  href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_OnDestroy
+  name: OnDestroy()
+  nameWithType: ModalScreen.OnDestroy()
+  fullName: UI.ClientScreens.ModalScreen.OnDestroy()
+  spec.csharp:
+  - uid: UI.ClientScreens.ModalScreen.OnDestroy
+    name: OnDestroy
+    href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_OnDestroy
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: UI.ClientScreens.ModalScreen.OnDestroy
+    name: OnDestroy
+    href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_OnDestroy
+  - name: (
+  - name: )
+- uid: UI.ShopScreen.OnDestroy*
+  commentId: Overload:UI.ShopScreen.OnDestroy
+  href: UI.ShopScreen.html#UI_ShopScreen_OnDestroy
+  name: OnDestroy
+  nameWithType: ShopScreen.OnDestroy
+  fullName: UI.ShopScreen.OnDestroy
+- uid: UI.ClientScreens.ModalScreen.BindUI(VisualElement)
+  commentId: M:UI.ClientScreens.ModalScreen.BindUI(VisualElement)
+  parent: UI.ClientScreens.ModalScreen
+  isExternal: true
+  href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_BindUI_VisualElement_
+  name: BindUI(VisualElement)
+  nameWithType: ModalScreen.BindUI(VisualElement)
+  fullName: UI.ClientScreens.ModalScreen.BindUI(VisualElement)
+  spec.csharp:
+  - uid: UI.ClientScreens.ModalScreen.BindUI(VisualElement)
+    name: BindUI
+    href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_BindUI_VisualElement_
+  - name: (
+  - uid: VisualElement
+    name: VisualElement
+    isExternal: true
+  - name: )
+  spec.vb:
+  - uid: UI.ClientScreens.ModalScreen.BindUI(VisualElement)
+    name: BindUI
+    href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_BindUI_VisualElement_
+  - name: (
+  - uid: VisualElement
+    name: VisualElement
+    isExternal: true
+  - name: )
+- uid: UI.ShopScreen.BindUI*
+  commentId: Overload:UI.ShopScreen.BindUI
+  href: UI.ShopScreen.html#UI_ShopScreen_BindUI_VisualElement_
+  name: BindUI
+  nameWithType: ShopScreen.BindUI
+  fullName: UI.ShopScreen.BindUI
+- uid: VisualElement
+  isExternal: true
+  name: VisualElement
+  nameWithType: VisualElement
+  fullName: VisualElement
+- uid: UI.ShopScreen.Open*
+  commentId: Overload:UI.ShopScreen.Open
+  href: UI.ShopScreen.html#UI_ShopScreen_Open
+  name: Open
+  nameWithType: ShopScreen.Open
+  fullName: UI.ShopScreen.Open
+- uid: UI.ShopScreen.OpenAtDayEnd*
+  commentId: Overload:UI.ShopScreen.OpenAtDayEnd
+  href: UI.ShopScreen.html#UI_ShopScreen_OpenAtDayEnd_System_Int32_
+  name: OpenAtDayEnd
+  nameWithType: ShopScreen.OpenAtDayEnd
+  fullName: UI.ShopScreen.OpenAtDayEnd
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: UI.ClientScreens.ModalScreen.OnHidden
+  commentId: M:UI.ClientScreens.ModalScreen.OnHidden
+  parent: UI.ClientScreens.ModalScreen
+  href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_OnHidden
+  name: OnHidden()
+  nameWithType: ModalScreen.OnHidden()
+  fullName: UI.ClientScreens.ModalScreen.OnHidden()
+  spec.csharp:
+  - uid: UI.ClientScreens.ModalScreen.OnHidden
+    name: OnHidden
+    href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_OnHidden
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: UI.ClientScreens.ModalScreen.OnHidden
+    name: OnHidden
+    href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_OnHidden
+  - name: (
+  - name: )
+- uid: UI.ShopScreen.OnHidden*
+  commentId: Overload:UI.ShopScreen.OnHidden
+  href: UI.ShopScreen.html#UI_ShopScreen_OnHidden
+  name: OnHidden
+  nameWithType: ShopScreen.OnHidden
+  fullName: UI.ShopScreen.OnHidden
+- uid: UI.ShopScreen.Toggle*
+  commentId: Overload:UI.ShopScreen.Toggle
+  href: UI.ShopScreen.html#UI_ShopScreen_Toggle
+  name: Toggle
+  nameWithType: ShopScreen.Toggle
+  fullName: UI.ShopScreen.Toggle
+- uid: UI.ClientScreens.ModalScreen.OnShown
+  commentId: M:UI.ClientScreens.ModalScreen.OnShown
+  parent: UI.ClientScreens.ModalScreen
+  href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_OnShown
+  name: OnShown()
+  nameWithType: ModalScreen.OnShown()
+  fullName: UI.ClientScreens.ModalScreen.OnShown()
+  spec.csharp:
+  - uid: UI.ClientScreens.ModalScreen.OnShown
+    name: OnShown
+    href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_OnShown
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: UI.ClientScreens.ModalScreen.OnShown
+    name: OnShown
+    href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_OnShown
+  - name: (
+  - name: )
+- uid: UI.ShopScreen.OnShown*
+  commentId: Overload:UI.ShopScreen.OnShown
+  href: UI.ShopScreen.html#UI_ShopScreen_OnShown
+  name: OnShown
+  nameWithType: ShopScreen.OnShown
+  fullName: UI.ShopScreen.OnShown
+- uid: UI.ShopScreen.Refresh*
+  commentId: Overload:UI.ShopScreen.Refresh
+  href: UI.ShopScreen.html#UI_ShopScreen_Refresh
+  name: Refresh
+  nameWithType: ShopScreen.Refresh
+  fullName: UI.ShopScreen.Refresh

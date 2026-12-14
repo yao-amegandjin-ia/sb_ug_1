@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class NpcAnimator | Research Frenzy </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class NpcAnimator | Research Frenzy ">
+      
+      <meta name="description" content="Plays the layered walk / idle / talk animation for one NPC (a Client or a Researcher).">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Research Frenzy">
+            Research Frenzy
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Characters.NpcAnimator">
+
+
+
+  <h1 id="Characters_NpcAnimator" data-uid="Characters.NpcAnimator" class="text-break">
+Class NpcAnimator  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="Characters.html">Characters</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>Plays the layered walk / idle / talk animation for one NPC (a Client or a Researcher).</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class NpcAnimator : MonoBehaviour</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">NpcAnimator</span></div>
+    </dd>
+  </dl>
+
+
+
+
+
+
+
+  <h2 id="Characters_NpcAnimator_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>Why a script instead of Unity's Animator + AnimationClips?
+A clip stores the actual sprites. With 4 layers and, say, 5 bodies x 6 hair x 6 shirts x 5 pants, you'd need a clip
+for every combination (900 per animation). Here the &quot;animation&quot; is just a frame number that goes up over time,
+and each layer looks up ITS OWN sprite for that frame number. New parts never need a new clip.</p>
+<p>Goes on the ROOT of the Client / Researcher prefab (the object with the Rigidbody2D), with four child
+SpriteRenderers for the layers. Add a Sorting Group to the root too, so the whole NPC sorts as one sprite.</p>
+<p>It works out walking BY ITSELF from how far the object moved since last frame, so the movement code
+(Client.FixedUpdate, seats, following) doesn't need to tell it anything. Client / Researcher only call
+SetLook once when they're bound, and SetTalking every frame.</p>
+</div>
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Characters_NpcAnimator_Library_" data-uid="Characters.NpcAnimator.Library*"></a>
+
+  <h3 id="Characters_NpcAnimator_Library" data-uid="Characters.NpcAnimator.Library">
+  Library
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The sprite library the parts come from.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public NpcPartLibrary Library { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Characters.NpcPartLibrary.html">NpcPartLibrary</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Characters_NpcAnimator_Look_" data-uid="Characters.NpcAnimator.Look*"></a>
+
+  <h3 id="Characters_NpcAnimator_Look" data-uid="Characters.NpcAnimator.Look">
+  Look
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The body, hair, shirt and pants shown.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public NpcLook Look { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Characters.NpcLook.html">NpcLook</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Characters_NpcAnimator_State_" data-uid="Characters.NpcAnimator.State*"></a>
+
+  <h3 id="Characters_NpcAnimator_State" data-uid="Characters.NpcAnimator.State">
+  State
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The animation playing now (standing, walking...).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public NpcAnimState State { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Characters.NpcAnimState.html">NpcAnimState</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Characters_NpcAnimator_FaceTowards_" data-uid="Characters.NpcAnimator.FaceTowards*"></a>
+
+  <h3 id="Characters_NpcAnimator_FaceTowards_Vector3_" data-uid="Characters.NpcAnimator.FaceTowards(Vector3)">
+  FaceTowards(Vector3)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Turn to face a point, e.g. the player when they come over to talk.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void FaceTowards(Vector3 worldPoint)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>worldPoint</code> <span class="xref">Vector3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Characters_NpcAnimator_SetHeldStill_" data-uid="Characters.NpcAnimator.SetHeldStill*"></a>
+
+  <h3 id="Characters_NpcAnimator_SetHeldStill_System_Boolean_" data-uid="Characters.NpcAnimator.SetHeldStill(System.Boolean)">
+  SetHeldStill(bool)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True = they've been told to stand still (e.g. clicked to talk), so switch out of
+Walk straight away instead of waiting Stop Delay to notice they stopped moving.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetHeldStill(bool isHeld)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>isHeld</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Characters_NpcAnimator_SetLook_" data-uid="Characters.NpcAnimator.SetLook*"></a>
+
+  <h3 id="Characters_NpcAnimator_SetLook_Characters_NpcLook_" data-uid="Characters.NpcAnimator.SetLook(Characters.NpcLook)">
+  SetLook(NpcLook)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Puts on these parts (from the look's Body Type, so they always match the body). Client.Bind / Researcher.Bind call this with the look from their data.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetLook(NpcLook newLook)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>newLook</code> <a class="xref" href="Characters.NpcLook.html">NpcLook</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Characters_NpcAnimator_SetTalking_" data-uid="Characters.NpcAnimator.SetTalking*"></a>
+
+  <h3 id="Characters_NpcAnimator_SetTalking_System_Boolean_" data-uid="Characters.NpcAnimator.SetTalking(System.Boolean)">
+  SetTalking(bool)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True while they're in a conversation. Plays Talk when standing still (walking still wins).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetTalking(bool isTalking)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>isTalking</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
