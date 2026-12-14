@@ -1,0 +1,117 @@
+### YamlMime:ManagedReference
+items:
+- uid: GameLogic.StudyOutcome
+  commentId: T:GameLogic.StudyOutcome
+  id: StudyOutcome
+  parent: GameLogic
+  children:
+  - GameLogic.StudyOutcome.Best
+  - GameLogic.StudyOutcome.Good
+  - GameLogic.StudyOutcome.Wrong
+  langs:
+  - csharp
+  - vb
+  name: StudyOutcome
+  nameWithType: StudyOutcome
+  fullName: GameLogic.StudyOutcome
+  type: Enum
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: StudyOutcome
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+    startLine: 7
+  namespace: GameLogic
+  summary: 'How well a methodology fits a request (step two): 0 best, 1 good (partial), 2 wrong.'
+  example: []
+  syntax:
+    content: public enum StudyOutcome
+    content.vb: Public Enum StudyOutcome
+- uid: GameLogic.StudyOutcome.Best
+  commentId: F:GameLogic.StudyOutcome.Best
+  id: Best
+  parent: GameLogic.StudyOutcome
+  langs:
+  - csharp
+  - vb
+  name: Best
+  nameWithType: StudyOutcome.Best
+  fullName: GameLogic.StudyOutcome.Best
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Best
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+    startLine: 9
+  namespace: GameLogic
+  syntax:
+    content: Best = 0
+    return:
+      type: GameLogic.StudyOutcome
+- uid: GameLogic.StudyOutcome.Good
+  commentId: F:GameLogic.StudyOutcome.Good
+  id: Good
+  parent: GameLogic.StudyOutcome
+  langs:
+  - csharp
+  - vb
+  name: Good
+  nameWithType: StudyOutcome.Good
+  fullName: GameLogic.StudyOutcome.Good
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Good
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+    startLine: 10
+  namespace: GameLogic
+  syntax:
+    content: Good = 1
+    return:
+      type: GameLogic.StudyOutcome
+- uid: GameLogic.StudyOutcome.Wrong
+  commentId: F:GameLogic.StudyOutcome.Wrong
+  id: Wrong
+  parent: GameLogic.StudyOutcome
+  langs:
+  - csharp
+  - vb
+  name: Wrong
+  nameWithType: StudyOutcome.Wrong
+  fullName: GameLogic.StudyOutcome.Wrong
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Wrong
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+    startLine: 11
+  namespace: GameLogic
+  syntax:
+    content: Wrong = 2
+    return:
+      type: GameLogic.StudyOutcome
+references:
+- uid: GameLogic
+  commentId: N:GameLogic
+  href: GameLogic.html
+  name: GameLogic
+  nameWithType: GameLogic
+  fullName: GameLogic
+- uid: GameLogic.StudyOutcome
+  commentId: T:GameLogic.StudyOutcome
+  parent: GameLogic
+  href: GameLogic.StudyOutcome.html
+  name: StudyOutcome
+  nameWithType: StudyOutcome
+  fullName: GameLogic.StudyOutcome

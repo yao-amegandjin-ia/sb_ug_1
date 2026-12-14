@@ -1,0 +1,102 @@
+### YamlMime:ManagedReference
+items:
+- uid: GameLogic.DebugSkipDay
+  commentId: T:GameLogic.DebugSkipDay
+  id: DebugSkipDay
+  parent: GameLogic
+  children:
+  - GameLogic.DebugSkipDay.SkipDay
+  langs:
+  - csharp
+  - vb
+  name: DebugSkipDay
+  nameWithType: DebugSkipDay
+  fullName: GameLogic.DebugSkipDay
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/DebugSkipDay.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: DebugSkipDay
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/DebugSkipDay.cs
+    startLine: 21
+  namespace: GameLogic
+  summary: >-
+    A testing tool, not part of the game. Add it to the Lab Systems object (next to FirmController).
+
+    While playing, press the "Skip Day" demo button on the HUD, or right-click the component's header in the
+
+    Inspector -&gt; Debug/Skip Day.
+
+    Every client of the day (in the lab and still outside) gets the BEST answer the lab can give, then the day ends:
+      1. a request that can't be researched        -&gt; "We can't help" (the right answer)
+      2. a researcher knows the BEST method          -&gt; researched with the right approach + best method
+      3. otherwise, a researcher knows a GOOD method -&gt; researched with the right approach + that good method
+      4. nobody can do either                         -&gt; sent away until tomorrow (they come back)
+    It only uses the same actions the player has, so it can't break the game's rules.
+
+    It lives in its own component so a test tool doesn't share state with the real game.
+  example: []
+  syntax:
+    content: 'public class DebugSkipDay : MonoBehaviour'
+    content.vb: Public Class DebugSkipDay Inherits MonoBehaviour
+  inheritance:
+  - System.Object
+- uid: GameLogic.DebugSkipDay.SkipDay
+  commentId: M:GameLogic.DebugSkipDay.SkipDay
+  id: SkipDay
+  parent: GameLogic.DebugSkipDay
+  langs:
+  - csharp
+  - vb
+  name: SkipDay()
+  nameWithType: DebugSkipDay.SkipDay()
+  fullName: GameLogic.DebugSkipDay.SkipDay()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/DebugSkipDay.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: SkipDay
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/DebugSkipDay.cs
+    startLine: 32
+  namespace: GameLogic
+  summary: Ends the day at once, resolving every client still in the lab or outside. Debug only.
+  example: []
+  syntax:
+    content: public void SkipDay()
+    content.vb: Public Sub SkipDay()
+  overload: GameLogic.DebugSkipDay.SkipDay*
+references:
+- uid: GameLogic
+  commentId: N:GameLogic
+  href: GameLogic.html
+  name: GameLogic
+  nameWithType: GameLogic
+  fullName: GameLogic
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: GameLogic.DebugSkipDay.SkipDay*
+  commentId: Overload:GameLogic.DebugSkipDay.SkipDay
+  href: GameLogic.DebugSkipDay.html#GameLogic_DebugSkipDay_SkipDay
+  name: SkipDay
+  nameWithType: DebugSkipDay.SkipDay
+  fullName: GameLogic.DebugSkipDay.SkipDay

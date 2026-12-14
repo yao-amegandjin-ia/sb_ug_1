@@ -1,0 +1,160 @@
+### YamlMime:ManagedReference
+items:
+- uid: UI.DemoButtons
+  commentId: T:UI.DemoButtons
+  id: DemoButtons
+  parent: UI
+  children:
+  - UI.DemoButtons.Bind(VisualElement)
+  langs:
+  - csharp
+  - vb
+  name: DemoButtons
+  nameWithType: DemoButtons
+  fullName: UI.DemoButtons
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/DemoButtons.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: DemoButtons
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/DemoButtons.cs
+    startLine: 13
+  namespace: UI
+  summary: >-
+    Goes on the GameUI object. Demo only, not part of the real game:
+
+    adds temporary "Spawn Client", "Upgrades" and "Skip Day" buttons to the HUD.
+
+    the lab is a different scene, so it finds the FirmController at runtime instead of through the Inspector.
+  example: []
+  syntax:
+    content: 'public class DemoButtons : MonoBehaviour, IGameUIPart'
+    content.vb: Public Class DemoButtons Inherits MonoBehaviour Implements IGameUIPart
+  inheritance:
+  - System.Object
+  implements:
+  - UI.HUDScreens.IGameUIPart
+- uid: UI.DemoButtons.Bind(VisualElement)
+  commentId: M:UI.DemoButtons.Bind(VisualElement)
+  id: Bind(VisualElement)
+  parent: UI.DemoButtons
+  langs:
+  - csharp
+  - vb
+  name: Bind(VisualElement)
+  nameWithType: DemoButtons.Bind(VisualElement)
+  fullName: UI.DemoButtons.Bind(VisualElement)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/DemoButtons.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Bind
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/DemoButtons.cs
+    startLine: 19
+  namespace: UI
+  summary: called by GameUIPanel once the UI has loaded (and again if it reloads)
+  example: []
+  syntax:
+    content: public void Bind(VisualElement root)
+    parameters:
+    - id: root
+      type: VisualElement
+    content.vb: Public Sub Bind(root As VisualElement)
+  overload: UI.DemoButtons.Bind*
+  implements:
+  - UI.HUDScreens.IGameUIPart.Bind(VisualElement)
+references:
+- uid: UI
+  commentId: N:UI
+  href: UI.html
+  name: UI
+  nameWithType: UI
+  fullName: UI
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: UI.HUDScreens.IGameUIPart
+  commentId: T:UI.HUDScreens.IGameUIPart
+  parent: UI.HUDScreens
+  href: UI.HUDScreens.IGameUIPart.html
+  name: IGameUIPart
+  nameWithType: IGameUIPart
+  fullName: UI.HUDScreens.IGameUIPart
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: UI.HUDScreens
+  commentId: N:UI.HUDScreens
+  href: UI.html
+  name: UI.HUDScreens
+  nameWithType: UI.HUDScreens
+  fullName: UI.HUDScreens
+  spec.csharp:
+  - uid: UI
+    name: UI
+    href: UI.html
+  - name: .
+  - uid: UI.HUDScreens
+    name: HUDScreens
+    href: UI.HUDScreens.html
+  spec.vb:
+  - uid: UI
+    name: UI
+    href: UI.html
+  - name: .
+  - uid: UI.HUDScreens
+    name: HUDScreens
+    href: UI.HUDScreens.html
+- uid: UI.DemoButtons.Bind*
+  commentId: Overload:UI.DemoButtons.Bind
+  href: UI.DemoButtons.html#UI_DemoButtons_Bind_VisualElement_
+  name: Bind
+  nameWithType: DemoButtons.Bind
+  fullName: UI.DemoButtons.Bind
+- uid: UI.HUDScreens.IGameUIPart.Bind(VisualElement)
+  commentId: M:UI.HUDScreens.IGameUIPart.Bind(VisualElement)
+  parent: UI.HUDScreens.IGameUIPart
+  isExternal: true
+  href: UI.HUDScreens.IGameUIPart.html#UI_HUDScreens_IGameUIPart_Bind_VisualElement_
+  name: Bind(VisualElement)
+  nameWithType: IGameUIPart.Bind(VisualElement)
+  fullName: UI.HUDScreens.IGameUIPart.Bind(VisualElement)
+  spec.csharp:
+  - uid: UI.HUDScreens.IGameUIPart.Bind(VisualElement)
+    name: Bind
+    href: UI.HUDScreens.IGameUIPart.html#UI_HUDScreens_IGameUIPart_Bind_VisualElement_
+  - name: (
+  - uid: VisualElement
+    name: VisualElement
+    isExternal: true
+  - name: )
+  spec.vb:
+  - uid: UI.HUDScreens.IGameUIPart.Bind(VisualElement)
+    name: Bind
+    href: UI.HUDScreens.IGameUIPart.html#UI_HUDScreens_IGameUIPart_Bind_VisualElement_
+  - name: (
+  - uid: VisualElement
+    name: VisualElement
+    isExternal: true
+  - name: )
+- uid: VisualElement
+  isExternal: true
+  name: VisualElement
+  nameWithType: VisualElement
+  fullName: VisualElement

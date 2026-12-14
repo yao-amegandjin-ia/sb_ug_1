@@ -18,9 +18,18 @@ namespace GameLogic
         Best,
         Good,
         Wrong,
-        CorrectReject,   // "We can't help" on a request that can't be researched
-        WrongReject,     // "We can't help" on a request that could have been researched
-        Lost             // left before the player helped them
+        /// <summary>
+        /// "We can't help" on a request that can't be researched
+        /// </summary>
+        CorrectReject,
+        /// <summary>
+        /// "We can't help" on a request that could have been researched
+        /// </summary>
+        WrongReject,
+        /// <summary>
+        /// left before the player helped them
+        /// </summary>
+        Lost
     }
 
     /// <summary>
@@ -29,15 +38,19 @@ namespace GameLogic
     /// </summary>
     public struct MatchGrade
     {
+        /// <summary>True if the approach picked fits the request.</summary>
         public bool ApproachCorrect;
+        /// <summary>How well the methodology picked fits.</summary>
         public StudyOutcome Method;
 
+        /// <summary>Combines the approach and methodology results.</summary>
         public MatchGrade(bool approachCorrect, StudyOutcome method)
         {
             ApproachCorrect = approachCorrect;
             Method = method;
         }
 
+        /// <inheritdoc/>
         public override string ToString() => $"approach {(ApproachCorrect ? "right" : "wrong")}, method {Method}";
     }
 
@@ -50,20 +63,28 @@ namespace GameLogic
     [Serializable]
     public class MatchTable
     {
+        /// <summary>Approach right, methodology best.</summary>
         [Tooltip("Approach right, methodology best")]
         [Min(0)] public int approachRightMethodBest;
+        /// <summary>Approach right, methodology good.</summary>
         [Tooltip("Approach right, methodology good")]
         [Min(0)] public int approachRightMethodGood;
+        /// <summary>Approach right, methodology incorrect.</summary>
         [Tooltip("Approach right, methodology incorrect")]
         [Min(0)] public int approachRightMethodWrong;
+        /// <summary>Approach wrong, methodology best.</summary>
         [Tooltip("Approach wrong, methodology best")]
         [Min(0)] public int approachWrongMethodBest;
+        /// <summary>Approach wrong, methodology good.</summary>
         [Tooltip("Approach wrong, methodology good")]
         [Min(0)] public int approachWrongMethodGood;
+        /// <summary>Approach wrong, methodology incorrect.</summary>
         [Tooltip("Approach wrong, methodology incorrect")]
         [Min(0)] public int approachWrongMethodWrong;
 
-        // Unity needs a constructor with no parameters to load the Inspector values
+        /// <summary>
+        /// Unity needs a constructor with no parameters to load the Inspector values
+        /// </summary>
         public MatchTable() { }
 
         /// <summary>The six numbers in the order of the Inspector: right approach (best, good, wrong), then wrong approach.</summary>
@@ -96,17 +117,31 @@ namespace GameLogic
     /// </summary>
     public class ClientResult
     {
+        /// <summary>The client's request.</summary>
         public RequestData Request;
-        public ResearchApproach Approach;   // step one pick. None for rejects and lost clients
-        public bool ApproachCorrect;        // only means something for matches
+        /// <summary>
+        /// step one pick. None for rejects and lost clients
+        /// </summary>
+        public ResearchApproach Approach;
+        /// <summary>
+        /// only means something for matches
+        /// </summary>
+        public bool ApproachCorrect;
+        /// <summary>The methodology picked, 0 when turned away or lost.</summary>
         public int MethodologyId;
+        /// <summary>How it ended.</summary>
         public ClientOutcome Outcome;
+        /// <summary>Money paid.</summary>
         public int Reward;
+        /// <summary>Who did the research, or empty.</summary>
         public string ResearcherName;
+        /// <summary>XP the researcher got.</summary>
         public int ExperienceGained;
 
+        /// <summary>True if the client was matched to a researcher (not turned away or lost).</summary>
         public bool IsMatch => Outcome == ClientOutcome.Best || Outcome == ClientOutcome.Good || Outcome == ClientOutcome.Wrong;
 
+        /// <summary>The client outcome for a study outcome.</summary>
         public static ClientOutcome FromStudy(StudyOutcome outcome)
         {
             switch (outcome)

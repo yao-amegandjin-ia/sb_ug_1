@@ -1,14 +1,16 @@
-// ISaveStorage - WHERE a save's text is kept. LocalSaveSystem decides WHAT goes in the save (the JSON), and hands
-// the text to one of these to keep it. Splitting it this way means the same save code works in two places:
-//
-//   FileSaveStorage    - a .json file on disk (the Editor and desktop builds)
-//   BrowserSaveStorage - the browser's localStorage (WebGL builds, where a game can't write files to your computer)
-//
-// LocalSaveSystem.StorageForThisPlatform() picks the right one. The future API save is a different thing: it
-// replaces the whole save system (SaveSystem.cs talks to the server), not just the storage.
-
 namespace Bootstrap
 {
+    /// <summary>
+    /// WHERE a save's text is kept. LocalSaveSystem decides WHAT goes in the save (the JSON), and hands
+    /// the text to one of these to keep it. Splitting it this way means the same save code works in two places:
+    /// </summary>
+    /// <remarks>
+    ///   FileSaveStorage    - a .json file on disk (the Editor and desktop builds)
+    ///   BrowserSaveStorage - the browser's localStorage (WebGL builds, where a game can't write files to your computer)
+    ///
+    /// LocalSaveSystem.StorageForThisPlatform() picks the right one. The future API save is a different thing: it
+    /// replaces the whole save system (SaveSystem.cs talks to the server), not just the storage.
+    /// </remarks>
     public interface ISaveStorage
     {
         /// <summary>True if something is stored under this name.</summary>

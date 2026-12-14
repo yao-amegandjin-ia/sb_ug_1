@@ -84,6 +84,7 @@ namespace Researchers
         };
 
         private IReadOnlyList<ResearcherData> researchers = Array.Empty<ResearcherData>();
+        /// <summary>Every researcher, hired or for hire.</summary>
         public IReadOnlyList<ResearcherData> Researchers => researchers;
 
         /// <summary>Gives the generator a read-only view of DataManager's researchers.</summary>
@@ -193,6 +194,7 @@ namespace Researchers
             return null;
         }
 
+        /// <summary>The hired researchers.</summary>
         public List<ResearcherData> GetHiredResearchers()
         {
             List<ResearcherData> result = new List<ResearcherData>();

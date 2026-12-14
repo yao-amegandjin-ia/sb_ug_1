@@ -1,0 +1,176 @@
+### YamlMime:ManagedReference
+items:
+- uid: GameLogic.Upgrades.UpgradeEffect
+  commentId: T:GameLogic.Upgrades.UpgradeEffect
+  id: UpgradeEffect
+  parent: GameLogic.Upgrades
+  children:
+  - GameLogic.Upgrades.UpgradeEffect.DailyClientsUpgrade
+  - GameLogic.Upgrades.UpgradeEffect.DayLengthUpgrade
+  - GameLogic.Upgrades.UpgradeEffect.PatienceUpgrade
+  - GameLogic.Upgrades.UpgradeEffect.WaitingRoomSeatsUpgrade
+  langs:
+  - csharp
+  - vb
+  name: UpgradeEffect
+  nameWithType: UpgradeEffect
+  fullName: GameLogic.Upgrades.UpgradeEffect
+  type: Enum
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeEffect.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: UpgradeEffect
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeEffect.cs
+    startLine: 11
+  namespace: GameLogic.Upgrades
+  summary: >-
+    What an upgrade changes in the game. Each UpgradeDefinition picks one.
+
+    UpgradeController.Total(effect) adds up every owned level of every upgrade with that effect,
+
+    so two upgrades can share an effect (e.g. a Clock and a later "Wall Calendar" both giving day time).
+
+
+    To add a brand new kind of effect:
+      1. add a value here (add to the END, Unity saves enums as numbers in the upgrade assets)
+      2. read UpgradeController.Total(UpgradeEffect.YourEffect) in the script that should change
+  example: []
+  syntax:
+    content: public enum UpgradeEffect
+    content.vb: Public Enum UpgradeEffect
+- uid: GameLogic.Upgrades.UpgradeEffect.DayLengthUpgrade
+  commentId: F:GameLogic.Upgrades.UpgradeEffect.DayLengthUpgrade
+  id: DayLengthUpgrade
+  parent: GameLogic.Upgrades.UpgradeEffect
+  langs:
+  - csharp
+  - vb
+  name: DayLengthUpgrade
+  nameWithType: UpgradeEffect.DayLengthUpgrade
+  fullName: GameLogic.Upgrades.UpgradeEffect.DayLengthUpgrade
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeEffect.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: DayLengthUpgrade
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeEffect.cs
+    startLine: 16
+  namespace: GameLogic.Upgrades
+  summary: 'Clock: seconds added to the day timer (FirmController.DayLength)'
+  example: []
+  syntax:
+    content: DayLengthUpgrade = 0
+    return:
+      type: GameLogic.Upgrades.UpgradeEffect
+- uid: GameLogic.Upgrades.UpgradeEffect.DailyClientsUpgrade
+  commentId: F:GameLogic.Upgrades.UpgradeEffect.DailyClientsUpgrade
+  id: DailyClientsUpgrade
+  parent: GameLogic.Upgrades.UpgradeEffect
+  langs:
+  - csharp
+  - vb
+  name: DailyClientsUpgrade
+  nameWithType: UpgradeEffect.DailyClientsUpgrade
+  fullName: GameLogic.Upgrades.UpgradeEffect.DailyClientsUpgrade
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeEffect.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: DailyClientsUpgrade
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeEffect.cs
+    startLine: 20
+  namespace: GameLogic.Upgrades
+  summary: 'Advertisements: extra new clients each day (ClientGenerator)'
+  example: []
+  syntax:
+    content: DailyClientsUpgrade = 1
+    return:
+      type: GameLogic.Upgrades.UpgradeEffect
+- uid: GameLogic.Upgrades.UpgradeEffect.WaitingRoomSeatsUpgrade
+  commentId: F:GameLogic.Upgrades.UpgradeEffect.WaitingRoomSeatsUpgrade
+  id: WaitingRoomSeatsUpgrade
+  parent: GameLogic.Upgrades.UpgradeEffect
+  langs:
+  - csharp
+  - vb
+  name: WaitingRoomSeatsUpgrade
+  nameWithType: UpgradeEffect.WaitingRoomSeatsUpgrade
+  fullName: GameLogic.Upgrades.UpgradeEffect.WaitingRoomSeatsUpgrade
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeEffect.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: WaitingRoomSeatsUpgrade
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeEffect.cs
+    startLine: 24
+  namespace: GameLogic.Upgrades
+  summary: 'Couch: extra clients allowed in the waiting area (FirmController)'
+  example: []
+  syntax:
+    content: WaitingRoomSeatsUpgrade = 2
+    return:
+      type: GameLogic.Upgrades.UpgradeEffect
+- uid: GameLogic.Upgrades.UpgradeEffect.PatienceUpgrade
+  commentId: F:GameLogic.Upgrades.UpgradeEffect.PatienceUpgrade
+  id: PatienceUpgrade
+  parent: GameLogic.Upgrades.UpgradeEffect
+  langs:
+  - csharp
+  - vb
+  name: PatienceUpgrade
+  nameWithType: UpgradeEffect.PatienceUpgrade
+  fullName: GameLogic.Upgrades.UpgradeEffect.PatienceUpgrade
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeEffect.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: PatienceUpgrade
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeEffect.cs
+    startLine: 28
+  namespace: GameLogic.Upgrades
+  summary: "Magazines: seconds added to every new client's patience (ClientGenerator)"
+  example: []
+  syntax:
+    content: PatienceUpgrade = 3
+    return:
+      type: GameLogic.Upgrades.UpgradeEffect
+references:
+- uid: GameLogic.Upgrades
+  commentId: N:GameLogic.Upgrades
+  href: GameLogic.html
+  name: GameLogic.Upgrades
+  nameWithType: GameLogic.Upgrades
+  fullName: GameLogic.Upgrades
+  spec.csharp:
+  - uid: GameLogic
+    name: GameLogic
+    href: GameLogic.html
+  - name: .
+  - uid: GameLogic.Upgrades
+    name: Upgrades
+    href: GameLogic.Upgrades.html
+  spec.vb:
+  - uid: GameLogic
+    name: GameLogic
+    href: GameLogic.html
+  - name: .
+  - uid: GameLogic.Upgrades
+    name: Upgrades
+    href: GameLogic.Upgrades.html
+- uid: GameLogic.Upgrades.UpgradeEffect
+  commentId: T:GameLogic.Upgrades.UpgradeEffect
+  parent: GameLogic.Upgrades
+  href: GameLogic.Upgrades.UpgradeEffect.html
+  name: UpgradeEffect
+  nameWithType: UpgradeEffect
+  fullName: GameLogic.Upgrades.UpgradeEffect

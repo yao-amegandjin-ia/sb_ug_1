@@ -1,0 +1,760 @@
+### YamlMime:ManagedReference
+items:
+- uid: GameDataObjects.MethodLibrary
+  commentId: T:GameDataObjects.MethodLibrary
+  id: MethodLibrary
+  parent: GameDataObjects
+  children:
+  - GameDataObjects.MethodLibrary.Find(System.String)
+  - GameDataObjects.MethodLibrary.Get(System.Int32)
+  - GameDataObjects.MethodLibrary.GetAll
+  - GameDataObjects.MethodLibrary.GetAllIds
+  - GameDataObjects.MethodLibrary.GetName(System.Int32)
+  - GameDataObjects.MethodLibrary.LoadFromConfigFolder(Config.ConfigReport)
+  - GameDataObjects.MethodLibrary.NoneId
+  - GameDataObjects.MethodLibrary.Set(System.Collections.Generic.List{GameDataObjects.MethodEntry})
+  langs:
+  - csharp
+  - vb
+  name: MethodLibrary
+  nameWithType: MethodLibrary
+  fullName: GameDataObjects.MethodLibrary
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameDataObjects/MethodLibrary.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: MethodLibrary
+    path: ../Research Frenzy!/Assets/Scripts/GameDataObjects/MethodLibrary.cs
+    startLine: 28
+  namespace: GameDataObjects
+  summary: >-
+    The one list of research methods the whole game uses (codex, match screen, hire cards,
+
+    researcher generator, day summary). It comes from Assets/Resources/Config/methodologies.csv, which is packed
+
+    into the build. DataManager loads it at startup; if anything asks earlier, it loads itself the first time.
+
+    The IDs are the numbers in the ID column of methodologies.csv.
+  example: []
+  syntax:
+    content: public static class MethodLibrary
+    content.vb: Public Module MethodLibrary
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: GameDataObjects.MethodLibrary.NoneId
+  commentId: F:GameDataObjects.MethodLibrary.NoneId
+  id: NoneId
+  parent: GameDataObjects.MethodLibrary
+  langs:
+  - csharp
+  - vb
+  name: NoneId
+  nameWithType: MethodLibrary.NoneId
+  fullName: GameDataObjects.MethodLibrary.NoneId
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameDataObjects/MethodLibrary.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: NoneId
+    path: ../Research Frenzy!/Assets/Scripts/GameDataObjects/MethodLibrary.cs
+    startLine: 31
+  namespace: GameDataObjects
+  summary: The ID used when no methodology was picked (e.g. a rejected request).
+  example: []
+  syntax:
+    content: public const int NoneId = 0
+    return:
+      type: System.Int32
+    content.vb: Public Const NoneId As Integer = 0
+- uid: GameDataObjects.MethodLibrary.GetAll
+  commentId: M:GameDataObjects.MethodLibrary.GetAll
+  id: GetAll
+  parent: GameDataObjects.MethodLibrary
+  langs:
+  - csharp
+  - vb
+  name: GetAll()
+  nameWithType: MethodLibrary.GetAll()
+  fullName: GameDataObjects.MethodLibrary.GetAll()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameDataObjects/MethodLibrary.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: GetAll
+    path: ../Research Frenzy!/Assets/Scripts/GameDataObjects/MethodLibrary.cs
+    startLine: 36
+  namespace: GameDataObjects
+  summary: Every methodology, sorted by ID.
+  example: []
+  syntax:
+    content: public static List<MethodEntry> GetAll()
+    return:
+      type: System.Collections.Generic.List{GameDataObjects.MethodEntry}
+    content.vb: Public Shared Function GetAll() As List(Of MethodEntry)
+  overload: GameDataObjects.MethodLibrary.GetAll*
+- uid: GameDataObjects.MethodLibrary.GetAllIds
+  commentId: M:GameDataObjects.MethodLibrary.GetAllIds
+  id: GetAllIds
+  parent: GameDataObjects.MethodLibrary
+  langs:
+  - csharp
+  - vb
+  name: GetAllIds()
+  nameWithType: MethodLibrary.GetAllIds()
+  fullName: GameDataObjects.MethodLibrary.GetAllIds()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameDataObjects/MethodLibrary.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: GetAllIds
+    path: ../Research Frenzy!/Assets/Scripts/GameDataObjects/MethodLibrary.cs
+    startLine: 44
+  namespace: GameDataObjects
+  summary: The IDs of every methodology, e.g. for the ResearcherGenerator.
+  example: []
+  syntax:
+    content: public static List<int> GetAllIds()
+    return:
+      type: System.Collections.Generic.List{System.Int32}
+    content.vb: Public Shared Function GetAllIds() As List(Of Integer)
+  overload: GameDataObjects.MethodLibrary.GetAllIds*
+- uid: GameDataObjects.MethodLibrary.LoadFromConfigFolder(Config.ConfigReport)
+  commentId: M:GameDataObjects.MethodLibrary.LoadFromConfigFolder(Config.ConfigReport)
+  id: LoadFromConfigFolder(Config.ConfigReport)
+  parent: GameDataObjects.MethodLibrary
+  langs:
+  - csharp
+  - vb
+  name: LoadFromConfigFolder(ConfigReport)
+  nameWithType: MethodLibrary.LoadFromConfigFolder(ConfigReport)
+  fullName: GameDataObjects.MethodLibrary.LoadFromConfigFolder(Config.ConfigReport)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameDataObjects/MethodLibrary.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: LoadFromConfigFolder
+    path: ../Research Frenzy!/Assets/Scripts/GameDataObjects/MethodLibrary.cs
+    startLine: 55
+  namespace: GameDataObjects
+  summary: (Re)reads methodologies.csv. Problems go into the report if one is given, otherwise they're logged.
+  example: []
+  syntax:
+    content: public static void LoadFromConfigFolder(ConfigReport report)
+    parameters:
+    - id: report
+      type: Config.ConfigReport
+    content.vb: Public Shared Sub LoadFromConfigFolder(report As ConfigReport)
+  overload: GameDataObjects.MethodLibrary.LoadFromConfigFolder*
+- uid: GameDataObjects.MethodLibrary.Set(System.Collections.Generic.List{GameDataObjects.MethodEntry})
+  commentId: M:GameDataObjects.MethodLibrary.Set(System.Collections.Generic.List{GameDataObjects.MethodEntry})
+  id: Set(System.Collections.Generic.List{GameDataObjects.MethodEntry})
+  parent: GameDataObjects.MethodLibrary
+  langs:
+  - csharp
+  - vb
+  name: Set(List<MethodEntry>)
+  nameWithType: MethodLibrary.Set(List<MethodEntry>)
+  fullName: GameDataObjects.MethodLibrary.Set(System.Collections.Generic.List<GameDataObjects.MethodEntry>)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameDataObjects/MethodLibrary.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Set
+    path: ../Research Frenzy!/Assets/Scripts/GameDataObjects/MethodLibrary.cs
+    startLine: 67
+  namespace: GameDataObjects
+  summary: Replaces the list directly (for tests, or loading from somewhere else).
+  example: []
+  syntax:
+    content: public static void Set(List<MethodEntry> newMethods)
+    parameters:
+    - id: newMethods
+      type: System.Collections.Generic.List{GameDataObjects.MethodEntry}
+    content.vb: Public Shared Sub [Set](newMethods As List(Of MethodEntry))
+  overload: GameDataObjects.MethodLibrary.Set*
+  nameWithType.vb: MethodLibrary.Set(List(Of MethodEntry))
+  fullName.vb: GameDataObjects.MethodLibrary.Set(System.Collections.Generic.List(Of GameDataObjects.MethodEntry))
+  name.vb: Set(List(Of MethodEntry))
+- uid: GameDataObjects.MethodLibrary.Get(System.Int32)
+  commentId: M:GameDataObjects.MethodLibrary.Get(System.Int32)
+  id: Get(System.Int32)
+  parent: GameDataObjects.MethodLibrary
+  langs:
+  - csharp
+  - vb
+  name: Get(int)
+  nameWithType: MethodLibrary.Get(int)
+  fullName: GameDataObjects.MethodLibrary.Get(int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameDataObjects/MethodLibrary.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Get
+    path: ../Research Frenzy!/Assets/Scripts/GameDataObjects/MethodLibrary.cs
+    startLine: 73
+  namespace: GameDataObjects
+  summary: The whole entry (name + description), or null.
+  example: []
+  syntax:
+    content: public static MethodEntry Get(int id)
+    parameters:
+    - id: id
+      type: System.Int32
+    return:
+      type: GameDataObjects.MethodEntry
+    content.vb: Public Shared Function [Get](id As Integer) As MethodEntry
+  overload: GameDataObjects.MethodLibrary.Get*
+  nameWithType.vb: MethodLibrary.Get(Integer)
+  fullName.vb: GameDataObjects.MethodLibrary.Get(Integer)
+  name.vb: Get(Integer)
+- uid: GameDataObjects.MethodLibrary.GetName(System.Int32)
+  commentId: M:GameDataObjects.MethodLibrary.GetName(System.Int32)
+  id: GetName(System.Int32)
+  parent: GameDataObjects.MethodLibrary
+  langs:
+  - csharp
+  - vb
+  name: GetName(int)
+  nameWithType: MethodLibrary.GetName(int)
+  fullName: GameDataObjects.MethodLibrary.GetName(int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameDataObjects/MethodLibrary.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: GetName
+    path: ../Research Frenzy!/Assets/Scripts/GameDataObjects/MethodLibrary.cs
+    startLine: 84
+  namespace: GameDataObjects
+  summary: The methodology's name, or a placeholder if the id is unknown.
+  example: []
+  syntax:
+    content: public static string GetName(int id)
+    parameters:
+    - id: id
+      type: System.Int32
+    return:
+      type: System.String
+    content.vb: Public Shared Function GetName(id As Integer) As String
+  overload: GameDataObjects.MethodLibrary.GetName*
+  nameWithType.vb: MethodLibrary.GetName(Integer)
+  fullName.vb: GameDataObjects.MethodLibrary.GetName(Integer)
+  name.vb: GetName(Integer)
+- uid: GameDataObjects.MethodLibrary.Find(System.String)
+  commentId: M:GameDataObjects.MethodLibrary.Find(System.String)
+  id: Find(System.String)
+  parent: GameDataObjects.MethodLibrary
+  langs:
+  - csharp
+  - vb
+  name: Find(string)
+  nameWithType: MethodLibrary.Find(string)
+  fullName: GameDataObjects.MethodLibrary.Find(string)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameDataObjects/MethodLibrary.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Find
+    path: ../Research Frenzy!/Assets/Scripts/GameDataObjects/MethodLibrary.cs
+    startLine: 91
+  namespace: GameDataObjects
+  summary: Finds a methodology by name, other name or ID number, the same forgiving way requests.csv is read.
+  example: []
+  syntax:
+    content: public static MethodEntry Find(string nameOrId)
+    parameters:
+    - id: nameOrId
+      type: System.String
+    return:
+      type: GameDataObjects.MethodEntry
+    content.vb: Public Shared Function Find(nameOrId As String) As MethodEntry
+  overload: GameDataObjects.MethodLibrary.Find*
+  nameWithType.vb: MethodLibrary.Find(String)
+  fullName.vb: GameDataObjects.MethodLibrary.Find(String)
+  name.vb: Find(String)
+references:
+- uid: GameDataObjects
+  commentId: N:GameDataObjects
+  href: GameDataObjects.html
+  name: GameDataObjects
+  nameWithType: GameDataObjects
+  fullName: GameDataObjects
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: GameDataObjects.MethodLibrary.GetAll*
+  commentId: Overload:GameDataObjects.MethodLibrary.GetAll
+  href: GameDataObjects.MethodLibrary.html#GameDataObjects_MethodLibrary_GetAll
+  name: GetAll
+  nameWithType: MethodLibrary.GetAll
+  fullName: GameDataObjects.MethodLibrary.GetAll
+- uid: System.Collections.Generic.List{GameDataObjects.MethodEntry}
+  commentId: T:System.Collections.Generic.List{GameDataObjects.MethodEntry}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<MethodEntry>
+  nameWithType: List<MethodEntry>
+  fullName: System.Collections.Generic.List<GameDataObjects.MethodEntry>
+  nameWithType.vb: List(Of MethodEntry)
+  fullName.vb: System.Collections.Generic.List(Of GameDataObjects.MethodEntry)
+  name.vb: List(Of MethodEntry)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: GameDataObjects.MethodEntry
+    name: MethodEntry
+    href: GameDataObjects.MethodEntry.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: GameDataObjects.MethodEntry
+    name: MethodEntry
+    href: GameDataObjects.MethodEntry.html
+  - name: )
+- uid: System.Collections.Generic.List`1
+  commentId: T:System.Collections.Generic.List`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<T>
+  nameWithType: List<T>
+  fullName: System.Collections.Generic.List<T>
+  nameWithType.vb: List(Of T)
+  fullName.vb: System.Collections.Generic.List(Of T)
+  name.vb: List(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: GameDataObjects.MethodLibrary.GetAllIds*
+  commentId: Overload:GameDataObjects.MethodLibrary.GetAllIds
+  href: GameDataObjects.MethodLibrary.html#GameDataObjects_MethodLibrary_GetAllIds
+  name: GetAllIds
+  nameWithType: MethodLibrary.GetAllIds
+  fullName: GameDataObjects.MethodLibrary.GetAllIds
+- uid: System.Collections.Generic.List{System.Int32}
+  commentId: T:System.Collections.Generic.List{System.Int32}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<int>
+  nameWithType: List<int>
+  fullName: System.Collections.Generic.List<int>
+  nameWithType.vb: List(Of Integer)
+  fullName.vb: System.Collections.Generic.List(Of Integer)
+  name.vb: List(Of Integer)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: GameDataObjects.MethodLibrary.LoadFromConfigFolder*
+  commentId: Overload:GameDataObjects.MethodLibrary.LoadFromConfigFolder
+  href: GameDataObjects.MethodLibrary.html#GameDataObjects_MethodLibrary_LoadFromConfigFolder_Config_ConfigReport_
+  name: LoadFromConfigFolder
+  nameWithType: MethodLibrary.LoadFromConfigFolder
+  fullName: GameDataObjects.MethodLibrary.LoadFromConfigFolder
+- uid: Config.ConfigReport
+  commentId: T:Config.ConfigReport
+  parent: Config
+  href: Config.ConfigReport.html
+  name: ConfigReport
+  nameWithType: ConfigReport
+  fullName: Config.ConfigReport
+- uid: Config
+  commentId: N:Config
+  href: Config.html
+  name: Config
+  nameWithType: Config
+  fullName: Config
+- uid: GameDataObjects.MethodLibrary.Set*
+  commentId: Overload:GameDataObjects.MethodLibrary.Set
+  href: GameDataObjects.MethodLibrary.html#GameDataObjects_MethodLibrary_Set_System_Collections_Generic_List_GameDataObjects_MethodEntry__
+  name: Set
+  nameWithType: MethodLibrary.Set
+  fullName: GameDataObjects.MethodLibrary.Set
+- uid: GameDataObjects.MethodLibrary.Get*
+  commentId: Overload:GameDataObjects.MethodLibrary.Get
+  href: GameDataObjects.MethodLibrary.html#GameDataObjects_MethodLibrary_Get_System_Int32_
+  name: Get
+  nameWithType: MethodLibrary.Get
+  fullName: GameDataObjects.MethodLibrary.Get
+- uid: GameDataObjects.MethodEntry
+  commentId: T:GameDataObjects.MethodEntry
+  parent: GameDataObjects
+  href: GameDataObjects.MethodEntry.html
+  name: MethodEntry
+  nameWithType: MethodEntry
+  fullName: GameDataObjects.MethodEntry
+- uid: GameDataObjects.MethodLibrary.GetName*
+  commentId: Overload:GameDataObjects.MethodLibrary.GetName
+  href: GameDataObjects.MethodLibrary.html#GameDataObjects_MethodLibrary_GetName_System_Int32_
+  name: GetName
+  nameWithType: MethodLibrary.GetName
+  fullName: GameDataObjects.MethodLibrary.GetName
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: GameDataObjects.MethodLibrary.Find*
+  commentId: Overload:GameDataObjects.MethodLibrary.Find
+  href: GameDataObjects.MethodLibrary.html#GameDataObjects_MethodLibrary_Find_System_String_
+  name: Find
+  nameWithType: MethodLibrary.Find
+  fullName: GameDataObjects.MethodLibrary.Find

@@ -1,13 +1,15 @@
-// DayLog - the DAY events: a day starting, ending (and why), and the end-of-day save.
-// Called from FirmController (StartDay, EndDay, SaveGame).
-// day_result is logged for every day just before day_end (whether it was a game over).
-
 using System.Collections.Generic;
 
 namespace DataLogging
 {
+    /// <summary>
+    /// The DAY events: a day starting, ending (and why), and the end-of-day save.
+    /// Called from FirmController (StartDay, EndDay, SaveGame).
+    /// day_result is logged for every day just before day_end (whether it was a game over).
+    /// </summary>
     public static class DayLog
     {
+        /// <summary>Logs day_start.</summary>
         public static void Started(int day, float dayLength, int clientsPlanned)
         {
             GameLog.Safe(() => GameLog.Emit("day", "day_start", new Dictionary<string, object>

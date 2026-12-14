@@ -1,0 +1,143 @@
+### YamlMime:ManagedReference
+items:
+- uid: Characters.FloorClick
+  commentId: T:Characters.FloorClick
+  id: FloorClick
+  parent: Characters
+  children:
+  - Characters.FloorClick.OnPointerClick(PointerEventData)
+  - Characters.FloorClick.player
+  langs:
+  - csharp
+  - vb
+  name: FloorClick
+  nameWithType: FloorClick
+  fullName: Characters.FloorClick
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/FloorClick.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: FloorClick
+    path: ../Research Frenzy!/Assets/Scripts/Characters/FloorClick.cs
+    startLine: 10
+  namespace: Characters
+  summary: >-
+    Goes on the floor tilemap.
+
+    clicking the floor tells the player where to walk.
+
+    tilemap collider needs Geometry Type = Polygons or only the edges get clicks.
+  example: []
+  syntax:
+    content: 'public class FloorClick : MonoBehaviour, IPointerClickHandler'
+    content.vb: Public Class FloorClick Inherits MonoBehaviour Implements IPointerClickHandler
+  inheritance:
+  - System.Object
+  implements:
+  - IPointerClickHandler
+- uid: Characters.FloorClick.player
+  commentId: F:Characters.FloorClick.player
+  id: player
+  parent: Characters.FloorClick
+  langs:
+  - csharp
+  - vb
+  name: player
+  nameWithType: FloorClick.player
+  fullName: Characters.FloorClick.player
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/FloorClick.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: player
+    path: ../Research Frenzy!/Assets/Scripts/Characters/FloorClick.cs
+    startLine: 13
+  namespace: Characters
+  summary: The player to walk to the clicked point.
+  example: []
+  syntax:
+    content: public PlayerMover player
+    return:
+      type: Characters.PlayerMover
+    content.vb: Public player As PlayerMover
+- uid: Characters.FloorClick.OnPointerClick(PointerEventData)
+  commentId: M:Characters.FloorClick.OnPointerClick(PointerEventData)
+  id: OnPointerClick(PointerEventData)
+  parent: Characters.FloorClick
+  langs:
+  - csharp
+  - vb
+  name: OnPointerClick(PointerEventData)
+  nameWithType: FloorClick.OnPointerClick(PointerEventData)
+  fullName: Characters.FloorClick.OnPointerClick(PointerEventData)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/FloorClick.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: OnPointerClick
+    path: ../Research Frenzy!/Assets/Scripts/Characters/FloorClick.cs
+    startLine: 16
+  namespace: Characters
+  summary: Walks the player to the clicked point on the floor.
+  example: []
+  syntax:
+    content: public void OnPointerClick(PointerEventData eventData)
+    parameters:
+    - id: eventData
+      type: PointerEventData
+    content.vb: Public Sub OnPointerClick(eventData As PointerEventData)
+  overload: Characters.FloorClick.OnPointerClick*
+references:
+- uid: Characters
+  commentId: N:Characters
+  href: Characters.html
+  name: Characters
+  nameWithType: Characters
+  fullName: Characters
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: IPointerClickHandler
+  isExternal: true
+  name: IPointerClickHandler
+  nameWithType: IPointerClickHandler
+  fullName: IPointerClickHandler
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Characters.PlayerMover
+  commentId: T:Characters.PlayerMover
+  parent: Characters
+  href: Characters.PlayerMover.html
+  name: PlayerMover
+  nameWithType: PlayerMover
+  fullName: Characters.PlayerMover
+- uid: Characters.FloorClick.OnPointerClick*
+  commentId: Overload:Characters.FloorClick.OnPointerClick
+  href: Characters.FloorClick.html#Characters_FloorClick_OnPointerClick_PointerEventData_
+  name: OnPointerClick
+  nameWithType: FloorClick.OnPointerClick
+  fullName: Characters.FloorClick.OnPointerClick
+- uid: PointerEventData
+  isExternal: true
+  name: PointerEventData
+  nameWithType: PointerEventData
+  fullName: PointerEventData

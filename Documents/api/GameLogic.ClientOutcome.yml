@@ -1,0 +1,198 @@
+### YamlMime:ManagedReference
+items:
+- uid: GameLogic.ClientOutcome
+  commentId: T:GameLogic.ClientOutcome
+  id: ClientOutcome
+  parent: GameLogic
+  children:
+  - GameLogic.ClientOutcome.Best
+  - GameLogic.ClientOutcome.CorrectReject
+  - GameLogic.ClientOutcome.Good
+  - GameLogic.ClientOutcome.Lost
+  - GameLogic.ClientOutcome.Wrong
+  - GameLogic.ClientOutcome.WrongReject
+  langs:
+  - csharp
+  - vb
+  name: ClientOutcome
+  nameWithType: ClientOutcome
+  fullName: GameLogic.ClientOutcome
+  type: Enum
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ClientOutcome
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+    startLine: 15
+  namespace: GameLogic
+  summary: Everything that can happen to a client, for the day summary.
+  example: []
+  syntax:
+    content: public enum ClientOutcome
+    content.vb: Public Enum ClientOutcome
+- uid: GameLogic.ClientOutcome.Best
+  commentId: F:GameLogic.ClientOutcome.Best
+  id: Best
+  parent: GameLogic.ClientOutcome
+  langs:
+  - csharp
+  - vb
+  name: Best
+  nameWithType: ClientOutcome.Best
+  fullName: GameLogic.ClientOutcome.Best
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Best
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+    startLine: 17
+  namespace: GameLogic
+  syntax:
+    content: Best = 0
+    return:
+      type: GameLogic.ClientOutcome
+- uid: GameLogic.ClientOutcome.Good
+  commentId: F:GameLogic.ClientOutcome.Good
+  id: Good
+  parent: GameLogic.ClientOutcome
+  langs:
+  - csharp
+  - vb
+  name: Good
+  nameWithType: ClientOutcome.Good
+  fullName: GameLogic.ClientOutcome.Good
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Good
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+    startLine: 18
+  namespace: GameLogic
+  syntax:
+    content: Good = 1
+    return:
+      type: GameLogic.ClientOutcome
+- uid: GameLogic.ClientOutcome.Wrong
+  commentId: F:GameLogic.ClientOutcome.Wrong
+  id: Wrong
+  parent: GameLogic.ClientOutcome
+  langs:
+  - csharp
+  - vb
+  name: Wrong
+  nameWithType: ClientOutcome.Wrong
+  fullName: GameLogic.ClientOutcome.Wrong
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Wrong
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+    startLine: 19
+  namespace: GameLogic
+  syntax:
+    content: Wrong = 2
+    return:
+      type: GameLogic.ClientOutcome
+- uid: GameLogic.ClientOutcome.CorrectReject
+  commentId: F:GameLogic.ClientOutcome.CorrectReject
+  id: CorrectReject
+  parent: GameLogic.ClientOutcome
+  langs:
+  - csharp
+  - vb
+  name: CorrectReject
+  nameWithType: ClientOutcome.CorrectReject
+  fullName: GameLogic.ClientOutcome.CorrectReject
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: CorrectReject
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+    startLine: 23
+  namespace: GameLogic
+  summary: "\"We can't help\" on a request that can't be researched"
+  example: []
+  syntax:
+    content: CorrectReject = 3
+    return:
+      type: GameLogic.ClientOutcome
+- uid: GameLogic.ClientOutcome.WrongReject
+  commentId: F:GameLogic.ClientOutcome.WrongReject
+  id: WrongReject
+  parent: GameLogic.ClientOutcome
+  langs:
+  - csharp
+  - vb
+  name: WrongReject
+  nameWithType: ClientOutcome.WrongReject
+  fullName: GameLogic.ClientOutcome.WrongReject
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: WrongReject
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+    startLine: 27
+  namespace: GameLogic
+  summary: "\"We can't help\" on a request that could have been researched"
+  example: []
+  syntax:
+    content: WrongReject = 4
+    return:
+      type: GameLogic.ClientOutcome
+- uid: GameLogic.ClientOutcome.Lost
+  commentId: F:GameLogic.ClientOutcome.Lost
+  id: Lost
+  parent: GameLogic.ClientOutcome
+  langs:
+  - csharp
+  - vb
+  name: Lost
+  nameWithType: ClientOutcome.Lost
+  fullName: GameLogic.ClientOutcome.Lost
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Lost
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+    startLine: 31
+  namespace: GameLogic
+  summary: left before the player helped them
+  example: []
+  syntax:
+    content: Lost = 5
+    return:
+      type: GameLogic.ClientOutcome
+references:
+- uid: GameLogic
+  commentId: N:GameLogic
+  href: GameLogic.html
+  name: GameLogic
+  nameWithType: GameLogic
+  fullName: GameLogic
+- uid: GameLogic.ClientOutcome
+  commentId: T:GameLogic.ClientOutcome
+  parent: GameLogic
+  href: GameLogic.ClientOutcome.html
+  name: ClientOutcome
+  nameWithType: ClientOutcome
+  fullName: GameLogic.ClientOutcome

@@ -1,0 +1,864 @@
+### YamlMime:ManagedReference
+items:
+- uid: GameLogic.DayClock
+  commentId: T:GameLogic.DayClock
+  id: DayClock
+  parent: GameLogic
+  children:
+  - GameLogic.DayClock.#ctor(System.Func{System.Single})
+  - GameLogic.DayClock.DoorsOpen
+  - GameLogic.DayClock.EndDay
+  - GameLogic.DayClock.IsClosing
+  - GameLogic.DayClock.IsDayRunning
+  - GameLogic.DayClock.OnTimerModeChanged(GameLogic.TimerMode,GameLogic.TimerMode)
+  - GameLogic.DayClock.Phase
+  - GameLogic.DayClock.ShowFullDay
+  - GameLogic.DayClock.StartClosing
+  - GameLogic.DayClock.StartDay
+  - GameLogic.DayClock.StartWrapUp
+  - GameLogic.DayClock.Tick(System.Single)
+  - GameLogic.DayClock.TimeLeft
+  langs:
+  - csharp
+  - vb
+  name: DayClock
+  nameWithType: DayClock
+  fullName: GameLogic.DayClock
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Day/DayClock.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: DayClock
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Day/DayClock.cs
+    startLine: 40
+  namespace: GameLogic
+  summary: The day timer and the day's phase. A plain class, FirmController owns it.
+  remarks: >-
+    DayClock - the day timer and which part of the day it is (DayPhase).
+
+    FirmController makes one, ticks it in Update, and asks it whether the doors are open, the firm is closing, and so on.
+
+    The HUD reads TimeLeft and IsClosing from it (FirmController.Clock).
+
+    It knows nothing about clients or money: it only counts down and remembers the phase.
+  example: []
+  syntax:
+    content: public class DayClock
+    content.vb: Public Class DayClock
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: GameLogic.DayClock.#ctor(System.Func{System.Single})
+  commentId: M:GameLogic.DayClock.#ctor(System.Func{System.Single})
+  id: '#ctor(System.Func{System.Single})'
+  parent: GameLogic.DayClock
+  langs:
+  - csharp
+  - vb
+  name: DayClock(Func<float>)
+  nameWithType: DayClock.DayClock(Func<float>)
+  fullName: GameLogic.DayClock.DayClock(System.Func<float>)
+  type: Constructor
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Day/DayClock.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: .ctor
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Day/DayClock.cs
+    startLine: 46
+  namespace: GameLogic
+  summary: Creates a clock that asks dayLength for the length of each new day.
+  example: []
+  syntax:
+    content: public DayClock(Func<float> dayLength)
+    parameters:
+    - id: dayLength
+      type: System.Func{System.Single}
+    content.vb: Public Sub New(dayLength As Func(Of Single))
+  overload: GameLogic.DayClock.#ctor*
+  nameWithType.vb: DayClock.New(Func(Of Single))
+  fullName.vb: GameLogic.DayClock.New(System.Func(Of Single))
+  name.vb: New(Func(Of Single))
+- uid: GameLogic.DayClock.Phase
+  commentId: P:GameLogic.DayClock.Phase
+  id: Phase
+  parent: GameLogic.DayClock
+  langs:
+  - csharp
+  - vb
+  name: Phase
+  nameWithType: DayClock.Phase
+  fullName: GameLogic.DayClock.Phase
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Day/DayClock.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Phase
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Day/DayClock.cs
+    startLine: 52
+  namespace: GameLogic
+  summary: Where the day is now.
+  example: []
+  syntax:
+    content: public DayPhase Phase { get; }
+    parameters: []
+    return:
+      type: GameLogic.DayPhase
+    content.vb: Public Property Phase As DayPhase
+  overload: GameLogic.DayClock.Phase*
+- uid: GameLogic.DayClock.TimeLeft
+  commentId: P:GameLogic.DayClock.TimeLeft
+  id: TimeLeft
+  parent: GameLogic.DayClock
+  langs:
+  - csharp
+  - vb
+  name: TimeLeft
+  nameWithType: DayClock.TimeLeft
+  fullName: GameLogic.DayClock.TimeLeft
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Day/DayClock.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: TimeLeft
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Day/DayClock.cs
+    startLine: 55
+  namespace: GameLogic
+  summary: Seconds left today. Before a day starts it's the full length, once it ends it's 0.
+  example: []
+  syntax:
+    content: public float TimeLeft { get; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property TimeLeft As Single
+  overload: GameLogic.DayClock.TimeLeft*
+- uid: GameLogic.DayClock.IsDayRunning
+  commentId: P:GameLogic.DayClock.IsDayRunning
+  id: IsDayRunning
+  parent: GameLogic.DayClock
+  langs:
+  - csharp
+  - vb
+  name: IsDayRunning
+  nameWithType: DayClock.IsDayRunning
+  fullName: GameLogic.DayClock.IsDayRunning
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Day/DayClock.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: IsDayRunning
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Day/DayClock.cs
+    startLine: 58
+  namespace: GameLogic
+  summary: True from the start of the day until EndDay begins (Running or Closing).
+  example: []
+  syntax:
+    content: public bool IsDayRunning { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property IsDayRunning As Boolean
+  overload: GameLogic.DayClock.IsDayRunning*
+- uid: GameLogic.DayClock.IsClosing
+  commentId: P:GameLogic.DayClock.IsClosing
+  id: IsClosing
+  parent: GameLogic.DayClock
+  langs:
+  - csharp
+  - vb
+  name: IsClosing
+  nameWithType: DayClock.IsClosing
+  fullName: GameLogic.DayClock.IsClosing
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Day/DayClock.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: IsClosing
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Day/DayClock.cs
+    startLine: 61
+  namespace: GameLogic
+  summary: True when the timer has run out but the day carries on until the clients still in the firm have left.
+  example: []
+  syntax:
+    content: public bool IsClosing { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property IsClosing As Boolean
+  overload: GameLogic.DayClock.IsClosing*
+- uid: GameLogic.DayClock.DoorsOpen
+  commentId: P:GameLogic.DayClock.DoorsOpen
+  id: DoorsOpen
+  parent: GameLogic.DayClock
+  langs:
+  - csharp
+  - vb
+  name: DoorsOpen
+  nameWithType: DayClock.DoorsOpen
+  fullName: GameLogic.DayClock.DoorsOpen
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Day/DayClock.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: DoorsOpen
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Day/DayClock.cs
+    startLine: 64
+  namespace: GameLogic
+  summary: True while new clients may come in.
+  example: []
+  syntax:
+    content: public bool DoorsOpen { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property DoorsOpen As Boolean
+  overload: GameLogic.DayClock.DoorsOpen*
+- uid: GameLogic.DayClock.ShowFullDay
+  commentId: M:GameLogic.DayClock.ShowFullDay
+  id: ShowFullDay
+  parent: GameLogic.DayClock
+  langs:
+  - csharp
+  - vb
+  name: ShowFullDay()
+  nameWithType: DayClock.ShowFullDay()
+  fullName: GameLogic.DayClock.ShowFullDay()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Day/DayClock.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ShowFullDay
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Day/DayClock.cs
+    startLine: 67
+  namespace: GameLogic
+  summary: Shows the full length of the next day (so the HUD isn't stuck on 0:00 between days).
+  example: []
+  syntax:
+    content: public void ShowFullDay()
+    content.vb: Public Sub ShowFullDay()
+  overload: GameLogic.DayClock.ShowFullDay*
+- uid: GameLogic.DayClock.StartDay
+  commentId: M:GameLogic.DayClock.StartDay
+  id: StartDay
+  parent: GameLogic.DayClock
+  langs:
+  - csharp
+  - vb
+  name: StartDay()
+  nameWithType: DayClock.StartDay()
+  fullName: GameLogic.DayClock.StartDay()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Day/DayClock.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: StartDay
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Day/DayClock.cs
+    startLine: 70
+  namespace: GameLogic
+  summary: 'A new day: the full length, and the doors open.'
+  example: []
+  syntax:
+    content: public void StartDay()
+    content.vb: Public Sub StartDay()
+  overload: GameLogic.DayClock.StartDay*
+- uid: GameLogic.DayClock.Tick(System.Single)
+  commentId: M:GameLogic.DayClock.Tick(System.Single)
+  id: Tick(System.Single)
+  parent: GameLogic.DayClock
+  langs:
+  - csharp
+  - vb
+  name: Tick(float)
+  nameWithType: DayClock.Tick(float)
+  fullName: GameLogic.DayClock.Tick(float)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Day/DayClock.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Tick
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Day/DayClock.cs
+    startLine: 80
+  namespace: GameLogic
+  summary: Counts down by deltaTime (only while Running, and only when the timer option has a time limit).
+  example: []
+  syntax:
+    content: public bool Tick(float deltaTime)
+    parameters:
+    - id: deltaTime
+      type: System.Single
+    return:
+      type: System.Boolean
+      description: True on the frame the time runs out.
+    content.vb: Public Function Tick(deltaTime As Single) As Boolean
+  overload: GameLogic.DayClock.Tick*
+  nameWithType.vb: DayClock.Tick(Single)
+  fullName.vb: GameLogic.DayClock.Tick(Single)
+  name.vb: Tick(Single)
+- uid: GameLogic.DayClock.StartClosing
+  commentId: M:GameLogic.DayClock.StartClosing
+  id: StartClosing
+  parent: GameLogic.DayClock
+  langs:
+  - csharp
+  - vb
+  name: StartClosing()
+  nameWithType: DayClock.StartClosing()
+  fullName: GameLogic.DayClock.StartClosing()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Day/DayClock.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: StartClosing
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Day/DayClock.cs
+    startLine: 90
+  namespace: GameLogic
+  summary: 'The time is up but clients are still in the firm: the doors close.'
+  example: []
+  syntax:
+    content: public void StartClosing()
+    content.vb: Public Sub StartClosing()
+  overload: GameLogic.DayClock.StartClosing*
+- uid: GameLogic.DayClock.StartWrapUp
+  commentId: M:GameLogic.DayClock.StartWrapUp
+  id: StartWrapUp
+  parent: GameLogic.DayClock
+  langs:
+  - csharp
+  - vb
+  name: StartWrapUp()
+  nameWithType: DayClock.StartWrapUp()
+  fullName: GameLogic.DayClock.StartWrapUp()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Day/DayClock.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: StartWrapUp
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Day/DayClock.cs
+    startLine: 98
+  namespace: GameLogic
+  summary: 'EndDay started: the timer stops at 0 while the last sessions are collected.'
+  example: []
+  syntax:
+    content: public float StartWrapUp()
+    return:
+      type: System.Single
+      description: How long the firm stayed open after the timer ran out (0 if it wasn't closing).
+    content.vb: Public Function StartWrapUp() As Single
+  overload: GameLogic.DayClock.StartWrapUp*
+- uid: GameLogic.DayClock.EndDay
+  commentId: M:GameLogic.DayClock.EndDay
+  id: EndDay
+  parent: GameLogic.DayClock
+  langs:
+  - csharp
+  - vb
+  name: EndDay()
+  nameWithType: DayClock.EndDay()
+  fullName: GameLogic.DayClock.EndDay()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Day/DayClock.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: EndDay
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Day/DayClock.cs
+    startLine: 107
+  namespace: GameLogic
+  summary: The day is over (EndDay finished its wrap-up).
+  example: []
+  syntax:
+    content: public void EndDay()
+    content.vb: Public Sub EndDay()
+  overload: GameLogic.DayClock.EndDay*
+- uid: GameLogic.DayClock.OnTimerModeChanged(GameLogic.TimerMode,GameLogic.TimerMode)
+  commentId: M:GameLogic.DayClock.OnTimerModeChanged(GameLogic.TimerMode,GameLogic.TimerMode)
+  id: OnTimerModeChanged(GameLogic.TimerMode,GameLogic.TimerMode)
+  parent: GameLogic.DayClock
+  langs:
+  - csharp
+  - vb
+  name: OnTimerModeChanged(TimerMode, TimerMode)
+  nameWithType: DayClock.OnTimerModeChanged(TimerMode, TimerMode)
+  fullName: GameLogic.DayClock.OnTimerModeChanged(GameLogic.TimerMode, GameLogic.TimerMode)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Day/DayClock.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: OnTimerModeChanged
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Day/DayClock.cs
+    startLine: 114
+  namespace: GameLogic
+  summary: >-
+    The player changed the timer option. While the doors are open, the time left is stretched or shrunk to
+
+    match, so switching to EXTENDED halfway through a day gives the extra time for the rest of it. Going to or
+
+    from NO LIMIT just stops or restarts the clock where it is. Between days the HUD shows the new full length.
+  example: []
+  syntax:
+    content: public void OnTimerModeChanged(TimerMode oldMode, TimerMode newMode)
+    parameters:
+    - id: oldMode
+      type: GameLogic.TimerMode
+    - id: newMode
+      type: GameLogic.TimerMode
+    content.vb: Public Sub OnTimerModeChanged(oldMode As TimerMode, newMode As TimerMode)
+  overload: GameLogic.DayClock.OnTimerModeChanged*
+references:
+- uid: GameLogic
+  commentId: N:GameLogic
+  href: GameLogic.html
+  name: GameLogic
+  nameWithType: GameLogic
+  fullName: GameLogic
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: GameLogic.DayClock.#ctor*
+  commentId: Overload:GameLogic.DayClock.#ctor
+  href: GameLogic.DayClock.html#GameLogic_DayClock__ctor_System_Func_System_Single__
+  name: DayClock
+  nameWithType: DayClock.DayClock
+  fullName: GameLogic.DayClock.DayClock
+  nameWithType.vb: DayClock.New
+  fullName.vb: GameLogic.DayClock.New
+  name.vb: New
+- uid: System.Func{System.Single}
+  commentId: T:System.Func{System.Single}
+  parent: System
+  definition: System.Func`1
+  href: https://learn.microsoft.com/dotnet/api/system.func-1
+  name: Func<float>
+  nameWithType: Func<float>
+  fullName: System.Func<float>
+  nameWithType.vb: Func(Of Single)
+  fullName.vb: System.Func(Of Single)
+  name.vb: Func(Of Single)
+  spec.csharp:
+  - uid: System.Func`1
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-1
+  - name: <
+  - uid: System.Single
+    name: float
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: '>'
+  spec.vb:
+  - uid: System.Func`1
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Single
+    name: Single
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: )
+- uid: System.Func`1
+  commentId: T:System.Func`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.func-1
+  name: Func<TResult>
+  nameWithType: Func<TResult>
+  fullName: System.Func<TResult>
+  nameWithType.vb: Func(Of TResult)
+  fullName.vb: System.Func(Of TResult)
+  name.vb: Func(Of TResult)
+  spec.csharp:
+  - uid: System.Func`1
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-1
+  - name: <
+  - name: TResult
+  - name: '>'
+  spec.vb:
+  - uid: System.Func`1
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TResult
+  - name: )
+- uid: GameLogic.DayClock.Phase*
+  commentId: Overload:GameLogic.DayClock.Phase
+  href: GameLogic.DayClock.html#GameLogic_DayClock_Phase
+  name: Phase
+  nameWithType: DayClock.Phase
+  fullName: GameLogic.DayClock.Phase
+- uid: GameLogic.DayPhase
+  commentId: T:GameLogic.DayPhase
+  parent: GameLogic
+  href: GameLogic.DayPhase.html
+  name: DayPhase
+  nameWithType: DayPhase
+  fullName: GameLogic.DayPhase
+- uid: GameLogic.DayClock.TimeLeft*
+  commentId: Overload:GameLogic.DayClock.TimeLeft
+  href: GameLogic.DayClock.html#GameLogic_DayClock_TimeLeft
+  name: TimeLeft
+  nameWithType: DayClock.TimeLeft
+  fullName: GameLogic.DayClock.TimeLeft
+- uid: System.Single
+  commentId: T:System.Single
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.single
+  name: float
+  nameWithType: float
+  fullName: float
+  nameWithType.vb: Single
+  fullName.vb: Single
+  name.vb: Single
+- uid: GameLogic.DayClock.IsDayRunning*
+  commentId: Overload:GameLogic.DayClock.IsDayRunning
+  href: GameLogic.DayClock.html#GameLogic_DayClock_IsDayRunning
+  name: IsDayRunning
+  nameWithType: DayClock.IsDayRunning
+  fullName: GameLogic.DayClock.IsDayRunning
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: GameLogic.DayClock.IsClosing*
+  commentId: Overload:GameLogic.DayClock.IsClosing
+  href: GameLogic.DayClock.html#GameLogic_DayClock_IsClosing
+  name: IsClosing
+  nameWithType: DayClock.IsClosing
+  fullName: GameLogic.DayClock.IsClosing
+- uid: GameLogic.DayClock.DoorsOpen*
+  commentId: Overload:GameLogic.DayClock.DoorsOpen
+  href: GameLogic.DayClock.html#GameLogic_DayClock_DoorsOpen
+  name: DoorsOpen
+  nameWithType: DayClock.DoorsOpen
+  fullName: GameLogic.DayClock.DoorsOpen
+- uid: GameLogic.DayClock.ShowFullDay*
+  commentId: Overload:GameLogic.DayClock.ShowFullDay
+  href: GameLogic.DayClock.html#GameLogic_DayClock_ShowFullDay
+  name: ShowFullDay
+  nameWithType: DayClock.ShowFullDay
+  fullName: GameLogic.DayClock.ShowFullDay
+- uid: GameLogic.DayClock.StartDay*
+  commentId: Overload:GameLogic.DayClock.StartDay
+  href: GameLogic.DayClock.html#GameLogic_DayClock_StartDay
+  name: StartDay
+  nameWithType: DayClock.StartDay
+  fullName: GameLogic.DayClock.StartDay
+- uid: GameLogic.DayClock.Tick*
+  commentId: Overload:GameLogic.DayClock.Tick
+  href: GameLogic.DayClock.html#GameLogic_DayClock_Tick_System_Single_
+  name: Tick
+  nameWithType: DayClock.Tick
+  fullName: GameLogic.DayClock.Tick
+- uid: GameLogic.DayClock.StartClosing*
+  commentId: Overload:GameLogic.DayClock.StartClosing
+  href: GameLogic.DayClock.html#GameLogic_DayClock_StartClosing
+  name: StartClosing
+  nameWithType: DayClock.StartClosing
+  fullName: GameLogic.DayClock.StartClosing
+- uid: GameLogic.DayClock.StartWrapUp*
+  commentId: Overload:GameLogic.DayClock.StartWrapUp
+  href: GameLogic.DayClock.html#GameLogic_DayClock_StartWrapUp
+  name: StartWrapUp
+  nameWithType: DayClock.StartWrapUp
+  fullName: GameLogic.DayClock.StartWrapUp
+- uid: GameLogic.DayClock.EndDay*
+  commentId: Overload:GameLogic.DayClock.EndDay
+  href: GameLogic.DayClock.html#GameLogic_DayClock_EndDay
+  name: EndDay
+  nameWithType: DayClock.EndDay
+  fullName: GameLogic.DayClock.EndDay
+- uid: GameLogic.DayClock.OnTimerModeChanged*
+  commentId: Overload:GameLogic.DayClock.OnTimerModeChanged
+  href: GameLogic.DayClock.html#GameLogic_DayClock_OnTimerModeChanged_GameLogic_TimerMode_GameLogic_TimerMode_
+  name: OnTimerModeChanged
+  nameWithType: DayClock.OnTimerModeChanged
+  fullName: GameLogic.DayClock.OnTimerModeChanged
+- uid: GameLogic.TimerMode
+  commentId: T:GameLogic.TimerMode
+  parent: GameLogic
+  href: GameLogic.TimerMode.html
+  name: TimerMode
+  nameWithType: TimerMode
+  fullName: GameLogic.TimerMode

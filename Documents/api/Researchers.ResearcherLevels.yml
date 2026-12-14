@@ -1,0 +1,499 @@
+### YamlMime:ManagedReference
+items:
+- uid: Researchers.ResearcherLevels
+  commentId: T:Researchers.ResearcherLevels
+  id: ResearcherLevels
+  parent: Researchers
+  children:
+  - Researchers.ResearcherLevels.LevelFor(System.Int32)
+  - Researchers.ResearcherLevels.MaxLevel
+  - Researchers.ResearcherLevels.UnlockedMethodsAt(System.Int32)
+  - Researchers.ResearcherLevels.XpForLevel(System.Int32)
+  - Researchers.ResearcherLevels.XpForNextLevel(System.Int32)
+  langs:
+  - csharp
+  - vb
+  name: ResearcherLevels
+  nameWithType: ResearcherLevels
+  fullName: Researchers.ResearcherLevels
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherLevels.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ResearcherLevels
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherLevels.cs
+    startLine: 19
+  namespace: Researchers
+  summary: >-
+    Turns a researcher's experience points (XP) into a level, and a level into how many of
+
+    their methodologies they can use. Plain C#, no Unity objects, so anything can ask (FirmController, the match
+
+    screen, the hire tab, the manage firm panel, the data log).
+  remarks: "  level 1 at  0 XP -&gt; 1 methodology unlocked (everyone starts here)\r\n  level 2 at  2 XP -&gt; 2 methodologies\r\n  level 3 at  5 XP -&gt; 3 methodologies\r\n  level 4 at 10 XP -&gt; all 4 (the last level)\r\n\r\nTo change the numbers, edit XpToReach below. To add a level 5, add a fifth number AND make sure\r\nresearchers know 5 methodologies (ResearcherGenerator's \"Methodologies Per Researcher\").\r\nHow much XP a study gives is NOT here, it's the \"Match Experience\" table on FirmController (MatchTable in StudyScoring.cs)."
+  example: []
+  syntax:
+    content: public static class ResearcherLevels
+    content.vb: Public Module ResearcherLevels
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: Researchers.ResearcherLevels.MaxLevel
+  commentId: P:Researchers.ResearcherLevels.MaxLevel
+  id: MaxLevel
+  parent: Researchers.ResearcherLevels
+  langs:
+  - csharp
+  - vb
+  name: MaxLevel
+  nameWithType: ResearcherLevels.MaxLevel
+  fullName: Researchers.ResearcherLevels.MaxLevel
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherLevels.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: MaxLevel
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherLevels.cs
+    startLine: 26
+  namespace: Researchers
+  summary: The highest level (4). Reaching it unlocks the last methodology.
+  example: []
+  syntax:
+    content: public static int MaxLevel { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Shared ReadOnly Property MaxLevel As Integer
+  overload: Researchers.ResearcherLevels.MaxLevel*
+- uid: Researchers.ResearcherLevels.LevelFor(System.Int32)
+  commentId: M:Researchers.ResearcherLevels.LevelFor(System.Int32)
+  id: LevelFor(System.Int32)
+  parent: Researchers.ResearcherLevels
+  langs:
+  - csharp
+  - vb
+  name: LevelFor(int)
+  nameWithType: ResearcherLevels.LevelFor(int)
+  fullName: Researchers.ResearcherLevels.LevelFor(int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherLevels.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: LevelFor
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherLevels.cs
+    startLine: 29
+  namespace: Researchers
+  summary: The level for this much XP. 0-1 XP = 1, 2-4 = 2, 5-9 = 3, 10 or more = 4.
+  example: []
+  syntax:
+    content: public static int LevelFor(int experience)
+    parameters:
+    - id: experience
+      type: System.Int32
+    return:
+      type: System.Int32
+    content.vb: Public Shared Function LevelFor(experience As Integer) As Integer
+  overload: Researchers.ResearcherLevels.LevelFor*
+  nameWithType.vb: ResearcherLevels.LevelFor(Integer)
+  fullName.vb: Researchers.ResearcherLevels.LevelFor(Integer)
+  name.vb: LevelFor(Integer)
+- uid: Researchers.ResearcherLevels.XpForLevel(System.Int32)
+  commentId: M:Researchers.ResearcherLevels.XpForLevel(System.Int32)
+  id: XpForLevel(System.Int32)
+  parent: Researchers.ResearcherLevels
+  langs:
+  - csharp
+  - vb
+  name: XpForLevel(int)
+  nameWithType: ResearcherLevels.XpForLevel(int)
+  fullName: Researchers.ResearcherLevels.XpForLevel(int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherLevels.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: XpForLevel
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherLevels.cs
+    startLine: 41
+  namespace: Researchers
+  summary: XP needed to reach a level (level 2 -&gt; 2). Levels below 1 count as 1, above the max as the max.
+  example: []
+  syntax:
+    content: public static int XpForLevel(int level)
+    parameters:
+    - id: level
+      type: System.Int32
+    return:
+      type: System.Int32
+    content.vb: Public Shared Function XpForLevel(level As Integer) As Integer
+  overload: Researchers.ResearcherLevels.XpForLevel*
+  nameWithType.vb: ResearcherLevels.XpForLevel(Integer)
+  fullName.vb: Researchers.ResearcherLevels.XpForLevel(Integer)
+  name.vb: XpForLevel(Integer)
+- uid: Researchers.ResearcherLevels.XpForNextLevel(System.Int32)
+  commentId: M:Researchers.ResearcherLevels.XpForNextLevel(System.Int32)
+  id: XpForNextLevel(System.Int32)
+  parent: Researchers.ResearcherLevels
+  langs:
+  - csharp
+  - vb
+  name: XpForNextLevel(int)
+  nameWithType: ResearcherLevels.XpForNextLevel(int)
+  fullName: Researchers.ResearcherLevels.XpForNextLevel(int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherLevels.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: XpForNextLevel
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherLevels.cs
+    startLine: 48
+  namespace: Researchers
+  summary: XP needed for the NEXT level, or -1 if this much XP is already the max level.
+  example: []
+  syntax:
+    content: public static int XpForNextLevel(int experience)
+    parameters:
+    - id: experience
+      type: System.Int32
+    return:
+      type: System.Int32
+    content.vb: Public Shared Function XpForNextLevel(experience As Integer) As Integer
+  overload: Researchers.ResearcherLevels.XpForNextLevel*
+  nameWithType.vb: ResearcherLevels.XpForNextLevel(Integer)
+  fullName.vb: Researchers.ResearcherLevels.XpForNextLevel(Integer)
+  name.vb: XpForNextLevel(Integer)
+- uid: Researchers.ResearcherLevels.UnlockedMethodsAt(System.Int32)
+  commentId: M:Researchers.ResearcherLevels.UnlockedMethodsAt(System.Int32)
+  id: UnlockedMethodsAt(System.Int32)
+  parent: Researchers.ResearcherLevels
+  langs:
+  - csharp
+  - vb
+  name: UnlockedMethodsAt(int)
+  nameWithType: ResearcherLevels.UnlockedMethodsAt(int)
+  fullName: Researchers.ResearcherLevels.UnlockedMethodsAt(int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherLevels.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: UnlockedMethodsAt
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherLevels.cs
+    startLine: 55
+  namespace: Researchers
+  summary: 'How many methodologies a researcher at this level can use: one per level.'
+  example: []
+  syntax:
+    content: public static int UnlockedMethodsAt(int level)
+    parameters:
+    - id: level
+      type: System.Int32
+    return:
+      type: System.Int32
+    content.vb: Public Shared Function UnlockedMethodsAt(level As Integer) As Integer
+  overload: Researchers.ResearcherLevels.UnlockedMethodsAt*
+  nameWithType.vb: ResearcherLevels.UnlockedMethodsAt(Integer)
+  fullName.vb: Researchers.ResearcherLevels.UnlockedMethodsAt(Integer)
+  name.vb: UnlockedMethodsAt(Integer)
+references:
+- uid: Researchers
+  commentId: N:Researchers
+  href: Researchers.html
+  name: Researchers
+  nameWithType: Researchers
+  fullName: Researchers
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Researchers.ResearcherLevels.MaxLevel*
+  commentId: Overload:Researchers.ResearcherLevels.MaxLevel
+  href: Researchers.ResearcherLevels.html#Researchers_ResearcherLevels_MaxLevel
+  name: MaxLevel
+  nameWithType: ResearcherLevels.MaxLevel
+  fullName: Researchers.ResearcherLevels.MaxLevel
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: Researchers.ResearcherLevels.LevelFor*
+  commentId: Overload:Researchers.ResearcherLevels.LevelFor
+  href: Researchers.ResearcherLevels.html#Researchers_ResearcherLevels_LevelFor_System_Int32_
+  name: LevelFor
+  nameWithType: ResearcherLevels.LevelFor
+  fullName: Researchers.ResearcherLevels.LevelFor
+- uid: Researchers.ResearcherLevels.XpForLevel*
+  commentId: Overload:Researchers.ResearcherLevels.XpForLevel
+  href: Researchers.ResearcherLevels.html#Researchers_ResearcherLevels_XpForLevel_System_Int32_
+  name: XpForLevel
+  nameWithType: ResearcherLevels.XpForLevel
+  fullName: Researchers.ResearcherLevels.XpForLevel
+- uid: Researchers.ResearcherLevels.XpForNextLevel*
+  commentId: Overload:Researchers.ResearcherLevels.XpForNextLevel
+  href: Researchers.ResearcherLevels.html#Researchers_ResearcherLevels_XpForNextLevel_System_Int32_
+  name: XpForNextLevel
+  nameWithType: ResearcherLevels.XpForNextLevel
+  fullName: Researchers.ResearcherLevels.XpForNextLevel
+- uid: Researchers.ResearcherLevels.UnlockedMethodsAt*
+  commentId: Overload:Researchers.ResearcherLevels.UnlockedMethodsAt
+  href: Researchers.ResearcherLevels.html#Researchers_ResearcherLevels_UnlockedMethodsAt_System_Int32_
+  name: UnlockedMethodsAt
+  nameWithType: ResearcherLevels.UnlockedMethodsAt
+  fullName: Researchers.ResearcherLevels.UnlockedMethodsAt

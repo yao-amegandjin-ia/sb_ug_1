@@ -14,7 +14,9 @@ namespace Bootstrap
     /// </summary>
     public abstract class BaseSaveSystem : ISaveSystem
     {
+        /// <summary>Base URL of the save API, for example http://localhost:8080. Unused by LocalSaveSystem.</summary>
         public readonly string apiBaseUrl;
+        /// <summary>Stores the API base URL for subclasses that talk to a server.</summary>
         public BaseSaveSystem(string apiBaseUrl)
         {
             this.apiBaseUrl = apiBaseUrl;
@@ -23,11 +25,16 @@ namespace Bootstrap
         /// <summary>Where the saves go, for the Console and the data log. The API address unless a save system says otherwise.</summary>
         public virtual string Describe() => apiBaseUrl;
 
+        /// <summary>Tells the backend the game is over, with the final player state. Not called by the game yet.</summary>
         public abstract Awaitable EndGame(PlayerData finalPlayerState);
+        /// <summary>Loads the saved game. Returns a new game (IsFromSave false) when there is no save.</summary>
         public abstract Awaitable<SaveData> LoadGame();
+        /// <summary>Saves the whole game state.</summary>
         public abstract Awaitable SaveGame(SaveData saveData);
+        /// <summary>Saves the answers to one quiz (question id to picked option). Not called by the game yet.</summary>
         public abstract Awaitable SaveQuizData(QuizType quizType, Dictionary<int, int> responses);
 
+        /// <summary>Deletes the save so the next load starts a new game.</summary>
         public virtual async Awaitable DeleteSave()
         {
             Debug.Log($"{GetType().Name}: deleting a save isn't supported here. The next save will replace it.");
@@ -54,11 +61,14 @@ namespace Bootstrap
             _seed = seed;
         }
 
+        /// <summary>Creates a save system that talks to the REST API at this base URL.</summary>
         public SaveSystem(string apiBaseUrl) : base(apiBaseUrl)
         {
         }
 
-        // Calls the create-or-resume endpoint on every load. Load is only called on game start up.
+        /// <summary>
+        /// Calls the create-or-resume endpoint on every load. Load is only called on game start up.
+        /// </summary>
         public override async Awaitable<SaveData> LoadGame()
         {
             await CheckServerHealth();
@@ -96,6 +106,7 @@ namespace Bootstrap
             }
         }
 
+        /// <inheritdoc/>
         public override async Awaitable SaveGame(SaveData saveData)
         {
             if (saveData == null) throw new ArgumentNullException(nameof(saveData));
@@ -132,7 +143,9 @@ namespace Bootstrap
             }
         }
 
-        // Pass a null PlayerData if not sending back a final player state
+        /// <summary>
+        /// Pass a null PlayerData if not sending back a final player state
+        /// </summary>
         public override async Awaitable EndGame(PlayerData finalPlayerState)
         {
             RequireSession();
@@ -149,6 +162,7 @@ namespace Bootstrap
             }
         }
 
+        /// <inheritdoc/>
         public override async Awaitable SaveQuizData(QuizType quizType, Dictionary<int, int> responses)
         {
             RequireSession();

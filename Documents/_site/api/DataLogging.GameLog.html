@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class GameLog | Research Frenzy </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class GameLog | Research Frenzy ">
+      
+      <meta name="description" content="The heart of the data log: it runs the session and writes every line. The events themselves are split by topic into their own classes (in DataLogging/Events):">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Research Frenzy">
+            Research Frenzy
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="DataLogging.GameLog">
+
+
+
+  <h1 id="DataLogging_GameLog" data-uid="DataLogging.GameLog" class="text-break">
+Class GameLog  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="DataLogging.html">DataLogging</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>The heart of the data log: it runs the session and writes every line.
+The events themselves are split by topic into their own classes (in DataLogging/Events):</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static class GameLog</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">GameLog</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+  <h2 id="DataLogging_GameLog_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>GameLog    the session: start, save loaded, game start, end, tab hidden/closed       (this file)
+DayLog     day start, day end, end-of-day save
+ClientLog  a client's path through the lab (the process events)
+AnswerLog  the player's answers about clients (the learning / performance events)
+QuizLog    the mid and post quizzes</p>
+<p>They all build a Dictionary of fields and call GameLog.Emit, which wraps it in a LogEvent (timestamp, seq,
+day...) and hands it to the sink. The sink decides where it's stored: see CreateSink below and IDataLogSink.cs.
+Every event, its fields and where it's called from is in the Data Logging Guide (DATA_LOGGING.md).</p>
+<p>Logging must never break the game, so every event function runs inside GameLog.Safe, which catches errors.</p>
+</div>
+
+
+  <h2 class="section" id="fields">Fields
+</h2>
+
+
+
+  <h3 id="DataLogging_GameLog_Enabled" data-uid="DataLogging.GameLog.Enabled">
+  Enabled
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Set false to turn all logging off, e.g. for dev playtests that shouldn't be in the data.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool Enabled</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="DataLogging_GameLog_IsSessionOpen_" data-uid="DataLogging.GameLog.IsSessionOpen*"></a>
+
+  <h3 id="DataLogging_GameLog_IsSessionOpen" data-uid="DataLogging.GameLog.IsSessionOpen">
+  IsSessionOpen
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True between session_start and session_end.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool IsSessionOpen { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="DataLogging_GameLog_SessionId_" data-uid="DataLogging.GameLog.SessionId*"></a>
+
+  <h3 id="DataLogging_GameLog_SessionId" data-uid="DataLogging.GameLog.SessionId">
+  SessionId
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Id of the open session, written on every event.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string SessionId { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="DataLogging_GameLog_AttachDayClock_" data-uid="DataLogging.GameLog.AttachDayClock*"></a>
+
+  <h3 id="DataLogging_GameLog_AttachDayClock_System_Func_System_Int32__System_Func_System_Single__" data-uid="DataLogging.GameLog.AttachDayClock(System.Func{System.Int32},System.Func{System.Single})">
+  AttachDayClock(Func&lt;int&gt;, Func&lt;float&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>FirmController hands over its day number and timer, so every event can say when in the game it happened.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void AttachDayClock(Func&lt;int&gt; currentDay, Func&lt;float&gt; timeLeft)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>currentDay</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-1">Func</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>timeLeft</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-1">Func</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="DataLogging_GameLog_EndSession_" data-uid="DataLogging.GameLog.EndSession*"></a>
+
+  <h3 id="DataLogging_GameLog_EndSession_System_String_" data-uid="DataLogging.GameLog.EndSession(System.String)">
+  EndSession(string)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Ends the session: logs every open client and quiz as interrupted, writes session_end and saves everything now.
+Called automatically when the game closes. A Save &amp; Quit button should call EndSession(EndReason.SaveAndQuit).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void EndSession(string reason)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>reason</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="DataLogging_GameLog_GameStarted_" data-uid="DataLogging.GameLog.GameStarted*"></a>
+
+  <h3 id="DataLogging_GameLog_GameStarted_System_Boolean_Researchers_ResearcherData_System_Collections_Generic_IEnumerable_Researchers_ResearcherData__" data-uid="DataLogging.GameLog.GameStarted(System.Boolean,Researchers.ResearcherData,System.Collections.Generic.IEnumerable{Researchers.ResearcherData})">
+  GameStarted(bool, ResearcherData, IEnumerable&lt;ResearcherData&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The game started (Start Day 1 pressed, or a loaded game carried on).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void GameStarted(bool pickedStarter, ResearcherData starter, IEnumerable&lt;ResearcherData&gt; hired)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>pickedStarter</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+    <dt><code>starter</code> <a class="xref" href="Researchers.ResearcherData.html">ResearcherData</a></dt>
+    <dd></dd>
+    <dt><code>hired</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="Researchers.ResearcherData.html">ResearcherData</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="DataLogging_GameLog_SaveLoaded_" data-uid="DataLogging.GameLog.SaveLoaded*"></a>
+
+  <h3 id="DataLogging_GameLog_SaveLoaded_DataLogging_SessionInfo_" data-uid="DataLogging.GameLog.SaveLoaded(DataLogging.SessionInfo)">
+  SaveLoaded(SessionInfo)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>A save was loaded. Logged at startup by StartSession. If a &quot;Load game&quot; button is ever added, call this
+when it loads: anything still open (clients, a quiz) is logged as interrupted by the load first.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void SaveLoaded(SessionInfo info)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>info</code> <a class="xref" href="DataLogging.SessionInfo.html">SessionInfo</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="DataLogging_GameLog_StartSession_" data-uid="DataLogging.GameLog.StartSession*"></a>
+
+  <h3 id="DataLogging_GameLog_StartSession_DataLogging_SessionInfo_" data-uid="DataLogging.GameLog.StartSession(DataLogging.SessionInfo)">
+  StartSession(SessionInfo)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Starts the log for this play session. GameInitializer calls it once the save has loaded.
+Also logs save_loaded, and closes off the previous session if it never ended properly.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void StartSession(SessionInfo info)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>info</code> <a class="xref" href="DataLogging.SessionInfo.html">SessionInfo</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

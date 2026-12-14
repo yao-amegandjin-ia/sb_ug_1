@@ -1,0 +1,734 @@
+### YamlMime:ManagedReference
+items:
+- uid: UI.ClientScreens.ModalScreen
+  commentId: T:UI.ClientScreens.ModalScreen
+  id: ModalScreen
+  parent: UI.ClientScreens
+  children:
+  - UI.ClientScreens.ModalScreen.Awake
+  - UI.ClientScreens.ModalScreen.BindUI(VisualElement)
+  - UI.ClientScreens.ModalScreen.Close
+  - UI.ClientScreens.ModalScreen.Connect(GameLogic.Controllers.FirmController)
+  - UI.ClientScreens.ModalScreen.Find``1(System.String)
+  - UI.ClientScreens.ModalScreen.Firm
+  - UI.ClientScreens.ModalScreen.HookButton(System.String,System.Action)
+  - UI.ClientScreens.ModalScreen.IsOpen
+  - UI.ClientScreens.ModalScreen.IsReady
+  - UI.ClientScreens.ModalScreen.OnDestroy
+  - UI.ClientScreens.ModalScreen.OnHidden
+  - UI.ClientScreens.ModalScreen.OnShown
+  - UI.ClientScreens.ModalScreen.Root
+  - UI.ClientScreens.ModalScreen.ShouldAutoClose
+  - UI.ClientScreens.ModalScreen.Show
+  - UI.ClientScreens.ModalScreen.Update
+  langs:
+  - csharp
+  - vb
+  name: ModalScreen
+  nameWithType: ModalScreen
+  fullName: UI.ClientScreens.ModalScreen
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/ClientScreens/ModalScreen.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ModalScreen
+    path: ../Research Frenzy!/Assets/Scripts/UI/ClientScreens/ModalScreen.cs
+    startLine: 19
+  namespace: UI.ClientScreens
+  summary: Base class for the full-screen popups (see the notes at the top of this file).
+  remarks: >-
+    ModalScreen - base class for the full-screen popups (request, referral, method match, hire).
+
+    each popup sits on its own GameObject with a PanelRenderer:
+      Panel Settings = ModalPanelSettings, Source Asset = that screen's UXML.
+    a PanelRenderer builds its UI on its own schedule and tells us through the reload callback,
+
+    so the Q&lt;&gt;() lookups happen in BindUI instead of Start. the callback runs again if the UI is rebuilt
+
+    (e.g. you swap the Source Asset or Panel Settings), and BindUI just looks everything up again.
+
+    screens only show things and pass clicks on to the FirmController, which has the game rules.
+
+    keep these GameObjects active. the screen hides itself with display: none, it doesn't disable anything.
+  example: []
+  syntax:
+    content: 'public abstract class ModalScreen : MonoBehaviour'
+    content.vb: Public MustInherit Class ModalScreen Inherits MonoBehaviour
+  inheritance:
+  - System.Object
+  derivedClasses:
+  - UI.ClientScreen
+  - UI.ShopScreen
+- uid: UI.ClientScreens.ModalScreen.Root
+  commentId: P:UI.ClientScreens.ModalScreen.Root
+  id: Root
+  parent: UI.ClientScreens.ModalScreen
+  langs:
+  - csharp
+  - vb
+  name: Root
+  nameWithType: ModalScreen.Root
+  fullName: UI.ClientScreens.ModalScreen.Root
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/ClientScreens/ModalScreen.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Root
+    path: ../Research Frenzy!/Assets/Scripts/UI/ClientScreens/ModalScreen.cs
+    startLine: 39
+  namespace: UI.ClientScreens
+  summary: the PanelRenderer's root element. null until the UI has loaded
+  example: []
+  syntax:
+    content: protected VisualElement Root { get; }
+    parameters: []
+    return:
+      type: VisualElement
+    content.vb: Protected Property Root As VisualElement
+  overload: UI.ClientScreens.ModalScreen.Root*
+- uid: UI.ClientScreens.ModalScreen.IsReady
+  commentId: P:UI.ClientScreens.ModalScreen.IsReady
+  id: IsReady
+  parent: UI.ClientScreens.ModalScreen
+  langs:
+  - csharp
+  - vb
+  name: IsReady
+  nameWithType: ModalScreen.IsReady
+  fullName: UI.ClientScreens.ModalScreen.IsReady
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/ClientScreens/ModalScreen.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: IsReady
+    path: ../Research Frenzy!/Assets/Scripts/UI/ClientScreens/ModalScreen.cs
+    startLine: 41
+  namespace: UI.ClientScreens
+  summary: True once the UI elements exist.
+  example: []
+  syntax:
+    content: protected bool IsReady { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Protected ReadOnly Property IsReady As Boolean
+  overload: UI.ClientScreens.ModalScreen.IsReady*
+- uid: UI.ClientScreens.ModalScreen.IsOpen
+  commentId: P:UI.ClientScreens.ModalScreen.IsOpen
+  id: IsOpen
+  parent: UI.ClientScreens.ModalScreen
+  langs:
+  - csharp
+  - vb
+  name: IsOpen
+  nameWithType: ModalScreen.IsOpen
+  fullName: UI.ClientScreens.ModalScreen.IsOpen
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/ClientScreens/ModalScreen.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: IsOpen
+    path: ../Research Frenzy!/Assets/Scripts/UI/ClientScreens/ModalScreen.cs
+    startLine: 43
+  namespace: UI.ClientScreens
+  summary: True while the screen is showing.
+  example: []
+  syntax:
+    content: public bool IsOpen { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public Property IsOpen As Boolean
+  overload: UI.ClientScreens.ModalScreen.IsOpen*
+- uid: UI.ClientScreens.ModalScreen.Connect(GameLogic.Controllers.FirmController)
+  commentId: M:UI.ClientScreens.ModalScreen.Connect(GameLogic.Controllers.FirmController)
+  id: Connect(GameLogic.Controllers.FirmController)
+  parent: UI.ClientScreens.ModalScreen
+  langs:
+  - csharp
+  - vb
+  name: Connect(FirmController)
+  nameWithType: ModalScreen.Connect(FirmController)
+  fullName: UI.ClientScreens.ModalScreen.Connect(GameLogic.Controllers.FirmController)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/ClientScreens/ModalScreen.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Connect
+    path: ../Research Frenzy!/Assets/Scripts/UI/ClientScreens/ModalScreen.cs
+    startLine: 49
+  namespace: UI.ClientScreens
+  summary: >-
+    Hands the game rules to this screen. They're in the Research_Lab scene, so they can't be set in the Inspector:
+
+    UIInitializer.SendFirm calls this for every popup once both scenes are loaded.
+  example: []
+  syntax:
+    content: public void Connect(FirmController firmController)
+    parameters:
+    - id: firmController
+      type: GameLogic.Controllers.FirmController
+    content.vb: Public Sub Connect(firmController As FirmController)
+  overload: UI.ClientScreens.ModalScreen.Connect*
+- uid: UI.ClientScreens.ModalScreen.Firm
+  commentId: P:UI.ClientScreens.ModalScreen.Firm
+  id: Firm
+  parent: UI.ClientScreens.ModalScreen
+  langs:
+  - csharp
+  - vb
+  name: Firm
+  nameWithType: ModalScreen.Firm
+  fullName: UI.ClientScreens.ModalScreen.Firm
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/ClientScreens/ModalScreen.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Firm
+    path: ../Research Frenzy!/Assets/Scripts/UI/ClientScreens/ModalScreen.cs
+    startLine: 57
+  namespace: UI.ClientScreens
+  summary: the game rules, from Connect
+  example: []
+  syntax:
+    content: protected FirmController Firm { get; }
+    parameters: []
+    return:
+      type: GameLogic.Controllers.FirmController
+    content.vb: Protected ReadOnly Property Firm As FirmController
+  overload: UI.ClientScreens.ModalScreen.Firm*
+- uid: UI.ClientScreens.ModalScreen.BindUI(VisualElement)
+  commentId: M:UI.ClientScreens.ModalScreen.BindUI(VisualElement)
+  id: BindUI(VisualElement)
+  parent: UI.ClientScreens.ModalScreen
+  langs:
+  - csharp
+  - vb
+  name: BindUI(VisualElement)
+  nameWithType: ModalScreen.BindUI(VisualElement)
+  fullName: UI.ClientScreens.ModalScreen.BindUI(VisualElement)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/ClientScreens/ModalScreen.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: BindUI
+    path: ../Research Frenzy!/Assets/Scripts/UI/ClientScreens/ModalScreen.cs
+    startLine: 71
+  namespace: UI.ClientScreens
+  summary: look up elements and hook up buttons. Root is already set when this runs
+  example: []
+  syntax:
+    content: protected abstract void BindUI(VisualElement root)
+    parameters:
+    - id: root
+      type: VisualElement
+    content.vb: Protected MustOverride Sub BindUI(root As VisualElement)
+  overload: UI.ClientScreens.ModalScreen.BindUI*
+- uid: UI.ClientScreens.ModalScreen.OnShown
+  commentId: M:UI.ClientScreens.ModalScreen.OnShown
+  id: OnShown
+  parent: UI.ClientScreens.ModalScreen
+  langs:
+  - csharp
+  - vb
+  name: OnShown()
+  nameWithType: ModalScreen.OnShown()
+  fullName: UI.ClientScreens.ModalScreen.OnShown()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/ClientScreens/ModalScreen.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: OnShown
+    path: ../Research Frenzy!/Assets/Scripts/UI/ClientScreens/ModalScreen.cs
+    startLine: 76
+  namespace: UI.ClientScreens
+  summary: the screen just became visible (or the UI reloaded while it was open). fill in the data here
+  example: []
+  syntax:
+    content: protected virtual void OnShown()
+    content.vb: Protected Overridable Sub OnShown()
+  overload: UI.ClientScreens.ModalScreen.OnShown*
+- uid: UI.ClientScreens.ModalScreen.OnHidden
+  commentId: M:UI.ClientScreens.ModalScreen.OnHidden
+  id: OnHidden
+  parent: UI.ClientScreens.ModalScreen
+  langs:
+  - csharp
+  - vb
+  name: OnHidden()
+  nameWithType: ModalScreen.OnHidden()
+  fullName: UI.ClientScreens.ModalScreen.OnHidden()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/ClientScreens/ModalScreen.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: OnHidden
+    path: ../Research Frenzy!/Assets/Scripts/UI/ClientScreens/ModalScreen.cs
+    startLine: 81
+  namespace: UI.ClientScreens
+  summary: the screen just closed. forget whatever it was showing
+  example: []
+  syntax:
+    content: protected virtual void OnHidden()
+    content.vb: Protected Overridable Sub OnHidden()
+  overload: UI.ClientScreens.ModalScreen.OnHidden*
+- uid: UI.ClientScreens.ModalScreen.ShouldAutoClose
+  commentId: M:UI.ClientScreens.ModalScreen.ShouldAutoClose
+  id: ShouldAutoClose
+  parent: UI.ClientScreens.ModalScreen
+  langs:
+  - csharp
+  - vb
+  name: ShouldAutoClose()
+  nameWithType: ModalScreen.ShouldAutoClose()
+  fullName: UI.ClientScreens.ModalScreen.ShouldAutoClose()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/ClientScreens/ModalScreen.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ShouldAutoClose
+    path: ../Research Frenzy!/Assets/Scripts/UI/ClientScreens/ModalScreen.cs
+    startLine: 86
+  namespace: UI.ClientScreens
+  summary: checked every frame while open. return true to close (e.g. the client left)
+  example: []
+  syntax:
+    content: protected virtual bool ShouldAutoClose()
+    return:
+      type: System.Boolean
+    content.vb: Protected Overridable Function ShouldAutoClose() As Boolean
+  overload: UI.ClientScreens.ModalScreen.ShouldAutoClose*
+- uid: UI.ClientScreens.ModalScreen.Awake
+  commentId: M:UI.ClientScreens.ModalScreen.Awake
+  id: Awake
+  parent: UI.ClientScreens.ModalScreen
+  langs:
+  - csharp
+  - vb
+  name: Awake()
+  nameWithType: ModalScreen.Awake()
+  fullName: UI.ClientScreens.ModalScreen.Awake()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/ClientScreens/ModalScreen.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Awake
+    path: ../Research Frenzy!/Assets/Scripts/UI/ClientScreens/ModalScreen.cs
+    startLine: 91
+  namespace: UI.ClientScreens
+  summary: Hooks up the UI reload callback. Call base.Awake() when overriding.
+  example: []
+  syntax:
+    content: protected virtual void Awake()
+    content.vb: Protected Overridable Sub Awake()
+  overload: UI.ClientScreens.ModalScreen.Awake*
+- uid: UI.ClientScreens.ModalScreen.OnDestroy
+  commentId: M:UI.ClientScreens.ModalScreen.OnDestroy
+  id: OnDestroy
+  parent: UI.ClientScreens.ModalScreen
+  langs:
+  - csharp
+  - vb
+  name: OnDestroy()
+  nameWithType: ModalScreen.OnDestroy()
+  fullName: UI.ClientScreens.ModalScreen.OnDestroy()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/ClientScreens/ModalScreen.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: OnDestroy
+    path: ../Research Frenzy!/Assets/Scripts/UI/ClientScreens/ModalScreen.cs
+    startLine: 98
+  namespace: UI.ClientScreens
+  summary: Unhooks the UI reload callback. Call base.OnDestroy() when overriding.
+  example: []
+  syntax:
+    content: protected virtual void OnDestroy()
+    content.vb: Protected Overridable Sub OnDestroy()
+  overload: UI.ClientScreens.ModalScreen.OnDestroy*
+- uid: UI.ClientScreens.ModalScreen.Update
+  commentId: M:UI.ClientScreens.ModalScreen.Update
+  id: Update
+  parent: UI.ClientScreens.ModalScreen
+  langs:
+  - csharp
+  - vb
+  name: Update()
+  nameWithType: ModalScreen.Update()
+  fullName: UI.ClientScreens.ModalScreen.Update()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/ClientScreens/ModalScreen.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Update
+    path: ../Research Frenzy!/Assets/Scripts/UI/ClientScreens/ModalScreen.cs
+    startLine: 104
+  namespace: UI.ClientScreens
+  summary: Closes the screen when ShouldAutoClose returns true. Call base.Update() when overriding.
+  example: []
+  syntax:
+    content: protected virtual void Update()
+    content.vb: Protected Overridable Sub Update()
+  overload: UI.ClientScreens.ModalScreen.Update*
+- uid: UI.ClientScreens.ModalScreen.Show
+  commentId: M:UI.ClientScreens.ModalScreen.Show
+  id: Show
+  parent: UI.ClientScreens.ModalScreen
+  langs:
+  - csharp
+  - vb
+  name: Show()
+  nameWithType: ModalScreen.Show()
+  fullName: UI.ClientScreens.ModalScreen.Show()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/ClientScreens/ModalScreen.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Show
+    path: ../Research Frenzy!/Assets/Scripts/UI/ClientScreens/ModalScreen.cs
+    startLine: 116
+  namespace: UI.ClientScreens
+  summary: >-
+    subclasses wrap this in their own public Open(...) so callers have to pass what the screen needs
+
+    ReSharper disable Unity.PerformanceAnalysis
+  example: []
+  syntax:
+    content: protected void Show()
+    content.vb: Protected Sub Show()
+  overload: UI.ClientScreens.ModalScreen.Show*
+- uid: UI.ClientScreens.ModalScreen.Close
+  commentId: M:UI.ClientScreens.ModalScreen.Close
+  id: Close
+  parent: UI.ClientScreens.ModalScreen
+  langs:
+  - csharp
+  - vb
+  name: Close()
+  nameWithType: ModalScreen.Close()
+  fullName: UI.ClientScreens.ModalScreen.Close()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/ClientScreens/ModalScreen.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Close
+    path: ../Research Frenzy!/Assets/Scripts/UI/ClientScreens/ModalScreen.cs
+    startLine: 131
+  namespace: UI.ClientScreens
+  summary: Hides the screen.
+  example: []
+  syntax:
+    content: public void Close()
+    content.vb: Public Sub Close()
+  overload: UI.ClientScreens.ModalScreen.Close*
+- uid: UI.ClientScreens.ModalScreen.Find``1(System.String)
+  commentId: M:UI.ClientScreens.ModalScreen.Find``1(System.String)
+  id: Find``1(System.String)
+  parent: UI.ClientScreens.ModalScreen
+  langs:
+  - csharp
+  - vb
+  name: Find<T>(string)
+  nameWithType: ModalScreen.Find<T>(string)
+  fullName: UI.ClientScreens.ModalScreen.Find<T>(string)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/ClientScreens/ModalScreen.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Find
+    path: ../Research Frenzy!/Assets/Scripts/UI/ClientScreens/ModalScreen.cs
+    startLine: 188
+  namespace: UI.ClientScreens
+  summary: Q&lt;T&gt;(name) that says which UXML is missing the element, instead of a NullReferenceException later
+  example: []
+  syntax:
+    content: 'protected T Find<T>(string elementName) where T : VisualElement'
+    parameters:
+    - id: elementName
+      type: System.String
+    typeParameters:
+    - id: T
+    return:
+      type: '{T}'
+    content.vb: Protected Function Find(Of T As VisualElement)(elementName As String) As T
+  overload: UI.ClientScreens.ModalScreen.Find*
+  nameWithType.vb: ModalScreen.Find(Of T)(String)
+  fullName.vb: UI.ClientScreens.ModalScreen.Find(Of T)(String)
+  name.vb: Find(Of T)(String)
+- uid: UI.ClientScreens.ModalScreen.HookButton(System.String,System.Action)
+  commentId: M:UI.ClientScreens.ModalScreen.HookButton(System.String,System.Action)
+  id: HookButton(System.String,System.Action)
+  parent: UI.ClientScreens.ModalScreen
+  langs:
+  - csharp
+  - vb
+  name: HookButton(string, Action)
+  nameWithType: ModalScreen.HookButton(string, Action)
+  fullName: UI.ClientScreens.ModalScreen.HookButton(string, System.Action)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/ClientScreens/ModalScreen.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: HookButton
+    path: ../Research Frenzy!/Assets/Scripts/UI/ClientScreens/ModalScreen.cs
+    startLine: 197
+  namespace: UI.ClientScreens
+  summary: Finds a button by name and calls onClick when it is pressed, with the click sound.
+  example: []
+  syntax:
+    content: protected void HookButton(string buttonName, Action onClick)
+    parameters:
+    - id: buttonName
+      type: System.String
+    - id: onClick
+      type: System.Action
+    content.vb: Protected Sub HookButton(buttonName As String, onClick As Action)
+  overload: UI.ClientScreens.ModalScreen.HookButton*
+  nameWithType.vb: ModalScreen.HookButton(String, Action)
+  fullName.vb: UI.ClientScreens.ModalScreen.HookButton(String, System.Action)
+  name.vb: HookButton(String, Action)
+references:
+- uid: UI.ClientScreens
+  commentId: N:UI.ClientScreens
+  href: UI.html
+  name: UI.ClientScreens
+  nameWithType: UI.ClientScreens
+  fullName: UI.ClientScreens
+  spec.csharp:
+  - uid: UI
+    name: UI
+    href: UI.html
+  - name: .
+  - uid: UI.ClientScreens
+    name: ClientScreens
+    href: UI.ClientScreens.html
+  spec.vb:
+  - uid: UI
+    name: UI
+    href: UI.html
+  - name: .
+  - uid: UI.ClientScreens
+    name: ClientScreens
+    href: UI.ClientScreens.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: UI.ClientScreens.ModalScreen.Root*
+  commentId: Overload:UI.ClientScreens.ModalScreen.Root
+  href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_Root
+  name: Root
+  nameWithType: ModalScreen.Root
+  fullName: UI.ClientScreens.ModalScreen.Root
+- uid: VisualElement
+  isExternal: true
+  name: VisualElement
+  nameWithType: VisualElement
+  fullName: VisualElement
+- uid: UI.ClientScreens.ModalScreen.IsReady*
+  commentId: Overload:UI.ClientScreens.ModalScreen.IsReady
+  href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_IsReady
+  name: IsReady
+  nameWithType: ModalScreen.IsReady
+  fullName: UI.ClientScreens.ModalScreen.IsReady
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: UI.ClientScreens.ModalScreen.IsOpen*
+  commentId: Overload:UI.ClientScreens.ModalScreen.IsOpen
+  href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_IsOpen
+  name: IsOpen
+  nameWithType: ModalScreen.IsOpen
+  fullName: UI.ClientScreens.ModalScreen.IsOpen
+- uid: UI.ClientScreens.ModalScreen.Connect*
+  commentId: Overload:UI.ClientScreens.ModalScreen.Connect
+  href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_Connect_GameLogic_Controllers_FirmController_
+  name: Connect
+  nameWithType: ModalScreen.Connect
+  fullName: UI.ClientScreens.ModalScreen.Connect
+- uid: GameLogic.Controllers.FirmController
+  commentId: T:GameLogic.Controllers.FirmController
+  parent: GameLogic.Controllers
+  href: GameLogic.Controllers.FirmController.html
+  name: FirmController
+  nameWithType: FirmController
+  fullName: GameLogic.Controllers.FirmController
+- uid: GameLogic.Controllers
+  commentId: N:GameLogic.Controllers
+  href: GameLogic.html
+  name: GameLogic.Controllers
+  nameWithType: GameLogic.Controllers
+  fullName: GameLogic.Controllers
+  spec.csharp:
+  - uid: GameLogic
+    name: GameLogic
+    href: GameLogic.html
+  - name: .
+  - uid: GameLogic.Controllers
+    name: Controllers
+    href: GameLogic.Controllers.html
+  spec.vb:
+  - uid: GameLogic
+    name: GameLogic
+    href: GameLogic.html
+  - name: .
+  - uid: GameLogic.Controllers
+    name: Controllers
+    href: GameLogic.Controllers.html
+- uid: UI.ClientScreens.ModalScreen.Firm*
+  commentId: Overload:UI.ClientScreens.ModalScreen.Firm
+  href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_Firm
+  name: Firm
+  nameWithType: ModalScreen.Firm
+  fullName: UI.ClientScreens.ModalScreen.Firm
+- uid: UI.ClientScreens.ModalScreen.BindUI*
+  commentId: Overload:UI.ClientScreens.ModalScreen.BindUI
+  href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_BindUI_VisualElement_
+  name: BindUI
+  nameWithType: ModalScreen.BindUI
+  fullName: UI.ClientScreens.ModalScreen.BindUI
+- uid: UI.ClientScreens.ModalScreen.OnShown*
+  commentId: Overload:UI.ClientScreens.ModalScreen.OnShown
+  href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_OnShown
+  name: OnShown
+  nameWithType: ModalScreen.OnShown
+  fullName: UI.ClientScreens.ModalScreen.OnShown
+- uid: UI.ClientScreens.ModalScreen.OnHidden*
+  commentId: Overload:UI.ClientScreens.ModalScreen.OnHidden
+  href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_OnHidden
+  name: OnHidden
+  nameWithType: ModalScreen.OnHidden
+  fullName: UI.ClientScreens.ModalScreen.OnHidden
+- uid: UI.ClientScreens.ModalScreen.ShouldAutoClose*
+  commentId: Overload:UI.ClientScreens.ModalScreen.ShouldAutoClose
+  href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_ShouldAutoClose
+  name: ShouldAutoClose
+  nameWithType: ModalScreen.ShouldAutoClose
+  fullName: UI.ClientScreens.ModalScreen.ShouldAutoClose
+- uid: UI.ClientScreens.ModalScreen.Awake*
+  commentId: Overload:UI.ClientScreens.ModalScreen.Awake
+  href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_Awake
+  name: Awake
+  nameWithType: ModalScreen.Awake
+  fullName: UI.ClientScreens.ModalScreen.Awake
+- uid: UI.ClientScreens.ModalScreen.OnDestroy*
+  commentId: Overload:UI.ClientScreens.ModalScreen.OnDestroy
+  href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_OnDestroy
+  name: OnDestroy
+  nameWithType: ModalScreen.OnDestroy
+  fullName: UI.ClientScreens.ModalScreen.OnDestroy
+- uid: UI.ClientScreens.ModalScreen.Update*
+  commentId: Overload:UI.ClientScreens.ModalScreen.Update
+  href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_Update
+  name: Update
+  nameWithType: ModalScreen.Update
+  fullName: UI.ClientScreens.ModalScreen.Update
+- uid: UI.ClientScreens.ModalScreen.Show*
+  commentId: Overload:UI.ClientScreens.ModalScreen.Show
+  href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_Show
+  name: Show
+  nameWithType: ModalScreen.Show
+  fullName: UI.ClientScreens.ModalScreen.Show
+- uid: UI.ClientScreens.ModalScreen.Close*
+  commentId: Overload:UI.ClientScreens.ModalScreen.Close
+  href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_Close
+  name: Close
+  nameWithType: ModalScreen.Close
+  fullName: UI.ClientScreens.ModalScreen.Close
+- uid: UI.ClientScreens.ModalScreen.Find*
+  commentId: Overload:UI.ClientScreens.ModalScreen.Find
+  href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_Find__1_System_String_
+  name: Find
+  nameWithType: ModalScreen.Find
+  fullName: UI.ClientScreens.ModalScreen.Find
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: '{T}'
+  commentId: '!:T'
+  definition: T
+  name: T
+  nameWithType: T
+  fullName: T
+- uid: T
+  name: T
+  nameWithType: T
+  fullName: T
+- uid: UI.ClientScreens.ModalScreen.HookButton*
+  commentId: Overload:UI.ClientScreens.ModalScreen.HookButton
+  href: UI.ClientScreens.ModalScreen.html#UI_ClientScreens_ModalScreen_HookButton_System_String_System_Action_
+  name: HookButton
+  nameWithType: ModalScreen.HookButton
+  fullName: UI.ClientScreens.ModalScreen.HookButton
+- uid: System.Action
+  commentId: T:System.Action
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.action
+  name: Action
+  nameWithType: Action
+  fullName: System.Action

@@ -1,15 +1,16 @@
-// RoleIcon: a small icon that floats above a character so the player can tell at a glance who is who.
-//   Player     -> gold arrow       (RoleIcon_Player.png)
-//   Client     -> blue "?" bubble  (RoleIcon_Client.png)
-//   Researcher -> purple flask     (RoleIcon_Researcher.png)
-// Put it on the ROOT of the Player, the Client prefab and the Researcher prefab, and drag the matching PNG into Icon.
-// It makes its own child object with a SpriteRenderer, so there's nothing else to set up.
-// The icon is a child, so it moves with the character, and it gently bobs up and down so it reads as UI.
-
 using UnityEngine;
 
 namespace Characters
 {
+    /// <summary>
+    /// RoleIcon: a small icon that floats above a character so the player can tell at a glance who is who.
+    ///   Player     -&gt; gold arrow       (RoleIcon_Player.png)
+    ///   Client     -&gt; blue "?" bubble  (RoleIcon_Client.png)
+    ///   Researcher -&gt; purple flask     (RoleIcon_Researcher.png)
+    /// Put it on the ROOT of the Player, the Client prefab and the Researcher prefab, and drag the matching PNG into Icon.
+    /// It makes its own child object with a SpriteRenderer, so there's nothing else to set up.
+    /// The icon is a child, so it moves with the character, and it gently bobs up and down so it reads as UI.
+    /// </summary>
     public class RoleIcon : MonoBehaviour
     {
         [Tooltip("The icon to show. One of the PNGs in Assets/Art/RoleIcons.")]

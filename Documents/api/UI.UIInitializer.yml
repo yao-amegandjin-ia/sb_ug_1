@@ -1,0 +1,327 @@
+### YamlMime:ManagedReference
+items:
+- uid: UI.UIInitializer
+  commentId: T:UI.UIInitializer
+  id: UIInitializer
+  parent: UI
+  children:
+  - UI.UIInitializer.InitializeScene(Bootstrap.GameSystems)
+  - UI.UIInitializer.SendFirm(GameLogic.Controllers.FirmController)
+  - UI.UIInitializer.Systems
+  - UI.UIInitializer.UI
+  - UI.UIInitializer.shopUI
+  langs:
+  - csharp
+  - vb
+  name: UIInitializer
+  nameWithType: UIInitializer
+  fullName: UI.UIInitializer
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/UIInitializer.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: UIInitializer
+    path: ../Research Frenzy!/Assets/Scripts/UI/UIInitializer.cs
+    startLine: 28
+  namespace: UI
+  summary: >-
+    Goes on the UIRoot object in the UI scene.
+
+    the bootstrap SceneLoader looks for one ISceneInitializable per scene and calls InitializeScene on it,
+
+    so this is where the UI gets access to the game systems (data manager etc).
+      day ends -&gt; shop (upgrades + hire) -&gt; DAY SUMMARY button -&gt; day summary -&gt; Continue -&gt; (day 4: mid-game quiz) -&gt; next day.
+    The shop's close button opens the summary (ShopScreen.ClosedAtDayEnd -&gt; OnShopClosedAtDayEnd).
+
+    After the last day there's no shop: the summary opens straight away, then the final quiz.
+
+    the summary's SAVE &amp; CONTINUE / SAVE &amp; QUIT save the game first. A save is made AT the day summary,
+
+    so CONTINUE on the start screen carries on from that point: AfterDaySummary below, the same as pressing
+
+    SAVE &amp; CONTINUE. SAVE &amp; QUIT reloads the game, which brings back the start screen.
+
+    GAME OVER: a failed day (FirmController.DayFailed) opens the game over screen instead of the shop and summary.
+      RESTART DAY -&gt; FirmController.RestartDay. RESTART GAME -&gt; the start screen's researcher pick -&gt; a new game.
+      CONTINUE on the start screen goes back to the game over screen if the save was made there.
+  example: []
+  syntax:
+    content: 'public class UIInitializer : MonoBehaviour, ISceneInitializable'
+    content.vb: Public Class UIInitializer Inherits MonoBehaviour Implements ISceneInitializable
+  inheritance:
+  - System.Object
+  implements:
+  - Interfaces.ISceneInitializable
+- uid: UI.UIInitializer.UI
+  commentId: F:UI.UIInitializer.UI
+  id: UI
+  parent: UI.UIInitializer
+  langs:
+  - csharp
+  - vb
+  name: UI
+  nameWithType: UIInitializer.UI
+  fullName: UI.UIInitializer.UI
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/UIInitializer.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: UI
+    path: ../Research Frenzy!/Assets/Scripts/UI/UIInitializer.cs
+    startLine: 39
+  namespace: UI
+  summary: The GameUI object.
+  example: []
+  syntax:
+    content: public GameObject UI
+    return:
+      type: GameObject
+    content.vb: Public UI As GameObject
+- uid: UI.UIInitializer.shopUI
+  commentId: F:UI.UIInitializer.shopUI
+  id: shopUI
+  parent: UI.UIInitializer
+  langs:
+  - csharp
+  - vb
+  name: shopUI
+  nameWithType: UIInitializer.shopUI
+  fullName: UI.UIInitializer.shopUI
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/UIInitializer.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: shopUI
+    path: ../Research Frenzy!/Assets/Scripts/UI/UIInitializer.cs
+    startLine: 41
+  namespace: UI
+  summary: The shop object.
+  example: []
+  syntax:
+    content: public GameObject shopUI
+    return:
+      type: GameObject
+    content.vb: Public shopUI As GameObject
+- uid: UI.UIInitializer.Systems
+  commentId: P:UI.UIInitializer.Systems
+  id: Systems
+  parent: UI.UIInitializer
+  langs:
+  - csharp
+  - vb
+  name: Systems
+  nameWithType: UIInitializer.Systems
+  fullName: UI.UIInitializer.Systems
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/UIInitializer.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Systems
+    path: ../Research Frenzy!/Assets/Scripts/UI/UIInitializer.cs
+    startLine: 54
+  namespace: UI
+  summary: the persistent systems, once the bootstrap has handed them over. null before that
+  example: []
+  syntax:
+    content: public GameSystems Systems { get; }
+    parameters: []
+    return:
+      type: Bootstrap.GameSystems
+    content.vb: Public ReadOnly Property Systems As GameSystems
+  overload: UI.UIInitializer.Systems*
+- uid: UI.UIInitializer.InitializeScene(Bootstrap.GameSystems)
+  commentId: M:UI.UIInitializer.InitializeScene(Bootstrap.GameSystems)
+  id: InitializeScene(Bootstrap.GameSystems)
+  parent: UI.UIInitializer
+  langs:
+  - csharp
+  - vb
+  name: InitializeScene(GameSystems)
+  nameWithType: UIInitializer.InitializeScene(GameSystems)
+  fullName: UI.UIInitializer.InitializeScene(Bootstrap.GameSystems)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/UIInitializer.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: InitializeScene
+    path: ../Research Frenzy!/Assets/Scripts/UI/UIInitializer.cs
+    startLine: 57
+  namespace: UI
+  summary: This method should handle the initialization of dependencies for any systems you create on the scene level. Provided is the GameSystems object for accessing persistent systems.
+  example: []
+  syntax:
+    content: public void InitializeScene(GameSystems gameSystems)
+    parameters:
+    - id: gameSystems
+      type: Bootstrap.GameSystems
+    content.vb: Public Sub InitializeScene(gameSystems As GameSystems)
+  overload: UI.UIInitializer.InitializeScene*
+  implements:
+  - Interfaces.ISceneInitializable.InitializeScene(Bootstrap.GameSystems)
+- uid: UI.UIInitializer.SendFirm(GameLogic.Controllers.FirmController)
+  commentId: M:UI.UIInitializer.SendFirm(GameLogic.Controllers.FirmController)
+  id: SendFirm(GameLogic.Controllers.FirmController)
+  parent: UI.UIInitializer
+  langs:
+  - csharp
+  - vb
+  name: SendFirm(FirmController)
+  nameWithType: UIInitializer.SendFirm(FirmController)
+  fullName: UI.UIInitializer.SendFirm(GameLogic.Controllers.FirmController)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/UIInitializer.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: SendFirm
+    path: ../Research Frenzy!/Assets/Scripts/UI/UIInitializer.cs
+    startLine: 80
+  namespace: UI
+  summary: the lab scene's FirmController, once it's loaded. All the UI events are subscribed here
+  example: []
+  syntax:
+    content: public void SendFirm(FirmController firm)
+    parameters:
+    - id: firm
+      type: GameLogic.Controllers.FirmController
+    content.vb: Public Sub SendFirm(firm As FirmController)
+  overload: UI.UIInitializer.SendFirm*
+references:
+- uid: UI
+  commentId: N:UI
+  href: UI.html
+  name: UI
+  nameWithType: UI
+  fullName: UI
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: Interfaces.ISceneInitializable
+  commentId: T:Interfaces.ISceneInitializable
+  parent: Interfaces
+  href: Interfaces.ISceneInitializable.html
+  name: ISceneInitializable
+  nameWithType: ISceneInitializable
+  fullName: Interfaces.ISceneInitializable
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Interfaces
+  commentId: N:Interfaces
+  href: Interfaces.html
+  name: Interfaces
+  nameWithType: Interfaces
+  fullName: Interfaces
+- uid: GameObject
+  isExternal: true
+  name: GameObject
+  nameWithType: GameObject
+  fullName: GameObject
+- uid: UI.UIInitializer.Systems*
+  commentId: Overload:UI.UIInitializer.Systems
+  href: UI.UIInitializer.html#UI_UIInitializer_Systems
+  name: Systems
+  nameWithType: UIInitializer.Systems
+  fullName: UI.UIInitializer.Systems
+- uid: Bootstrap.GameSystems
+  commentId: T:Bootstrap.GameSystems
+  parent: Bootstrap
+  href: Bootstrap.GameSystems.html
+  name: GameSystems
+  nameWithType: GameSystems
+  fullName: Bootstrap.GameSystems
+- uid: Bootstrap
+  commentId: N:Bootstrap
+  href: Bootstrap.html
+  name: Bootstrap
+  nameWithType: Bootstrap
+  fullName: Bootstrap
+- uid: UI.UIInitializer.InitializeScene*
+  commentId: Overload:UI.UIInitializer.InitializeScene
+  href: UI.UIInitializer.html#UI_UIInitializer_InitializeScene_Bootstrap_GameSystems_
+  name: InitializeScene
+  nameWithType: UIInitializer.InitializeScene
+  fullName: UI.UIInitializer.InitializeScene
+- uid: Interfaces.ISceneInitializable.InitializeScene(Bootstrap.GameSystems)
+  commentId: M:Interfaces.ISceneInitializable.InitializeScene(Bootstrap.GameSystems)
+  parent: Interfaces.ISceneInitializable
+  href: Interfaces.ISceneInitializable.html#Interfaces_ISceneInitializable_InitializeScene_Bootstrap_GameSystems_
+  name: InitializeScene(GameSystems)
+  nameWithType: ISceneInitializable.InitializeScene(GameSystems)
+  fullName: Interfaces.ISceneInitializable.InitializeScene(Bootstrap.GameSystems)
+  spec.csharp:
+  - uid: Interfaces.ISceneInitializable.InitializeScene(Bootstrap.GameSystems)
+    name: InitializeScene
+    href: Interfaces.ISceneInitializable.html#Interfaces_ISceneInitializable_InitializeScene_Bootstrap_GameSystems_
+  - name: (
+  - uid: Bootstrap.GameSystems
+    name: GameSystems
+    href: Bootstrap.GameSystems.html
+  - name: )
+  spec.vb:
+  - uid: Interfaces.ISceneInitializable.InitializeScene(Bootstrap.GameSystems)
+    name: InitializeScene
+    href: Interfaces.ISceneInitializable.html#Interfaces_ISceneInitializable_InitializeScene_Bootstrap_GameSystems_
+  - name: (
+  - uid: Bootstrap.GameSystems
+    name: GameSystems
+    href: Bootstrap.GameSystems.html
+  - name: )
+- uid: UI.UIInitializer.SendFirm*
+  commentId: Overload:UI.UIInitializer.SendFirm
+  href: UI.UIInitializer.html#UI_UIInitializer_SendFirm_GameLogic_Controllers_FirmController_
+  name: SendFirm
+  nameWithType: UIInitializer.SendFirm
+  fullName: UI.UIInitializer.SendFirm
+- uid: GameLogic.Controllers.FirmController
+  commentId: T:GameLogic.Controllers.FirmController
+  parent: GameLogic.Controllers
+  href: GameLogic.Controllers.FirmController.html
+  name: FirmController
+  nameWithType: FirmController
+  fullName: GameLogic.Controllers.FirmController
+- uid: GameLogic.Controllers
+  commentId: N:GameLogic.Controllers
+  href: GameLogic.html
+  name: GameLogic.Controllers
+  nameWithType: GameLogic.Controllers
+  fullName: GameLogic.Controllers
+  spec.csharp:
+  - uid: GameLogic
+    name: GameLogic
+    href: GameLogic.html
+  - name: .
+  - uid: GameLogic.Controllers
+    name: Controllers
+    href: GameLogic.Controllers.html
+  spec.vb:
+  - uid: GameLogic
+    name: GameLogic
+    href: GameLogic.html
+  - name: .
+  - uid: GameLogic.Controllers
+    name: Controllers
+    href: GameLogic.Controllers.html

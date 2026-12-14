@@ -1,13 +1,3 @@
-// DayResult - how today went. This is the ONE record of the day: FirmController adds every finished client
-// (FinishClient) and every level-up (from the ResearchController) to it, and keeps it as FirmController.Today.
-// The HUD, the Manage Firm panel, the day summary, the game over check and the data log all read it, so they
-// can never disagree. EndDay checks it: if at least Fail Share For Game Over (0.5 = half) of today's requests
-// failed, it's a game over instead of the shop and day summary.
-//
-// The counts (Best, Good, Wrong...) aren't stored, they're worked out from the Results list each time they're read.
-// What counts as a FAILED request is decided in ONE place, IsFailure below, so the game over rule, the game
-// summary's "incorrect" count and the data log always agree. Change it there if the design changes.
-
 using System.Collections.Generic;
 using Researchers;
 
@@ -16,10 +6,22 @@ namespace GameLogic
     /// <summary>Why a day ended. FirmController.EndDay is given one; the data log writes it as day_end's "reason".</summary>
     public enum DayEndReason
     {
-        Other,           // anything else (EndDay called without a reason)
-        Timer,           // the day timer ran out
-        NoClientsLeft,   // every client for the day has come in and left
-        Failed           // GAME OVER: at least half of today's requests failed. Interrupts open clients in the log
+        /// <summary>
+        /// anything else (EndDay called without a reason)
+        /// </summary>
+        Other,
+        /// <summary>
+        /// the day timer ran out
+        /// </summary>
+        Timer,
+        /// <summary>
+        /// every client for the day has come in and left
+        /// </summary>
+        NoClientsLeft,
+        /// <summary>
+        /// GAME OVER: at least half of today's requests failed. Interrupts open clients in the log
+        /// </summary>
+        Failed
     }
 
     /// <summary>
@@ -28,15 +30,36 @@ namespace GameLogic
     /// </summary>
     public class ResearcherLevelUp
     {
+        /// <summary>Who levelled up.</summary>
         public ResearcherData Researcher;
+        /// <summary>Their new level.</summary>
         public int NewLevel;
-        public int UnlockedMethodologyId;   // the methodology this level unlocked, 0 if they don't know one for this slot
+        /// <summary>
+        /// the methodology this level unlocked, 0 if they don't know one for this slot
+        /// </summary>
+        public int UnlockedMethodologyId;
     }
 
+    /// <summary>
+    /// How today went. This is the ONE record of the day: FirmController adds every finished client
+    /// (FinishClient) and every level-up (from the ResearchController) to it, and keeps it as FirmController.Today.
+    /// The HUD, the Manage Firm panel, the day summary, the game over check and the data log all read it, so they
+    /// can never disagree. EndDay checks it: if at least Fail Share For Game Over (0.5 = half) of today's requests
+    /// failed, it's a game over instead of the shop and day summary.
+    /// </summary>
+    /// <remarks>
+    /// The counts (Best, Good, Wrong...) aren't stored, they're worked out from the Results list each time they're read.
+    /// What counts as a FAILED request is decided in ONE place, IsFailure below, so the game over rule, the game
+    /// summary's "incorrect" count and the data log always agree. Change it there if the design changes.
+    /// </remarks>
     public class DayResult
     {
+        /// <summary>The day these results are for.</summary>
         public int Day;
-        public DayEndReason EndReason;   // why the day ended (Timer or NoClientsLeft), for the log
+        /// <summary>
+        /// why the day ended (Timer or NoClientsLeft), for the log
+        /// </summary>
+        public DayEndReason EndReason;
 
         private readonly List<ClientResult> results = new List<ClientResult>();
         private readonly List<ResearcherLevelUp> levelUps = new List<ResearcherLevelUp>();
@@ -47,12 +70,19 @@ namespace GameLogic
         /// <summary>Every level a researcher reached today (the day summary's level-up cards).</summary>
         public IReadOnlyList<ResearcherLevelUp> LevelUps => levelUps;
 
-        // one count per outcome (ClientOutcome in StudyScoring.cs)
+        /// <summary>
+        /// one count per outcome (ClientOutcome in StudyScoring.cs)
+        /// </summary>
         public int Best => Count(ClientOutcome.Best);
+        /// <summary>Clients with a good match.</summary>
         public int Good => Count(ClientOutcome.Good);
+        /// <summary>Clients with a wrong match.</summary>
         public int Wrong => Count(ClientOutcome.Wrong);
+        /// <summary>Requests rightly turned away.</summary>
         public int CorrectRejects => Count(ClientOutcome.CorrectReject);
+        /// <summary>Requests wrongly turned away.</summary>
         public int WrongRejects => Count(ClientOutcome.WrongReject);
+        /// <summary>Clients who ran out of patience.</summary>
         public int Lost => Count(ClientOutcome.Lost);
 
         /// <summary>Matches where step one (the approach) was right, whatever the methodology.</summary>
@@ -104,6 +134,7 @@ namespace GameLogic
         /// <summary>0 to 1. 0.5 = half of today's requests failed. 0 when there were no requests.</summary>
         public float FailShare => Total > 0 ? (float)Failed / Total : 0f;
 
+        /// <summary>Starts an empty result for the day.</summary>
         public DayResult(int day)
         {
             Day = day;

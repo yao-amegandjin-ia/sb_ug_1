@@ -54,20 +54,34 @@ namespace Researchers
         [Tooltip("Higher speed = research finishes quicker.")] [SerializeField] [Min(1)]
         private int speed = 1;
 
-        // Properties 
+        /// <summary>
+        /// Properties
+        /// </summary>
         public string Name => researcherName;
+        /// <summary>Unique id.</summary>
         public int Id => id;
+        /// <summary>True for the researcher picked on the start screen.</summary>
         public bool IsStarter => isStarter;
+        /// <summary>How they look.</summary>
         public NpcLook Appearance => appearance;
+        /// <summary>XP points.</summary>
         public int Experience => experience;
+        /// <summary>Speed level. Higher is faster research.</summary>
         public int Speed => speed;
+        /// <summary>Quality level. Higher pays more.</summary>
         public int Quality => quality;
+        /// <summary>Methodology ids they can do.</summary>
         public IReadOnlyList<int> KnownMethodologyIds => knownMethodologyIds;
+        /// <summary>Cubicle number, 0 when not hired.</summary>
         public int Position => position;
+        /// <summary>What they are doing now.</summary>
         public ResearcherState CurrentState => currentState;
+        /// <summary>The client they're working for, or -1.</summary>
         public int CurrentClientId => currentClientId;
 
+        /// <summary>True if hired.</summary>
         public bool IsPurchased => position != 0;
+        /// <summary>True if hired and free to take a client.</summary>
         public bool IsAvailable => IsPurchased && currentState == ResearcherState.Available;
 
         /// <summary>1 to 4, worked out from Experience (ResearcherLevels: 2 XP = level 2, 5 = 3, 10 = 4).</summary>
@@ -132,7 +146,9 @@ namespace Researchers
             return true;
         }
 
-        // Experience. Level reads experience, so adding XP is all it takes to level up.
+        /// <summary>
+        /// Experience. Level reads experience, so adding XP is all it takes to level up.
+        /// </summary>
         public void AddExperience(int amount)
         {
             if (amount > 0) experience += amount;

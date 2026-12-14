@@ -1,23 +1,31 @@
-// MethodLibrary - the one list of research methods the whole game uses (codex, match screen, hire cards,
-// researcher generator, day summary). It comes from Assets/Resources/Config/methodologies.csv, which is packed
-// into the build. DataManager loads it at startup; if anything asks earlier, it loads itself the first time.
-// The IDs are the numbers in the ID column of methodologies.csv.
-
 using System;
 using System.Collections.Generic;
 using Config;
 
 namespace GameDataObjects
 {
+    /// <summary>One row of the methodologies CSV.</summary>
     [Serializable]
     public class MethodEntry
     {
+        /// <summary>Methodology id, used in requests.csv and saves.</summary>
         public int id;
+        /// <summary>Display name.</summary>
         public string name;
+        /// <summary>Text shown in the codex.</summary>
         public string description;
-        public List<string> aliases = new List<string>();   // the "Also Called" column
+        /// <summary>
+        /// the "Also Called" column
+        /// </summary>
+        public List<string> aliases = new List<string>();
     }
 
+    /// <summary>
+    /// The one list of research methods the whole game uses (codex, match screen, hire cards,
+    /// researcher generator, day summary). It comes from Assets/Resources/Config/methodologies.csv, which is packed
+    /// into the build. DataManager loads it at startup; if anything asks earlier, it loads itself the first time.
+    /// The IDs are the numbers in the ID column of methodologies.csv.
+    /// </summary>
     public static class MethodLibrary
     {
         /// <summary>The ID used when no methodology was picked (e.g. a rejected request).</summary>
@@ -73,6 +81,7 @@ namespace GameDataObjects
             return null;
         }
 
+        /// <summary>The methodology's name, or a placeholder if the id is unknown.</summary>
         public static string GetName(int id)
         {
             MethodEntry m = Get(id);

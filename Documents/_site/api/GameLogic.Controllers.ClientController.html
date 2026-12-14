@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class ClientController | Research Frenzy </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class ClientController | Research Frenzy ">
+      
+      <meta name="description" content="The rules for clients who haven&#39;t been matched with a researcher yet. A plain class, FirmController owns it.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Research Frenzy">
+            Research Frenzy
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="GameLogic.Controllers.ClientController">
+
+
+
+  <h1 id="GameLogic_Controllers_ClientController" data-uid="GameLogic.Controllers.ClientController" class="text-break">
+Class ClientController  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="GameLogic.html">GameLogic</a>.<a class="xref" href="GameLogic.Controllers.html">Controllers</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>The rules for clients who haven't been matched with a researcher yet. A plain class, FirmController owns it.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class ClientController</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">ClientController</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+  <h2 id="GameLogic_Controllers_ClientController_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>ClientController - everything about clients before they reach a researcher: letting the next one in through the
+entrance, the waiting room, the one client who follows the player, &quot;We can't help&quot;, &quot;Come back tomorrow&quot;,
+and clients who leave dissatisfied.
+FirmController makes one and the screens reach it as FirmController.Clients (ReferralScreen, RequestScreen).</p>
+<p>It is also the ONE place that listens to a client's events. Every client that comes in is tracked here
+(Track), and the client body (Client.cs) no longer calls the firm back: it only walks, animates and handles clicks.
+patience ran out / no seat     -&gt; HandleLeftDissatisfied (here)
+nobody greeted them in time    -&gt; HandleEntranceWaitOver (here)
+research timer ran out         -&gt; passed on to the ResearchController
+the player clicked to collect  -&gt; passed on to the ResearchController
+told to come back tomorrow     -&gt; remembered in the save (DataManager.AddReturningClient)</p>
+</div>
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="GameLogic_Controllers_ClientController__ctor_" data-uid="GameLogic.Controllers.ClientController.#ctor*"></a>
+
+  <h3 id="GameLogic_Controllers_ClientController__ctor_Bootstrap_DataManager_Clients_ClientSpawner_GameLogic_Controllers_ClientController_Settings_System_Func_System_Int32__System_Action_GameLogic_ClientResult__" data-uid="GameLogic.Controllers.ClientController.#ctor(Bootstrap.DataManager,Clients.ClientSpawner,GameLogic.Controllers.ClientController.Settings,System.Func{System.Int32},System.Action{GameLogic.ClientResult})">
+  ClientController(DataManager, ClientSpawner, Settings, Func&lt;int&gt;, Action&lt;ClientResult&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Built by FirmController.InitializeScene.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ClientController(DataManager dataManager, ClientSpawner spawner, ClientController.Settings settings, Func&lt;int&gt; waitingSeats, Action&lt;ClientResult&gt; finishClient)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>dataManager</code> <a class="xref" href="Bootstrap.DataManager.html">DataManager</a></dt>
+    <dd></dd>
+    <dt><code>spawner</code> <a class="xref" href="Clients.ClientSpawner.html">ClientSpawner</a></dt>
+    <dd></dd>
+    <dt><code>settings</code> <a class="xref" href="GameLogic.Controllers.ClientController.html">ClientController</a>.<a class="xref" href="GameLogic.Controllers.ClientController.Settings.html">Settings</a></dt>
+    <dd></dd>
+    <dt><code>waitingSeats</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-1">Func</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>finishClient</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="GameLogic.ClientResult.html">ClientResult</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="GameLogic_Controllers_ClientController_AnyoneInLab_" data-uid="GameLogic.Controllers.ClientController.AnyoneInLab*"></a>
+
+  <h3 id="GameLogic_Controllers_ClientController_AnyoneInLab" data-uid="GameLogic.Controllers.ClientController.AnyoneInLab">
+  AnyoneInLab
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True if any client body is still in the lab (at the entrance, waiting, following, with a researcher...).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool AnyoneInLab { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_ClientController_EntranceTaken_" data-uid="GameLogic.Controllers.ClientController.EntranceTaken*"></a>
+
+  <h3 id="GameLogic_Controllers_ClientController_EntranceTaken" data-uid="GameLogic.Controllers.ClientController.EntranceTaken">
+  EntranceTaken
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True while a client stands at the entrance waiting to be greeted.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool EntranceTaken { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_ClientController_FollowingClient_" data-uid="GameLogic.Controllers.ClientController.FollowingClient*"></a>
+
+  <h3 id="GameLogic_Controllers_ClientController_FollowingClient" data-uid="GameLogic.Controllers.ClientController.FollowingClient">
+  FollowingClient
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The client following the player, or null. Only one at a time.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Client FollowingClient { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Clients.Client.html">Client</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_ClientController_InLabCount_" data-uid="GameLogic.Controllers.ClientController.InLabCount*"></a>
+
+  <h3 id="GameLogic_Controllers_ClientController_InLabCount" data-uid="GameLogic.Controllers.ClientController.InLabCount">
+  InLabCount
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>How many client bodies are in the lab.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int InLabCount { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_ClientController_WaitingCount_" data-uid="GameLogic.Controllers.ClientController.WaitingCount*"></a>
+
+  <h3 id="GameLogic_Controllers_ClientController_WaitingCount" data-uid="GameLogic.Controllers.ClientController.WaitingCount">
+  WaitingCount
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Clients sitting in the waiting area right now.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int WaitingCount { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_ClientController_WaitingSeats_" data-uid="GameLogic.Controllers.ClientController.WaitingSeats*"></a>
+
+  <h3 id="GameLogic_Controllers_ClientController_WaitingSeats" data-uid="GameLogic.Controllers.ClientController.WaitingSeats">
+  WaitingSeats
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Seats in the waiting area: the base amount plus one per Couch level.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int WaitingSeats { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="GameLogic_Controllers_ClientController_CanSendToWaitingRoom_" data-uid="GameLogic.Controllers.ClientController.CanSendToWaitingRoom*"></a>
+
+  <h3 id="GameLogic_Controllers_ClientController_CanSendToWaitingRoom_Clients_Client_" data-uid="GameLogic.Controllers.ClientController.CanSendToWaitingRoom(Clients.Client)">
+  CanSendToWaitingRoom(Client)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True if there's a free seat, or this client is already sitting down.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool CanSendToWaitingRoom(Client client)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>client</code> <a class="xref" href="Clients.Client.html">Client</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_ClientController_CanTakeOn_" data-uid="GameLogic.Controllers.ClientController.CanTakeOn*"></a>
+
+  <h3 id="GameLogic_Controllers_ClientController_CanTakeOn_Clients_Client_" data-uid="GameLogic.Controllers.ClientController.CanTakeOn(Clients.Client)">
+  CanTakeOn(Client)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True if the player can take this client on: nobody else is following, or it's this client already.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool CanTakeOn(Client client)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>client</code> <a class="xref" href="Clients.Client.html">Client</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_ClientController_ClearForDayEnd_" data-uid="GameLogic.Controllers.ClientController.ClearForDayEnd*"></a>
+
+  <h3 id="GameLogic_Controllers_ClientController_ClearForDayEnd" data-uid="GameLogic.Controllers.ClientController.ClearForDayEnd">
+  ClearForDayEnd()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The day is over: everyone left in the lab goes, and nobody is followed or at the entrance any more.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ClearForDayEnd()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_ClientController_ConnectResearch_" data-uid="GameLogic.Controllers.ClientController.ConnectResearch*"></a>
+
+  <h3 id="GameLogic_Controllers_ClientController_ConnectResearch_System_Action_Clients_Client__System_Action_Clients_Client__" data-uid="GameLogic.Controllers.ClientController.ConnectResearch(System.Action{Clients.Client},System.Action{Clients.Client})">
+  ConnectResearch(Action&lt;Client&gt;, Action&lt;Client&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Where a finished research timer and a &quot;collect&quot; click go (the ResearchController). Called once by FirmController.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ConnectResearch(Action&lt;Client&gt; onResearchFinished, Action&lt;Client&gt; onCollectClicked)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>onResearchFinished</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="Clients.Client.html">Client</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>onCollectClicked</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="Clients.Client.html">Client</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_ClientController_CountUnhelped_" data-uid="GameLogic.Controllers.ClientController.CountUnhelped*"></a>
+
+  <h3 id="GameLogic_Controllers_ClientController_CountUnhelped" data-uid="GameLogic.Controllers.ClientController.CountUnhelped">
+  CountUnhelped()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Clients nobody finished helping: still in the lab (at the entrance, waiting or following; EndDay already
+collected the ones with a researcher) or still in today's queue outside.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int CountUnhelped()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_ClientController_LetEveryoneIn_" data-uid="GameLogic.Controllers.ClientController.LetEveryoneIn*"></a>
+
+  <h3 id="GameLogic_Controllers_ClientController_LetEveryoneIn" data-uid="GameLogic.Controllers.ClientController.LetEveryoneIn">
+  LetEveryoneIn()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Debug only (DebugSkipDay): brings everyone still waiting outside into the lab at once,
+and returns every client in the lab.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public List&lt;Client&gt; LetEveryoneIn()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="Clients.Client.html">Client</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_ClientController_LetNextClientIn_" data-uid="GameLogic.Controllers.ClientController.LetNextClientIn*"></a>
+
+  <h3 id="GameLogic_Controllers_ClientController_LetNextClientIn" data-uid="GameLogic.Controllers.ClientController.LetNextClientIn">
+  LetNextClientIn()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sends the next client of the day in through the entrance, if there is one and the entrance is free.
+FirmController.SpawnNextClient checks the doors are open first.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void LetNextClientIn()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_ClientController_ReadyForNextClient_" data-uid="GameLogic.Controllers.ClientController.ReadyForNextClient*"></a>
+
+  <h3 id="GameLogic_Controllers_ClientController_ReadyForNextClient_System_Single_" data-uid="GameLogic.Controllers.ClientController.ReadyForNextClient(System.Single)">
+  ReadyForNextClient(float)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Counts the time since the last client came in. True when the next one may come in: Seconds Between
+Clients have passed and the entrance is free. FirmController's Update calls this while the doors are open.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool ReadyForNextClient(float deltaTime)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>deltaTime</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_ClientController_RejectRequest_" data-uid="GameLogic.Controllers.ClientController.RejectRequest*"></a>
+
+  <h3 id="GameLogic_Controllers_ClientController_RejectRequest_Clients_Client_" data-uid="GameLogic.Controllers.ClientController.RejectRequest(Clients.Client)">
+  RejectRequest(Client)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>&quot;We can't help&quot;. Pays Correct Reject Reward if the request really can't be researched,
+saves the request with methodology 0 (None) and sends the client away.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool RejectRequest(Client client)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>client</code> <a class="xref" href="Clients.Client.html">Client</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True if turning it down was correct.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_ClientController_SendAway_" data-uid="GameLogic.Controllers.ClientController.SendAway*"></a>
+
+  <h3 id="GameLogic_Controllers_ClientController_SendAway_Clients_Client_" data-uid="GameLogic.Controllers.ClientController.SendAway(Clients.Client)">
+  SendAway(Client)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The client is done here: stop listening to them and remove their body from the lab.
+Set their state first (Complete, AskToReturnTomorrow...), because that's what gets saved.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SendAway(Client client)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>client</code> <a class="xref" href="Clients.Client.html">Client</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_ClientController_SendHomeUntilTomorrow_" data-uid="GameLogic.Controllers.ClientController.SendHomeUntilTomorrow*"></a>
+
+  <h3 id="GameLogic_Controllers_ClientController_SendHomeUntilTomorrow_Clients_Client_" data-uid="GameLogic.Controllers.ClientController.SendHomeUntilTomorrow(Clients.Client)">
+  SendHomeUntilTomorrow(Client)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>&quot;Come back tomorrow&quot;. The client leaves and returns the next day.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SendHomeUntilTomorrow(Client client)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>client</code> <a class="xref" href="Clients.Client.html">Client</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_ClientController_SendToWaitingRoom_" data-uid="GameLogic.Controllers.ClientController.SendToWaitingRoom*"></a>
+
+  <h3 id="GameLogic_Controllers_ClientController_SendToWaitingRoom_Clients_Client_" data-uid="GameLogic.Controllers.ClientController.SendToWaitingRoom(Clients.Client)">
+  SendToWaitingRoom(Client)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>&quot;Please wait&quot;. The client goes to the waiting room, and stops following if they were.
+If every seat is taken, it counts as their patience running out: they leave dissatisfied.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool SendToWaitingRoom(Client client)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>client</code> <a class="xref" href="Clients.Client.html">Client</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True if they sat down, false if they left because the waiting area was full.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_ClientController_StartDay_" data-uid="GameLogic.Controllers.ClientController.StartDay*"></a>
+
+  <h3 id="GameLogic_Controllers_ClientController_StartDay" data-uid="GameLogic.Controllers.ClientController.StartDay">
+  StartDay()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>A new day: the entrance is free, and the first client comes in straight away.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void StartDay()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_ClientController_StopFollowing_" data-uid="GameLogic.Controllers.ClientController.StopFollowing*"></a>
+
+  <h3 id="GameLogic_Controllers_ClientController_StopFollowing_Clients_Client_" data-uid="GameLogic.Controllers.ClientController.StopFollowing(Clients.Client)">
+  StopFollowing(Client)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Frees the &quot;one client at a time&quot; slot if this was the client following.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void StopFollowing(Client client)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>client</code> <a class="xref" href="Clients.Client.html">Client</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_ClientController_TakeOnClient_" data-uid="GameLogic.Controllers.ClientController.TakeOnClient*"></a>
+
+  <h3 id="GameLogic_Controllers_ClientController_TakeOnClient_Clients_Client_" data-uid="GameLogic.Controllers.ClientController.TakeOnClient(Clients.Client)">
+  TakeOnClient(Client)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>&quot;We can help with that&quot;. The client follows the player until they're matched with a researcher.
+Only one client can follow at a time.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool TakeOnClient(Client client)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>client</code> <a class="xref" href="Clients.Client.html">Client</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>False if someone else is already following.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_ClientController_UntrackAll_" data-uid="GameLogic.Controllers.ClientController.UntrackAll*"></a>
+
+  <h3 id="GameLogic_Controllers_ClientController_UntrackAll" data-uid="GameLogic.Controllers.ClientController.UntrackAll">
+  UntrackAll()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Stops listening to every client (the day ended, or the lab is being destroyed).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void UntrackAll()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

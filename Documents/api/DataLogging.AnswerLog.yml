@@ -1,0 +1,783 @@
+### YamlMime:ManagedReference
+items:
+- uid: DataLogging.AnswerLog
+  commentId: T:DataLogging.AnswerLog
+  id: AnswerLog
+  parent: DataLogging
+  children:
+  - DataLogging.AnswerLog.ApproachChosen(Clients.ClientData,Researchers.ResearcherData,GameDataObjects.ResearchApproach)
+  - DataLogging.AnswerLog.FindCorrectResearchers(GameDataObjects.RequestData,System.Collections.Generic.IEnumerable{Researchers.ResearcherData})
+  - DataLogging.AnswerLog.MatchAnswered(Clients.ClientData,Researchers.ResearcherData,GameDataObjects.ResearchApproach,System.Int32,GameLogic.MatchGrade,System.Int32,System.Collections.Generic.List{System.Object})
+  - DataLogging.AnswerLog.QuestionAnswered(Clients.ClientData,System.Boolean)
+  - DataLogging.AnswerLog.QuestionDismissed(Clients.ClientData)
+  - DataLogging.AnswerLog.QuestionPosted(Clients.ClientData)
+  langs:
+  - csharp
+  - vb
+  name: AnswerLog
+  nameWithType: AnswerLog
+  fullName: DataLogging.AnswerLog
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Events/AnswerLog.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: AnswerLog
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Events/AnswerLog.cs
+    startLine: 22
+  namespace: DataLogging
+  summary: >-
+    The LEARNING / PERFORMANCE events: what the player answered about each client, what the right
+
+    answer was, whether they got it right, and how long it took. The "question" is the client's request, and
+
+    question_id is the request ID from the requests spreadsheet.
+  remarks: "  question posted            -&gt; QuestionPosted    (question_posted)\r\n  \"can we help?\" answered    -&gt; QuestionAnswered  (question_answered: correct answer, player response, accuracy, time)\r\n  step 1 approach picked     -&gt; ApproachChosen    (approach_chosen)\r\n  MATCH                      -&gt; MatchAnswered     (match_answered: possible correct researchers, actual pick, accuracy)\r\n\r\nThese sit in between ClientLog's process events in the log (same visit_id)."
+  example: []
+  syntax:
+    content: public static class AnswerLog
+    content.vb: Public Module AnswerLog
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: DataLogging.AnswerLog.QuestionPosted(Clients.ClientData)
+  commentId: M:DataLogging.AnswerLog.QuestionPosted(Clients.ClientData)
+  id: QuestionPosted(Clients.ClientData)
+  parent: DataLogging.AnswerLog
+  langs:
+  - csharp
+  - vb
+  name: QuestionPosted(ClientData)
+  nameWithType: AnswerLog.QuestionPosted(ClientData)
+  fullName: DataLogging.AnswerLog.QuestionPosted(Clients.ClientData)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Events/AnswerLog.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: QuestionPosted
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Events/AnswerLog.cs
+    startLine: 25
+  namespace: DataLogging
+  summary: The client's question is shown to the player. RequestScreen.Open, right after ClientLog.Greeted.
+  example: []
+  syntax:
+    content: public static void QuestionPosted(ClientData client)
+    parameters:
+    - id: client
+      type: Clients.ClientData
+    content.vb: Public Shared Sub QuestionPosted(client As ClientData)
+  overload: DataLogging.AnswerLog.QuestionPosted*
+- uid: DataLogging.AnswerLog.QuestionAnswered(Clients.ClientData,System.Boolean)
+  commentId: M:DataLogging.AnswerLog.QuestionAnswered(Clients.ClientData,System.Boolean)
+  id: QuestionAnswered(Clients.ClientData,System.Boolean)
+  parent: DataLogging.AnswerLog
+  langs:
+  - csharp
+  - vb
+  name: QuestionAnswered(ClientData, bool)
+  nameWithType: AnswerLog.QuestionAnswered(ClientData, bool)
+  fullName: DataLogging.AnswerLog.QuestionAnswered(Clients.ClientData, bool)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Events/AnswerLog.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: QuestionAnswered
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Events/AnswerLog.cs
+    startLine: 44
+  namespace: DataLogging
+  summary: "\"We can help\" (true) or \"We can't help\" (false) on the request screen."
+  example: []
+  syntax:
+    content: public static void QuestionAnswered(ClientData client, bool playerSaysCanHelp)
+    parameters:
+    - id: client
+      type: Clients.ClientData
+    - id: playerSaysCanHelp
+      type: System.Boolean
+    content.vb: Public Shared Sub QuestionAnswered(client As ClientData, playerSaysCanHelp As Boolean)
+  overload: DataLogging.AnswerLog.QuestionAnswered*
+  nameWithType.vb: AnswerLog.QuestionAnswered(ClientData, Boolean)
+  fullName.vb: DataLogging.AnswerLog.QuestionAnswered(Clients.ClientData, Boolean)
+  name.vb: QuestionAnswered(ClientData, Boolean)
+- uid: DataLogging.AnswerLog.QuestionDismissed(Clients.ClientData)
+  commentId: M:DataLogging.AnswerLog.QuestionDismissed(Clients.ClientData)
+  id: QuestionDismissed(Clients.ClientData)
+  parent: DataLogging.AnswerLog
+  langs:
+  - csharp
+  - vb
+  name: QuestionDismissed(ClientData)
+  nameWithType: AnswerLog.QuestionDismissed(ClientData)
+  fullName: DataLogging.AnswerLog.QuestionDismissed(Clients.ClientData)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Events/AnswerLog.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: QuestionDismissed
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Events/AnswerLog.cs
+    startLine: 66
+  namespace: DataLogging
+  summary: The request screen was closed with X, without answering.
+  example: []
+  syntax:
+    content: public static void QuestionDismissed(ClientData client)
+    parameters:
+    - id: client
+      type: Clients.ClientData
+    content.vb: Public Shared Sub QuestionDismissed(client As ClientData)
+  overload: DataLogging.AnswerLog.QuestionDismissed*
+- uid: DataLogging.AnswerLog.ApproachChosen(Clients.ClientData,Researchers.ResearcherData,GameDataObjects.ResearchApproach)
+  commentId: M:DataLogging.AnswerLog.ApproachChosen(Clients.ClientData,Researchers.ResearcherData,GameDataObjects.ResearchApproach)
+  id: ApproachChosen(Clients.ClientData,Researchers.ResearcherData,GameDataObjects.ResearchApproach)
+  parent: DataLogging.AnswerLog
+  langs:
+  - csharp
+  - vb
+  name: ApproachChosen(ClientData, ResearcherData, ResearchApproach)
+  nameWithType: AnswerLog.ApproachChosen(ClientData, ResearcherData, ResearchApproach)
+  fullName: DataLogging.AnswerLog.ApproachChosen(Clients.ClientData, Researchers.ResearcherData, GameDataObjects.ResearchApproach)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Events/AnswerLog.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ApproachChosen
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Events/AnswerLog.cs
+    startLine: 83
+  namespace: DataLogging
+  summary: 'Step one of matching: the player picked an approach and pressed NEXT.'
+  example: []
+  syntax:
+    content: public static void ApproachChosen(ClientData client, ResearcherData researcher, ResearchApproach approach)
+    parameters:
+    - id: client
+      type: Clients.ClientData
+    - id: researcher
+      type: Researchers.ResearcherData
+    - id: approach
+      type: GameDataObjects.ResearchApproach
+    content.vb: Public Shared Sub ApproachChosen(client As ClientData, researcher As ResearcherData, approach As ResearchApproach)
+  overload: DataLogging.AnswerLog.ApproachChosen*
+- uid: DataLogging.AnswerLog.MatchAnswered(Clients.ClientData,Researchers.ResearcherData,GameDataObjects.ResearchApproach,System.Int32,GameLogic.MatchGrade,System.Int32,System.Collections.Generic.List{System.Object})
+  commentId: M:DataLogging.AnswerLog.MatchAnswered(Clients.ClientData,Researchers.ResearcherData,GameDataObjects.ResearchApproach,System.Int32,GameLogic.MatchGrade,System.Int32,System.Collections.Generic.List{System.Object})
+  id: MatchAnswered(Clients.ClientData,Researchers.ResearcherData,GameDataObjects.ResearchApproach,System.Int32,GameLogic.MatchGrade,System.Int32,System.Collections.Generic.List{System.Object})
+  parent: DataLogging.AnswerLog
+  langs:
+  - csharp
+  - vb
+  name: MatchAnswered(ClientData, ResearcherData, ResearchApproach, int, MatchGrade, int, List<object>)
+  nameWithType: AnswerLog.MatchAnswered(ClientData, ResearcherData, ResearchApproach, int, MatchGrade, int, List<object>)
+  fullName: DataLogging.AnswerLog.MatchAnswered(Clients.ClientData, Researchers.ResearcherData, GameDataObjects.ResearchApproach, int, GameLogic.MatchGrade, int, System.Collections.Generic.List<object>)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Events/AnswerLog.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: MatchAnswered
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Events/AnswerLog.cs
+    startLine: 105
+  namespace: DataLogging
+  summary: MATCH pressed (ResearchController.StartResearch). Logs every correct option, what the player picked, and how right it was.
+  example: []
+  syntax:
+    content: public static void MatchAnswered(ClientData client, ResearcherData researcher, ResearchApproach approach, int methodologyId, MatchGrade grade, int reward, List<object> possibleResearchers)
+    parameters:
+    - id: client
+      type: Clients.ClientData
+    - id: researcher
+      type: Researchers.ResearcherData
+    - id: approach
+      type: GameDataObjects.ResearchApproach
+    - id: methodologyId
+      type: System.Int32
+    - id: grade
+      type: GameLogic.MatchGrade
+    - id: reward
+      type: System.Int32
+    - id: possibleResearchers
+      type: System.Collections.Generic.List{System.Object}
+      description: From FindCorrectResearchers, worked out BEFORE the client is assigned.
+    content.vb: Public Shared Sub MatchAnswered(client As ClientData, researcher As ResearcherData, approach As ResearchApproach, methodologyId As Integer, grade As MatchGrade, reward As Integer, possibleResearchers As List(Of Object))
+  overload: DataLogging.AnswerLog.MatchAnswered*
+  nameWithType.vb: AnswerLog.MatchAnswered(ClientData, ResearcherData, ResearchApproach, Integer, MatchGrade, Integer, List(Of Object))
+  fullName.vb: DataLogging.AnswerLog.MatchAnswered(Clients.ClientData, Researchers.ResearcherData, GameDataObjects.ResearchApproach, Integer, GameLogic.MatchGrade, Integer, System.Collections.Generic.List(Of Object))
+  name.vb: MatchAnswered(ClientData, ResearcherData, ResearchApproach, Integer, MatchGrade, Integer, List(Of Object))
+- uid: DataLogging.AnswerLog.FindCorrectResearchers(GameDataObjects.RequestData,System.Collections.Generic.IEnumerable{Researchers.ResearcherData})
+  commentId: M:DataLogging.AnswerLog.FindCorrectResearchers(GameDataObjects.RequestData,System.Collections.Generic.IEnumerable{Researchers.ResearcherData})
+  id: FindCorrectResearchers(GameDataObjects.RequestData,System.Collections.Generic.IEnumerable{Researchers.ResearcherData})
+  parent: DataLogging.AnswerLog
+  langs:
+  - csharp
+  - vb
+  name: FindCorrectResearchers(RequestData, IEnumerable<ResearcherData>)
+  nameWithType: AnswerLog.FindCorrectResearchers(RequestData, IEnumerable<ResearcherData>)
+  fullName: DataLogging.AnswerLog.FindCorrectResearchers(GameDataObjects.RequestData, System.Collections.Generic.IEnumerable<Researchers.ResearcherData>)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Events/AnswerLog.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: FindCorrectResearchers
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Events/AnswerLog.cs
+    startLine: 146
+  namespace: DataLogging
+  summary: >-
+    Every hired researcher who could correctly take this request: "best" if one of their usable methods is the
+
+    request's best methodology, "good" if one is a partial-credit methodology. Empty for unresearchable requests.
+
+    "Usable" methods are each researcher's own UnlockedMethodCount, which grows with their level.
+  example: []
+  syntax:
+    content: public static List<object> FindCorrectResearchers(RequestData request, IEnumerable<ResearcherData> hired)
+    parameters:
+    - id: request
+      type: GameDataObjects.RequestData
+    - id: hired
+      type: System.Collections.Generic.IEnumerable{Researchers.ResearcherData}
+    return:
+      type: System.Collections.Generic.List{System.Object}
+    content.vb: Public Shared Function FindCorrectResearchers(request As RequestData, hired As IEnumerable(Of ResearcherData)) As List(Of Object)
+  overload: DataLogging.AnswerLog.FindCorrectResearchers*
+  nameWithType.vb: AnswerLog.FindCorrectResearchers(RequestData, IEnumerable(Of ResearcherData))
+  fullName.vb: DataLogging.AnswerLog.FindCorrectResearchers(GameDataObjects.RequestData, System.Collections.Generic.IEnumerable(Of Researchers.ResearcherData))
+  name.vb: FindCorrectResearchers(RequestData, IEnumerable(Of ResearcherData))
+references:
+- uid: DataLogging
+  commentId: N:DataLogging
+  href: DataLogging.html
+  name: DataLogging
+  nameWithType: DataLogging
+  fullName: DataLogging
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: DataLogging.AnswerLog.QuestionPosted*
+  commentId: Overload:DataLogging.AnswerLog.QuestionPosted
+  href: DataLogging.AnswerLog.html#DataLogging_AnswerLog_QuestionPosted_Clients_ClientData_
+  name: QuestionPosted
+  nameWithType: AnswerLog.QuestionPosted
+  fullName: DataLogging.AnswerLog.QuestionPosted
+- uid: Clients.ClientData
+  commentId: T:Clients.ClientData
+  parent: Clients
+  href: Clients.ClientData.html
+  name: ClientData
+  nameWithType: ClientData
+  fullName: Clients.ClientData
+- uid: Clients
+  commentId: N:Clients
+  href: Clients.html
+  name: Clients
+  nameWithType: Clients
+  fullName: Clients
+- uid: DataLogging.AnswerLog.QuestionAnswered*
+  commentId: Overload:DataLogging.AnswerLog.QuestionAnswered
+  href: DataLogging.AnswerLog.html#DataLogging_AnswerLog_QuestionAnswered_Clients_ClientData_System_Boolean_
+  name: QuestionAnswered
+  nameWithType: AnswerLog.QuestionAnswered
+  fullName: DataLogging.AnswerLog.QuestionAnswered
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: DataLogging.AnswerLog.QuestionDismissed*
+  commentId: Overload:DataLogging.AnswerLog.QuestionDismissed
+  href: DataLogging.AnswerLog.html#DataLogging_AnswerLog_QuestionDismissed_Clients_ClientData_
+  name: QuestionDismissed
+  nameWithType: AnswerLog.QuestionDismissed
+  fullName: DataLogging.AnswerLog.QuestionDismissed
+- uid: DataLogging.AnswerLog.ApproachChosen*
+  commentId: Overload:DataLogging.AnswerLog.ApproachChosen
+  href: DataLogging.AnswerLog.html#DataLogging_AnswerLog_ApproachChosen_Clients_ClientData_Researchers_ResearcherData_GameDataObjects_ResearchApproach_
+  name: ApproachChosen
+  nameWithType: AnswerLog.ApproachChosen
+  fullName: DataLogging.AnswerLog.ApproachChosen
+- uid: Researchers.ResearcherData
+  commentId: T:Researchers.ResearcherData
+  parent: Researchers
+  href: Researchers.ResearcherData.html
+  name: ResearcherData
+  nameWithType: ResearcherData
+  fullName: Researchers.ResearcherData
+- uid: GameDataObjects.ResearchApproach
+  commentId: T:GameDataObjects.ResearchApproach
+  parent: GameDataObjects
+  href: GameDataObjects.ResearchApproach.html
+  name: ResearchApproach
+  nameWithType: ResearchApproach
+  fullName: GameDataObjects.ResearchApproach
+- uid: Researchers
+  commentId: N:Researchers
+  href: Researchers.html
+  name: Researchers
+  nameWithType: Researchers
+  fullName: Researchers
+- uid: GameDataObjects
+  commentId: N:GameDataObjects
+  href: GameDataObjects.html
+  name: GameDataObjects
+  nameWithType: GameDataObjects
+  fullName: GameDataObjects
+- uid: DataLogging.AnswerLog.MatchAnswered*
+  commentId: Overload:DataLogging.AnswerLog.MatchAnswered
+  href: DataLogging.AnswerLog.html#DataLogging_AnswerLog_MatchAnswered_Clients_ClientData_Researchers_ResearcherData_GameDataObjects_ResearchApproach_System_Int32_GameLogic_MatchGrade_System_Int32_System_Collections_Generic_List_System_Object__
+  name: MatchAnswered
+  nameWithType: AnswerLog.MatchAnswered
+  fullName: DataLogging.AnswerLog.MatchAnswered
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: GameLogic.MatchGrade
+  commentId: T:GameLogic.MatchGrade
+  parent: GameLogic
+  href: GameLogic.MatchGrade.html
+  name: MatchGrade
+  nameWithType: MatchGrade
+  fullName: GameLogic.MatchGrade
+- uid: System.Collections.Generic.List{System.Object}
+  commentId: T:System.Collections.Generic.List{System.Object}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<object>
+  nameWithType: List<object>
+  fullName: System.Collections.Generic.List<object>
+  nameWithType.vb: List(Of Object)
+  fullName.vb: System.Collections.Generic.List(Of Object)
+  name.vb: List(Of Object)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: GameLogic
+  commentId: N:GameLogic
+  href: GameLogic.html
+  name: GameLogic
+  nameWithType: GameLogic
+  fullName: GameLogic
+- uid: System.Collections.Generic.List`1
+  commentId: T:System.Collections.Generic.List`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<T>
+  nameWithType: List<T>
+  fullName: System.Collections.Generic.List<T>
+  nameWithType.vb: List(Of T)
+  fullName.vb: System.Collections.Generic.List(Of T)
+  name.vb: List(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: DataLogging.AnswerLog.FindCorrectResearchers*
+  commentId: Overload:DataLogging.AnswerLog.FindCorrectResearchers
+  href: DataLogging.AnswerLog.html#DataLogging_AnswerLog_FindCorrectResearchers_GameDataObjects_RequestData_System_Collections_Generic_IEnumerable_Researchers_ResearcherData__
+  name: FindCorrectResearchers
+  nameWithType: AnswerLog.FindCorrectResearchers
+  fullName: DataLogging.AnswerLog.FindCorrectResearchers
+- uid: GameDataObjects.RequestData
+  commentId: T:GameDataObjects.RequestData
+  parent: GameDataObjects
+  href: GameDataObjects.RequestData.html
+  name: RequestData
+  nameWithType: RequestData
+  fullName: GameDataObjects.RequestData
+- uid: System.Collections.Generic.IEnumerable{Researchers.ResearcherData}
+  commentId: T:System.Collections.Generic.IEnumerable{Researchers.ResearcherData}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IEnumerable`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<ResearcherData>
+  nameWithType: IEnumerable<ResearcherData>
+  fullName: System.Collections.Generic.IEnumerable<Researchers.ResearcherData>
+  nameWithType.vb: IEnumerable(Of ResearcherData)
+  fullName.vb: System.Collections.Generic.IEnumerable(Of Researchers.ResearcherData)
+  name.vb: IEnumerable(Of ResearcherData)
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - uid: Researchers.ResearcherData
+    name: ResearcherData
+    href: Researchers.ResearcherData.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Researchers.ResearcherData
+    name: ResearcherData
+    href: Researchers.ResearcherData.html
+  - name: )
+- uid: System.Collections.Generic.IEnumerable`1
+  commentId: T:System.Collections.Generic.IEnumerable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<T>
+  nameWithType: IEnumerable<T>
+  fullName: System.Collections.Generic.IEnumerable<T>
+  nameWithType.vb: IEnumerable(Of T)
+  fullName.vb: System.Collections.Generic.IEnumerable(Of T)
+  name.vb: IEnumerable(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )

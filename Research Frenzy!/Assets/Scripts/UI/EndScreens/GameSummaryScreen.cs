@@ -1,8 +1,3 @@
-// GameSummaryScreen - goes on the GameUI object. Its elements are in GameUI.uxml ("game-summary-screen").
-// Opens after the final quiz (UIInitializer.OnQuizFinished): client requests right / wrong, quiz questions
-// right / wrong, how many game overs, and the score at the bottom (all the money earned in the game).
-// CONTINUE goes to the final screen (Closed -> UIInitializer -> FinalScreen.Open).
-
 using System;
 using GameLogic;
 using UnityEngine;
@@ -10,6 +5,12 @@ using UnityEngine.UIElements;
 
 namespace UI.HUDScreens
 {
+    /// <summary>
+    /// Goes on the GameUI object. Its elements are in GameUI.uxml ("game-summary-screen").
+    /// Opens after the final quiz (UIInitializer.OnQuizFinished): client requests right / wrong, quiz questions
+    /// right / wrong, how many game overs, and the score at the bottom (all the money earned in the game).
+    /// CONTINUE goes to the final screen (Closed -&gt; UIInitializer -&gt; FinalScreen.Open).
+    /// </summary>
     public class GameSummaryScreen : GamePanel
     {
         [Header("Text (change it here)")]
@@ -33,8 +34,10 @@ namespace UI.HUDScreens
         GameSummary shown = new GameSummary();
         int shownDays;
 
+        /// <inheritdoc/>
         protected override string PanelName => "game-summary-screen";
 
+        /// <inheritdoc/>
         protected override void BindPanel(VisualElement root)
         {
             requestTiles = Find<VisualElement>("game-summary-requests");
@@ -46,6 +49,7 @@ namespace UI.HUDScreens
             continueButton = HookButton("game-summary-continue", ContinuePressed);
         }
 
+        /// <summary>Shows the end-of-game summary.</summary>
         public void Show(GameSummary summary, int totalDays)
         {
             shown = summary ?? new GameSummary();
@@ -53,6 +57,7 @@ namespace UI.HUDScreens
             Show();
         }
 
+        /// <inheritdoc/>
         protected override void OnShown()
         {
             if (titleLabel != null) titleLabel.text = title;

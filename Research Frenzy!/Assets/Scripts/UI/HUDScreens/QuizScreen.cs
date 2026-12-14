@@ -1,8 +1,3 @@
-// QuizScreen - goes on the GameUI object. mid game and post game quiz, questions from QuizLibrary
-// (Resources/Config/ResearchFrenzyQuizzes.csv, read at startup).
-// same questions every time, order is shuffled with the game seed. results only show at the end.
-// TODO: sending the answers with SaveQuizData
-
 using System;
 using System.Collections.Generic;
 using DataLogging;
@@ -15,16 +10,28 @@ using GameLogic;
 
 namespace UI.HUDScreens
 {
+    /// <summary>
+    /// Goes on the GameUI object. mid game and post game quiz, questions from QuizLibrary
+    /// (Resources/Config/ResearchFrenzyQuizzes.csv, read at startup).
+    /// same questions every time, order is shuffled with the game seed. results only show at the end.
+    /// TODO: sending the answers with SaveQuizData
+    /// </summary>
     public class QuizScreen : GamePanel
     {
+        /// <summary>Money for each right answer.</summary>
         public int correctReward = 50;
+        /// <summary>Shows the demo buttons on the quiz. Untick for real players.</summary>
         public bool showDemoButtons = true;
 
-        // fires when the player presses Continue on the results (which quiz, every answer in the order they saw them).
-        // UIInitializer records the results, saves and moves the game on
+        /// <summary>
+        /// fires when the player presses Continue on the results (which quiz, every answer in the order they saw them).
+        /// UIInitializer records the results, saves and moves the game on
+        /// </summary>
         public event Action<QuizType, List<QuizAnswer>> Finished;
 
-        // the results of the last quiz, in the order the player saw them
+        /// <summary>
+        /// the results of the last quiz, in the order the player saw them
+        /// </summary>
         public List<QuizAnswer> answers = new List<QuizAnswer>();
 
         const int QuizStreamId = 3000;   // for GameSeed, so shuffling the quiz doesn't change the clients or researchers
@@ -49,6 +56,7 @@ namespace UI.HUDScreens
         HUD hud;
         FirmController firmRules;   // handed in by UIInitializer.SendFirm, for the quiz reward
 
+        /// <inheritdoc/>
         protected override string PanelName => "quiz-screen";
 
         /// <summary>UIInitializer.SendFirm calls this once the lab scene is up.</summary>
@@ -62,6 +70,7 @@ namespace UI.HUDScreens
             hud = GetComponent<HUD>();
         }
 
+        /// <inheritdoc/>
         protected override void BindPanel(VisualElement root)
         {
             modal = Find<VisualElement>("quiz-modal");
@@ -105,6 +114,7 @@ namespace UI.HUDScreens
             Open(QuizType.PostGame);
         }
 
+        /// <summary>Starts the given quiz.</summary>
         public void Open(QuizType quizType)
         {
             questions = QuizLibrary.For(quizType);
@@ -129,7 +139,9 @@ namespace UI.HUDScreens
             Show();
         }
 
-        // opening, or the UI reloading while a quiz is open: the question on screen, or the results
+        /// <summary>
+        /// opening, or the UI reloading while a quiz is open: the question on screen, or the results
+        /// </summary>
         protected override void OnShown()
         {
             title.text = type == QuizType.MidGame ? "QUICK CHECK-IN" : "FINAL QUIZ";
@@ -137,7 +149,9 @@ namespace UI.HUDScreens
             else if (current >= 0) ShowQuestion();
         }
 
-        // closed (Continue, or the day ended while it was open): no question is on screen any more
+        /// <summary>
+        /// closed (Continue, or the day ended while it was open): no question is on screen any more
+        /// </summary>
         protected override void OnHidden()
         {
             current = -1;
@@ -268,6 +282,7 @@ namespace UI.HUDScreens
 
         // --- helpers ---
 
+        /// <summary>Right answers in the current quiz.</summary>
         public int CorrectCount()
         {
             int n = 0;
@@ -276,6 +291,7 @@ namespace UI.HUDScreens
             return n;
         }
 
+        /// <summary>Seconds spent on the current quiz.</summary>
         public float TotalTime()
         {
             float total = 0;

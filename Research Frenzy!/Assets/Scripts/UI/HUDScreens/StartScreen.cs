@@ -1,9 +1,3 @@
-// StartScreen - goes on the GameUI object (the one with the PanelRenderer and GameUIPanel).
-// page 1 is the research link (intro), page 2 is picking the starting researcher.
-// when the player hits Start Day 1 the start screen hides and GameStarted fires.
-// page 1 has LEAVE, CONTINUE (only when there's a save: loads it, ContinueRequested fires)
-// and NEW GAME (goes to page 2).
-
 using System;
 using System.Collections.Generic;
 using GameDataObjects;
@@ -13,6 +7,13 @@ using UnityEngine.UIElements;
 
 namespace UI.HUDScreens
 {
+    /// <summary>
+    /// Goes on the GameUI object (the one with the PanelRenderer and GameUIPanel).
+    /// page 1 is the research link (intro), page 2 is picking the starting researcher.
+    /// when the player hits Start Day 1 the start screen hides and GameStarted fires.
+    /// page 1 has LEAVE, CONTINUE (only when there's a save: loads it, ContinueRequested fires)
+    /// and NEW GAME (goes to page 2).
+    /// </summary>
     public class StartScreen : GamePanel
     {
         [Header("Start screen text - intro page")]
@@ -37,7 +38,10 @@ namespace UI.HUDScreens
             "Starting a new game deletes your saved game.";
         [SerializeField] private string startButtonText = "START DAY 1";
 
-        public int selectedStarter = 0;   // which card is picked, 0 = the first entry in Starting Researchers
+        /// <summary>
+        /// which card is picked, 0 = the first entry in Starting Researchers
+        /// </summary>
+        public int selectedStarter = 0;
 
         /// <summary>START DAY 1 on the pick page: a NEW game with this starter (0 = first card). FirmController listens.</summary>
         public event Action<int> GameStarted;
@@ -60,6 +64,7 @@ namespace UI.HUDScreens
         Label continueInfo;
         Label newGameWarning;
 
+        /// <inheritdoc/>
         protected override string PanelName => "start-screen";
 
         // the game opens on the start screen. Once a game starts it closes, so a UI reload in the middle of the
@@ -69,6 +74,7 @@ namespace UI.HUDScreens
             Show();
         }
 
+        /// <inheritdoc/>
         protected override void BindPanel(VisualElement root)
         {
             introPage = Find<VisualElement>("intro-page");
@@ -88,7 +94,9 @@ namespace UI.HUDScreens
             ApplyText();
         }
 
-        // opening (or the UI reloading while it's open): the researcher cards, and the right page
+        /// <summary>
+        /// opening (or the UI reloading while it's open): the researcher cards, and the right page
+        /// </summary>
         protected override void OnShown()
         {
             BuildCards();
@@ -286,6 +294,7 @@ namespace UI.HUDScreens
             GameStarted?.Invoke(selectedStarter);
         }
 
+        /// <summary>Name of the starter picked, or "Unknown".</summary>
         public string GetStarterName()
         {
             StarterResearcher starter = StarterAt(selectedStarter);
@@ -298,6 +307,7 @@ namespace UI.HUDScreens
             return index >= 0 && index < starters.Count ? starters[index] : null;
         }
 
+        /// <summary>Methodology id of the starter picked.</summary>
         public int GetStarterMethod()
         {
             return StarterMethodId(selectedStarter);

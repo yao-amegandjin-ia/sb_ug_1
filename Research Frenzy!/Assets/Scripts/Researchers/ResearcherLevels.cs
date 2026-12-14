@@ -1,20 +1,22 @@
-// ResearcherLevels - turns a researcher's experience points (XP) into a level, and a level into how many of
-// their methodologies they can use. Plain C#, no Unity objects, so anything can ask (FirmController, the match
-// screen, the hire tab, the manage firm panel, the data log).
-//
-//   level 1 at  0 XP -> 1 methodology unlocked (everyone starts here)
-//   level 2 at  2 XP -> 2 methodologies
-//   level 3 at  5 XP -> 3 methodologies
-//   level 4 at 10 XP -> all 4 (the last level)
-//
-// To change the numbers, edit XpToReach below. To add a level 5, add a fifth number AND make sure
-// researchers know 5 methodologies (ResearcherGenerator's "Methodologies Per Researcher").
-// How much XP a study gives is NOT here, it's the "Match Experience" table on FirmController (MatchTable in StudyScoring.cs).
-
 using UnityEngine;
 
 namespace Researchers
 {
+    /// <summary>
+    /// Turns a researcher's experience points (XP) into a level, and a level into how many of
+    /// their methodologies they can use. Plain C#, no Unity objects, so anything can ask (FirmController, the match
+    /// screen, the hire tab, the manage firm panel, the data log).
+    /// </summary>
+    /// <remarks>
+    ///   level 1 at  0 XP -&gt; 1 methodology unlocked (everyone starts here)
+    ///   level 2 at  2 XP -&gt; 2 methodologies
+    ///   level 3 at  5 XP -&gt; 3 methodologies
+    ///   level 4 at 10 XP -&gt; all 4 (the last level)
+    ///
+    /// To change the numbers, edit XpToReach below. To add a level 5, add a fifth number AND make sure
+    /// researchers know 5 methodologies (ResearcherGenerator's "Methodologies Per Researcher").
+    /// How much XP a study gives is NOT here, it's the "Match Experience" table on FirmController (MatchTable in StudyScoring.cs).
+    /// </remarks>
     public static class ResearcherLevels
     {
         // XP needed to REACH each level. Index 0 is level 1, index 1 is level 2, and so on.

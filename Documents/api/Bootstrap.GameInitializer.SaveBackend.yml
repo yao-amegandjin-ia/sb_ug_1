@@ -1,0 +1,112 @@
+### YamlMime:ManagedReference
+items:
+- uid: Bootstrap.GameInitializer.SaveBackend
+  commentId: T:Bootstrap.GameInitializer.SaveBackend
+  id: GameInitializer.SaveBackend
+  parent: Bootstrap
+  children:
+  - Bootstrap.GameInitializer.SaveBackend.Api
+  - Bootstrap.GameInitializer.SaveBackend.Local
+  langs:
+  - csharp
+  - vb
+  name: GameInitializer.SaveBackend
+  nameWithType: GameInitializer.SaveBackend
+  fullName: Bootstrap.GameInitializer.SaveBackend
+  type: Enum
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/GameInitializer.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: SaveBackend
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/GameInitializer.cs
+    startLine: 21
+  namespace: Bootstrap
+  summary: Which save system GameInitializer builds at startup.
+  example: []
+  syntax:
+    content: public enum GameInitializer.SaveBackend
+    content.vb: Public Enum GameInitializer.SaveBackend
+- uid: Bootstrap.GameInitializer.SaveBackend.Local
+  commentId: F:Bootstrap.GameInitializer.SaveBackend.Local
+  id: Local
+  parent: Bootstrap.GameInitializer.SaveBackend
+  langs:
+  - csharp
+  - vb
+  name: Local
+  nameWithType: GameInitializer.SaveBackend.Local
+  fullName: Bootstrap.GameInitializer.SaveBackend.Local
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/GameInitializer.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Local
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/GameInitializer.cs
+    startLine: 26
+  namespace: Bootstrap
+  summary: a JSON file in the Editor / desktop, the browser's localStorage in WebGL (LocalSaveSystem)
+  example: []
+  syntax:
+    content: Local = 0
+    return:
+      type: Bootstrap.GameInitializer.SaveBackend
+- uid: Bootstrap.GameInitializer.SaveBackend.Api
+  commentId: F:Bootstrap.GameInitializer.SaveBackend.Api
+  id: Api
+  parent: Bootstrap.GameInitializer.SaveBackend
+  langs:
+  - csharp
+  - vb
+  name: Api
+  nameWithType: GameInitializer.SaveBackend.Api
+  fullName: Bootstrap.GameInitializer.SaveBackend.Api
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/GameInitializer.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Api
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/GameInitializer.cs
+    startLine: 30
+  namespace: Bootstrap
+  summary: the save API (SaveSystem). Falls back to Local if it can't be reached
+  example: []
+  syntax:
+    content: Api = 1
+    return:
+      type: Bootstrap.GameInitializer.SaveBackend
+references:
+- uid: Bootstrap
+  commentId: N:Bootstrap
+  href: Bootstrap.html
+  name: Bootstrap
+  nameWithType: Bootstrap
+  fullName: Bootstrap
+- uid: Bootstrap.GameInitializer.SaveBackend
+  commentId: T:Bootstrap.GameInitializer.SaveBackend
+  parent: Bootstrap
+  href: Bootstrap.GameInitializer.html
+  name: GameInitializer.SaveBackend
+  nameWithType: GameInitializer.SaveBackend
+  fullName: Bootstrap.GameInitializer.SaveBackend
+  spec.csharp:
+  - uid: Bootstrap.GameInitializer
+    name: GameInitializer
+    href: Bootstrap.GameInitializer.html
+  - name: .
+  - uid: Bootstrap.GameInitializer.SaveBackend
+    name: SaveBackend
+    href: Bootstrap.GameInitializer.SaveBackend.html
+  spec.vb:
+  - uid: Bootstrap.GameInitializer
+    name: GameInitializer
+    href: Bootstrap.GameInitializer.html
+  - name: .
+  - uid: Bootstrap.GameInitializer.SaveBackend
+    name: SaveBackend
+    href: Bootstrap.GameInitializer.SaveBackend.html

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Namespace UI | Research Frenzy </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Namespace UI | Research Frenzy ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Research Frenzy">
+            Research Frenzy
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="UI">
+
+  <h1 id="UI" data-uid="UI" class="text-break">Namespace UI</h1>
+  <div class="markdown level0 summary"></div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="markdown level0 remarks"></div>
+
+    <h3 id="classes">
+Classes
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="UI.ButtonClickSound.html">ButtonClickSound</a></dt>
+      <dd><p>Plays one click sound whenever a UI button is clicked, at the Clicks volume from the Sound panel.
+Put it on the UIRoot object in the UI scene (next to UIInitializer), then drag a sound into Click Sound.
+It adds its own AudioSource if the object doesn't have one.
+ButtonClicks (in the same folder) is what notices the clicks; this only plays the sound.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="UI.ButtonClicks.html">ButtonClicks</a></dt>
+      <dd><p>Tells the game when ANY UI Toolkit button is clicked, so one script can play the click sound for
+every button (ButtonClickSound) instead of each screen playing it in each of its click handlers.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="UI.ClientScreen.html">ClientScreen</a></dt>
+      <dd><p>Base class for screens about a client
+Show client's name, problem, and closes if client leaves</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="UI.DemoButtons.html">DemoButtons</a></dt>
+      <dd><p>Goes on the GameUI object. Demo only, not part of the real game:
+adds temporary &quot;Spawn Client&quot;, &quot;Upgrades&quot; and &quot;Skip Day&quot; buttons to the HUD.
+the lab is a different scene, so it finds the FirmController at runtime instead of through the Inspector.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="UI.HireTab.html">HireTab</a></dt>
+      <dd><p>The shop's hire tab. goes on the ShopUI object next to the ShopScreen.
+one ResearcherCard.uxml per researcher the FirmController says can be hired.
+HIRE asks the FirmController to put them in a cubicle. the screen stays open and the list rebuilds without them.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="UI.MethodologyTray.html">MethodologyTray</a></dt>
+      <dd><p>Wraps the four buttons in ResearcherMethodologyComponent.uxml.
+the match screen and the hire screen both show a researcher's methods with it.
+not a MonoBehaviour, just a helper: make one with the component's root element.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="UI.ShopScreen.html">ShopScreen</a></dt>
+      <dd><p>Goes on the ShopUI object in the UI scene (PanelRenderer with ShopScreen.uxml).
+one window with a tab button for every ShopTab component on this same GameObject (Upgrades, Hire, ...).
+it always opens on the first tab. buying or hiring doesn't close it, the tab just rebuilds.
+the player leaves with the CLOSE button. for now the HUD's Upgrades button opens it.
+Opens when a day ends (OpenAtDayEnd), before the day summary. Then the close button
+says &quot;DAY SUMMARY&quot; and closing the shop fires ClosedAtDayEnd, which UIInitializer turns into the day summary.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="UI.ShopTab.html">ShopTab</a></dt>
+      <dd><p>Base class for one tab of the shop screen (Upgrades, Hire, ...).
+put tab components on the same GameObject as the ShopScreen. the shop makes one tab button per component,
+in the order they're listed in the Inspector, and opens on the first one.
+to add a new tab later: make a class that extends ShopTab, write Fill(), and add it to the ShopUI object.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="UI.UIInitializer.html">UIInitializer</a></dt>
+      <dd><p>Goes on the UIRoot object in the UI scene.
+the bootstrap SceneLoader looks for one ISceneInitializable per scene and calls InitializeScene on it,
+so this is where the UI gets access to the game systems (data manager etc).
+day ends -&gt; shop (upgrades + hire) -&gt; DAY SUMMARY button -&gt; day summary -&gt; Continue -&gt; (day 4: mid-game quiz) -&gt; next day.
+The shop's close button opens the summary (ShopScreen.ClosedAtDayEnd -&gt; OnShopClosedAtDayEnd).
+After the last day there's no shop: the summary opens straight away, then the final quiz.
+the summary's SAVE &amp; CONTINUE / SAVE &amp; QUIT save the game first. A save is made AT the day summary,
+so CONTINUE on the start screen carries on from that point: AfterDaySummary below, the same as pressing
+SAVE &amp; CONTINUE. SAVE &amp; QUIT reloads the game, which brings back the start screen.
+GAME OVER: a failed day (FirmController.DayFailed) opens the game over screen instead of the shop and summary.
+RESTART DAY -&gt; FirmController.RestartDay. RESTART GAME -&gt; the start screen's researcher pick -&gt; a new game.
+CONTINUE on the start screen goes back to the game over screen if the save was made there.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="UI.UpgradesTab.html">UpgradesTab</a></dt>
+      <dd><p>The shop's upgrades tab. goes on the ShopUI object next to the ShopScreen.
+one UpgradeCard.uxml per upgrade in the UpgradeController's list: picture, name, description, levels, BUY.
+buying is UpgradeController.TryBuy. this only shows the cards and passes the click on.</p>
+</dd>
+    </dl>
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

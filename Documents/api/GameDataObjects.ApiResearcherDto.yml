@@ -1,0 +1,739 @@
+### YamlMime:ManagedReference
+items:
+- uid: GameDataObjects.ApiResearcherDto
+  commentId: T:GameDataObjects.ApiResearcherDto
+  id: ApiResearcherDto
+  parent: GameDataObjects
+  children:
+  - GameDataObjects.ApiResearcherDto.Experience
+  - GameDataObjects.ApiResearcherDto.IsStarter
+  - GameDataObjects.ApiResearcherDto.Methodologies
+  - GameDataObjects.ApiResearcherDto.Name
+  - GameDataObjects.ApiResearcherDto.Position
+  - GameDataObjects.ApiResearcherDto.Quality
+  - GameDataObjects.ApiResearcherDto.ResearcherId
+  - GameDataObjects.ApiResearcherDto.Skin
+  - GameDataObjects.ApiResearcherDto.Speed
+  langs:
+  - csharp
+  - vb
+  name: ApiResearcherDto
+  nameWithType: ApiResearcherDto
+  fullName: GameDataObjects.ApiResearcherDto
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameDataObjects/ApiSaveDto.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ApiResearcherDto
+    path: ../Research Frenzy!/Assets/Scripts/GameDataObjects/ApiSaveDto.cs
+    startLine: 83
+  namespace: GameDataObjects
+  summary: One researcher, as JSON.
+  example: []
+  syntax:
+    content: public class ApiResearcherDto
+    content.vb: Public Class ApiResearcherDto
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: GameDataObjects.ApiResearcherDto.ResearcherId
+  commentId: P:GameDataObjects.ApiResearcherDto.ResearcherId
+  id: ResearcherId
+  parent: GameDataObjects.ApiResearcherDto
+  langs:
+  - csharp
+  - vb
+  name: ResearcherId
+  nameWithType: ApiResearcherDto.ResearcherId
+  fullName: GameDataObjects.ApiResearcherDto.ResearcherId
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameDataObjects/ApiSaveDto.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ResearcherId
+    path: ../Research Frenzy!/Assets/Scripts/GameDataObjects/ApiSaveDto.cs
+    startLine: 86
+  namespace: GameDataObjects
+  summary: Unique id.
+  example: []
+  syntax:
+    content: public int ResearcherId { get; set; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property ResearcherId As Integer
+  overload: GameDataObjects.ApiResearcherDto.ResearcherId*
+- uid: GameDataObjects.ApiResearcherDto.Name
+  commentId: P:GameDataObjects.ApiResearcherDto.Name
+  id: Name
+  parent: GameDataObjects.ApiResearcherDto
+  langs:
+  - csharp
+  - vb
+  name: Name
+  nameWithType: ApiResearcherDto.Name
+  fullName: GameDataObjects.ApiResearcherDto.Name
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameDataObjects/ApiSaveDto.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Name
+    path: ../Research Frenzy!/Assets/Scripts/GameDataObjects/ApiSaveDto.cs
+    startLine: 90
+  namespace: GameDataObjects
+  summary: Display name.
+  example: []
+  syntax:
+    content: public string Name { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Name As String
+  overload: GameDataObjects.ApiResearcherDto.Name*
+- uid: GameDataObjects.ApiResearcherDto.Position
+  commentId: P:GameDataObjects.ApiResearcherDto.Position
+  id: Position
+  parent: GameDataObjects.ApiResearcherDto
+  langs:
+  - csharp
+  - vb
+  name: Position
+  nameWithType: ApiResearcherDto.Position
+  fullName: GameDataObjects.ApiResearcherDto.Position
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameDataObjects/ApiSaveDto.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Position
+    path: ../Research Frenzy!/Assets/Scripts/GameDataObjects/ApiSaveDto.cs
+    startLine: 94
+  namespace: GameDataObjects
+  summary: Cubicle number, 0 when not hired.
+  example: []
+  syntax:
+    content: public int Position { get; set; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property Position As Integer
+  overload: GameDataObjects.ApiResearcherDto.Position*
+- uid: GameDataObjects.ApiResearcherDto.Experience
+  commentId: P:GameDataObjects.ApiResearcherDto.Experience
+  id: Experience
+  parent: GameDataObjects.ApiResearcherDto
+  langs:
+  - csharp
+  - vb
+  name: Experience
+  nameWithType: ApiResearcherDto.Experience
+  fullName: GameDataObjects.ApiResearcherDto.Experience
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameDataObjects/ApiSaveDto.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Experience
+    path: ../Research Frenzy!/Assets/Scripts/GameDataObjects/ApiSaveDto.cs
+    startLine: 98
+  namespace: GameDataObjects
+  summary: XP points.
+  example: []
+  syntax:
+    content: public int Experience { get; set; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property Experience As Integer
+  overload: GameDataObjects.ApiResearcherDto.Experience*
+- uid: GameDataObjects.ApiResearcherDto.Speed
+  commentId: P:GameDataObjects.ApiResearcherDto.Speed
+  id: Speed
+  parent: GameDataObjects.ApiResearcherDto
+  langs:
+  - csharp
+  - vb
+  name: Speed
+  nameWithType: ApiResearcherDto.Speed
+  fullName: GameDataObjects.ApiResearcherDto.Speed
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameDataObjects/ApiSaveDto.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Speed
+    path: ../Research Frenzy!/Assets/Scripts/GameDataObjects/ApiSaveDto.cs
+    startLine: 102
+  namespace: GameDataObjects
+  summary: Speed level.
+  example: []
+  syntax:
+    content: public int Speed { get; set; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property Speed As Integer
+  overload: GameDataObjects.ApiResearcherDto.Speed*
+- uid: GameDataObjects.ApiResearcherDto.Quality
+  commentId: P:GameDataObjects.ApiResearcherDto.Quality
+  id: Quality
+  parent: GameDataObjects.ApiResearcherDto
+  langs:
+  - csharp
+  - vb
+  name: Quality
+  nameWithType: ApiResearcherDto.Quality
+  fullName: GameDataObjects.ApiResearcherDto.Quality
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameDataObjects/ApiSaveDto.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Quality
+    path: ../Research Frenzy!/Assets/Scripts/GameDataObjects/ApiSaveDto.cs
+    startLine: 106
+  namespace: GameDataObjects
+  summary: Quality level.
+  example: []
+  syntax:
+    content: public int Quality { get; set; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property Quality As Integer
+  overload: GameDataObjects.ApiResearcherDto.Quality*
+- uid: GameDataObjects.ApiResearcherDto.Methodologies
+  commentId: P:GameDataObjects.ApiResearcherDto.Methodologies
+  id: Methodologies
+  parent: GameDataObjects.ApiResearcherDto
+  langs:
+  - csharp
+  - vb
+  name: Methodologies
+  nameWithType: ApiResearcherDto.Methodologies
+  fullName: GameDataObjects.ApiResearcherDto.Methodologies
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameDataObjects/ApiSaveDto.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Methodologies
+    path: ../Research Frenzy!/Assets/Scripts/GameDataObjects/ApiSaveDto.cs
+    startLine: 110
+  namespace: GameDataObjects
+  summary: Methodology ids they know.
+  example: []
+  syntax:
+    content: public List<int> Methodologies { get; set; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.List{System.Int32}
+    content.vb: Public Property Methodologies As List(Of Integer)
+  overload: GameDataObjects.ApiResearcherDto.Methodologies*
+- uid: GameDataObjects.ApiResearcherDto.Skin
+  commentId: P:GameDataObjects.ApiResearcherDto.Skin
+  id: Skin
+  parent: GameDataObjects.ApiResearcherDto
+  langs:
+  - csharp
+  - vb
+  name: Skin
+  nameWithType: ApiResearcherDto.Skin
+  fullName: GameDataObjects.ApiResearcherDto.Skin
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameDataObjects/ApiSaveDto.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Skin
+    path: ../Research Frenzy!/Assets/Scripts/GameDataObjects/ApiSaveDto.cs
+    startLine: 114
+  namespace: GameDataObjects
+  summary: 'Look as part indexes: body, hair, shirt, pants, body type.'
+  example: []
+  syntax:
+    content: public List<int> Skin { get; set; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.List{System.Int32}
+    content.vb: Public Property Skin As List(Of Integer)
+  overload: GameDataObjects.ApiResearcherDto.Skin*
+- uid: GameDataObjects.ApiResearcherDto.IsStarter
+  commentId: P:GameDataObjects.ApiResearcherDto.IsStarter
+  id: IsStarter
+  parent: GameDataObjects.ApiResearcherDto
+  langs:
+  - csharp
+  - vb
+  name: IsStarter
+  nameWithType: ApiResearcherDto.IsStarter
+  fullName: GameDataObjects.ApiResearcherDto.IsStarter
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameDataObjects/ApiSaveDto.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: IsStarter
+    path: ../Research Frenzy!/Assets/Scripts/GameDataObjects/ApiSaveDto.cs
+    startLine: 120
+  namespace: GameDataObjects
+  summary: true for researchers from the Starting Researchers list. Missing in older saves (reads as false)
+  example: []
+  syntax:
+    content: public bool IsStarter { get; set; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public Property IsStarter As Boolean
+  overload: GameDataObjects.ApiResearcherDto.IsStarter*
+references:
+- uid: GameDataObjects
+  commentId: N:GameDataObjects
+  href: GameDataObjects.html
+  name: GameDataObjects
+  nameWithType: GameDataObjects
+  fullName: GameDataObjects
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: GameDataObjects.ApiResearcherDto.ResearcherId*
+  commentId: Overload:GameDataObjects.ApiResearcherDto.ResearcherId
+  href: GameDataObjects.ApiResearcherDto.html#GameDataObjects_ApiResearcherDto_ResearcherId
+  name: ResearcherId
+  nameWithType: ApiResearcherDto.ResearcherId
+  fullName: GameDataObjects.ApiResearcherDto.ResearcherId
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: GameDataObjects.ApiResearcherDto.Name*
+  commentId: Overload:GameDataObjects.ApiResearcherDto.Name
+  href: GameDataObjects.ApiResearcherDto.html#GameDataObjects_ApiResearcherDto_Name
+  name: Name
+  nameWithType: ApiResearcherDto.Name
+  fullName: GameDataObjects.ApiResearcherDto.Name
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: GameDataObjects.ApiResearcherDto.Position*
+  commentId: Overload:GameDataObjects.ApiResearcherDto.Position
+  href: GameDataObjects.ApiResearcherDto.html#GameDataObjects_ApiResearcherDto_Position
+  name: Position
+  nameWithType: ApiResearcherDto.Position
+  fullName: GameDataObjects.ApiResearcherDto.Position
+- uid: GameDataObjects.ApiResearcherDto.Experience*
+  commentId: Overload:GameDataObjects.ApiResearcherDto.Experience
+  href: GameDataObjects.ApiResearcherDto.html#GameDataObjects_ApiResearcherDto_Experience
+  name: Experience
+  nameWithType: ApiResearcherDto.Experience
+  fullName: GameDataObjects.ApiResearcherDto.Experience
+- uid: GameDataObjects.ApiResearcherDto.Speed*
+  commentId: Overload:GameDataObjects.ApiResearcherDto.Speed
+  href: GameDataObjects.ApiResearcherDto.html#GameDataObjects_ApiResearcherDto_Speed
+  name: Speed
+  nameWithType: ApiResearcherDto.Speed
+  fullName: GameDataObjects.ApiResearcherDto.Speed
+- uid: GameDataObjects.ApiResearcherDto.Quality*
+  commentId: Overload:GameDataObjects.ApiResearcherDto.Quality
+  href: GameDataObjects.ApiResearcherDto.html#GameDataObjects_ApiResearcherDto_Quality
+  name: Quality
+  nameWithType: ApiResearcherDto.Quality
+  fullName: GameDataObjects.ApiResearcherDto.Quality
+- uid: GameDataObjects.ApiResearcherDto.Methodologies*
+  commentId: Overload:GameDataObjects.ApiResearcherDto.Methodologies
+  href: GameDataObjects.ApiResearcherDto.html#GameDataObjects_ApiResearcherDto_Methodologies
+  name: Methodologies
+  nameWithType: ApiResearcherDto.Methodologies
+  fullName: GameDataObjects.ApiResearcherDto.Methodologies
+- uid: System.Collections.Generic.List{System.Int32}
+  commentId: T:System.Collections.Generic.List{System.Int32}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<int>
+  nameWithType: List<int>
+  fullName: System.Collections.Generic.List<int>
+  nameWithType.vb: List(Of Integer)
+  fullName.vb: System.Collections.Generic.List(Of Integer)
+  name.vb: List(Of Integer)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: System.Collections.Generic.List`1
+  commentId: T:System.Collections.Generic.List`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<T>
+  nameWithType: List<T>
+  fullName: System.Collections.Generic.List<T>
+  nameWithType.vb: List(Of T)
+  fullName.vb: System.Collections.Generic.List(Of T)
+  name.vb: List(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: GameDataObjects.ApiResearcherDto.Skin*
+  commentId: Overload:GameDataObjects.ApiResearcherDto.Skin
+  href: GameDataObjects.ApiResearcherDto.html#GameDataObjects_ApiResearcherDto_Skin
+  name: Skin
+  nameWithType: ApiResearcherDto.Skin
+  fullName: GameDataObjects.ApiResearcherDto.Skin
+- uid: GameDataObjects.ApiResearcherDto.IsStarter*
+  commentId: Overload:GameDataObjects.ApiResearcherDto.IsStarter
+  href: GameDataObjects.ApiResearcherDto.html#GameDataObjects_ApiResearcherDto_IsStarter
+  name: IsStarter
+  nameWithType: ApiResearcherDto.IsStarter
+  fullName: GameDataObjects.ApiResearcherDto.IsStarter
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean

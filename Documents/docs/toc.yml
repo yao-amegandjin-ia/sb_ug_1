@@ -1,0 +1,20 @@
+- name: Overview
+  href: ../index.md
+- name: Architecture
+  href: architecture.md
+- name: Project structure
+  href: structure.md
+- name: Installation and build
+  href: installation.md
+- name: Usage and tuning
+  href: usage.md
+- name: Save API and public interfaces
+  href: api.md
+- name: Data logging
+  href: data-logging.md
+- name: Technical decisions
+  href: decisions.md
+- name: Glossary
+  href: glossary.md
+- name: Open items
+  href: open-items.md

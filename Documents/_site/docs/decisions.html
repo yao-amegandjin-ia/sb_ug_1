@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Technical decisions | Research Frenzy </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Technical decisions | Research Frenzy ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Research Frenzy">
+            Research Frenzy
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="technical-decisions">Technical decisions</h1>
+
+<h2 id="bootstrap-scene--additive-scenes-instead-of-singletons">Bootstrap scene + additive scenes instead of singletons</h2>
+<p><strong>Decision:</strong> a <code>Bootstrap</code> scene builds <code>DataManager</code> and hands it to each scene through <code>ISceneInitializable.InitializeScene(GameSystems)</code>. <code>UI</code> and <code>Research_Lab</code> load additively.</p>
+<p><strong>Why:</strong> the save must load before anything uses it, and the UI must be able to reach the lab without <code>FindObjectOfType</code>. One composition root makes the dependency order explicit and keeps scenes free of static state.</p>
+<p><strong>Trade-off:</strong> Play Mode must start in <code>Bootstrap</code>. <code>ForceBootstrapEntry</code> (Editor only) enforces that.</p>
+<p><strong>Detail:</strong> <code>UI</code> loads first and the lab waits until the start screen has drawn, so the lab never flashes before the start screen.</p>
+<h2 id="plain-c-controllers-under-one-monobehaviour">Plain C# controllers under one MonoBehaviour</h2>
+<p><strong>Decision:</strong> <code>FirmController</code> keeps all Inspector settings and the day flow; <code>DayClock</code>, <code>ClientController</code>, <code>ResearchController</code> and <code>MoneyController</code> are plain classes it creates, configured with <code>Settings</code> structs.</p>
+<p><strong>Why:</strong> the rules have nothing to show in the scene. Plain classes have no lifecycle surprises and can be unit-tested. Tuning stays in one Inspector for designers.</p>
+<p><strong>Alternative discarded:</strong> separate MonoBehaviours per controller, which would spread tuning across objects and require scene lookups between them.</p>
+<p><strong>Known cost:</strong> <code>ClientController.ConnectResearch</code> passes callbacks both ways with <code>ResearchController</code>; merging them into one &quot;client visit&quot; module is the top refactor candidate.</p>
+<h2 id="one-landing-spot-for-finished-clients">One landing spot for finished clients</h2>
+<p><strong>Decision:</strong> collected, rejected and lost clients all go through <code>FirmController.FinishClient(ClientResult)</code>.</p>
+<p><strong>Why:</strong> recording, paying, <code>Today</code>, game-summary counts and the <code>ClientResolved</code> event can't drift apart. Paying only when <code>DataManager.RecordStudy</code> returns true (first answer) stops a repeated request paying twice.</p>
+<h2 id="dayresult-as-the-one-record-of-a-day"><code>DayResult</code> as the one record of a day</h2>
+<p><strong>Decision:</strong> counts (Best, Good, Wrong, Failed, FailShare, Earned) are computed from the list of <code>ClientResult</code>s, and <code>DayResult.IsFailure</code> is the single failure rule.</p>
+<p><strong>Why:</strong> the HUD, Manage Firm, day summary, game-over check and data log all read the same object, so they always agree.</p>
+<h2 id="game-over-rolls-back-to-the-start-of-the-day">Game over rolls back to the start of the day</h2>
+<p><strong>Decision:</strong> <code>DataManager.CaptureDayStart</code> stores the save as JSON when a day starts; a game over restores it, then saves with <code>GameOverPending</code>.</p>
+<p><strong>Why:</strong> reusing the save serializer guarantees the snapshot is complete. <code>GameOverPending</code> makes CONTINUE return to the game-over screen instead of skipping the failure.</p>
+<h2 id="config-in-resources-csvs">Config in <code>Resources</code> CSVs</h2>
+<p><strong>Decision:</strong> game content is four CSV files in <code>Assets/Resources/Config</code>, loaded with <code>Resources.Load&lt;TextAsset&gt;</code>.</p>
+<p><strong>Why:</strong> WebGL can't read <code>StreamingAssets</code> synchronously; <code>Resources</code> is packed into the build and reads instantly. CSV lets non-programmers edit content in Excel or Google Sheets.</p>
+<p><strong>Trade-off:</strong> editing a CSV needs a rebuild.</p>
+<p><strong>Robustness choices:</strong> columns matched by normalized header name, delimiter auto-detected, BOM stripped, forgiving name matching for methods and approaches, and every problem collected into one <code>ConfigReport</code> with file and row. A bad row is skipped, never fatal.</p>
+<p><strong>Exception:</strong> starter researchers are edited in the Inspector on <code>ResearcherGenerator</code>, not a CSV, because they include a visual look picked from art assets.</p>
+<h2 id="ids-are-permanent">IDs are permanent</h2>
+<p>Request, methodology and upgrade IDs are stored in saves. They are never reused or renumbered; new content gets new IDs.</p>
+<h2 id="local-save-uses-the-apis-json-shape">Local save uses the API's JSON shape</h2>
+<p><strong>Decision:</strong> <code>LocalSaveSystem</code> writes <code>ApiSaveDto</code> (snake_case JSON via <code>SaveDataMapper</code>) inside a small versioned header.</p>
+<p><strong>Why:</strong> switching to the server is a single Inspector change and saves stay compatible. A save that fails to parse is renamed <code>save.broken.json</code> and a new game starts, so a bad file can't block startup.</p>
+<p><strong>Storage split:</strong> <code>ISaveSystem</code> decides what to save; <code>ISaveStorage</code> decides where (<code>FileSaveStorage</code> on disk, <code>BrowserSaveStorage</code> in <code>localStorage</code> via a <code>.jslib</code>), chosen with <code>#if UNITY_WEBGL</code>.</p>
+<h2 id="one-save-written-between-days">One save, written between days</h2>
+<p>Saves happen at the day summary, after the mid-game quiz and on game over. Mid-day lab state (clients walking around, running sessions) is never saved, which keeps the format small and resume logic simple: CONTINUE always resumes from the point after a day summary.</p>
+<h2 id="deterministic-randomness">Deterministic randomness</h2>
+<p><strong>Decision:</strong> <code>GameSeed.CreateRandom(streamId[, key])</code> gives each system its own <code>System.Random</code> stream, with the inputs hashed (MurmurHash3 finaliser).</p>
+<p><strong>Why:</strong> a seed reproduces a whole game for testing and research. Separate streams mean drawing one more number in one system does not shift another's results. Hashing avoids the patterned output <code>System.Random</code> gives for neighbouring seeds.</p>
+<h2 id="data-logging-as-json-lines-with-a-swappable-sink">Data logging as JSON Lines with a swappable sink</h2>
+<p><strong>Decision:</strong> one <code>.jsonl</code> file per session, written through <code>IDataLogSink</code>; every event runs inside <code>GameLog.Safe</code>.</p>
+<p><strong>Why:</strong> a browser tab can close at any time; with one object per line every written line stays valid. The sink interface lets an API or database sink replace or join the file sink with a one-line change in <code>GameLog.CreateSink</code>. Logging can never crash the game.</p>
+<h2 id="ui-toolkit-with-reload-safe-binding">UI Toolkit with reload-safe binding</h2>
+<p><strong>Decision:</strong> each UI GameObject uses a <code>PanelRenderer</code>; elements are looked up in its reload callback (<code>GameUIPanel</code> → <code>GameUIPart.Bind</code>, <code>ModalScreen.BindUI</code>), not in <code>Start</code>.</p>
+<p><strong>Why:</strong> the renderer builds the tree on its own schedule and may rebuild it. Binding on reload, and skipping repeat versions, avoids null lookups and double click handlers. Base classes (<code>GamePanel</code>, <code>ModalScreen</code>, <code>ShopTab</code>) keep each screen to its own content.</p>
+<p><strong>Pausing:</strong> panels that pause set <code>Time.timeScale = 0</code> with a shared counter so two paused panels can't unpause each other. UI Toolkit runs on real time, so the panel stays interactive.</p>
+<h2 id="player-preferences-outside-the-save">Player preferences outside the save</h2>
+<p>Timer mode (accessibility: Standard, Extended ×1.5, No Limit) and volumes live in <code>PlayerPrefs</code> through static <code>TimerSettings</code> / <code>SoundSettings</code>. They belong to the device and player, not a playthrough, and plain data classes like <code>ClientData</code> need to read them without a reference.</p>
+<h2 id="layered-npc-sprites">Layered NPC sprites</h2>
+<p>NPCs are four synced layers (body, pants, shirt, hair) chosen per body type from an <code>NpcPartLibrary</code>. A handful of art assets gives many distinct clients and researchers; the look is saved as five integers.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

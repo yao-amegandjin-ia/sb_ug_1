@@ -1,0 +1,433 @@
+### YamlMime:ManagedReference
+items:
+- uid: Interfaces.ISaveSystem
+  commentId: T:Interfaces.ISaveSystem
+  id: ISaveSystem
+  parent: Interfaces
+  children:
+  - Interfaces.ISaveSystem.DeleteSave
+  - Interfaces.ISaveSystem.EndGame(GameDataObjects.PlayerData)
+  - Interfaces.ISaveSystem.LoadGame
+  - Interfaces.ISaveSystem.SaveGame(GameDataObjects.SaveData)
+  - Interfaces.ISaveSystem.SaveQuizData(Interfaces.QuizType,System.Collections.Generic.Dictionary{System.Int32,System.Int32})
+  langs:
+  - csharp
+  - vb
+  name: ISaveSystem
+  nameWithType: ISaveSystem
+  fullName: Interfaces.ISaveSystem
+  type: Interface
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Interfaces/ISaveSystem.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ISaveSystem
+    path: ../Research Frenzy!/Assets/Scripts/Interfaces/ISaveSystem.cs
+    startLine: 9
+  namespace: Interfaces
+  summary: This interface defines the save system so it can function even upon switching the API.
+  example: []
+  syntax:
+    content: public interface ISaveSystem
+    content.vb: Public Interface ISaveSystem
+- uid: Interfaces.ISaveSystem.SaveGame(GameDataObjects.SaveData)
+  commentId: M:Interfaces.ISaveSystem.SaveGame(GameDataObjects.SaveData)
+  id: SaveGame(GameDataObjects.SaveData)
+  parent: Interfaces.ISaveSystem
+  langs:
+  - csharp
+  - vb
+  name: SaveGame(SaveData)
+  nameWithType: ISaveSystem.SaveGame(SaveData)
+  fullName: Interfaces.ISaveSystem.SaveGame(GameDataObjects.SaveData)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Interfaces/ISaveSystem.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: SaveGame
+    path: ../Research Frenzy!/Assets/Scripts/Interfaces/ISaveSystem.cs
+    startLine: 14
+  namespace: Interfaces
+  summary: Asynchronous method to save game data in the database.
+  example: []
+  syntax:
+    content: Awaitable SaveGame(SaveData saveData)
+    parameters:
+    - id: saveData
+      type: GameDataObjects.SaveData
+    return:
+      type: Awaitable
+    content.vb: Function SaveGame(saveData As SaveData) As Awaitable
+  overload: Interfaces.ISaveSystem.SaveGame*
+- uid: Interfaces.ISaveSystem.LoadGame
+  commentId: M:Interfaces.ISaveSystem.LoadGame
+  id: LoadGame
+  parent: Interfaces.ISaveSystem
+  langs:
+  - csharp
+  - vb
+  name: LoadGame()
+  nameWithType: ISaveSystem.LoadGame()
+  fullName: Interfaces.ISaveSystem.LoadGame()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Interfaces/ISaveSystem.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: LoadGame
+    path: ../Research Frenzy!/Assets/Scripts/Interfaces/ISaveSystem.cs
+    startLine: 19
+  namespace: Interfaces
+  summary: Asynchronous method to load game data from the database.
+  example: []
+  syntax:
+    content: Awaitable<SaveData> LoadGame()
+    return:
+      type: Awaitable{GameDataObjects.SaveData}
+    content.vb: Function LoadGame() As Awaitable(Of SaveData)
+  overload: Interfaces.ISaveSystem.LoadGame*
+- uid: Interfaces.ISaveSystem.EndGame(GameDataObjects.PlayerData)
+  commentId: M:Interfaces.ISaveSystem.EndGame(GameDataObjects.PlayerData)
+  id: EndGame(GameDataObjects.PlayerData)
+  parent: Interfaces.ISaveSystem
+  langs:
+  - csharp
+  - vb
+  name: EndGame(PlayerData)
+  nameWithType: ISaveSystem.EndGame(PlayerData)
+  fullName: Interfaces.ISaveSystem.EndGame(GameDataObjects.PlayerData)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Interfaces/ISaveSystem.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: EndGame
+    path: ../Research Frenzy!/Assets/Scripts/Interfaces/ISaveSystem.cs
+    startLine: 24
+  namespace: Interfaces
+  summary: Sends the final player state to the database for data collection purposes and cleans unneeded data.
+  example: []
+  syntax:
+    content: Awaitable EndGame(PlayerData finalPlayerState)
+    parameters:
+    - id: finalPlayerState
+      type: GameDataObjects.PlayerData
+    return:
+      type: Awaitable
+    content.vb: Function EndGame(finalPlayerState As PlayerData) As Awaitable
+  overload: Interfaces.ISaveSystem.EndGame*
+- uid: Interfaces.ISaveSystem.SaveQuizData(Interfaces.QuizType,System.Collections.Generic.Dictionary{System.Int32,System.Int32})
+  commentId: M:Interfaces.ISaveSystem.SaveQuizData(Interfaces.QuizType,System.Collections.Generic.Dictionary{System.Int32,System.Int32})
+  id: SaveQuizData(Interfaces.QuizType,System.Collections.Generic.Dictionary{System.Int32,System.Int32})
+  parent: Interfaces.ISaveSystem
+  langs:
+  - csharp
+  - vb
+  name: SaveQuizData(QuizType, Dictionary<int, int>)
+  nameWithType: ISaveSystem.SaveQuizData(QuizType, Dictionary<int, int>)
+  fullName: Interfaces.ISaveSystem.SaveQuizData(Interfaces.QuizType, System.Collections.Generic.Dictionary<int, int>)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Interfaces/ISaveSystem.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: SaveQuizData
+    path: ../Research Frenzy!/Assets/Scripts/Interfaces/ISaveSystem.cs
+    startLine: 31
+  namespace: Interfaces
+  summary: Saves the data from multiple choice quiz.
+  example: []
+  syntax:
+    content: Awaitable SaveQuizData(QuizType quizType, Dictionary<int, int> responses)
+    parameters:
+    - id: quizType
+      type: Interfaces.QuizType
+      description: Middle or Postgame
+    - id: responses
+      type: System.Collections.Generic.Dictionary{System.Int32,System.Int32}
+      description: '{questionId: response}'
+    return:
+      type: Awaitable
+    content.vb: Function SaveQuizData(quizType As QuizType, responses As Dictionary(Of Integer, Integer)) As Awaitable
+  overload: Interfaces.ISaveSystem.SaveQuizData*
+  nameWithType.vb: ISaveSystem.SaveQuizData(QuizType, Dictionary(Of Integer, Integer))
+  fullName.vb: Interfaces.ISaveSystem.SaveQuizData(Interfaces.QuizType, System.Collections.Generic.Dictionary(Of Integer, Integer))
+  name.vb: SaveQuizData(QuizType, Dictionary(Of Integer, Integer))
+- uid: Interfaces.ISaveSystem.DeleteSave
+  commentId: M:Interfaces.ISaveSystem.DeleteSave
+  id: DeleteSave
+  parent: Interfaces.ISaveSystem
+  langs:
+  - csharp
+  - vb
+  name: DeleteSave()
+  nameWithType: ISaveSystem.DeleteSave()
+  fullName: Interfaces.ISaveSystem.DeleteSave()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Interfaces/ISaveSystem.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: DeleteSave
+    path: ../Research Frenzy!/Assets/Scripts/Interfaces/ISaveSystem.cs
+    startLine: 37
+  namespace: Interfaces
+  summary: >-
+    deletes the player's save, so the start screen has nothing to CONTINUE.
+
+    Called when a new game replaces the save, and when the game is finished. There is only one save at a time.
+  example: []
+  syntax:
+    content: Awaitable DeleteSave()
+    return:
+      type: Awaitable
+    content.vb: Function DeleteSave() As Awaitable
+  overload: Interfaces.ISaveSystem.DeleteSave*
+references:
+- uid: Interfaces
+  commentId: N:Interfaces
+  href: Interfaces.html
+  name: Interfaces
+  nameWithType: Interfaces
+  fullName: Interfaces
+- uid: Interfaces.ISaveSystem.SaveGame*
+  commentId: Overload:Interfaces.ISaveSystem.SaveGame
+  href: Interfaces.ISaveSystem.html#Interfaces_ISaveSystem_SaveGame_GameDataObjects_SaveData_
+  name: SaveGame
+  nameWithType: ISaveSystem.SaveGame
+  fullName: Interfaces.ISaveSystem.SaveGame
+- uid: GameDataObjects.SaveData
+  commentId: T:GameDataObjects.SaveData
+  parent: GameDataObjects
+  href: GameDataObjects.SaveData.html
+  name: SaveData
+  nameWithType: SaveData
+  fullName: GameDataObjects.SaveData
+- uid: Awaitable
+  isExternal: true
+  name: Awaitable
+  nameWithType: Awaitable
+  fullName: Awaitable
+- uid: GameDataObjects
+  commentId: N:GameDataObjects
+  href: GameDataObjects.html
+  name: GameDataObjects
+  nameWithType: GameDataObjects
+  fullName: GameDataObjects
+- uid: Interfaces.ISaveSystem.LoadGame*
+  commentId: Overload:Interfaces.ISaveSystem.LoadGame
+  href: Interfaces.ISaveSystem.html#Interfaces_ISaveSystem_LoadGame
+  name: LoadGame
+  nameWithType: ISaveSystem.LoadGame
+  fullName: Interfaces.ISaveSystem.LoadGame
+- uid: Awaitable{GameDataObjects.SaveData}
+  commentId: '!:Awaitable{GameDataObjects.SaveData}'
+  definition: Awaitable`1
+  href: GameDataObjects.SaveData.html
+  name: Awaitable<SaveData>
+  nameWithType: Awaitable<SaveData>
+  fullName: Awaitable<GameDataObjects.SaveData>
+  nameWithType.vb: Awaitable(Of SaveData)
+  fullName.vb: Awaitable(Of GameDataObjects.SaveData)
+  name.vb: Awaitable(Of SaveData)
+  spec.csharp:
+  - uid: Awaitable`1
+    name: Awaitable
+    isExternal: true
+  - name: <
+  - uid: GameDataObjects.SaveData
+    name: SaveData
+    href: GameDataObjects.SaveData.html
+  - name: '>'
+  spec.vb:
+  - uid: Awaitable`1
+    name: Awaitable
+    isExternal: true
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: GameDataObjects.SaveData
+    name: SaveData
+    href: GameDataObjects.SaveData.html
+  - name: )
+- uid: Awaitable`1
+  isExternal: true
+  name: Awaitable<>
+  nameWithType: Awaitable<>
+  fullName: Awaitable<>
+  nameWithType.vb: Awaitable(Of )
+  fullName.vb: Awaitable(Of )
+  name.vb: Awaitable(Of )
+  spec.csharp:
+  - uid: Awaitable`1
+    name: Awaitable
+    isExternal: true
+  - name: <
+  - name: ''
+  - name: '>'
+  spec.vb:
+  - uid: Awaitable`1
+    name: Awaitable
+    isExternal: true
+  - name: (
+  - name: Of
+  - name: " "
+  - name: ''
+  - name: )
+- uid: Interfaces.ISaveSystem.EndGame*
+  commentId: Overload:Interfaces.ISaveSystem.EndGame
+  href: Interfaces.ISaveSystem.html#Interfaces_ISaveSystem_EndGame_GameDataObjects_PlayerData_
+  name: EndGame
+  nameWithType: ISaveSystem.EndGame
+  fullName: Interfaces.ISaveSystem.EndGame
+- uid: GameDataObjects.PlayerData
+  commentId: T:GameDataObjects.PlayerData
+  parent: GameDataObjects
+  href: GameDataObjects.PlayerData.html
+  name: PlayerData
+  nameWithType: PlayerData
+  fullName: GameDataObjects.PlayerData
+- uid: Interfaces.ISaveSystem.SaveQuizData*
+  commentId: Overload:Interfaces.ISaveSystem.SaveQuizData
+  href: Interfaces.ISaveSystem.html#Interfaces_ISaveSystem_SaveQuizData_Interfaces_QuizType_System_Collections_Generic_Dictionary_System_Int32_System_Int32__
+  name: SaveQuizData
+  nameWithType: ISaveSystem.SaveQuizData
+  fullName: Interfaces.ISaveSystem.SaveQuizData
+- uid: Interfaces.QuizType
+  commentId: T:Interfaces.QuizType
+  parent: Interfaces
+  href: Interfaces.QuizType.html
+  name: QuizType
+  nameWithType: QuizType
+  fullName: Interfaces.QuizType
+- uid: System.Collections.Generic.Dictionary{System.Int32,System.Int32}
+  commentId: T:System.Collections.Generic.Dictionary{System.Int32,System.Int32}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.Dictionary`2
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  name: Dictionary<int, int>
+  nameWithType: Dictionary<int, int>
+  fullName: System.Collections.Generic.Dictionary<int, int>
+  nameWithType.vb: Dictionary(Of Integer, Integer)
+  fullName.vb: System.Collections.Generic.Dictionary(Of Integer, Integer)
+  name.vb: Dictionary(Of Integer, Integer)
+  spec.csharp:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: <
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: System.Collections.Generic.Dictionary`2
+  commentId: T:System.Collections.Generic.Dictionary`2
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  name: Dictionary<TKey, TValue>
+  nameWithType: Dictionary<TKey, TValue>
+  fullName: System.Collections.Generic.Dictionary<TKey, TValue>
+  nameWithType.vb: Dictionary(Of TKey, TValue)
+  fullName.vb: System.Collections.Generic.Dictionary(Of TKey, TValue)
+  name.vb: Dictionary(Of TKey, TValue)
+  spec.csharp:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: <
+  - name: TKey
+  - name: ','
+  - name: " "
+  - name: TValue
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TKey
+  - name: ','
+  - name: " "
+  - name: TValue
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: Interfaces.ISaveSystem.DeleteSave*
+  commentId: Overload:Interfaces.ISaveSystem.DeleteSave
+  href: Interfaces.ISaveSystem.html#Interfaces_ISaveSystem_DeleteSave
+  name: DeleteSave
+  nameWithType: ISaveSystem.DeleteSave
+  fullName: Interfaces.ISaveSystem.DeleteSave

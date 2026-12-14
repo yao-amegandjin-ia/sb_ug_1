@@ -1,0 +1,575 @@
+### YamlMime:ManagedReference
+items:
+- uid: DataLogging.DataLogWebGL
+  commentId: T:DataLogging.DataLogWebGL
+  id: DataLogWebGL
+  parent: DataLogging
+  children:
+  - DataLogging.DataLogWebGL.Download(System.String,System.String)
+  - DataLogging.DataLogWebGL.PageClosing
+  - DataLogging.DataLogWebGL.PageHidden
+  - DataLogging.DataLogWebGL.PageVisible
+  - DataLogging.DataLogWebGL.RegisterPageEvents(System.Action{System.Int32})
+  - DataLogging.DataLogWebGL.SyncFiles
+  langs:
+  - csharp
+  - vb
+  name: DataLogWebGL
+  nameWithType: DataLogWebGL
+  fullName: DataLogging.DataLogWebGL
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Storage/DataLogWebGL.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: DataLogWebGL
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Storage/DataLogWebGL.cs
+    startLine: 20
+  namespace: DataLogging
+  summary: >-
+    The C# side of Assets/Plugins/WebGL/DataLogging.jslib (small JavaScript functions that only
+
+    exist in a WebGL build). Outside WebGL (the Editor, a Windows build) every function here does nothing,
+
+    so the rest of the logging code never needs an #if.
+  remarks: >-
+    SyncFiles():          copy Unity's in-memory files to IndexedDB now, so they survive the tab closing
+
+    RegisterPageEvents(): tell us when the tab is hidden, shown again, or closed. OnApplicationQuit doesn't run
+                          in a browser, so this is how a closed tab still gets logged
+    Download():           give the player a file to save (used by LogDownload.DownloadLogs)
+  example: []
+  syntax:
+    content: public static class DataLogWebGL
+    content.vb: Public Module DataLogWebGL
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: DataLogging.DataLogWebGL.PageHidden
+  commentId: F:DataLogging.DataLogWebGL.PageHidden
+  id: PageHidden
+  parent: DataLogging.DataLogWebGL
+  langs:
+  - csharp
+  - vb
+  name: PageHidden
+  nameWithType: DataLogWebGL.PageHidden
+  fullName: DataLogging.DataLogWebGL.PageHidden
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Storage/DataLogWebGL.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: PageHidden
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Storage/DataLogWebGL.cs
+    startLine: 25
+  namespace: DataLogging
+  summary: the codes the jslib sends to the callback
+  example: []
+  syntax:
+    content: public const int PageHidden = 1
+    return:
+      type: System.Int32
+    content.vb: Public Const PageHidden As Integer = 1
+- uid: DataLogging.DataLogWebGL.PageVisible
+  commentId: F:DataLogging.DataLogWebGL.PageVisible
+  id: PageVisible
+  parent: DataLogging.DataLogWebGL
+  langs:
+  - csharp
+  - vb
+  name: PageVisible
+  nameWithType: DataLogWebGL.PageVisible
+  fullName: DataLogging.DataLogWebGL.PageVisible
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Storage/DataLogWebGL.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: PageVisible
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Storage/DataLogWebGL.cs
+    startLine: 27
+  namespace: DataLogging
+  summary: The tab became visible again.
+  example: []
+  syntax:
+    content: public const int PageVisible = 2
+    return:
+      type: System.Int32
+    content.vb: Public Const PageVisible As Integer = 2
+- uid: DataLogging.DataLogWebGL.PageClosing
+  commentId: F:DataLogging.DataLogWebGL.PageClosing
+  id: PageClosing
+  parent: DataLogging.DataLogWebGL
+  langs:
+  - csharp
+  - vb
+  name: PageClosing
+  nameWithType: DataLogWebGL.PageClosing
+  fullName: DataLogging.DataLogWebGL.PageClosing
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Storage/DataLogWebGL.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: PageClosing
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Storage/DataLogWebGL.cs
+    startLine: 29
+  namespace: DataLogging
+  summary: The tab is closing.
+  example: []
+  syntax:
+    content: public const int PageClosing = 3
+    return:
+      type: System.Int32
+    content.vb: Public Const PageClosing As Integer = 3
+- uid: DataLogging.DataLogWebGL.SyncFiles
+  commentId: M:DataLogging.DataLogWebGL.SyncFiles
+  id: SyncFiles
+  parent: DataLogging.DataLogWebGL
+  langs:
+  - csharp
+  - vb
+  name: SyncFiles()
+  nameWithType: DataLogWebGL.SyncFiles()
+  fullName: DataLogging.DataLogWebGL.SyncFiles()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Storage/DataLogWebGL.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: SyncFiles
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Storage/DataLogWebGL.cs
+    startLine: 60
+  namespace: DataLogging
+  summary: Pushes written files to the browser's IndexedDB so they survive a reload. Does nothing outside WebGL.
+  example: []
+  syntax:
+    content: public static void SyncFiles()
+    content.vb: Public Shared Sub SyncFiles()
+  overload: DataLogging.DataLogWebGL.SyncFiles*
+- uid: DataLogging.DataLogWebGL.RegisterPageEvents(System.Action{System.Int32})
+  commentId: M:DataLogging.DataLogWebGL.RegisterPageEvents(System.Action{System.Int32})
+  id: RegisterPageEvents(System.Action{System.Int32})
+  parent: DataLogging.DataLogWebGL
+  langs:
+  - csharp
+  - vb
+  name: RegisterPageEvents(Action<int>)
+  nameWithType: DataLogWebGL.RegisterPageEvents(Action<int>)
+  fullName: DataLogging.DataLogWebGL.RegisterPageEvents(System.Action<int>)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Storage/DataLogWebGL.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: RegisterPageEvents
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Storage/DataLogWebGL.cs
+    startLine: 63
+  namespace: DataLogging
+  summary: Calls handler with a page code when the tab is hidden, shown or closed. Does nothing outside WebGL.
+  example: []
+  syntax:
+    content: public static void RegisterPageEvents(Action<int> handler)
+    parameters:
+    - id: handler
+      type: System.Action{System.Int32}
+    content.vb: Public Shared Sub RegisterPageEvents(handler As Action(Of Integer))
+  overload: DataLogging.DataLogWebGL.RegisterPageEvents*
+  nameWithType.vb: DataLogWebGL.RegisterPageEvents(Action(Of Integer))
+  fullName.vb: DataLogging.DataLogWebGL.RegisterPageEvents(System.Action(Of Integer))
+  name.vb: RegisterPageEvents(Action(Of Integer))
+- uid: DataLogging.DataLogWebGL.Download(System.String,System.String)
+  commentId: M:DataLogging.DataLogWebGL.Download(System.String,System.String)
+  id: Download(System.String,System.String)
+  parent: DataLogging.DataLogWebGL
+  langs:
+  - csharp
+  - vb
+  name: Download(string, string)
+  nameWithType: DataLogWebGL.Download(string, string)
+  fullName: DataLogging.DataLogWebGL.Download(string, string)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Storage/DataLogWebGL.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Download
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Storage/DataLogWebGL.cs
+    startLine: 69
+  namespace: DataLogging
+  summary: Saves text as a file download in the browser. Outside WebGL it only logs where the files are.
+  example: []
+  syntax:
+    content: public static void Download(string fileName, string text)
+    parameters:
+    - id: fileName
+      type: System.String
+    - id: text
+      type: System.String
+    content.vb: Public Shared Sub Download(fileName As String, text As String)
+  overload: DataLogging.DataLogWebGL.Download*
+  nameWithType.vb: DataLogWebGL.Download(String, String)
+  fullName.vb: DataLogging.DataLogWebGL.Download(String, String)
+  name.vb: Download(String, String)
+references:
+- uid: DataLogging
+  commentId: N:DataLogging
+  href: DataLogging.html
+  name: DataLogging
+  nameWithType: DataLogging
+  fullName: DataLogging
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: DataLogging.DataLogWebGL.SyncFiles*
+  commentId: Overload:DataLogging.DataLogWebGL.SyncFiles
+  href: DataLogging.DataLogWebGL.html#DataLogging_DataLogWebGL_SyncFiles
+  name: SyncFiles
+  nameWithType: DataLogWebGL.SyncFiles
+  fullName: DataLogging.DataLogWebGL.SyncFiles
+- uid: DataLogging.DataLogWebGL.RegisterPageEvents*
+  commentId: Overload:DataLogging.DataLogWebGL.RegisterPageEvents
+  href: DataLogging.DataLogWebGL.html#DataLogging_DataLogWebGL_RegisterPageEvents_System_Action_System_Int32__
+  name: RegisterPageEvents
+  nameWithType: DataLogWebGL.RegisterPageEvents
+  fullName: DataLogging.DataLogWebGL.RegisterPageEvents
+- uid: System.Action{System.Int32}
+  commentId: T:System.Action{System.Int32}
+  parent: System
+  definition: System.Action`1
+  href: https://learn.microsoft.com/dotnet/api/system.action-1
+  name: Action<int>
+  nameWithType: Action<int>
+  fullName: System.Action<int>
+  nameWithType.vb: Action(Of Integer)
+  fullName.vb: System.Action(Of Integer)
+  name.vb: Action(Of Integer)
+  spec.csharp:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: '>'
+  spec.vb:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: System.Action`1
+  commentId: T:System.Action`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.action-1
+  name: Action<T>
+  nameWithType: Action<T>
+  fullName: System.Action<T>
+  nameWithType.vb: Action(Of T)
+  fullName.vb: System.Action(Of T)
+  name.vb: Action(Of T)
+  spec.csharp:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: DataLogging.DataLogWebGL.Download*
+  commentId: Overload:DataLogging.DataLogWebGL.Download
+  href: DataLogging.DataLogWebGL.html#DataLogging_DataLogWebGL_Download_System_String_System_String_
+  name: Download
+  nameWithType: DataLogWebGL.Download
+  fullName: DataLogging.DataLogWebGL.Download
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String

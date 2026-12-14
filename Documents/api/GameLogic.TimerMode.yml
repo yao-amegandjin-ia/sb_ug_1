@@ -1,0 +1,117 @@
+### YamlMime:ManagedReference
+items:
+- uid: GameLogic.TimerMode
+  commentId: T:GameLogic.TimerMode
+  id: TimerMode
+  parent: GameLogic
+  children:
+  - GameLogic.TimerMode.Extended
+  - GameLogic.TimerMode.NoLimit
+  - GameLogic.TimerMode.Standard
+  langs:
+  - csharp
+  - vb
+  name: TimerMode
+  nameWithType: TimerMode
+  fullName: GameLogic.TimerMode
+  type: Enum
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/TimerSettings.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: TimerMode
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/TimerSettings.cs
+    startLine: 6
+  namespace: GameLogic
+  summary: How much time the player gets.
+  example: []
+  syntax:
+    content: public enum TimerMode
+    content.vb: Public Enum TimerMode
+- uid: GameLogic.TimerMode.Standard
+  commentId: F:GameLogic.TimerMode.Standard
+  id: Standard
+  parent: GameLogic.TimerMode
+  langs:
+  - csharp
+  - vb
+  name: Standard
+  nameWithType: TimerMode.Standard
+  fullName: GameLogic.TimerMode.Standard
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/TimerSettings.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Standard
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/TimerSettings.cs
+    startLine: 8
+  namespace: GameLogic
+  syntax:
+    content: Standard = 0
+    return:
+      type: GameLogic.TimerMode
+- uid: GameLogic.TimerMode.Extended
+  commentId: F:GameLogic.TimerMode.Extended
+  id: Extended
+  parent: GameLogic.TimerMode
+  langs:
+  - csharp
+  - vb
+  name: Extended
+  nameWithType: TimerMode.Extended
+  fullName: GameLogic.TimerMode.Extended
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/TimerSettings.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Extended
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/TimerSettings.cs
+    startLine: 9
+  namespace: GameLogic
+  syntax:
+    content: Extended = 1
+    return:
+      type: GameLogic.TimerMode
+- uid: GameLogic.TimerMode.NoLimit
+  commentId: F:GameLogic.TimerMode.NoLimit
+  id: NoLimit
+  parent: GameLogic.TimerMode
+  langs:
+  - csharp
+  - vb
+  name: NoLimit
+  nameWithType: TimerMode.NoLimit
+  fullName: GameLogic.TimerMode.NoLimit
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/TimerSettings.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: NoLimit
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/TimerSettings.cs
+    startLine: 10
+  namespace: GameLogic
+  syntax:
+    content: NoLimit = 2
+    return:
+      type: GameLogic.TimerMode
+references:
+- uid: GameLogic
+  commentId: N:GameLogic
+  href: GameLogic.html
+  name: GameLogic
+  nameWithType: GameLogic
+  fullName: GameLogic
+- uid: GameLogic.TimerMode
+  commentId: T:GameLogic.TimerMode
+  parent: GameLogic
+  href: GameLogic.TimerMode.html
+  name: TimerMode
+  nameWithType: TimerMode
+  fullName: GameLogic.TimerMode

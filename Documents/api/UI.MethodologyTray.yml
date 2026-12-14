@@ -1,0 +1,631 @@
+### YamlMime:ManagedReference
+items:
+- uid: UI.MethodologyTray
+  commentId: T:UI.MethodologyTray
+  id: MethodologyTray
+  parent: UI
+  children:
+  - UI.MethodologyTray.#ctor(VisualElement,System.Action{System.Int32})
+  - UI.MethodologyTray.GetId(System.Int32)
+  - UI.MethodologyTray.SetSelected(System.Int32)
+  - UI.MethodologyTray.Show(System.Collections.Generic.IReadOnlyList{System.Int32},System.Int32)
+  langs:
+  - csharp
+  - vb
+  name: MethodologyTray
+  nameWithType: MethodologyTray
+  fullName: UI.MethodologyTray
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/MethodologyTray.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: MethodologyTray
+    path: ../Research Frenzy!/Assets/Scripts/UI/MethodologyTray.cs
+    startLine: 12
+  namespace: UI
+  summary: >-
+    Wraps the four buttons in ResearcherMethodologyComponent.uxml.
+
+    the match screen and the hire screen both show a researcher's methods with it.
+
+    not a MonoBehaviour, just a helper: make one with the component's root element.
+  example: []
+  syntax:
+    content: public class MethodologyTray
+    content.vb: Public Class MethodologyTray
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: UI.MethodologyTray.#ctor(VisualElement,System.Action{System.Int32})
+  commentId: M:UI.MethodologyTray.#ctor(VisualElement,System.Action{System.Int32})
+  id: '#ctor(VisualElement,System.Action{System.Int32})'
+  parent: UI.MethodologyTray
+  langs:
+  - csharp
+  - vb
+  name: MethodologyTray(VisualElement, Action<int>)
+  nameWithType: MethodologyTray.MethodologyTray(VisualElement, Action<int>)
+  fullName: UI.MethodologyTray.MethodologyTray(VisualElement, System.Action<int>)
+  type: Constructor
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/MethodologyTray.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: .ctor
+    path: ../Research Frenzy!/Assets/Scripts/UI/MethodologyTray.cs
+    startLine: 20
+  namespace: UI
+  summary: onClick gets the index of the button that was pressed (0 to 3). leave it out for a display-only tray
+  example: []
+  syntax:
+    content: public MethodologyTray(VisualElement tray, Action<int> onClick = null)
+    parameters:
+    - id: tray
+      type: VisualElement
+    - id: onClick
+      type: System.Action{System.Int32}
+    content.vb: Public Sub New(tray As VisualElement, onClick As Action(Of Integer) = Nothing)
+  overload: UI.MethodologyTray.#ctor*
+  nameWithType.vb: MethodologyTray.New(VisualElement, Action(Of Integer))
+  fullName.vb: UI.MethodologyTray.New(VisualElement, System.Action(Of Integer))
+  name.vb: New(VisualElement, Action(Of Integer))
+- uid: UI.MethodologyTray.Show(System.Collections.Generic.IReadOnlyList{System.Int32},System.Int32)
+  commentId: M:UI.MethodologyTray.Show(System.Collections.Generic.IReadOnlyList{System.Int32},System.Int32)
+  id: Show(System.Collections.Generic.IReadOnlyList{System.Int32},System.Int32)
+  parent: UI.MethodologyTray
+  langs:
+  - csharp
+  - vb
+  name: Show(IReadOnlyList<int>, int)
+  nameWithType: MethodologyTray.Show(IReadOnlyList<int>, int)
+  fullName: UI.MethodologyTray.Show(System.Collections.Generic.IReadOnlyList<int>, int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/MethodologyTray.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Show
+    path: ../Research Frenzy!/Assets/Scripts/UI/MethodologyTray.cs
+    startLine: 35
+  namespace: UI
+  summary: puts the methods on the buttons and hides the spare ones. buttons past "unlocked" are greyed out
+  example: []
+  syntax:
+    content: public void Show(IReadOnlyList<int> methodIds, int unlocked = 2147483647)
+    parameters:
+    - id: methodIds
+      type: System.Collections.Generic.IReadOnlyList{System.Int32}
+    - id: unlocked
+      type: System.Int32
+    content.vb: Public Sub Show(methodIds As IReadOnlyList(Of Integer), unlocked As Integer = 2147483647)
+  overload: UI.MethodologyTray.Show*
+  nameWithType.vb: MethodologyTray.Show(IReadOnlyList(Of Integer), Integer)
+  fullName.vb: UI.MethodologyTray.Show(System.Collections.Generic.IReadOnlyList(Of Integer), Integer)
+  name.vb: Show(IReadOnlyList(Of Integer), Integer)
+- uid: UI.MethodologyTray.GetId(System.Int32)
+  commentId: M:UI.MethodologyTray.GetId(System.Int32)
+  id: GetId(System.Int32)
+  parent: UI.MethodologyTray
+  langs:
+  - csharp
+  - vb
+  name: GetId(int)
+  nameWithType: MethodologyTray.GetId(int)
+  fullName: UI.MethodologyTray.GetId(int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/MethodologyTray.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: GetId
+    path: ../Research Frenzy!/Assets/Scripts/UI/MethodologyTray.cs
+    startLine: 59
+  namespace: UI
+  summary: methodology id on a button, or -1
+  example: []
+  syntax:
+    content: public int GetId(int index)
+    parameters:
+    - id: index
+      type: System.Int32
+    return:
+      type: System.Int32
+    content.vb: Public Function GetId(index As Integer) As Integer
+  overload: UI.MethodologyTray.GetId*
+  nameWithType.vb: MethodologyTray.GetId(Integer)
+  fullName.vb: UI.MethodologyTray.GetId(Integer)
+  name.vb: GetId(Integer)
+- uid: UI.MethodologyTray.SetSelected(System.Int32)
+  commentId: M:UI.MethodologyTray.SetSelected(System.Int32)
+  id: SetSelected(System.Int32)
+  parent: UI.MethodologyTray
+  langs:
+  - csharp
+  - vb
+  name: SetSelected(int)
+  nameWithType: MethodologyTray.SetSelected(int)
+  fullName: UI.MethodologyTray.SetSelected(int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/MethodologyTray.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: SetSelected
+    path: ../Research Frenzy!/Assets/Scripts/UI/MethodologyTray.cs
+    startLine: 67
+  namespace: UI
+  summary: adds the "selected" class from ResearcherMethodologyComponent.uss to one button (-1 clears it)
+  example: []
+  syntax:
+    content: public void SetSelected(int index)
+    parameters:
+    - id: index
+      type: System.Int32
+    content.vb: Public Sub SetSelected(index As Integer)
+  overload: UI.MethodologyTray.SetSelected*
+  nameWithType.vb: MethodologyTray.SetSelected(Integer)
+  fullName.vb: UI.MethodologyTray.SetSelected(Integer)
+  name.vb: SetSelected(Integer)
+references:
+- uid: UI
+  commentId: N:UI
+  href: UI.html
+  name: UI
+  nameWithType: UI
+  fullName: UI
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: UI.MethodologyTray.#ctor*
+  commentId: Overload:UI.MethodologyTray.#ctor
+  href: UI.MethodologyTray.html#UI_MethodologyTray__ctor_VisualElement_System_Action_System_Int32__
+  name: MethodologyTray
+  nameWithType: MethodologyTray.MethodologyTray
+  fullName: UI.MethodologyTray.MethodologyTray
+  nameWithType.vb: MethodologyTray.New
+  fullName.vb: UI.MethodologyTray.New
+  name.vb: New
+- uid: VisualElement
+  isExternal: true
+  name: VisualElement
+  nameWithType: VisualElement
+  fullName: VisualElement
+- uid: System.Action{System.Int32}
+  commentId: T:System.Action{System.Int32}
+  parent: System
+  definition: System.Action`1
+  href: https://learn.microsoft.com/dotnet/api/system.action-1
+  name: Action<int>
+  nameWithType: Action<int>
+  fullName: System.Action<int>
+  nameWithType.vb: Action(Of Integer)
+  fullName.vb: System.Action(Of Integer)
+  name.vb: Action(Of Integer)
+  spec.csharp:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: '>'
+  spec.vb:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: System.Action`1
+  commentId: T:System.Action`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.action-1
+  name: Action<T>
+  nameWithType: Action<T>
+  fullName: System.Action<T>
+  nameWithType.vb: Action(Of T)
+  fullName.vb: System.Action(Of T)
+  name.vb: Action(Of T)
+  spec.csharp:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: UI.MethodologyTray.Show*
+  commentId: Overload:UI.MethodologyTray.Show
+  href: UI.MethodologyTray.html#UI_MethodologyTray_Show_System_Collections_Generic_IReadOnlyList_System_Int32__System_Int32_
+  name: Show
+  nameWithType: MethodologyTray.Show
+  fullName: UI.MethodologyTray.Show
+- uid: System.Collections.Generic.IReadOnlyList{System.Int32}
+  commentId: T:System.Collections.Generic.IReadOnlyList{System.Int32}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<int>
+  nameWithType: IReadOnlyList<int>
+  fullName: System.Collections.Generic.IReadOnlyList<int>
+  nameWithType.vb: IReadOnlyList(Of Integer)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of Integer)
+  name.vb: IReadOnlyList(Of Integer)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: System.Collections.Generic.IReadOnlyList`1
+  commentId: T:System.Collections.Generic.IReadOnlyList`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<T>
+  nameWithType: IReadOnlyList<T>
+  fullName: System.Collections.Generic.IReadOnlyList<T>
+  nameWithType.vb: IReadOnlyList(Of T)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of T)
+  name.vb: IReadOnlyList(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: UI.MethodologyTray.GetId*
+  commentId: Overload:UI.MethodologyTray.GetId
+  href: UI.MethodologyTray.html#UI_MethodologyTray_GetId_System_Int32_
+  name: GetId
+  nameWithType: MethodologyTray.GetId
+  fullName: UI.MethodologyTray.GetId
+- uid: UI.MethodologyTray.SetSelected*
+  commentId: Overload:UI.MethodologyTray.SetSelected
+  href: UI.MethodologyTray.html#UI_MethodologyTray_SetSelected_System_Int32_
+  name: SetSelected
+  nameWithType: MethodologyTray.SetSelected
+  fullName: UI.MethodologyTray.SetSelected

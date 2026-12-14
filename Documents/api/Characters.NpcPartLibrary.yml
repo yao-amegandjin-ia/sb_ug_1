@@ -1,0 +1,567 @@
+### YamlMime:ManagedReference
+items:
+- uid: Characters.NpcPartLibrary
+  commentId: T:Characters.NpcPartLibrary
+  id: NpcPartLibrary
+  parent: Characters
+  children:
+  - Characters.NpcPartLibrary.BodyTypes
+  - Characters.NpcPartLibrary.CombinationCount
+  - Characters.NpcPartLibrary.FramesPerSecond(Characters.NpcAnimState)
+  - Characters.NpcPartLibrary.GetBody(Characters.NpcLook)
+  - Characters.NpcPartLibrary.GetHair(Characters.NpcLook)
+  - Characters.NpcPartLibrary.GetPants(Characters.NpcLook)
+  - Characters.NpcPartLibrary.GetShirt(Characters.NpcLook)
+  - Characters.NpcPartLibrary.RandomLook(System.Random)
+  - Characters.NpcPartLibrary.StandingFrame
+  langs:
+  - csharp
+  - vb
+  name: NpcPartLibrary
+  nameWithType: NpcPartLibrary
+  fullName: Characters.NpcPartLibrary
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/NpcPartLibrary.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: NpcPartLibrary
+    path: ../Research Frenzy!/Assets/Scripts/Characters/NpcPartLibrary.cs
+    startLine: 54
+  namespace: Characters
+  summary: >-
+    Every part an NPC can be made from, grouped by BODY TYPE (e.g. Female, Male), plus the animation speeds.
+
+    There is ONE of these for the whole game. Clients and Researchers both use it, and so do the two generators
+
+    (they pick random numbers into these lists) and every NpcAnimator (it turns the numbers back into sprites).
+  remarks: >-
+    Make it with: Project window &gt; right click &gt; Create &gt; Research Frenzy &gt; NPC Part Library.
+
+
+    BODY TYPES: female and male sprites are drawn differently (different shapes, frame counts, hair styles), so a
+
+    female shirt won't fit a male body. Each Body Type has its OWN four lists. A look first picks a body type,
+
+    then picks every part from THAT type's lists, so the parts always match the body.
+
+
+    Adding a new hairstyle = make an NpcPartSet for it and add it to that body type's Hair list. No code changes.
+
+
+    IMPORTANT: an NPC's look is saved as POSITIONS in these lists. Add new parts / body types to the END of a list.
+
+    Re-ordering or removing entries changes how already-saved NPCs look (they won't break, just change clothes).
+  example: []
+  syntax:
+    content: 'public class NpcPartLibrary : ScriptableObject'
+    content.vb: Public Class NpcPartLibrary Inherits ScriptableObject
+  inheritance:
+  - System.Object
+- uid: Characters.NpcPartLibrary.StandingFrame
+  commentId: P:Characters.NpcPartLibrary.StandingFrame
+  id: StandingFrame
+  parent: Characters.NpcPartLibrary
+  langs:
+  - csharp
+  - vb
+  name: StandingFrame
+  nameWithType: NpcPartLibrary.StandingFrame
+  fullName: Characters.NpcPartLibrary.StandingFrame
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/NpcPartLibrary.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: StandingFrame
+    path: ../Research Frenzy!/Assets/Scripts/Characters/NpcPartLibrary.cs
+    startLine: 76
+  namespace: Characters
+  summary: The walk frame used while standing still.
+  example: []
+  syntax:
+    content: public int StandingFrame { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property StandingFrame As Integer
+  overload: Characters.NpcPartLibrary.StandingFrame*
+- uid: Characters.NpcPartLibrary.BodyTypes
+  commentId: P:Characters.NpcPartLibrary.BodyTypes
+  id: BodyTypes
+  parent: Characters.NpcPartLibrary
+  langs:
+  - csharp
+  - vb
+  name: BodyTypes
+  nameWithType: NpcPartLibrary.BodyTypes
+  fullName: Characters.NpcPartLibrary.BodyTypes
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/NpcPartLibrary.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: BodyTypes
+    path: ../Research Frenzy!/Assets/Scripts/Characters/NpcPartLibrary.cs
+    startLine: 78
+  namespace: Characters
+  summary: Every body type and its parts.
+  example: []
+  syntax:
+    content: public IReadOnlyList<NpcBodyTypeParts> BodyTypes { get; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyList{Characters.NpcBodyTypeParts}
+    content.vb: Public ReadOnly Property BodyTypes As IReadOnlyList(Of NpcBodyTypeParts)
+  overload: Characters.NpcPartLibrary.BodyTypes*
+- uid: Characters.NpcPartLibrary.GetBody(Characters.NpcLook)
+  commentId: M:Characters.NpcPartLibrary.GetBody(Characters.NpcLook)
+  id: GetBody(Characters.NpcLook)
+  parent: Characters.NpcPartLibrary
+  langs:
+  - csharp
+  - vb
+  name: GetBody(NpcLook)
+  nameWithType: NpcPartLibrary.GetBody(NpcLook)
+  fullName: Characters.NpcPartLibrary.GetBody(Characters.NpcLook)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/NpcPartLibrary.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: GetBody
+    path: ../Research Frenzy!/Assets/Scripts/Characters/NpcPartLibrary.cs
+    startLine: 83
+  namespace: Characters
+  summary: the parts for this look, always from the look's own body type
+  example: []
+  syntax:
+    content: public NpcPartSet GetBody(NpcLook look)
+    parameters:
+    - id: look
+      type: Characters.NpcLook
+    return:
+      type: Characters.NpcPartSet
+    content.vb: Public Function GetBody(look As NpcLook) As NpcPartSet
+  overload: Characters.NpcPartLibrary.GetBody*
+- uid: Characters.NpcPartLibrary.GetHair(Characters.NpcLook)
+  commentId: M:Characters.NpcPartLibrary.GetHair(Characters.NpcLook)
+  id: GetHair(Characters.NpcLook)
+  parent: Characters.NpcPartLibrary
+  langs:
+  - csharp
+  - vb
+  name: GetHair(NpcLook)
+  nameWithType: NpcPartLibrary.GetHair(NpcLook)
+  fullName: Characters.NpcPartLibrary.GetHair(Characters.NpcLook)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/NpcPartLibrary.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: GetHair
+    path: ../Research Frenzy!/Assets/Scripts/Characters/NpcPartLibrary.cs
+    startLine: 85
+  namespace: Characters
+  summary: The hair frames for this look, or null if it doesn't exist.
+  example: []
+  syntax:
+    content: public NpcPartSet GetHair(NpcLook look)
+    parameters:
+    - id: look
+      type: Characters.NpcLook
+    return:
+      type: Characters.NpcPartSet
+    content.vb: Public Function GetHair(look As NpcLook) As NpcPartSet
+  overload: Characters.NpcPartLibrary.GetHair*
+- uid: Characters.NpcPartLibrary.GetShirt(Characters.NpcLook)
+  commentId: M:Characters.NpcPartLibrary.GetShirt(Characters.NpcLook)
+  id: GetShirt(Characters.NpcLook)
+  parent: Characters.NpcPartLibrary
+  langs:
+  - csharp
+  - vb
+  name: GetShirt(NpcLook)
+  nameWithType: NpcPartLibrary.GetShirt(NpcLook)
+  fullName: Characters.NpcPartLibrary.GetShirt(Characters.NpcLook)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/NpcPartLibrary.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: GetShirt
+    path: ../Research Frenzy!/Assets/Scripts/Characters/NpcPartLibrary.cs
+    startLine: 87
+  namespace: Characters
+  summary: The shirt frames for this look, or null if it doesn't exist.
+  example: []
+  syntax:
+    content: public NpcPartSet GetShirt(NpcLook look)
+    parameters:
+    - id: look
+      type: Characters.NpcLook
+    return:
+      type: Characters.NpcPartSet
+    content.vb: Public Function GetShirt(look As NpcLook) As NpcPartSet
+  overload: Characters.NpcPartLibrary.GetShirt*
+- uid: Characters.NpcPartLibrary.GetPants(Characters.NpcLook)
+  commentId: M:Characters.NpcPartLibrary.GetPants(Characters.NpcLook)
+  id: GetPants(Characters.NpcLook)
+  parent: Characters.NpcPartLibrary
+  langs:
+  - csharp
+  - vb
+  name: GetPants(NpcLook)
+  nameWithType: NpcPartLibrary.GetPants(NpcLook)
+  fullName: Characters.NpcPartLibrary.GetPants(Characters.NpcLook)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/NpcPartLibrary.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: GetPants
+    path: ../Research Frenzy!/Assets/Scripts/Characters/NpcPartLibrary.cs
+    startLine: 89
+  namespace: Characters
+  summary: The pants frames for this look, or null if it doesn't exist.
+  example: []
+  syntax:
+    content: public NpcPartSet GetPants(NpcLook look)
+    parameters:
+    - id: look
+      type: Characters.NpcLook
+    return:
+      type: Characters.NpcPartSet
+    content.vb: Public Function GetPants(look As NpcLook) As NpcPartSet
+  overload: Characters.NpcPartLibrary.GetPants*
+- uid: Characters.NpcPartLibrary.FramesPerSecond(Characters.NpcAnimState)
+  commentId: M:Characters.NpcPartLibrary.FramesPerSecond(Characters.NpcAnimState)
+  id: FramesPerSecond(Characters.NpcAnimState)
+  parent: Characters.NpcPartLibrary
+  langs:
+  - csharp
+  - vb
+  name: FramesPerSecond(NpcAnimState)
+  nameWithType: NpcPartLibrary.FramesPerSecond(NpcAnimState)
+  fullName: Characters.NpcPartLibrary.FramesPerSecond(Characters.NpcAnimState)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/NpcPartLibrary.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: FramesPerSecond
+    path: ../Research Frenzy!/Assets/Scripts/Characters/NpcPartLibrary.cs
+    startLine: 92
+  namespace: Characters
+  summary: Playback speed for an animation state.
+  example: []
+  syntax:
+    content: public float FramesPerSecond(NpcAnimState state)
+    parameters:
+    - id: state
+      type: Characters.NpcAnimState
+    return:
+      type: System.Single
+    content.vb: Public Function FramesPerSecond(state As NpcAnimState) As Single
+  overload: Characters.NpcPartLibrary.FramesPerSecond*
+- uid: Characters.NpcPartLibrary.RandomLook(System.Random)
+  commentId: M:Characters.NpcPartLibrary.RandomLook(System.Random)
+  id: RandomLook(System.Random)
+  parent: Characters.NpcPartLibrary
+  langs:
+  - csharp
+  - vb
+  name: RandomLook(Random)
+  nameWithType: NpcPartLibrary.RandomLook(Random)
+  fullName: Characters.NpcPartLibrary.RandomLook(System.Random)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/NpcPartLibrary.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: RandomLook
+    path: ../Research Frenzy!/Assets/Scripts/Characters/NpcPartLibrary.cs
+    startLine: 107
+  namespace: Characters
+  summary: >-
+    A random look. Pass a seeded System.Random (GameSeed.CreateRandom) so the same seed always gives the same NPCs.
+
+    Picks the body type first (using each type's Chance), then body, hair, shirt, pants from THAT type's lists,
+
+    always in that order.
+  example: []
+  syntax:
+    content: public NpcLook RandomLook(Random rng)
+    parameters:
+    - id: rng
+      type: System.Random
+    return:
+      type: Characters.NpcLook
+    content.vb: Public Function RandomLook(rng As Random) As NpcLook
+  overload: Characters.NpcPartLibrary.RandomLook*
+- uid: Characters.NpcPartLibrary.CombinationCount
+  commentId: P:Characters.NpcPartLibrary.CombinationCount
+  id: CombinationCount
+  parent: Characters.NpcPartLibrary
+  langs:
+  - csharp
+  - vb
+  name: CombinationCount
+  nameWithType: NpcPartLibrary.CombinationCount
+  fullName: Characters.NpcPartLibrary.CombinationCount
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/NpcPartLibrary.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: CombinationCount
+    path: ../Research Frenzy!/Assets/Scripts/Characters/NpcPartLibrary.cs
+    startLine: 122
+  namespace: Characters
+  summary: How many different looks the library can make, over all body types (for "avoid twins" checks).
+  example: []
+  syntax:
+    content: public int CombinationCount { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property CombinationCount As Integer
+  overload: Characters.NpcPartLibrary.CombinationCount*
+references:
+- uid: Characters
+  commentId: N:Characters
+  href: Characters.html
+  name: Characters
+  nameWithType: Characters
+  fullName: Characters
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Characters.NpcPartLibrary.StandingFrame*
+  commentId: Overload:Characters.NpcPartLibrary.StandingFrame
+  href: Characters.NpcPartLibrary.html#Characters_NpcPartLibrary_StandingFrame
+  name: StandingFrame
+  nameWithType: NpcPartLibrary.StandingFrame
+  fullName: Characters.NpcPartLibrary.StandingFrame
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: Characters.NpcPartLibrary.BodyTypes*
+  commentId: Overload:Characters.NpcPartLibrary.BodyTypes
+  href: Characters.NpcPartLibrary.html#Characters_NpcPartLibrary_BodyTypes
+  name: BodyTypes
+  nameWithType: NpcPartLibrary.BodyTypes
+  fullName: Characters.NpcPartLibrary.BodyTypes
+- uid: System.Collections.Generic.IReadOnlyList{Characters.NpcBodyTypeParts}
+  commentId: T:System.Collections.Generic.IReadOnlyList{Characters.NpcBodyTypeParts}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<NpcBodyTypeParts>
+  nameWithType: IReadOnlyList<NpcBodyTypeParts>
+  fullName: System.Collections.Generic.IReadOnlyList<Characters.NpcBodyTypeParts>
+  nameWithType.vb: IReadOnlyList(Of NpcBodyTypeParts)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of Characters.NpcBodyTypeParts)
+  name.vb: IReadOnlyList(Of NpcBodyTypeParts)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: Characters.NpcBodyTypeParts
+    name: NpcBodyTypeParts
+    href: Characters.NpcBodyTypeParts.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Characters.NpcBodyTypeParts
+    name: NpcBodyTypeParts
+    href: Characters.NpcBodyTypeParts.html
+  - name: )
+- uid: System.Collections.Generic.IReadOnlyList`1
+  commentId: T:System.Collections.Generic.IReadOnlyList`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<T>
+  nameWithType: IReadOnlyList<T>
+  fullName: System.Collections.Generic.IReadOnlyList<T>
+  nameWithType.vb: IReadOnlyList(Of T)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of T)
+  name.vb: IReadOnlyList(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: Characters.NpcPartLibrary.GetBody*
+  commentId: Overload:Characters.NpcPartLibrary.GetBody
+  href: Characters.NpcPartLibrary.html#Characters_NpcPartLibrary_GetBody_Characters_NpcLook_
+  name: GetBody
+  nameWithType: NpcPartLibrary.GetBody
+  fullName: Characters.NpcPartLibrary.GetBody
+- uid: Characters.NpcLook
+  commentId: T:Characters.NpcLook
+  parent: Characters
+  href: Characters.NpcLook.html
+  name: NpcLook
+  nameWithType: NpcLook
+  fullName: Characters.NpcLook
+- uid: Characters.NpcPartSet
+  commentId: T:Characters.NpcPartSet
+  parent: Characters
+  href: Characters.NpcPartSet.html
+  name: NpcPartSet
+  nameWithType: NpcPartSet
+  fullName: Characters.NpcPartSet
+- uid: Characters.NpcPartLibrary.GetHair*
+  commentId: Overload:Characters.NpcPartLibrary.GetHair
+  href: Characters.NpcPartLibrary.html#Characters_NpcPartLibrary_GetHair_Characters_NpcLook_
+  name: GetHair
+  nameWithType: NpcPartLibrary.GetHair
+  fullName: Characters.NpcPartLibrary.GetHair
+- uid: Characters.NpcPartLibrary.GetShirt*
+  commentId: Overload:Characters.NpcPartLibrary.GetShirt
+  href: Characters.NpcPartLibrary.html#Characters_NpcPartLibrary_GetShirt_Characters_NpcLook_
+  name: GetShirt
+  nameWithType: NpcPartLibrary.GetShirt
+  fullName: Characters.NpcPartLibrary.GetShirt
+- uid: Characters.NpcPartLibrary.GetPants*
+  commentId: Overload:Characters.NpcPartLibrary.GetPants
+  href: Characters.NpcPartLibrary.html#Characters_NpcPartLibrary_GetPants_Characters_NpcLook_
+  name: GetPants
+  nameWithType: NpcPartLibrary.GetPants
+  fullName: Characters.NpcPartLibrary.GetPants
+- uid: Characters.NpcPartLibrary.FramesPerSecond*
+  commentId: Overload:Characters.NpcPartLibrary.FramesPerSecond
+  href: Characters.NpcPartLibrary.html#Characters_NpcPartLibrary_FramesPerSecond_Characters_NpcAnimState_
+  name: FramesPerSecond
+  nameWithType: NpcPartLibrary.FramesPerSecond
+  fullName: Characters.NpcPartLibrary.FramesPerSecond
+- uid: Characters.NpcAnimState
+  commentId: T:Characters.NpcAnimState
+  parent: Characters
+  href: Characters.NpcAnimState.html
+  name: NpcAnimState
+  nameWithType: NpcAnimState
+  fullName: Characters.NpcAnimState
+- uid: System.Single
+  commentId: T:System.Single
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.single
+  name: float
+  nameWithType: float
+  fullName: float
+  nameWithType.vb: Single
+  fullName.vb: Single
+  name.vb: Single
+- uid: Characters.NpcPartLibrary.RandomLook*
+  commentId: Overload:Characters.NpcPartLibrary.RandomLook
+  href: Characters.NpcPartLibrary.html#Characters_NpcPartLibrary_RandomLook_System_Random_
+  name: RandomLook
+  nameWithType: NpcPartLibrary.RandomLook
+  fullName: Characters.NpcPartLibrary.RandomLook
+- uid: System.Random
+  commentId: T:System.Random
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.random
+  name: Random
+  nameWithType: Random
+  fullName: System.Random
+- uid: Characters.NpcPartLibrary.CombinationCount*
+  commentId: Overload:Characters.NpcPartLibrary.CombinationCount
+  href: Characters.NpcPartLibrary.html#Characters_NpcPartLibrary_CombinationCount
+  name: CombinationCount
+  nameWithType: NpcPartLibrary.CombinationCount
+  fullName: Characters.NpcPartLibrary.CombinationCount

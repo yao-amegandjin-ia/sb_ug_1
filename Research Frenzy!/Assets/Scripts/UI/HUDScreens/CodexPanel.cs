@@ -1,8 +1,3 @@
-// CodexPanel - left side panel that lists every research method.
-// clicking a method opens its description under it. only one can be open at a time.
-// the three approaches (QN / QL / MM) are listed first, under their own heading, then the methods.
-// Their text comes from ApproachLibrary, the same place the match screen gets it.
-
 using System.Collections.Generic;
 using GameDataObjects;
 using UnityEngine;
@@ -10,16 +5,25 @@ using UnityEngine.UIElements;
 
 namespace UI.HUDScreens
 {
+    /// <summary>
+    /// Left side panel that lists every research method.
+    /// clicking a method opens its description under it. only one can be open at a time.
+    /// the three approaches (QN / QL / MM) are listed first, under their own heading, then the methods.
+    /// Their text comes from ApproachLibrary, the same place the match screen gets it.
+    /// </summary>
     public class CodexPanel : GamePanel
     {
         List<Button> rows = new List<Button>();
         List<Label> texts = new List<Label>();
         int openIndex = -1;
 
+        /// <inheritdoc/>
         protected override string PanelName => "codex";
 
+        /// <summary>Shows the codex.</summary>
         public void Open() => Show();
 
+        /// <inheritdoc/>
         protected override void BindPanel(VisualElement root)
         {
             HookButton("codex-close", Close);

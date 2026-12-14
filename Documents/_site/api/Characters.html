@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Namespace Characters | Research Frenzy </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Namespace Characters | Research Frenzy ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Research Frenzy">
+            Research Frenzy
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Characters">
+
+  <h1 id="Characters" data-uid="Characters" class="text-break">Namespace Characters</h1>
+  <div class="markdown level0 summary"></div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="markdown level0 remarks"></div>
+
+    <h3 id="classes">
+Classes
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Characters.FloorClick.html">FloorClick</a></dt>
+      <dd><p>Goes on the floor tilemap.
+clicking the floor tells the player where to walk.
+tilemap collider needs Geometry Type = Polygons or only the edges get clicks.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Characters.NpcAnimator.html">NpcAnimator</a></dt>
+      <dd><p>Plays the layered walk / idle / talk animation for one NPC (a Client or a Researcher).</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Characters.NpcBodyTypeParts.html">NpcBodyTypeParts</a></dt>
+      <dd><p>One body type's parts (e.g. everything drawn for the female body). Shows as a foldout in the Inspector.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Characters.NpcPartLibrary.html">NpcPartLibrary</a></dt>
+      <dd><p>Every part an NPC can be made from, grouped by BODY TYPE (e.g. Female, Male), plus the animation speeds.
+There is ONE of these for the whole game. Clients and Researchers both use it, and so do the two generators
+(they pick random numbers into these lists) and every NpcAnimator (it turns the numbers back into sprites).</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Characters.NpcPartSet.html">NpcPartSet</a></dt>
+      <dd><p>ONE variant of ONE layer, e.g. &quot;Black hair&quot;, &quot;Dark brown body&quot;, &quot;Red shirt&quot;.
+It holds that variant's animation frames: the sliced sprites from its walk / idle / talk strips.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Characters.PlayerMover.html">PlayerMover</a></dt>
+      <dd><p>Moves the player character: click to walk, or walk up to something and get a callback on arrival.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Characters.RoleIcon.html">RoleIcon</a></dt>
+      <dd><p>RoleIcon: a small icon that floats above a character so the player can tell at a glance who is who.
+Player     -&gt; gold arrow       (RoleIcon_Player.png)
+Client     -&gt; blue &quot;?&quot; bubble  (RoleIcon_Client.png)
+Researcher -&gt; purple flask     (RoleIcon_Researcher.png)
+Put it on the ROOT of the Player, the Client prefab and the Researcher prefab, and drag the matching PNG into Icon.
+It makes its own child object with a SpriteRenderer, so there's nothing else to set up.
+The icon is a child, so it moves with the character, and it gently bobs up and down so it reads as UI.</p>
+</dd>
+    </dl>
+    <h3 id="structs">
+Structs
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Characters.NpcLook.html">NpcLook</a></dt>
+      <dd><p>WHICH parts an NPC is wearing. Five numbers: the body type (Female / Male) and one per layer.
+bodyType picks an entry in the NpcPartLibrary's Body Types list. The other four are positions in THAT type's
+lists (body 0 = the first Body of that type, and so on), so a male body only ever gets male hair and clothes.</p>
+</dd>
+    </dl>
+    <h3 id="enums">
+Enums
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Characters.NpcAnimState.html">NpcAnimState</a></dt>
+      <dd><p>The three animations every NPC part can have. NpcAnimator picks one every frame.</p>
+</dd>
+    </dl>
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

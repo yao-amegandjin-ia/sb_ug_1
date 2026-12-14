@@ -1,0 +1,417 @@
+### YamlMime:ManagedReference
+items:
+- uid: Researchers.Researcher
+  commentId: T:Researchers.Researcher
+  id: Researcher
+  parent: Researchers
+  children:
+  - Researchers.Researcher.Bind(Researchers.ResearcherData,Researchers.Cubicle)
+  - Researchers.Researcher.ClientSpot
+  - Researchers.Researcher.Cubicle
+  - Researchers.Researcher.Data
+  - Researchers.Researcher.OnPointerClick(PointerEventData)
+  - Researchers.Researcher.PlayerSpot
+  - Researchers.Researcher.matchScreen
+  - Researchers.Researcher.player
+  langs:
+  - csharp
+  - vb
+  name: Researcher
+  nameWithType: Researcher
+  fullName: Researchers.Researcher
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/Researcher.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Researcher
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/Researcher.cs
+    startLine: 16
+  namespace: Researchers
+  summary: >-
+    Prefab component for researcher.
+
+    This holds no data or logic, ResearcherData.cs holds all of that.
+
+    This component displays what is in ResearcherData.cs.
+
+    The prefab is the same for all researchers.
+
+    Bind() applies the ResearcherData to this object, making each Researcher different.
+  example: []
+  syntax:
+    content: 'public class Researcher : MonoBehaviour, IPointerClickHandler'
+    content.vb: Public Class Researcher Inherits MonoBehaviour Implements IPointerClickHandler
+  inheritance:
+  - System.Object
+  implements:
+  - IPointerClickHandler
+- uid: Researchers.Researcher.Data
+  commentId: P:Researchers.Researcher.Data
+  id: Data
+  parent: Researchers.Researcher
+  langs:
+  - csharp
+  - vb
+  name: Data
+  nameWithType: Researcher.Data
+  fullName: Researchers.Researcher.Data
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/Researcher.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Data
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/Researcher.cs
+    startLine: 28
+  namespace: Researchers
+  summary: This researcher's data.
+  example: []
+  syntax:
+    content: public ResearcherData Data { get; }
+    parameters: []
+    return:
+      type: Researchers.ResearcherData
+    content.vb: Public ReadOnly Property Data As ResearcherData
+  overload: Researchers.Researcher.Data*
+- uid: Researchers.Researcher.matchScreen
+  commentId: F:Researchers.Researcher.matchScreen
+  id: matchScreen
+  parent: Researchers.Researcher
+  langs:
+  - csharp
+  - vb
+  name: matchScreen
+  nameWithType: Researcher.matchScreen
+  fullName: Researchers.Researcher.matchScreen
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/Researcher.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: matchScreen
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/Researcher.cs
+    startLine: 32
+  namespace: Researchers
+  summary: The match screen opened when a client is brought here.
+  example: []
+  syntax:
+    content: public MethodMatchScreen matchScreen
+    return:
+      type: UI.ClientScreens.MethodMatchScreen
+    content.vb: Public matchScreen As MethodMatchScreen
+- uid: Researchers.Researcher.player
+  commentId: F:Researchers.Researcher.player
+  id: player
+  parent: Researchers.Researcher
+  langs:
+  - csharp
+  - vb
+  name: player
+  nameWithType: Researcher.player
+  fullName: Researchers.Researcher.player
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/Researcher.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: player
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/Researcher.cs
+    startLine: 34
+  namespace: Researchers
+  summary: The player.
+  example: []
+  syntax:
+    content: public PlayerMover player
+    return:
+      type: Characters.PlayerMover
+    content.vb: Public player As PlayerMover
+- uid: Researchers.Researcher.Cubicle
+  commentId: P:Researchers.Researcher.Cubicle
+  id: Cubicle
+  parent: Researchers.Researcher
+  langs:
+  - csharp
+  - vb
+  name: Cubicle
+  nameWithType: Researcher.Cubicle
+  fullName: Researchers.Researcher.Cubicle
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/Researcher.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Cubicle
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/Researcher.cs
+    startLine: 41
+  namespace: Researchers
+  summary: The cubicle this researcher sits at. The ResearcherSpawner hands it in (Bind).
+  example: []
+  syntax:
+    content: public Cubicle Cubicle { get; }
+    parameters: []
+    return:
+      type: Researchers.Cubicle
+    content.vb: Public Property Cubicle As Cubicle
+  overload: Researchers.Researcher.Cubicle*
+- uid: Researchers.Researcher.PlayerSpot
+  commentId: P:Researchers.Researcher.PlayerSpot
+  id: PlayerSpot
+  parent: Researchers.Researcher
+  langs:
+  - csharp
+  - vb
+  name: PlayerSpot
+  nameWithType: Researcher.PlayerSpot
+  fullName: Researchers.Researcher.PlayerSpot
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/Researcher.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: PlayerSpot
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/Researcher.cs
+    startLine: 47
+  namespace: Researchers
+  summary: >-
+    where the player and the client stand: set on each Cubicle in the scene. A researcher with no cubicle
+
+    (placed in a scene by hand, for testing) uses its own position
+  example: []
+  syntax:
+    content: public Transform PlayerSpot { get; }
+    parameters: []
+    return:
+      type: Transform
+    content.vb: Public ReadOnly Property PlayerSpot As Transform
+  overload: Researchers.Researcher.PlayerSpot*
+- uid: Researchers.Researcher.ClientSpot
+  commentId: P:Researchers.Researcher.ClientSpot
+  id: ClientSpot
+  parent: Researchers.Researcher
+  langs:
+  - csharp
+  - vb
+  name: ClientSpot
+  nameWithType: Researcher.ClientSpot
+  fullName: Researchers.Researcher.ClientSpot
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/Researcher.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ClientSpot
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/Researcher.cs
+    startLine: 49
+  namespace: Researchers
+  summary: "Where a client stands: the cubicle's spot, or this object."
+  example: []
+  syntax:
+    content: public Transform ClientSpot { get; }
+    parameters: []
+    return:
+      type: Transform
+    content.vb: Public ReadOnly Property ClientSpot As Transform
+  overload: Researchers.Researcher.ClientSpot*
+- uid: Researchers.Researcher.Bind(Researchers.ResearcherData,Researchers.Cubicle)
+  commentId: M:Researchers.Researcher.Bind(Researchers.ResearcherData,Researchers.Cubicle)
+  id: Bind(Researchers.ResearcherData,Researchers.Cubicle)
+  parent: Researchers.Researcher
+  langs:
+  - csharp
+  - vb
+  name: Bind(ResearcherData, Cubicle)
+  nameWithType: Researcher.Bind(ResearcherData, Cubicle)
+  fullName: Researchers.Researcher.Bind(Researchers.ResearcherData, Researchers.Cubicle)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/Researcher.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Bind
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/Researcher.cs
+    startLine: 68
+  namespace: Researchers
+  summary: >-
+    Makes this object represent the given researcher, sitting at the given cubicle (whose spots the player and
+
+    client walk to). Call right after instantiating.
+  example: []
+  syntax:
+    content: public void Bind(ResearcherData researcherData, Cubicle seat)
+    parameters:
+    - id: researcherData
+      type: Researchers.ResearcherData
+    - id: seat
+      type: Researchers.Cubicle
+    content.vb: Public Sub Bind(researcherData As ResearcherData, seat As Cubicle)
+  overload: Researchers.Researcher.Bind*
+- uid: Researchers.Researcher.OnPointerClick(PointerEventData)
+  commentId: M:Researchers.Researcher.OnPointerClick(PointerEventData)
+  id: OnPointerClick(PointerEventData)
+  parent: Researchers.Researcher
+  langs:
+  - csharp
+  - vb
+  name: OnPointerClick(PointerEventData)
+  nameWithType: Researcher.OnPointerClick(PointerEventData)
+  fullName: Researchers.Researcher.OnPointerClick(PointerEventData)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/Researcher.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: OnPointerClick
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/Researcher.cs
+    startLine: 96
+  namespace: Researchers
+  summary: only does something when you've brought a client over
+  example: []
+  syntax:
+    content: public void OnPointerClick(PointerEventData eventData)
+    parameters:
+    - id: eventData
+      type: PointerEventData
+    content.vb: Public Sub OnPointerClick(eventData As PointerEventData)
+  overload: Researchers.Researcher.OnPointerClick*
+references:
+- uid: Researchers
+  commentId: N:Researchers
+  href: Researchers.html
+  name: Researchers
+  nameWithType: Researchers
+  fullName: Researchers
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: IPointerClickHandler
+  isExternal: true
+  name: IPointerClickHandler
+  nameWithType: IPointerClickHandler
+  fullName: IPointerClickHandler
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Researchers.Researcher.Data*
+  commentId: Overload:Researchers.Researcher.Data
+  href: Researchers.Researcher.html#Researchers_Researcher_Data
+  name: Data
+  nameWithType: Researcher.Data
+  fullName: Researchers.Researcher.Data
+- uid: Researchers.ResearcherData
+  commentId: T:Researchers.ResearcherData
+  parent: Researchers
+  href: Researchers.ResearcherData.html
+  name: ResearcherData
+  nameWithType: ResearcherData
+  fullName: Researchers.ResearcherData
+- uid: UI.ClientScreens.MethodMatchScreen
+  commentId: T:UI.ClientScreens.MethodMatchScreen
+  parent: UI.ClientScreens
+  href: UI.ClientScreens.MethodMatchScreen.html
+  name: MethodMatchScreen
+  nameWithType: MethodMatchScreen
+  fullName: UI.ClientScreens.MethodMatchScreen
+- uid: UI.ClientScreens
+  commentId: N:UI.ClientScreens
+  href: UI.html
+  name: UI.ClientScreens
+  nameWithType: UI.ClientScreens
+  fullName: UI.ClientScreens
+  spec.csharp:
+  - uid: UI
+    name: UI
+    href: UI.html
+  - name: .
+  - uid: UI.ClientScreens
+    name: ClientScreens
+    href: UI.ClientScreens.html
+  spec.vb:
+  - uid: UI
+    name: UI
+    href: UI.html
+  - name: .
+  - uid: UI.ClientScreens
+    name: ClientScreens
+    href: UI.ClientScreens.html
+- uid: Characters.PlayerMover
+  commentId: T:Characters.PlayerMover
+  parent: Characters
+  href: Characters.PlayerMover.html
+  name: PlayerMover
+  nameWithType: PlayerMover
+  fullName: Characters.PlayerMover
+- uid: Characters
+  commentId: N:Characters
+  href: Characters.html
+  name: Characters
+  nameWithType: Characters
+  fullName: Characters
+- uid: Researchers.Researcher.Cubicle*
+  commentId: Overload:Researchers.Researcher.Cubicle
+  href: Researchers.Researcher.html#Researchers_Researcher_Cubicle
+  name: Cubicle
+  nameWithType: Researcher.Cubicle
+  fullName: Researchers.Researcher.Cubicle
+- uid: Researchers.Cubicle
+  commentId: T:Researchers.Cubicle
+  parent: Researchers
+  href: Researchers.Cubicle.html
+  name: Cubicle
+  nameWithType: Cubicle
+  fullName: Researchers.Cubicle
+- uid: Researchers.Researcher.PlayerSpot*
+  commentId: Overload:Researchers.Researcher.PlayerSpot
+  href: Researchers.Researcher.html#Researchers_Researcher_PlayerSpot
+  name: PlayerSpot
+  nameWithType: Researcher.PlayerSpot
+  fullName: Researchers.Researcher.PlayerSpot
+- uid: Transform
+  isExternal: true
+  name: Transform
+  nameWithType: Transform
+  fullName: Transform
+- uid: Researchers.Researcher.ClientSpot*
+  commentId: Overload:Researchers.Researcher.ClientSpot
+  href: Researchers.Researcher.html#Researchers_Researcher_ClientSpot
+  name: ClientSpot
+  nameWithType: Researcher.ClientSpot
+  fullName: Researchers.Researcher.ClientSpot
+- uid: Researchers.Researcher.Bind*
+  commentId: Overload:Researchers.Researcher.Bind
+  href: Researchers.Researcher.html#Researchers_Researcher_Bind_Researchers_ResearcherData_Researchers_Cubicle_
+  name: Bind
+  nameWithType: Researcher.Bind
+  fullName: Researchers.Researcher.Bind
+- uid: Researchers.Researcher.OnPointerClick*
+  commentId: Overload:Researchers.Researcher.OnPointerClick
+  href: Researchers.Researcher.html#Researchers_Researcher_OnPointerClick_PointerEventData_
+  name: OnPointerClick
+  nameWithType: Researcher.OnPointerClick
+  fullName: Researchers.Researcher.OnPointerClick
+- uid: PointerEventData
+  isExternal: true
+  name: PointerEventData
+  nameWithType: PointerEventData
+  fullName: PointerEventData

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>API | Research Frenzy </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="API | Research Frenzy ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Research Frenzy">
+            Research Frenzy
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="api">API</h1>
+
+<p>Two interfaces matter to other teams: the <strong>REST save API</strong> the game calls, and the <strong>C# public API</strong> of the game code.</p>
+<h2 id="rest-save-api">REST save API</h2>
+<p>Client: <code>Assets/Scripts/Bootstrap/SaveSystem.cs</code>. Base URL: <code>GameInitializer._apiUrl</code> (currently <code>http://localhost:8080</code>). All bodies are JSON (Newtonsoft, snake_case). No authentication header is sent; the player is identified by <code>player_uuid</code>, currently a fixed test value in <code>GameInitializer._playerId</code>.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Method</th>
+<th>Path</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>GET</code></td>
+<td><code>/health</code></td>
+<td>Server check before every load and save</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>POST</code></td>
+<td><code>/sessions</code></td>
+<td>Create or resume a session</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>GET</code></td>
+<td><code>/sessions/{session_id}/save</code></td>
+<td>Load the save</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>PUT</code></td>
+<td><code>/sessions/{session_id}/save</code></td>
+<td>Write the save</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>PUT</code></td>
+<td><code>/sessions/{session_id}/quizzes/{quiz}</code></td>
+<td>Store quiz answers</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>POST</code></td>
+<td><code>/sessions/{session_id}/end</code></td>
+<td>Store the final player state</td>
+</tr>
+</tbody>
+</table>
+<h3 id="post-sessions">POST /sessions</h3>
+<p>Request (no player yet, the server creates one and a seed):</p>
+<pre><code class="lang-json">{}
+</code></pre>
+<p>Request (known player):</p>
+<pre><code class="lang-json">{ &quot;player_uuid&quot;: &quot;e0a63563-3f66-4407-b6b2-6529f9a17e57&quot;, &quot;seed&quot;: 12345 }
+</code></pre>
+<p>Response (<code>ApiSessionDto</code>):</p>
+<pre><code class="lang-json">{ &quot;session_id&quot;: &quot;…&quot;, &quot;player_uuid&quot;: &quot;…&quot;, &quot;last_played&quot;: &quot;2026-12-09T18:00:00&quot;, &quot;seed&quot;: 12345 }
+</code></pre>
+<h3 id="get-sessionssession_idsave">GET /sessions/{session_id}/save</h3>
+<ul>
+<li><code>200</code> → <code>ApiSaveDto</code> body (below).</li>
+<li><code>404</code> → no save yet; the game starts a fresh day 1.</li>
+</ul>
+<h3 id="put-sessionssession_idsave">PUT /sessions/{session_id}/save</h3>
+<p>Body (<code>ApiSaveDto</code>):</p>
+<pre><code class="lang-json">{
+  &quot;player&quot;: {
+    &quot;current_money&quot;: 350,
+    &quot;total_money_earned&quot;: 900,
+    &quot;current_day&quot;: 3,
+    &quot;study_results&quot;: { &quot;4&quot;: 2, &quot;7&quot;: 0 },
+    &quot;study_approaches&quot;: { &quot;4&quot;: 1 },
+    &quot;owned_upgrades&quot;: { &quot;0&quot;: 1 },
+    &quot;mid_game_quiz_taken&quot;: false,
+    &quot;game_over_count&quot;: 0,
+    &quot;game_over_pending&quot;: false,
+    &quot;requests_correct&quot;: 5,
+    &quot;requests_incorrect&quot;: 1,
+    &quot;quiz_correct&quot;: 0,
+    &quot;quiz_incorrect&quot;: 0
+  },
+  &quot;researchers&quot;: [
+    { &quot;researcher_id&quot;: 1, &quot;name&quot;: &quot;Ada Park&quot;, &quot;position&quot;: 1, &quot;experience&quot;: 2, &quot;speed&quot;: 2,
+      &quot;quality&quot;: 1, &quot;methodologies&quot;: [2, 5, 9, 1], &quot;skin&quot;: [0, 3, 1, 2, 0], &quot;is_starter&quot;: true }
+  ],
+  &quot;clients&quot;: [ { &quot;client_id&quot;: 12, &quot;request_id&quot;: 31, &quot;skin&quot;: [1, 0, 2, 1, 1] } ]
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>study_results</code></td>
+<td>request ID → methodology ID (0 = turned away)</td>
+</tr>
+<tr>
+<td><code>study_approaches</code></td>
+<td>request ID → <code>ResearchApproach</code> (0 None, 1 Quantitative, 2 Qualitative, 3 Mixed)</td>
+</tr>
+<tr>
+<td><code>owned_upgrades</code></td>
+<td>upgrade asset <code>id</code> → level. Shipped ids: 0 Clock, 1 Advertisements, 2 Waiting Area, 3 Magazines</td>
+</tr>
+<tr>
+<td><code>researchers[].position</code></td>
+<td>cubicle number, 0 = not hired</td>
+</tr>
+<tr>
+<td><code>researchers[].methodologies</code></td>
+<td>methodology IDs in unlock order (level N unlocks the first N)</td>
+</tr>
+<tr>
+<td><code>skin</code></td>
+<td><code>NpcLook</code> as <code>[body, hair, shirt, pants, bodyType]</code></td>
+</tr>
+<tr>
+<td><code>clients</code></td>
+<td>returning (&quot;come back tomorrow&quot;) clients only</td>
+</tr>
+</tbody>
+</table>
+<h3 id="put-sessionssession_idquizzesquiz">PUT /sessions/{session_id}/quizzes/{quiz}</h3>
+<p><code>{quiz}</code> is the <code>QuizType</code> name (<code>MidGame</code>, <code>PostGame</code>). Body: <code>{ &quot;responses&quot;: { &quot;&lt;questionId&gt;&quot;: &lt;optionIndex&gt; } }</code>. Implemented in <code>SaveSystem.SaveQuizData</code>; nothing in the game calls it yet.</p>
+<h3 id="post-sessionssession_idend">POST /sessions/{session_id}/end</h3>
+<p>Body: <code>{ &quot;player&quot;: &lt;ApiPlayerDto&gt; }</code>. Implemented in <code>SaveSystem.EndGame</code>; nothing in the game calls it yet.</p>
+<h3 id="error-handling">Error handling</h3>
+<p>Any non-success <code>UnityWebRequest</code> result throws (<code>ThrowIfFailed</code>).</p>
+<ul>
+<li>On <strong>startup</strong>, <code>GameInitializer</code> catches the failure, logs a warning and falls back to <code>LocalSaveSystem</code>.</li>
+<li>On <strong>save</strong>, <code>FirmController.SaveGame</code> catches it, logs <code>game_saved</code> with <code>success: false</code>, stores the message in <code>LastSaveError</code> (shown by the day summary) and returns <code>false</code>.</li>
+</ul>
+<h2 id="local-save-format">Local save format</h2>
+<p><code>LocalSaveSystem</code> stores the same <code>ApiSaveDto</code> inside a header:</p>
+<pre><code class="lang-json">{ &quot;version&quot;: 1, &quot;seed&quot;: 12345, &quot;saved_at_utc&quot;: &quot;2026-12-09T18:00:00Z&quot;, &quot;data&quot;: { /* ApiSaveDto */ } }
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Location</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Editor</td>
+<td><code>Assets/LocalSaves/save.json</code></td>
+</tr>
+<tr>
+<td>Desktop</td>
+<td><code>&lt;persistentDataPath&gt;/Saves/save.json</code></td>
+</tr>
+<tr>
+<td>WebGL</td>
+<td><code>localStorage[&quot;ResearchFrenzy/save.json&quot;]</code></td>
+</tr>
+</tbody>
+</table>
+<p>Also written: <code>mid-game.json</code>, <code>post-game.json</code>, <code>end-game.json</code>, and <code>save.broken.json</code> when a save can't be parsed.</p>
+<h2 id="c-public-api">C# public API</h2>
+<h3 id="persistence-contracts">Persistence contracts</h3>
+<pre><code class="lang-csharp">public interface ISaveSystem {
+    Awaitable SaveGame(SaveData saveData);
+    Awaitable&lt;SaveData&gt; LoadGame();
+    Awaitable EndGame(PlayerData finalPlayerState);
+    Awaitable SaveQuizData(QuizType quizType, Dictionary&lt;int, int&gt; responses);
+    Awaitable DeleteSave();
+}
+
+public interface ISaveStorage {
+    bool Exists(string name); string Read(string name);
+    void Write(string name, string text); void Delete(string name); string Describe();
+}
+
+public interface ISceneInitializable { void InitializeScene(GameSystems gameSystems); }
+
+public interface IDataLogSink { void Write(LogEvent e); void Flush(bool force); string Describe(); }
+</code></pre>
+<h3 id="firmcontroller-entry-point-for-gameplay">FirmController (entry point for gameplay)</h3>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Clock</code>, <code>Clients</code>, <code>Research</code>, <code>MoneyController</code>, <code>Upgrades</code>, <code>Today</code></td>
+<td>Sub-systems and the current <code>DayResult</code></td>
+</tr>
+<tr>
+<td><code>OnGameStarted(int starter)</code></td>
+<td>New game with the chosen starter; deletes any old save</td>
+</tr>
+<tr>
+<td><code>ContinueSavedGame()</code></td>
+<td>Restore the lab from the loaded save (no day started)</td>
+</tr>
+<tr>
+<td><code>NextDay()</code>, <code>EndDay(DayEndReason)</code>, <code>RestartDay()</code>, <code>PrepareRestartGame()</code></td>
+<td>Day flow</td>
+</tr>
+<tr>
+<td><code>SpawnNextClient()</code></td>
+<td>Let the next client in if the doors are open</td>
+</tr>
+<tr>
+<td><code>Hire(ResearcherData)</code> → <code>bool</code></td>
+<td>Paid hire into the first free cubicle</td>
+</tr>
+<tr>
+<td><code>GetHireCandidates()</code>, <code>HasFreeCubicle()</code>, <code>CanAffordHire</code>, <code>HireCost</code>, <code>HiredResearchers()</code></td>
+<td>Hiring queries</td>
+</tr>
+<tr>
+<td><code>SaveGame()</code> → <code>Awaitable&lt;bool&gt;</code>, <code>LastSaveError</code>, <code>DeleteSaveInBackground()</code></td>
+<td>Saving</td>
+</tr>
+<tr>
+<td><code>RecordQuizResults(int, int)</code>, <code>MarkMidGameQuizTaken()</code>, <code>GetGameSummary()</code>, <code>WinGame()</code></td>
+<td>Quizzes and end of game</td>
+</tr>
+<tr>
+<td><code>CurrentDay</code>, <code>TotalDays</code>, <code>IsMidDay</code>, <code>IsLastDay</code>, <code>DayLength</code>, <code>WaitingSeats</code>, <code>HasSavedGame</code>, <code>GameOverPending</code>, <code>GameOverCount</code>, <code>MidGameQuizTaken</code></td>
+<td>State</td>
+</tr>
+<tr>
+<td><code>event DayStarted(int)</code>, <code>DayEnded(int)</code>, <code>DayFailed(DayResult)</code>, <code>ClientResolved(ClientResult)</code></td>
+<td>Events</td>
+</tr>
+</tbody>
+</table>
+<h3 id="controllers">Controllers</h3>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Key members</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DayClock</code></td>
+<td><code>TimeLeft</code>, <code>Phase</code>, <code>IsDayRunning</code>, <code>IsClosing</code>, <code>DoorsOpen</code>, <code>Tick(dt)</code>, <code>StartDay</code>, <code>StartClosing</code>, <code>StartWrapUp</code>, <code>EndDay</code>, <code>OnTimerModeChanged</code></td>
+</tr>
+<tr>
+<td><code>ClientController</code></td>
+<td><code>TakeOnClient</code>, <code>CanTakeOn</code>, <code>FollowingClient</code>, <code>StopFollowing</code>, <code>RejectRequest</code>, <code>SendToWaitingRoom</code>, <code>CanSendToWaitingRoom</code>, <code>WaitingSeats</code>, <code>WaitingCount</code>, <code>SendHomeUntilTomorrow</code>, <code>SendAway</code>, <code>LetNextClientIn</code>, <code>AnyoneInLab</code>, <code>InLabCount</code>, <code>CountUnhelped</code>, <code>ClearForDayEnd</code></td>
+</tr>
+<tr>
+<td><code>ResearchController</code></td>
+<td><code>StartResearch(client, researcher, approach, methodId)</code> → <code>MatchGrade</code>, <code>CanCollect</code>, <code>CollectResearch</code>, <code>HandleResearchFinished</code>, <code>WrapUpForDayEnd</code>, <code>UnlockedMethodCount</code>, <code>ActiveCount</code>, <code>event ResearchStarted</code></td>
+</tr>
+<tr>
+<td><code>MoneyController</code></td>
+<td><code>Money</code>, <code>CanAfford</code>, <code>Earn</code>, <code>TrySpend</code>, <code>event MoneyChanged(int delta)</code></td>
+</tr>
+<tr>
+<td><code>UpgradeController</code></td>
+<td><code>All</code>, <code>GetLevel</code>, <code>IsMaxed</code>, <code>GetNextCost</code>, <code>CanBuy</code>, <code>TryBuy</code>, <code>Total(UpgradeEffect)</code>, <code>ExtraDaySeconds</code>, <code>ExtraDailyClients</code>, <code>ExtraWaitingSeats</code>, <code>ExtraPatienceSeconds</code>, <code>Refresh</code>, <code>event UpgradePurchased</code>, <code>event UpgradesChanged</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="pure-rules">Pure rules</h3>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Members</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>StudyScoring</code></td>
+<td><code>Grade(request, approach, methodId)</code> → <code>MatchGrade</code>; <code>Score</code> → <code>StudyOutcome</code> (Best/Good/Wrong); <code>IsCorrectApproach</code>; <code>IsCorrectReject</code></td>
+</tr>
+<tr>
+<td><code>ResearchSession</code></td>
+<td><code>DurationFor(researcher, baseSeconds)</code> = base / speed; <code>QualityMultiplier</code> = 1 + bonus × (quality − 1); <code>RewardFor</code> (round half up)</td>
+</tr>
+<tr>
+<td><code>ResearcherLevels</code></td>
+<td><code>LevelFor(xp)</code> (0/2/5/10 XP → levels 1–4), <code>XpForLevel</code>, <code>XpForNextLevel</code>, <code>UnlockedMethodsAt(level)</code>, <code>MaxLevel</code></td>
+</tr>
+<tr>
+<td><code>DayResult</code></td>
+<td><code>Results</code>, <code>LevelUps</code>, <code>Best</code>, <code>Good</code>, <code>Wrong</code>, <code>CorrectRejects</code>, <code>WrongRejects</code>, <code>Lost</code>, <code>Unhelped</code>, <code>Total</code>, <code>Failed</code>, <code>Passed</code>, <code>FailShare</code>, <code>Earned</code>, <code>IsGameOver</code>, static <code>IsFailure(outcome)</code></td>
+</tr>
+<tr>
+<td><code>GameSeed</code></td>
+<td><code>Set</code>, <code>EnsureInitialized</code>, <code>CreateRandom(stream)</code>, <code>CreateRandom(stream, key)</code>, <code>Shuffle</code></td>
+</tr>
+<tr>
+<td><code>TimerSettings</code> / <code>SoundSettings</code></td>
+<td><code>Mode</code>, <code>LengthMultiplier</code>, <code>TimersRun</code>, <code>Set</code>, <code>event Changed</code> / <code>Master</code>, <code>Effects</code>, <code>Clicks</code>, <code>Set</code>, <code>event Changed</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="data-log-event-types">Data log event types</h3>
+<p>Fields for each event: <a href="data-logging.html">data-logging.md</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Types</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>session</code></td>
+<td><code>session_start</code>, <code>save_loaded</code>, <code>game_start</code>, <code>session_paused</code>, <code>session_resumed</code>, <code>session_reopened</code>, <code>session_end</code>, <code>session_interrupted</code></td>
+</tr>
+<tr>
+<td><code>day</code></td>
+<td><code>day_start</code>, <code>day_closing</code>, <code>day_result</code>, <code>day_end</code>, <code>game_saved</code></td>
+</tr>
+<tr>
+<td><code>process</code></td>
+<td><code>client_enter</code>, <code>client_greeted</code>, <code>client_following</code>, <code>client_sent_to_waiting</code>, <code>client_reengaged</code>, <code>match_screen_opened</code>, <code>match_screen_closed</code>, <code>client_matched</code>, <code>research_finished</code>, <code>client_leave</code>, <code>client_interrupted</code>, <code>client_untracked</code></td>
+</tr>
+<tr>
+<td><code>learning</code></td>
+<td><code>question_posted</code>, <code>question_answered</code>, <code>question_dismissed</code>, <code>approach_chosen</code>, <code>match_answered</code></td>
+</tr>
+<tr>
+<td><code>quiz</code></td>
+<td><code>quiz_start</code>, <code>quiz_question_start</code>, <code>quiz_question_answer</code>, <code>quiz_end</code>, <code>quiz_interrupted</code></td>
+</tr>
+<tr>
+<td><code>firm</code></td>
+<td><code>researcher_hired</code>, <code>researcher_xp</code>, <code>researcher_level_up</code></td>
+</tr>
+<tr>
+<td><code>game</code></td>
+<td><code>game_over</code>, <code>game_over_choice</code>, <code>game_won</code>, <code>final_screen_action</code></td>
+</tr>
+<tr>
+<td><code>settings</code></td>
+<td><code>timer_mode_changed</code></td>
+</tr>
+</tbody>
+</table>
+<p>Every line carries the envelope <code>event_id</code>, <code>session_id</code>, <code>player_id</code>, <code>seq</code>, <code>ts_utc</code>, <code>t</code>, <code>category</code>, <code>type</code>, <code>day</code>, <code>day_time_left</code>, <code>build_version</code>, <code>schema_version</code>, <code>data</code>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

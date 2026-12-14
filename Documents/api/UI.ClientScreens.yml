@@ -1,0 +1,68 @@
+### YamlMime:ManagedReference
+items:
+- uid: UI.ClientScreens
+  commentId: N:UI.ClientScreens
+  id: UI.ClientScreens
+  children:
+  - UI.ClientScreens.MethodMatchScreen
+  - UI.ClientScreens.ModalScreen
+  - UI.ClientScreens.ReferralScreen
+  - UI.ClientScreens.RequestScreen
+  langs:
+  - csharp
+  - vb
+  name: UI.ClientScreens
+  nameWithType: UI.ClientScreens
+  fullName: UI.ClientScreens
+  type: Namespace
+references:
+- uid: UI.ClientScreens.MethodMatchScreen
+  commentId: T:UI.ClientScreens.MethodMatchScreen
+  parent: UI.ClientScreens
+  href: UI.ClientScreens.MethodMatchScreen.html
+  name: MethodMatchScreen
+  nameWithType: MethodMatchScreen
+  fullName: UI.ClientScreens.MethodMatchScreen
+- uid: UI.ClientScreens.ModalScreen
+  commentId: T:UI.ClientScreens.ModalScreen
+  parent: UI.ClientScreens
+  href: UI.ClientScreens.ModalScreen.html
+  name: ModalScreen
+  nameWithType: ModalScreen
+  fullName: UI.ClientScreens.ModalScreen
+- uid: UI.ClientScreens.ReferralScreen
+  commentId: T:UI.ClientScreens.ReferralScreen
+  parent: UI.ClientScreens
+  href: UI.ClientScreens.ReferralScreen.html
+  name: ReferralScreen
+  nameWithType: ReferralScreen
+  fullName: UI.ClientScreens.ReferralScreen
+- uid: UI.ClientScreens.RequestScreen
+  commentId: T:UI.ClientScreens.RequestScreen
+  parent: UI.ClientScreens
+  href: UI.ClientScreens.RequestScreen.html
+  name: RequestScreen
+  nameWithType: RequestScreen
+  fullName: UI.ClientScreens.RequestScreen
+- uid: UI.ClientScreens
+  commentId: N:UI.ClientScreens
+  href: UI.html
+  name: UI.ClientScreens
+  nameWithType: UI.ClientScreens
+  fullName: UI.ClientScreens
+  spec.csharp:
+  - uid: UI
+    name: UI
+    href: UI.html
+  - name: .
+  - uid: UI.ClientScreens
+    name: ClientScreens
+    href: UI.ClientScreens.html
+  spec.vb:
+  - uid: UI
+    name: UI
+    href: UI.html
+  - name: .
+  - uid: UI.ClientScreens
+    name: ClientScreens
+    href: UI.ClientScreens.html

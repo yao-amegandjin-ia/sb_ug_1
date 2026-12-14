@@ -1,18 +1,20 @@
-// UpgradesTab - the shop's upgrades tab. goes on the ShopUI object next to the ShopScreen.
-// one UpgradeCard.uxml per upgrade in the UpgradeController's list: picture, name, description, levels, BUY.
-// buying is UpgradeController.TryBuy. this only shows the cards and passes the click on.
-
 using UnityEngine;
 using UnityEngine.UIElements;
 using GameLogic.Upgrades;
 
 namespace UI
 {
+    /// <summary>
+    /// The shop's upgrades tab. goes on the ShopUI object next to the ShopScreen.
+    /// one UpgradeCard.uxml per upgrade in the UpgradeController's list: picture, name, description, levels, BUY.
+    /// buying is UpgradeController.TryBuy. this only shows the cards and passes the click on.
+    /// </summary>
     public class UpgradesTab : ShopTab
     {
         // drag UpgradeCard.uxml in here (UI/Shop Screen)
         [SerializeField] private VisualTreeAsset upgradeCard;
 
+        /// <inheritdoc/>
         public override void Fill(VisualElement list)
         {
             UpgradeController upgrades = Upgrades;

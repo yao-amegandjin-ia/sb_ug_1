@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Glossary | Research Frenzy </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Glossary | Research Frenzy ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Research Frenzy">
+            Research Frenzy
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="glossary">Glossary</h1>
+
+<p>The words the game, the code and these docs use, and what they mean here. Code names are in <code>code</code>.</p>
+<h2 id="the-game">The game</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Firm</strong></td>
+<td>The player's research consulting firm: the lab scene. <code>FirmController</code> runs it</td>
+</tr>
+<tr>
+<td><strong>Day</strong></td>
+<td>One round of play with a timer. A full game is 7 days (<code>totalDays</code>). Day length starts at 180 s and grows 30 s per day</td>
+</tr>
+<tr>
+<td><strong>Client</strong></td>
+<td>A visitor with one request. <code>ClientData</code> is the data, <code>Client</code> the MonoBehaviour that walks around</td>
+</tr>
+<tr>
+<td><strong>Request</strong></td>
+<td>A client's problem, one row of <code>ResearchFrenzyRequests.csv</code> (<code>RequestData</code>). In the data log it is the &quot;question&quot; and its id is <code>question_id</code></td>
+</tr>
+<tr>
+<td><strong>Researchable</strong></td>
+<td>Whether a request can be researched at all. If not, the right answer is &quot;We can't help&quot;</td>
+</tr>
+<tr>
+<td><strong>Approach</strong></td>
+<td>Step 1 of a match: Quantitative (QN), Qualitative (QL) or Mixed Methods (MM) (<code>ResearchApproach</code>). Texts come from <code>ResearchFrenzyApproaches.csv</code></td>
+</tr>
+<tr>
+<td><strong>Methodology</strong></td>
+<td>Step 2 of a match: one of the 12 methods in <code>ResearchFrenzyMethodologies.csv</code> (Case Study, Survey...). A request has one <strong>best</strong> methodology and may have <strong>good</strong> ones (partial credit)</td>
+</tr>
+<tr>
+<td><strong>Match</strong></td>
+<td>Bringing a client to a researcher and picking approach + methodology, then pressing MATCH</td>
+</tr>
+<tr>
+<td><strong>Match grade</strong></td>
+<td>How right a match was: approach right or wrong, and methodology best, good or wrong (<code>MatchGrade</code>, <code>StudyOutcome</code>)</td>
+</tr>
+<tr>
+<td><strong>Match table</strong></td>
+<td>The six-cell table of money (or XP) for each match grade, set in the Inspector (<code>MatchTable</code>)</td>
+</tr>
+<tr>
+<td><strong>Research session</strong></td>
+<td>The time a researcher works after MATCH: 20 s divided by speed (<code>ResearchSession</code>)</td>
+</tr>
+<tr>
+<td><strong>Collect</strong></td>
+<td>Clicking the client when research is done. Pays the reward and gives the researcher XP</td>
+</tr>
+<tr>
+<td><strong>Study / study record</strong></td>
+<td>A request the player answered, saved with the methodology and approach picked (<code>StudyRecord</code>, <code>PlayerData.Studies</code>)</td>
+</tr>
+<tr>
+<td><strong>Correct reject / wrong reject</strong></td>
+<td>Turning away a request that can't / could be researched</td>
+</tr>
+<tr>
+<td><strong>Lost</strong></td>
+<td>A client who left because patience ran out, or because there was no seat in the waiting area</td>
+</tr>
+<tr>
+<td><strong>Unhelped</strong></td>
+<td>A client nobody finished helping when the day ended</td>
+</tr>
+<tr>
+<td><strong>Returning client</strong></td>
+<td>A client told &quot;come back tomorrow&quot;. Saved and added to the next day</td>
+</tr>
+<tr>
+<td><strong>Patience</strong></td>
+<td>Seconds a client waits before leaving. Upgrades add to it</td>
+</tr>
+<tr>
+<td><strong>Entrance wait</strong></td>
+<td>How long a new client waits at the door to be greeted before going to the waiting area by themselves</td>
+</tr>
+<tr>
+<td><strong>Waiting area / waiting room</strong></td>
+<td>Seats where clients wait to be greeted again. 3 seats plus upgrades</td>
+</tr>
+<tr>
+<td><strong>Closing</strong></td>
+<td>The timer ran out but clients are still in the lab. Nobody new comes in; the day ends when they leave (<code>DayPhase.Closing</code>)</td>
+</tr>
+<tr>
+<td><strong>Game over</strong></td>
+<td>A day where at least half the requests failed (<code>failShare</code> 0.5). The day is rolled back to its start and the player picks Restart Day or Restart Game</td>
+</tr>
+<tr>
+<td><strong>Day start snapshot</strong></td>
+<td>The saved state at the start of a day, used for the rollback (<code>DayStartSnapshot</code>, <code>CaptureDayStart</code>/<code>RestoreDayStart</code>)</td>
+</tr>
+<tr>
+<td><strong>Day result</strong></td>
+<td>Everything that happened in one day: each client's outcome, level ups, money earned. The one record the HUD, day summary and game over rule read (<code>DayResult</code>)</td>
+</tr>
+<tr>
+<td><strong>Starter researcher</strong></td>
+<td>The free researcher picked on the start screen. Set up in the Inspector on <code>ResearcherGenerator</code></td>
+</tr>
+<tr>
+<td><strong>Hire</strong></td>
+<td>Buying a researcher in the shop ($200)</td>
+</tr>
+<tr>
+<td><strong>Cubicle</strong></td>
+<td>A researcher's desk, with a player spot and a client spot (<code>Cubicle</code>). A researcher's <code>Position</code> is the cubicle number, 0 when not hired</td>
+</tr>
+<tr>
+<td><strong>Level / XP</strong></td>
+<td>Researchers gain XP from collected studies. Levels at 0, 2, 5, 10 XP unlock their next methodology (<code>ResearcherLevels</code>)</td>
+</tr>
+<tr>
+<td><strong>Speed / quality</strong></td>
+<td>Researcher stats, 1 to 3. Speed shortens research, quality raises the reward</td>
+</tr>
+<tr>
+<td><strong>Upgrade</strong></td>
+<td>A shop item that adds day seconds (Clock), daily clients (Advertisements), waiting seats (Waiting Area) or patience (Magazines) (<code>UpgradeDefinition</code>)</td>
+</tr>
+<tr>
+<td><strong>Shop</strong></td>
+<td>Hire and Upgrades tabs, shown before the day summary</td>
+</tr>
+<tr>
+<td><strong>Day summary</strong></td>
+<td>The end-of-day screen with each client's result and the rationale for the right answer</td>
+</tr>
+<tr>
+<td><strong>Mid-game quiz / post-game quiz</strong></td>
+<td>The quizzes after day 4 and after the last day (<code>QuizType.MidGame</code>, <code>PostGame</code>), from <code>ResearchFrenzyQuizzes.csv</code></td>
+</tr>
+<tr>
+<td><strong>Codex</strong></td>
+<td>The in-game list of methodologies and their descriptions</td>
+</tr>
+<tr>
+<td><strong>Timer mode</strong></td>
+<td>Accessibility option: Standard, Extended (x1.5) or No Limit (<code>TimerSettings</code>)</td>
+</tr>
+<tr>
+<td><strong>Cyclone Commons</strong></td>
+<td>The platform the game is delivered through. Its API and hub link are still open items</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-code">The code</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bootstrap scene</strong></td>
+<td>The first scene. Builds the shared systems and loads <code>UI</code> and <code>Research_Lab</code> on top</td>
+</tr>
+<tr>
+<td><strong>GameSystems</strong></td>
+<td>The shared systems handed to each scene: <code>DataManager</code> and <code>SceneLoader</code></td>
+</tr>
+<tr>
+<td><strong>ISceneInitializable</strong></td>
+<td>The one entry point each scene exposes (<code>FirmController</code>, <code>UIInitializer</code>). <code>GameInitializer</code> calls <code>InitializeScene</code> on it</td>
+</tr>
+<tr>
+<td><strong>DataManager</strong></td>
+<td>Owns the save state and the config CSVs. Everything that changes saved data goes through it</td>
+</tr>
+<tr>
+<td><strong>Controllers</strong></td>
+<td>Plain C# classes built by <code>FirmController</code>: <code>DayClock</code>, <code>ClientController</code>, <code>ResearchController</code>, <code>MoneyController</code>, plus <code>UpgradeController</code></td>
+</tr>
+<tr>
+<td><strong>FinishClient</strong></td>
+<td>The single place every finished client lands: records the study, pays, adds to the day result, raises <code>ClientResolved</code></td>
+</tr>
+<tr>
+<td><strong>Seed / stream</strong></td>
+<td>One seed per playthrough. <code>GameSeed.CreateRandom(stream)</code> gives each system its own repeatable random sequence</td>
+</tr>
+<tr>
+<td><strong>Save backend</strong></td>
+<td><code>Local</code> (file in the Editor, localStorage in WebGL) or <code>Api</code> (REST server). Set on <code>GameInitializer</code></td>
+</tr>
+<tr>
+<td><strong>Save storage</strong></td>
+<td>Where the local save system keeps text: <code>FileSaveStorage</code> or <code>BrowserSaveStorage</code> (<code>ISaveStorage</code>)</td>
+</tr>
+<tr>
+<td><strong>DTO</strong></td>
+<td>The snake_case JSON shapes the API and save file use (<code>ApiSaveDto</code>...). <code>SaveDataMapper</code> converts</td>
+</tr>
+<tr>
+<td><strong>Config report</strong></td>
+<td>The list of problems found while reading the CSVs, shown as one Console warning (<code>ConfigReport</code>)</td>
+</tr>
+<tr>
+<td><strong>Game panel / modal screen</strong></td>
+<td>The two UI base classes: panels in <code>GameUI.uxml</code> (<code>GamePanel</code>) and client screens with their own <code>PanelRenderer</code> (<code>ModalScreen</code>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-data-log">The data log</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Session</strong></td>
+<td>One play session from startup to close. One log file</td>
+</tr>
+<tr>
+<td><strong>Event</strong></td>
+<td>One line in the log (<code>LogEvent</code>)</td>
+</tr>
+<tr>
+<td><strong>Envelope</strong></td>
+<td>The fields every event has (<code>event_id</code>, <code>session_id</code>, <code>seq</code>, <code>ts_utc</code>...). The event's own fields are in <code>data</code></td>
+</tr>
+<tr>
+<td><strong>Visit</strong></td>
+<td>One time a client walks in, with its own <code>visit_id</code></td>
+</tr>
+<tr>
+<td><strong>Stage</strong></td>
+<td>Where a visit is: <code>waiting_at_door</code>, <code>greeting</code>, <code>waiting_room</code>, <code>with_researcher</code>, <code>post_research_wait</code>, <code>walkout</code>, <code>left</code></td>
+</tr>
+<tr>
+<td><strong>Sink</strong></td>
+<td>Where events are stored (<code>IDataLogSink</code>). Today <code>JsonFileLogSink</code>; an API sink plugs into <code>GameLog.CreateSink()</code></td>
+</tr>
+<tr>
+<td><strong>Interrupted</strong></td>
+<td>A visit, quiz or session cut off before it finished. Logged as <code>client_interrupted</code>, <code>quiz_interrupted</code> or <code>session_interrupted</code></td>
+</tr>
+</tbody>
+</table>
+<p>See <a href="data-logging.html">data-logging.md</a> for every event.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

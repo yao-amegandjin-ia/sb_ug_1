@@ -5,6 +5,7 @@ using UnityEngine;
 
 namespace Bootstrap
 {
+    /// <summary>Editor only. Makes Play mode always start from Assets/Scenes/Bootstrap.unity, whichever scene is open.</summary>
     [InitializeOnLoad]
     public class ForceBootstrapEntry
     {

@@ -1,7 +1,3 @@
-// ManageFirmPanel - left side panel with the firm's current state:
-// hired researchers, upgrades, and stats for this session. it rebuilds every time it opens.
-// upgrades come from the UpgradeController (buying them is in the shop screen, this only shows them).
-
 using System.Collections.Generic;
 using GameDataObjects;
 using GameLogic;
@@ -14,6 +10,11 @@ using Bootstrap;
 
 namespace UI.HUDScreens
 {
+    /// <summary>
+    /// Left side panel with the firm's current state:
+    /// hired researchers, upgrades, and stats for this session. it rebuilds every time it opens.
+    /// upgrades come from the UpgradeController (buying them is in the shop screen, this only shows them).
+    /// </summary>
     public class ManageFirmPanel : GamePanel
     {
         VisualElement researcherList;
@@ -30,6 +31,7 @@ namespace UI.HUDScreens
             startScreen = GetComponent<StartScreen>();
         }
 
+        /// <summary>Called by UIInitializer with the DataManager.</summary>
         public void Initialize(DataManager dataManager)
         {
             this.dataManager = dataManager;
@@ -41,10 +43,13 @@ namespace UI.HUDScreens
             upgrades = firm != null ? firm.Upgrades : null;
         }
 
+        /// <inheritdoc/>
         protected override string PanelName => "manage-firm";
 
+        /// <summary>Shows the panel.</summary>
         public void Open() => Show();
 
+        /// <inheritdoc/>
         protected override void BindPanel(VisualElement root)
         {
             researcherList = Find<VisualElement>("firm-researchers");
@@ -53,7 +58,9 @@ namespace UI.HUDScreens
             HookButton("firm-close", Close);
         }
 
-        // it rebuilds every time it opens, so it's never out of date
+        /// <summary>
+        /// it rebuilds every time it opens, so it's never out of date
+        /// </summary>
         protected override void OnShown()
         {
             RefreshResearchers();

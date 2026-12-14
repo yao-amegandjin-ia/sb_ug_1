@@ -1,0 +1,1848 @@
+### YamlMime:ManagedReference
+items:
+- uid: Clients.ClientData
+  commentId: T:Clients.ClientData
+  id: ClientData
+  parent: Clients
+  children:
+  - Clients.ClientData.Appearance
+  - Clients.ClientData.AskToReturnTomorrow
+  - Clients.ClientData.AssignTo(System.Int32,System.Int32)
+  - Clients.ClientData.AssignedMethodologyId
+  - Clients.ClientData.AssignedResearcherId
+  - Clients.ClientData.Clone
+  - Clients.ClientData.Complete
+  - Clients.ClientData.EntranceTimeLeft
+  - Clients.ClientData.FinishResearch
+  - Clients.ClientData.GetPatiencePercent
+  - Clients.ClientData.Id
+  - Clients.ClientData.Init(System.Int32,GameDataObjects.RequestData,System.Single,Characters.NpcLook)
+  - Clients.ClientData.Init(System.Int32,System.Int32,Characters.NpcLook,System.Single)
+  - Clients.ClientData.IsAtEntrance
+  - Clients.ClientData.IsBeingGreeted
+  - Clients.ClientData.IsInResearch
+  - Clients.ClientData.IsReadyToCollect
+  - Clients.ClientData.MaxPatience
+  - Clients.ClientData.Name
+  - Clients.ClientData.OnEntranceWaitOver
+  - Clients.ClientData.OnLeftDissatisfied
+  - Clients.ClientData.OnResearchFinished
+  - Clients.ClientData.OnStateChanged
+  - Clients.ClientData.Patience
+  - Clients.ClientData.Reenter
+  - Clients.ClientData.Request
+  - Clients.ClientData.RequestId
+  - Clients.ClientData.RequestText
+  - Clients.ClientData.ResearchDuration
+  - Clients.ClientData.ResearchProgress
+  - Clients.ClientData.ResearchTimeLeft
+  - Clients.ClientData.RunOutOfPatience
+  - Clients.ClientData.SendToWaitingRoom
+  - Clients.ClientData.SetBeingGreeted(System.Boolean)
+  - Clients.ClientData.StartEntranceWait(System.Single)
+  - Clients.ClientData.StartFollowing
+  - Clients.ClientData.StartResearch(System.Int32,System.Int32,System.Single)
+  - Clients.ClientData.State
+  - Clients.ClientData.Tick(System.Single)
+  langs:
+  - csharp
+  - vb
+  name: ClientData
+  nameWithType: ClientData
+  fullName: Clients.ClientData
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ClientData
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 60
+  namespace: Clients
+  summary: >-
+    The central data and logic of a client. Plain data, no GameObject, so a client can exist
+
+    (be generated, be returning tomorrow, be saved) without anyone standing in the lab.
+
+    The Client component is the in-world body that displays one of these and calls Tick().
+  remarks: >-
+    ClientData - one customer that walks into the lab.
+
+    keeps their request info, patience timer and current state.
+
+    the panel buttons call the public functions below to change what happens to them.
+  example: []
+  syntax:
+    content: >-
+      [Serializable]
+
+      public class ClientData
+    content.vb: >-
+      <Serializable>
+
+      Public Class ClientData
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+  attributes:
+  - type: System.SerializableAttribute
+    ctor: System.SerializableAttribute.#ctor
+    arguments: []
+- uid: Clients.ClientData.Id
+  commentId: P:Clients.ClientData.Id
+  id: Id
+  parent: Clients.ClientData
+  langs:
+  - csharp
+  - vb
+  name: Id
+  nameWithType: ClientData.Id
+  fullName: Clients.ClientData.Id
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Id
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 87
+  namespace: Clients
+  summary: Unique id of this client.
+  example: []
+  syntax:
+    content: public int Id { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property Id As Integer
+  overload: Clients.ClientData.Id*
+- uid: Clients.ClientData.RequestId
+  commentId: P:Clients.ClientData.RequestId
+  id: RequestId
+  parent: Clients.ClientData
+  langs:
+  - csharp
+  - vb
+  name: RequestId
+  nameWithType: ClientData.RequestId
+  fullName: Clients.ClientData.RequestId
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: RequestId
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 89
+  namespace: Clients
+  summary: Id of the request they bring.
+  example: []
+  syntax:
+    content: public int RequestId { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property RequestId As Integer
+  overload: Clients.ClientData.RequestId*
+- uid: Clients.ClientData.Request
+  commentId: P:Clients.ClientData.Request
+  id: Request
+  parent: Clients.ClientData
+  langs:
+  - csharp
+  - vb
+  name: Request
+  nameWithType: ClientData.Request
+  fullName: Clients.ClientData.Request
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Request
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 91
+  namespace: Clients
+  summary: The request they bring.
+  example: []
+  syntax:
+    content: public RequestData Request { get; }
+    parameters: []
+    return:
+      type: GameDataObjects.RequestData
+    content.vb: Public ReadOnly Property Request As RequestData
+  overload: Clients.ClientData.Request*
+- uid: Clients.ClientData.Appearance
+  commentId: P:Clients.ClientData.Appearance
+  id: Appearance
+  parent: Clients.ClientData
+  langs:
+  - csharp
+  - vb
+  name: Appearance
+  nameWithType: ClientData.Appearance
+  fullName: Clients.ClientData.Appearance
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Appearance
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 93
+  namespace: Clients
+  summary: How they look.
+  example: []
+  syntax:
+    content: public NpcLook Appearance { get; }
+    parameters: []
+    return:
+      type: Characters.NpcLook
+    content.vb: Public ReadOnly Property Appearance As NpcLook
+  overload: Clients.ClientData.Appearance*
+- uid: Clients.ClientData.IsBeingGreeted
+  commentId: P:Clients.ClientData.IsBeingGreeted
+  id: IsBeingGreeted
+  parent: Clients.ClientData
+  langs:
+  - csharp
+  - vb
+  name: IsBeingGreeted
+  nameWithType: ClientData.IsBeingGreeted
+  fullName: Clients.ClientData.IsBeingGreeted
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: IsBeingGreeted
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 95
+  namespace: Clients
+  summary: True while one of this client's screens is open. The Client body plays Talk while it's true.
+  example: []
+  syntax:
+    content: public bool IsBeingGreeted { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property IsBeingGreeted As Boolean
+  overload: Clients.ClientData.IsBeingGreeted*
+- uid: Clients.ClientData.MaxPatience
+  commentId: P:Clients.ClientData.MaxPatience
+  id: MaxPatience
+  parent: Clients.ClientData
+  langs:
+  - csharp
+  - vb
+  name: MaxPatience
+  nameWithType: ClientData.MaxPatience
+  fullName: Clients.ClientData.MaxPatience
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: MaxPatience
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 97
+  namespace: Clients
+  summary: Seconds of patience they start with.
+  example: []
+  syntax:
+    content: public float MaxPatience { get; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public ReadOnly Property MaxPatience As Single
+  overload: Clients.ClientData.MaxPatience*
+- uid: Clients.ClientData.Patience
+  commentId: P:Clients.ClientData.Patience
+  id: Patience
+  parent: Clients.ClientData
+  langs:
+  - csharp
+  - vb
+  name: Patience
+  nameWithType: ClientData.Patience
+  fullName: Clients.ClientData.Patience
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Patience
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 99
+  namespace: Clients
+  summary: Seconds of patience left.
+  example: []
+  syntax:
+    content: public float Patience { get; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public ReadOnly Property Patience As Single
+  overload: Clients.ClientData.Patience*
+- uid: Clients.ClientData.EntranceTimeLeft
+  commentId: P:Clients.ClientData.EntranceTimeLeft
+  id: EntranceTimeLeft
+  parent: Clients.ClientData
+  langs:
+  - csharp
+  - vb
+  name: EntranceTimeLeft
+  nameWithType: ClientData.EntranceTimeLeft
+  fullName: Clients.ClientData.EntranceTimeLeft
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: EntranceTimeLeft
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 101
+  namespace: Clients
+  summary: Seconds left before they give up waiting at the entrance and go to the waiting room.
+  example: []
+  syntax:
+    content: public float EntranceTimeLeft { get; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public ReadOnly Property EntranceTimeLeft As Single
+  overload: Clients.ClientData.EntranceTimeLeft*
+- uid: Clients.ClientData.IsAtEntrance
+  commentId: P:Clients.ClientData.IsAtEntrance
+  id: IsAtEntrance
+  parent: Clients.ClientData
+  langs:
+  - csharp
+  - vb
+  name: IsAtEntrance
+  nameWithType: ClientData.IsAtEntrance
+  fullName: Clients.ClientData.IsAtEntrance
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: IsAtEntrance
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 103
+  namespace: Clients
+  summary: True while they stand at the entrance (walked in, not helped, not sent anywhere yet).
+  example: []
+  syntax:
+    content: public bool IsAtEntrance { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property IsAtEntrance As Boolean
+  overload: Clients.ClientData.IsAtEntrance*
+- uid: Clients.ClientData.AssignedResearcherId
+  commentId: P:Clients.ClientData.AssignedResearcherId
+  id: AssignedResearcherId
+  parent: Clients.ClientData
+  langs:
+  - csharp
+  - vb
+  name: AssignedResearcherId
+  nameWithType: ClientData.AssignedResearcherId
+  fullName: Clients.ClientData.AssignedResearcherId
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: AssignedResearcherId
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 105
+  namespace: Clients
+  summary: The researcher working on their request, or -1.
+  example: []
+  syntax:
+    content: public int AssignedResearcherId { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property AssignedResearcherId As Integer
+  overload: Clients.ClientData.AssignedResearcherId*
+- uid: Clients.ClientData.AssignedMethodologyId
+  commentId: P:Clients.ClientData.AssignedMethodologyId
+  id: AssignedMethodologyId
+  parent: Clients.ClientData
+  langs:
+  - csharp
+  - vb
+  name: AssignedMethodologyId
+  nameWithType: ClientData.AssignedMethodologyId
+  fullName: Clients.ClientData.AssignedMethodologyId
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: AssignedMethodologyId
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 107
+  namespace: Clients
+  summary: The methodology picked for their request, or -1.
+  example: []
+  syntax:
+    content: public int AssignedMethodologyId { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property AssignedMethodologyId As Integer
+  overload: Clients.ClientData.AssignedMethodologyId*
+- uid: Clients.ClientData.State
+  commentId: P:Clients.ClientData.State
+  id: State
+  parent: Clients.ClientData
+  langs:
+  - csharp
+  - vb
+  name: State
+  nameWithType: ClientData.State
+  fullName: Clients.ClientData.State
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: State
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 109
+  namespace: Clients
+  summary: Where they are in their visit.
+  example: []
+  syntax:
+    content: public ClientState State { get; }
+    parameters: []
+    return:
+      type: Clients.ClientState
+    content.vb: Public ReadOnly Property State As ClientState
+  overload: Clients.ClientData.State*
+- uid: Clients.ClientData.ResearchTimeLeft
+  commentId: P:Clients.ClientData.ResearchTimeLeft
+  id: ResearchTimeLeft
+  parent: Clients.ClientData
+  langs:
+  - csharp
+  - vb
+  name: ResearchTimeLeft
+  nameWithType: ClientData.ResearchTimeLeft
+  fullName: Clients.ClientData.ResearchTimeLeft
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ResearchTimeLeft
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 112
+  namespace: Clients
+  summary: Seconds left in the research session (0 when there's no session or it's over).
+  example: []
+  syntax:
+    content: public float ResearchTimeLeft { get; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public ReadOnly Property ResearchTimeLeft As Single
+  overload: Clients.ClientData.ResearchTimeLeft*
+- uid: Clients.ClientData.ResearchDuration
+  commentId: P:Clients.ClientData.ResearchDuration
+  id: ResearchDuration
+  parent: Clients.ClientData
+  langs:
+  - csharp
+  - vb
+  name: ResearchDuration
+  nameWithType: ClientData.ResearchDuration
+  fullName: Clients.ClientData.ResearchDuration
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ResearchDuration
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 114
+  namespace: Clients
+  summary: Length of the research session, after the researcher's speed was applied.
+  example: []
+  syntax:
+    content: public float ResearchDuration { get; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public ReadOnly Property ResearchDuration As Single
+  overload: Clients.ClientData.ResearchDuration*
+- uid: Clients.ClientData.ResearchProgress
+  commentId: P:Clients.ClientData.ResearchProgress
+  id: ResearchProgress
+  parent: Clients.ClientData
+  langs:
+  - csharp
+  - vb
+  name: ResearchProgress
+  nameWithType: ClientData.ResearchProgress
+  fullName: Clients.ClientData.ResearchProgress
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ResearchProgress
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 116
+  namespace: Clients
+  summary: 0 when the session just started, 1 when it's done. For a progress bar.
+  example: []
+  syntax:
+    content: public float ResearchProgress { get; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public ReadOnly Property ResearchProgress As Single
+  overload: Clients.ClientData.ResearchProgress*
+- uid: Clients.ClientData.IsInResearch
+  commentId: P:Clients.ClientData.IsInResearch
+  id: IsInResearch
+  parent: Clients.ClientData
+  langs:
+  - csharp
+  - vb
+  name: IsInResearch
+  nameWithType: ClientData.IsInResearch
+  fullName: Clients.ClientData.IsInResearch
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: IsInResearch
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 118
+  namespace: Clients
+  summary: True while the client is with a researcher. They can't be clicked or helped by anyone else.
+  example: []
+  syntax:
+    content: public bool IsInResearch { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property IsInResearch As Boolean
+  overload: Clients.ClientData.IsInResearch*
+- uid: Clients.ClientData.IsReadyToCollect
+  commentId: P:Clients.ClientData.IsReadyToCollect
+  id: IsReadyToCollect
+  parent: Clients.ClientData
+  langs:
+  - csharp
+  - vb
+  name: IsReadyToCollect
+  nameWithType: ClientData.IsReadyToCollect
+  fullName: Clients.ClientData.IsReadyToCollect
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: IsReadyToCollect
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 120
+  namespace: Clients
+  summary: True when the session is over and the player can collect the result.
+  example: []
+  syntax:
+    content: public bool IsReadyToCollect { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property IsReadyToCollect As Boolean
+  overload: Clients.ClientData.IsReadyToCollect*
+- uid: Clients.ClientData.RequestText
+  commentId: P:Clients.ClientData.RequestText
+  id: RequestText
+  parent: Clients.ClientData
+  langs:
+  - csharp
+  - vb
+  name: RequestText
+  nameWithType: ClientData.RequestText
+  fullName: Clients.ClientData.RequestText
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: RequestText
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 122
+  namespace: Clients
+  summary: The problem text of their request, or empty.
+  example: []
+  syntax:
+    content: public string RequestText { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public ReadOnly Property RequestText As String
+  overload: Clients.ClientData.RequestText*
+- uid: Clients.ClientData.Name
+  commentId: P:Clients.ClientData.Name
+  id: Name
+  parent: Clients.ClientData
+  langs:
+  - csharp
+  - vb
+  name: Name
+  nameWithType: ClientData.Name
+  fullName: Clients.ClientData.Name
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Name
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 127
+  namespace: Clients
+  summary: The client's name comes from the request.
+  example: []
+  syntax:
+    content: public string Name { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public ReadOnly Property Name As String
+  overload: Clients.ClientData.Name*
+- uid: Clients.ClientData.OnStateChanged
+  commentId: E:Clients.ClientData.OnStateChanged
+  id: OnStateChanged
+  parent: Clients.ClientData
+  langs:
+  - csharp
+  - vb
+  name: OnStateChanged
+  nameWithType: ClientData.OnStateChanged
+  fullName: Clients.ClientData.OnStateChanged
+  type: Event
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: OnStateChanged
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 133
+  namespace: Clients
+  summary: >-
+    Events
+
+    the game manager can listen to these
+  example: []
+  syntax:
+    content: public event Action<ClientData> OnStateChanged
+    return:
+      type: System.Action{Clients.ClientData}
+    content.vb: Public Event OnStateChanged As Action(Of ClientData)
+- uid: Clients.ClientData.OnLeftDissatisfied
+  commentId: E:Clients.ClientData.OnLeftDissatisfied
+  id: OnLeftDissatisfied
+  parent: Clients.ClientData
+  langs:
+  - csharp
+  - vb
+  name: OnLeftDissatisfied
+  nameWithType: ClientData.OnLeftDissatisfied
+  fullName: Clients.ClientData.OnLeftDissatisfied
+  type: Event
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: OnLeftDissatisfied
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 135
+  namespace: Clients
+  summary: Patience ran out and the client left.
+  example: []
+  syntax:
+    content: public event Action<ClientData> OnLeftDissatisfied
+    return:
+      type: System.Action{Clients.ClientData}
+    content.vb: Public Event OnLeftDissatisfied As Action(Of ClientData)
+- uid: Clients.ClientData.OnResearchFinished
+  commentId: E:Clients.ClientData.OnResearchFinished
+  id: OnResearchFinished
+  parent: Clients.ClientData
+  langs:
+  - csharp
+  - vb
+  name: OnResearchFinished
+  nameWithType: ClientData.OnResearchFinished
+  fullName: Clients.ClientData.OnResearchFinished
+  type: Event
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: OnResearchFinished
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 137
+  namespace: Clients
+  summary: The researcher finished their study.
+  example: []
+  syntax:
+    content: public event Action<ClientData> OnResearchFinished
+    return:
+      type: System.Action{Clients.ClientData}
+    content.vb: Public Event OnResearchFinished As Action(Of ClientData)
+- uid: Clients.ClientData.OnEntranceWaitOver
+  commentId: E:Clients.ClientData.OnEntranceWaitOver
+  id: OnEntranceWaitOver
+  parent: Clients.ClientData
+  langs:
+  - csharp
+  - vb
+  name: OnEntranceWaitOver
+  nameWithType: ClientData.OnEntranceWaitOver
+  fullName: Clients.ClientData.OnEntranceWaitOver
+  type: Event
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: OnEntranceWaitOver
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 139
+  namespace: Clients
+  summary: Nobody greeted them at the entrance in time.
+  example: []
+  syntax:
+    content: public event Action<ClientData> OnEntranceWaitOver
+    return:
+      type: System.Action{Clients.ClientData}
+    content.vb: Public Event OnEntranceWaitOver As Action(Of ClientData)
+- uid: Clients.ClientData.Tick(System.Single)
+  commentId: M:Clients.ClientData.Tick(System.Single)
+  id: Tick(System.Single)
+  parent: Clients.ClientData
+  langs:
+  - csharp
+  - vb
+  name: Tick(float)
+  nameWithType: ClientData.Tick(float)
+  fullName: Clients.ClientData.Tick(float)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Tick
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 144
+  namespace: Clients
+  summary: The Client component calls this every frame with Time.deltaTime.
+  example: []
+  syntax:
+    content: public void Tick(float deltaTime)
+    parameters:
+    - id: deltaTime
+      type: System.Single
+    content.vb: Public Sub Tick(deltaTime As Single)
+  overload: Clients.ClientData.Tick*
+  nameWithType.vb: ClientData.Tick(Single)
+  fullName.vb: Clients.ClientData.Tick(Single)
+  name.vb: Tick(Single)
+- uid: Clients.ClientData.Init(System.Int32,GameDataObjects.RequestData,System.Single,Characters.NpcLook)
+  commentId: M:Clients.ClientData.Init(System.Int32,GameDataObjects.RequestData,System.Single,Characters.NpcLook)
+  id: Init(System.Int32,GameDataObjects.RequestData,System.Single,Characters.NpcLook)
+  parent: Clients.ClientData
+  langs:
+  - csharp
+  - vb
+  name: Init(int, RequestData, float, NpcLook)
+  nameWithType: ClientData.Init(int, RequestData, float, NpcLook)
+  fullName: Clients.ClientData.Init(int, GameDataObjects.RequestData, float, Characters.NpcLook)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Init
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 185
+  namespace: Clients
+  summary: called when the client is created (by the ClientGenerator). Also stores the Request itself.
+  example: []
+  syntax:
+    content: public void Init(int id, RequestData request, float patience, NpcLook appearance)
+    parameters:
+    - id: id
+      type: System.Int32
+    - id: request
+      type: GameDataObjects.RequestData
+    - id: patience
+      type: System.Single
+    - id: appearance
+      type: Characters.NpcLook
+    content.vb: Public Sub Init(id As Integer, request As RequestData, patience As Single, appearance As NpcLook)
+  overload: Clients.ClientData.Init*
+  nameWithType.vb: ClientData.Init(Integer, RequestData, Single, NpcLook)
+  fullName.vb: Clients.ClientData.Init(Integer, GameDataObjects.RequestData, Single, Characters.NpcLook)
+  name.vb: Init(Integer, RequestData, Single, NpcLook)
+- uid: Clients.ClientData.Init(System.Int32,System.Int32,Characters.NpcLook,System.Single)
+  commentId: M:Clients.ClientData.Init(System.Int32,System.Int32,Characters.NpcLook,System.Single)
+  id: Init(System.Int32,System.Int32,Characters.NpcLook,System.Single)
+  parent: Clients.ClientData
+  langs:
+  - csharp
+  - vb
+  name: Init(int, int, NpcLook, float)
+  nameWithType: ClientData.Init(int, int, NpcLook, float)
+  fullName: Clients.ClientData.Init(int, int, Characters.NpcLook, float)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Init
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 195
+  namespace: Clients
+  summary: >-
+    Same as above, when you only have the request's ID (Request stays null). Remember if max patience changes
+
+    the default value here needs to change as well.
+  example: []
+  syntax:
+    content: public void Init(int id, int requestId, NpcLook appearance, float patience = 30)
+    parameters:
+    - id: id
+      type: System.Int32
+    - id: requestId
+      type: System.Int32
+    - id: appearance
+      type: Characters.NpcLook
+    - id: patience
+      type: System.Single
+    content.vb: Public Sub Init(id As Integer, requestId As Integer, appearance As NpcLook, patience As Single = 30)
+  overload: Clients.ClientData.Init*
+  nameWithType.vb: ClientData.Init(Integer, Integer, NpcLook, Single)
+  fullName.vb: Clients.ClientData.Init(Integer, Integer, Characters.NpcLook, Single)
+  name.vb: Init(Integer, Integer, NpcLook, Single)
+- uid: Clients.ClientData.RunOutOfPatience
+  commentId: M:Clients.ClientData.RunOutOfPatience
+  id: RunOutOfPatience
+  parent: Clients.ClientData
+  langs:
+  - csharp
+  - vb
+  name: RunOutOfPatience()
+  nameWithType: ClientData.RunOutOfPatience()
+  fullName: Clients.ClientData.RunOutOfPatience()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: RunOutOfPatience
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 219
+  namespace: Clients
+  summary: >-
+    The client gives up and leaves dissatisfied. Called when the patience timer hits 0,
+
+    and by FirmController when they're asked to wait but there's no free seat.
+  example: []
+  syntax:
+    content: public void RunOutOfPatience()
+    content.vb: Public Sub RunOutOfPatience()
+  overload: Clients.ClientData.RunOutOfPatience*
+- uid: Clients.ClientData.StartEntranceWait(System.Single)
+  commentId: M:Clients.ClientData.StartEntranceWait(System.Single)
+  id: StartEntranceWait(System.Single)
+  parent: Clients.ClientData
+  langs:
+  - csharp
+  - vb
+  name: StartEntranceWait(float)
+  nameWithType: ClientData.StartEntranceWait(float)
+  fullName: Clients.ClientData.StartEntranceWait(float)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: StartEntranceWait
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 228
+  namespace: Clients
+  summary: Starts the entrance timer. FirmController calls this when the client walks in.
+  example: []
+  syntax:
+    content: public void StartEntranceWait(float seconds)
+    parameters:
+    - id: seconds
+      type: System.Single
+    content.vb: Public Sub StartEntranceWait(seconds As Single)
+  overload: Clients.ClientData.StartEntranceWait*
+  nameWithType.vb: ClientData.StartEntranceWait(Single)
+  fullName.vb: Clients.ClientData.StartEntranceWait(Single)
+  name.vb: StartEntranceWait(Single)
+- uid: Clients.ClientData.SetBeingGreeted(System.Boolean)
+  commentId: M:Clients.ClientData.SetBeingGreeted(System.Boolean)
+  id: SetBeingGreeted(System.Boolean)
+  parent: Clients.ClientData
+  langs:
+  - csharp
+  - vb
+  name: SetBeingGreeted(bool)
+  nameWithType: ClientData.SetBeingGreeted(bool)
+  fullName: Clients.ClientData.SetBeingGreeted(bool)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: SetBeingGreeted
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 238
+  namespace: Clients
+  summary: >-
+    True while the player has one of this client's screens open (ClientScreen calls it on open and close).
+
+    The entrance timer is paused while it's true, so a client doesn't walk off mid-conversation.
+  example: []
+  syntax:
+    content: public void SetBeingGreeted(bool greeted)
+    parameters:
+    - id: greeted
+      type: System.Boolean
+    content.vb: Public Sub SetBeingGreeted(greeted As Boolean)
+  overload: Clients.ClientData.SetBeingGreeted*
+  nameWithType.vb: ClientData.SetBeingGreeted(Boolean)
+  fullName.vb: Clients.ClientData.SetBeingGreeted(Boolean)
+  name.vb: SetBeingGreeted(Boolean)
+- uid: Clients.ClientData.GetPatiencePercent
+  commentId: M:Clients.ClientData.GetPatiencePercent
+  id: GetPatiencePercent
+  parent: Clients.ClientData
+  langs:
+  - csharp
+  - vb
+  name: GetPatiencePercent()
+  nameWithType: ClientData.GetPatiencePercent()
+  fullName: Clients.ClientData.GetPatiencePercent()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: GetPatiencePercent
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 246
+  namespace: Clients
+  summary: for the patience bar UI (0 to 1)
+  example: []
+  syntax:
+    content: public float GetPatiencePercent()
+    return:
+      type: System.Single
+    content.vb: Public Function GetPatiencePercent() As Single
+  overload: Clients.ClientData.GetPatiencePercent*
+- uid: Clients.ClientData.SendToWaitingRoom
+  commentId: M:Clients.ClientData.SendToWaitingRoom
+  id: SendToWaitingRoom
+  parent: Clients.ClientData
+  langs:
+  - csharp
+  - vb
+  name: SendToWaitingRoom()
+  nameWithType: ClientData.SendToWaitingRoom()
+  fullName: Clients.ClientData.SendToWaitingRoom()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: SendToWaitingRoom
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 255
+  namespace: Clients
+  summary: "\"Ask them to wait\". also works on a client who was following, if the player changes their mind"
+  example: []
+  syntax:
+    content: public void SendToWaitingRoom()
+    content.vb: Public Sub SendToWaitingRoom()
+  overload: Clients.ClientData.SendToWaitingRoom*
+- uid: Clients.ClientData.StartFollowing
+  commentId: M:Clients.ClientData.StartFollowing
+  id: StartFollowing
+  parent: Clients.ClientData
+  langs:
+  - csharp
+  - vb
+  name: StartFollowing()
+  nameWithType: ClientData.StartFollowing()
+  fullName: Clients.ClientData.StartFollowing()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: StartFollowing
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 264
+  namespace: Clients
+  summary: "\"We can help with that\" - follows the player for now"
+  example: []
+  syntax:
+    content: public void StartFollowing()
+    content.vb: Public Sub StartFollowing()
+  overload: Clients.ClientData.StartFollowing*
+- uid: Clients.ClientData.AssignTo(System.Int32,System.Int32)
+  commentId: M:Clients.ClientData.AssignTo(System.Int32,System.Int32)
+  id: AssignTo(System.Int32,System.Int32)
+  parent: Clients.ClientData
+  langs:
+  - csharp
+  - vb
+  name: AssignTo(int, int)
+  nameWithType: ClientData.AssignTo(int, int)
+  fullName: Clients.ClientData.AssignTo(int, int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: AssignTo
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 273
+  namespace: Clients
+  summary: "\"Assign\" - researcher + methodology picked on the request screen"
+  example: []
+  syntax:
+    content: public void AssignTo(int researcherId, int methodologyId)
+    parameters:
+    - id: researcherId
+      type: System.Int32
+    - id: methodologyId
+      type: System.Int32
+    content.vb: Public Sub AssignTo(researcherId As Integer, methodologyId As Integer)
+  overload: Clients.ClientData.AssignTo*
+  nameWithType.vb: ClientData.AssignTo(Integer, Integer)
+  fullName.vb: Clients.ClientData.AssignTo(Integer, Integer)
+  name.vb: AssignTo(Integer, Integer)
+- uid: Clients.ClientData.StartResearch(System.Int32,System.Int32,System.Single)
+  commentId: M:Clients.ClientData.StartResearch(System.Int32,System.Int32,System.Single)
+  id: StartResearch(System.Int32,System.Int32,System.Single)
+  parent: Clients.ClientData
+  langs:
+  - csharp
+  - vb
+  name: StartResearch(int, int, float)
+  nameWithType: ClientData.StartResearch(int, int, float)
+  fullName: Clients.ClientData.StartResearch(int, int, float)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: StartResearch
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 284
+  namespace: Clients
+  summary: >-
+    Starts the research session: same as AssignTo, plus a timer of the given length (already shortened
+
+    by the researcher's speed). ResearchController.StartResearch calls this when MATCH is pressed.
+  example: []
+  syntax:
+    content: public void StartResearch(int researcherId, int methodologyId, float duration)
+    parameters:
+    - id: researcherId
+      type: System.Int32
+    - id: methodologyId
+      type: System.Int32
+    - id: duration
+      type: System.Single
+    content.vb: Public Sub StartResearch(researcherId As Integer, methodologyId As Integer, duration As Single)
+  overload: Clients.ClientData.StartResearch*
+  nameWithType.vb: ClientData.StartResearch(Integer, Integer, Single)
+  fullName.vb: Clients.ClientData.StartResearch(Integer, Integer, Single)
+  name.vb: StartResearch(Integer, Integer, Single)
+- uid: Clients.ClientData.FinishResearch
+  commentId: M:Clients.ClientData.FinishResearch
+  id: FinishResearch
+  parent: Clients.ClientData
+  langs:
+  - csharp
+  - vb
+  name: FinishResearch()
+  nameWithType: ClientData.FinishResearch()
+  fullName: Clients.ClientData.FinishResearch()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: FinishResearch
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 296
+  namespace: Clients
+  summary: >-
+    Ends the session: the timer ran out, or FirmController ends it early (the day ended).
+
+    The client now waits for the player to collect the result.
+  example: []
+  syntax:
+    content: public void FinishResearch()
+    content.vb: Public Sub FinishResearch()
+  overload: Clients.ClientData.FinishResearch*
+- uid: Clients.ClientData.AskToReturnTomorrow
+  commentId: M:Clients.ClientData.AskToReturnTomorrow
+  id: AskToReturnTomorrow
+  parent: Clients.ClientData
+  langs:
+  - csharp
+  - vb
+  name: AskToReturnTomorrow()
+  nameWithType: ClientData.AskToReturnTomorrow()
+  fullName: Clients.ClientData.AskToReturnTomorrow()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: AskToReturnTomorrow
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 307
+  namespace: Clients
+  summary: "\"Ask them to come back tomorrow\""
+  example: []
+  syntax:
+    content: public void AskToReturnTomorrow()
+    content.vb: Public Sub AskToReturnTomorrow()
+  overload: Clients.ClientData.AskToReturnTomorrow*
+- uid: Clients.ClientData.Reenter
+  commentId: M:Clients.ClientData.Reenter
+  id: Reenter
+  parent: Clients.ClientData
+  langs:
+  - csharp
+  - vb
+  name: Reenter()
+  nameWithType: ClientData.Reenter()
+  fullName: Clients.ClientData.Reenter()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Reenter
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 315
+  namespace: Clients
+  summary: returning client walks back in the next day (keeps same skin + request)
+  example: []
+  syntax:
+    content: public void Reenter()
+    content.vb: Public Sub Reenter()
+  overload: Clients.ClientData.Reenter*
+- uid: Clients.ClientData.Complete
+  commentId: M:Clients.ClientData.Complete
+  id: Complete
+  parent: Clients.ClientData
+  langs:
+  - csharp
+  - vb
+  name: Complete()
+  nameWithType: ClientData.Complete()
+  fullName: Clients.ClientData.Complete()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Complete
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 331
+  namespace: Clients
+  summary: consultation finished, or the request was rejected
+  example: []
+  syntax:
+    content: public void Complete()
+    content.vb: Public Sub Complete()
+  overload: Clients.ClientData.Complete*
+- uid: Clients.ClientData.Clone
+  commentId: M:Clients.ClientData.Clone
+  id: Clone
+  parent: Clients.ClientData
+  langs:
+  - csharp
+  - vb
+  name: Clone()
+  nameWithType: ClientData.Clone()
+  fullName: Clients.ClientData.Clone()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Clone
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientData.cs
+    startLine: 346
+  namespace: Clients
+  summary: Independent copy with no event subscribers (the Request is shared, it's read-only data).
+  example: []
+  syntax:
+    content: public ClientData Clone()
+    return:
+      type: Clients.ClientData
+    content.vb: Public Function Clone() As ClientData
+  overload: Clients.ClientData.Clone*
+references:
+- uid: Clients
+  commentId: N:Clients
+  href: Clients.html
+  name: Clients
+  nameWithType: Clients
+  fullName: Clients
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Clients.ClientData.Id*
+  commentId: Overload:Clients.ClientData.Id
+  href: Clients.ClientData.html#Clients_ClientData_Id
+  name: Id
+  nameWithType: ClientData.Id
+  fullName: Clients.ClientData.Id
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: Clients.ClientData.RequestId*
+  commentId: Overload:Clients.ClientData.RequestId
+  href: Clients.ClientData.html#Clients_ClientData_RequestId
+  name: RequestId
+  nameWithType: ClientData.RequestId
+  fullName: Clients.ClientData.RequestId
+- uid: Clients.ClientData.Request*
+  commentId: Overload:Clients.ClientData.Request
+  href: Clients.ClientData.html#Clients_ClientData_Request
+  name: Request
+  nameWithType: ClientData.Request
+  fullName: Clients.ClientData.Request
+- uid: GameDataObjects.RequestData
+  commentId: T:GameDataObjects.RequestData
+  parent: GameDataObjects
+  href: GameDataObjects.RequestData.html
+  name: RequestData
+  nameWithType: RequestData
+  fullName: GameDataObjects.RequestData
+- uid: GameDataObjects
+  commentId: N:GameDataObjects
+  href: GameDataObjects.html
+  name: GameDataObjects
+  nameWithType: GameDataObjects
+  fullName: GameDataObjects
+- uid: Clients.ClientData.Appearance*
+  commentId: Overload:Clients.ClientData.Appearance
+  href: Clients.ClientData.html#Clients_ClientData_Appearance
+  name: Appearance
+  nameWithType: ClientData.Appearance
+  fullName: Clients.ClientData.Appearance
+- uid: Characters.NpcLook
+  commentId: T:Characters.NpcLook
+  parent: Characters
+  href: Characters.NpcLook.html
+  name: NpcLook
+  nameWithType: NpcLook
+  fullName: Characters.NpcLook
+- uid: Characters
+  commentId: N:Characters
+  href: Characters.html
+  name: Characters
+  nameWithType: Characters
+  fullName: Characters
+- uid: Clients.ClientData.IsBeingGreeted*
+  commentId: Overload:Clients.ClientData.IsBeingGreeted
+  href: Clients.ClientData.html#Clients_ClientData_IsBeingGreeted
+  name: IsBeingGreeted
+  nameWithType: ClientData.IsBeingGreeted
+  fullName: Clients.ClientData.IsBeingGreeted
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: Clients.ClientData.MaxPatience*
+  commentId: Overload:Clients.ClientData.MaxPatience
+  href: Clients.ClientData.html#Clients_ClientData_MaxPatience
+  name: MaxPatience
+  nameWithType: ClientData.MaxPatience
+  fullName: Clients.ClientData.MaxPatience
+- uid: System.Single
+  commentId: T:System.Single
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.single
+  name: float
+  nameWithType: float
+  fullName: float
+  nameWithType.vb: Single
+  fullName.vb: Single
+  name.vb: Single
+- uid: Clients.ClientData.Patience*
+  commentId: Overload:Clients.ClientData.Patience
+  href: Clients.ClientData.html#Clients_ClientData_Patience
+  name: Patience
+  nameWithType: ClientData.Patience
+  fullName: Clients.ClientData.Patience
+- uid: Clients.ClientData.EntranceTimeLeft*
+  commentId: Overload:Clients.ClientData.EntranceTimeLeft
+  href: Clients.ClientData.html#Clients_ClientData_EntranceTimeLeft
+  name: EntranceTimeLeft
+  nameWithType: ClientData.EntranceTimeLeft
+  fullName: Clients.ClientData.EntranceTimeLeft
+- uid: Clients.ClientData.IsAtEntrance*
+  commentId: Overload:Clients.ClientData.IsAtEntrance
+  href: Clients.ClientData.html#Clients_ClientData_IsAtEntrance
+  name: IsAtEntrance
+  nameWithType: ClientData.IsAtEntrance
+  fullName: Clients.ClientData.IsAtEntrance
+- uid: Clients.ClientData.AssignedResearcherId*
+  commentId: Overload:Clients.ClientData.AssignedResearcherId
+  href: Clients.ClientData.html#Clients_ClientData_AssignedResearcherId
+  name: AssignedResearcherId
+  nameWithType: ClientData.AssignedResearcherId
+  fullName: Clients.ClientData.AssignedResearcherId
+- uid: Clients.ClientData.AssignedMethodologyId*
+  commentId: Overload:Clients.ClientData.AssignedMethodologyId
+  href: Clients.ClientData.html#Clients_ClientData_AssignedMethodologyId
+  name: AssignedMethodologyId
+  nameWithType: ClientData.AssignedMethodologyId
+  fullName: Clients.ClientData.AssignedMethodologyId
+- uid: Clients.ClientData.State*
+  commentId: Overload:Clients.ClientData.State
+  href: Clients.ClientData.html#Clients_ClientData_State
+  name: State
+  nameWithType: ClientData.State
+  fullName: Clients.ClientData.State
+- uid: Clients.ClientState
+  commentId: T:Clients.ClientState
+  parent: Clients
+  href: Clients.ClientState.html
+  name: ClientState
+  nameWithType: ClientState
+  fullName: Clients.ClientState
+- uid: Clients.ClientData.ResearchTimeLeft*
+  commentId: Overload:Clients.ClientData.ResearchTimeLeft
+  href: Clients.ClientData.html#Clients_ClientData_ResearchTimeLeft
+  name: ResearchTimeLeft
+  nameWithType: ClientData.ResearchTimeLeft
+  fullName: Clients.ClientData.ResearchTimeLeft
+- uid: Clients.ClientData.ResearchDuration*
+  commentId: Overload:Clients.ClientData.ResearchDuration
+  href: Clients.ClientData.html#Clients_ClientData_ResearchDuration
+  name: ResearchDuration
+  nameWithType: ClientData.ResearchDuration
+  fullName: Clients.ClientData.ResearchDuration
+- uid: Clients.ClientData.ResearchProgress*
+  commentId: Overload:Clients.ClientData.ResearchProgress
+  href: Clients.ClientData.html#Clients_ClientData_ResearchProgress
+  name: ResearchProgress
+  nameWithType: ClientData.ResearchProgress
+  fullName: Clients.ClientData.ResearchProgress
+- uid: Clients.ClientData.IsInResearch*
+  commentId: Overload:Clients.ClientData.IsInResearch
+  href: Clients.ClientData.html#Clients_ClientData_IsInResearch
+  name: IsInResearch
+  nameWithType: ClientData.IsInResearch
+  fullName: Clients.ClientData.IsInResearch
+- uid: Clients.ClientData.IsReadyToCollect*
+  commentId: Overload:Clients.ClientData.IsReadyToCollect
+  href: Clients.ClientData.html#Clients_ClientData_IsReadyToCollect
+  name: IsReadyToCollect
+  nameWithType: ClientData.IsReadyToCollect
+  fullName: Clients.ClientData.IsReadyToCollect
+- uid: Clients.ClientData.RequestText*
+  commentId: Overload:Clients.ClientData.RequestText
+  href: Clients.ClientData.html#Clients_ClientData_RequestText
+  name: RequestText
+  nameWithType: ClientData.RequestText
+  fullName: Clients.ClientData.RequestText
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: Clients.ClientData.Name*
+  commentId: Overload:Clients.ClientData.Name
+  href: Clients.ClientData.html#Clients_ClientData_Name
+  name: Name
+  nameWithType: ClientData.Name
+  fullName: Clients.ClientData.Name
+- uid: System.Action{Clients.ClientData}
+  commentId: T:System.Action{Clients.ClientData}
+  parent: System
+  definition: System.Action`1
+  href: https://learn.microsoft.com/dotnet/api/system.action-1
+  name: Action<ClientData>
+  nameWithType: Action<ClientData>
+  fullName: System.Action<Clients.ClientData>
+  nameWithType.vb: Action(Of ClientData)
+  fullName.vb: System.Action(Of Clients.ClientData)
+  name.vb: Action(Of ClientData)
+  spec.csharp:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - uid: Clients.ClientData
+    name: ClientData
+    href: Clients.ClientData.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Clients.ClientData
+    name: ClientData
+    href: Clients.ClientData.html
+  - name: )
+- uid: System.Action`1
+  commentId: T:System.Action`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.action-1
+  name: Action<T>
+  nameWithType: Action<T>
+  fullName: System.Action<T>
+  nameWithType.vb: Action(Of T)
+  fullName.vb: System.Action(Of T)
+  name.vb: Action(Of T)
+  spec.csharp:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: Clients.ClientData.Tick*
+  commentId: Overload:Clients.ClientData.Tick
+  href: Clients.ClientData.html#Clients_ClientData_Tick_System_Single_
+  name: Tick
+  nameWithType: ClientData.Tick
+  fullName: Clients.ClientData.Tick
+- uid: Clients.ClientData.Init*
+  commentId: Overload:Clients.ClientData.Init
+  href: Clients.ClientData.html#Clients_ClientData_Init_System_Int32_GameDataObjects_RequestData_System_Single_Characters_NpcLook_
+  name: Init
+  nameWithType: ClientData.Init
+  fullName: Clients.ClientData.Init
+- uid: Clients.ClientData.RunOutOfPatience*
+  commentId: Overload:Clients.ClientData.RunOutOfPatience
+  href: Clients.ClientData.html#Clients_ClientData_RunOutOfPatience
+  name: RunOutOfPatience
+  nameWithType: ClientData.RunOutOfPatience
+  fullName: Clients.ClientData.RunOutOfPatience
+- uid: Clients.ClientData.StartEntranceWait*
+  commentId: Overload:Clients.ClientData.StartEntranceWait
+  href: Clients.ClientData.html#Clients_ClientData_StartEntranceWait_System_Single_
+  name: StartEntranceWait
+  nameWithType: ClientData.StartEntranceWait
+  fullName: Clients.ClientData.StartEntranceWait
+- uid: Clients.ClientData.SetBeingGreeted*
+  commentId: Overload:Clients.ClientData.SetBeingGreeted
+  href: Clients.ClientData.html#Clients_ClientData_SetBeingGreeted_System_Boolean_
+  name: SetBeingGreeted
+  nameWithType: ClientData.SetBeingGreeted
+  fullName: Clients.ClientData.SetBeingGreeted
+- uid: Clients.ClientData.GetPatiencePercent*
+  commentId: Overload:Clients.ClientData.GetPatiencePercent
+  href: Clients.ClientData.html#Clients_ClientData_GetPatiencePercent
+  name: GetPatiencePercent
+  nameWithType: ClientData.GetPatiencePercent
+  fullName: Clients.ClientData.GetPatiencePercent
+- uid: Clients.ClientData.SendToWaitingRoom*
+  commentId: Overload:Clients.ClientData.SendToWaitingRoom
+  href: Clients.ClientData.html#Clients_ClientData_SendToWaitingRoom
+  name: SendToWaitingRoom
+  nameWithType: ClientData.SendToWaitingRoom
+  fullName: Clients.ClientData.SendToWaitingRoom
+- uid: Clients.ClientData.StartFollowing*
+  commentId: Overload:Clients.ClientData.StartFollowing
+  href: Clients.ClientData.html#Clients_ClientData_StartFollowing
+  name: StartFollowing
+  nameWithType: ClientData.StartFollowing
+  fullName: Clients.ClientData.StartFollowing
+- uid: Clients.ClientData.AssignTo*
+  commentId: Overload:Clients.ClientData.AssignTo
+  href: Clients.ClientData.html#Clients_ClientData_AssignTo_System_Int32_System_Int32_
+  name: AssignTo
+  nameWithType: ClientData.AssignTo
+  fullName: Clients.ClientData.AssignTo
+- uid: Clients.ClientData.StartResearch*
+  commentId: Overload:Clients.ClientData.StartResearch
+  href: Clients.ClientData.html#Clients_ClientData_StartResearch_System_Int32_System_Int32_System_Single_
+  name: StartResearch
+  nameWithType: ClientData.StartResearch
+  fullName: Clients.ClientData.StartResearch
+- uid: Clients.ClientData.FinishResearch*
+  commentId: Overload:Clients.ClientData.FinishResearch
+  href: Clients.ClientData.html#Clients_ClientData_FinishResearch
+  name: FinishResearch
+  nameWithType: ClientData.FinishResearch
+  fullName: Clients.ClientData.FinishResearch
+- uid: Clients.ClientData.AskToReturnTomorrow*
+  commentId: Overload:Clients.ClientData.AskToReturnTomorrow
+  href: Clients.ClientData.html#Clients_ClientData_AskToReturnTomorrow
+  name: AskToReturnTomorrow
+  nameWithType: ClientData.AskToReturnTomorrow
+  fullName: Clients.ClientData.AskToReturnTomorrow
+- uid: Clients.ClientData.Reenter*
+  commentId: Overload:Clients.ClientData.Reenter
+  href: Clients.ClientData.html#Clients_ClientData_Reenter
+  name: Reenter
+  nameWithType: ClientData.Reenter
+  fullName: Clients.ClientData.Reenter
+- uid: Clients.ClientData.Complete*
+  commentId: Overload:Clients.ClientData.Complete
+  href: Clients.ClientData.html#Clients_ClientData_Complete
+  name: Complete
+  nameWithType: ClientData.Complete
+  fullName: Clients.ClientData.Complete
+- uid: Clients.ClientData.Clone*
+  commentId: Overload:Clients.ClientData.Clone
+  href: Clients.ClientData.html#Clients_ClientData_Clone
+  name: Clone
+  nameWithType: ClientData.Clone
+  fullName: Clients.ClientData.Clone
+- uid: Clients.ClientData
+  commentId: T:Clients.ClientData
+  parent: Clients
+  href: Clients.ClientData.html
+  name: ClientData
+  nameWithType: ClientData
+  fullName: Clients.ClientData

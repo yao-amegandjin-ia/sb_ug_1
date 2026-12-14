@@ -1,21 +1,23 @@
-// NpcAnimator - plays the layered walk / idle / talk animation for one NPC (a Client or a Researcher).
-//
-// Why a script instead of Unity's Animator + AnimationClips?
-// A clip stores the actual sprites. With 4 layers and, say, 5 bodies x 6 hair x 6 shirts x 5 pants, you'd need a clip
-// for every combination (900 per animation). Here the "animation" is just a frame number that goes up over time,
-// and each layer looks up ITS OWN sprite for that frame number. New parts never need a new clip.
-//
-// Goes on the ROOT of the Client / Researcher prefab (the object with the Rigidbody2D), with four child
-// SpriteRenderers for the layers. Add a Sorting Group to the root too, so the whole NPC sorts as one sprite.
-//
-// It works out walking BY ITSELF from how far the object moved since last frame, so the movement code
-// (Client.FixedUpdate, seats, following) doesn't need to tell it anything. Client / Researcher only call
-// SetLook once when they're bound, and SetTalking every frame.
-
 using UnityEngine;
 
 namespace Characters
 {
+    /// <summary>
+    /// Plays the layered walk / idle / talk animation for one NPC (a Client or a Researcher).
+    /// </summary>
+    /// <remarks>
+    /// Why a script instead of Unity's Animator + AnimationClips?
+    /// A clip stores the actual sprites. With 4 layers and, say, 5 bodies x 6 hair x 6 shirts x 5 pants, you'd need a clip
+    /// for every combination (900 per animation). Here the "animation" is just a frame number that goes up over time,
+    /// and each layer looks up ITS OWN sprite for that frame number. New parts never need a new clip.
+    ///
+    /// Goes on the ROOT of the Client / Researcher prefab (the object with the Rigidbody2D), with four child
+    /// SpriteRenderers for the layers. Add a Sorting Group to the root too, so the whole NPC sorts as one sprite.
+    ///
+    /// It works out walking BY ITSELF from how far the object moved since last frame, so the movement code
+    /// (Client.FixedUpdate, seats, following) doesn't need to tell it anything. Client / Researcher only call
+    /// SetLook once when they're bound, and SetTalking every frame.
+    /// </remarks>
     [DisallowMultipleComponent]
     public class NpcAnimator : MonoBehaviour
     {
@@ -61,8 +63,11 @@ namespace Characters
         private float frameTimer;
         private Vector3 lastPosition;
 
+        /// <summary>The body, hair, shirt and pants shown.</summary>
         public NpcLook Look => look;
+        /// <summary>The animation playing now (standing, walking...).</summary>
         public NpcAnimState State => state;
+        /// <summary>The sprite library the parts come from.</summary>
         public NpcPartLibrary Library => library;
 
         void Awake()

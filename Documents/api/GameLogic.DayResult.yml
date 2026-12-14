@@ -1,0 +1,1329 @@
+### YamlMime:ManagedReference
+items:
+- uid: GameLogic.DayResult
+  commentId: T:GameLogic.DayResult
+  id: DayResult
+  parent: GameLogic
+  children:
+  - GameLogic.DayResult.#ctor(System.Int32)
+  - GameLogic.DayResult.Add(GameLogic.ClientResult)
+  - GameLogic.DayResult.Add(GameLogic.ResearcherLevelUp)
+  - GameLogic.DayResult.Best
+  - GameLogic.DayResult.CorrectRejects
+  - GameLogic.DayResult.Count(GameLogic.ClientOutcome)
+  - GameLogic.DayResult.Day
+  - GameLogic.DayResult.Earned
+  - GameLogic.DayResult.EndReason
+  - GameLogic.DayResult.FailShare
+  - GameLogic.DayResult.Failed
+  - GameLogic.DayResult.Good
+  - GameLogic.DayResult.IsFailure(GameLogic.ClientOutcome)
+  - GameLogic.DayResult.IsGameOver
+  - GameLogic.DayResult.LevelUps
+  - GameLogic.DayResult.Lost
+  - GameLogic.DayResult.OvertimeSeconds
+  - GameLogic.DayResult.Passed
+  - GameLogic.DayResult.Results
+  - GameLogic.DayResult.RightApproach
+  - GameLogic.DayResult.Total
+  - GameLogic.DayResult.Unhelped
+  - GameLogic.DayResult.Wrong
+  - GameLogic.DayResult.WrongRejects
+  langs:
+  - csharp
+  - vb
+  name: DayResult
+  nameWithType: DayResult
+  fullName: GameLogic.DayResult
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: DayResult
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+    startLine: 54
+  namespace: GameLogic
+  summary: >-
+    How today went. This is the ONE record of the day: FirmController adds every finished client
+
+    (FinishClient) and every level-up (from the ResearchController) to it, and keeps it as FirmController.Today.
+
+    The HUD, the Manage Firm panel, the day summary, the game over check and the data log all read it, so they
+
+    can never disagree. EndDay checks it: if at least Fail Share For Game Over (0.5 = half) of today's requests
+
+    failed, it's a game over instead of the shop and day summary.
+  remarks: >-
+    The counts (Best, Good, Wrong...) aren't stored, they're worked out from the Results list each time they're read.
+
+    What counts as a FAILED request is decided in ONE place, IsFailure below, so the game over rule, the game
+
+    summary's "incorrect" count and the data log always agree. Change it there if the design changes.
+  example: []
+  syntax:
+    content: public class DayResult
+    content.vb: Public Class DayResult
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: GameLogic.DayResult.Day
+  commentId: F:GameLogic.DayResult.Day
+  id: Day
+  parent: GameLogic.DayResult
+  langs:
+  - csharp
+  - vb
+  name: Day
+  nameWithType: DayResult.Day
+  fullName: GameLogic.DayResult.Day
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Day
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+    startLine: 57
+  namespace: GameLogic
+  summary: The day these results are for.
+  example: []
+  syntax:
+    content: public int Day
+    return:
+      type: System.Int32
+    content.vb: Public Day As Integer
+- uid: GameLogic.DayResult.EndReason
+  commentId: F:GameLogic.DayResult.EndReason
+  id: EndReason
+  parent: GameLogic.DayResult
+  langs:
+  - csharp
+  - vb
+  name: EndReason
+  nameWithType: DayResult.EndReason
+  fullName: GameLogic.DayResult.EndReason
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: EndReason
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+    startLine: 61
+  namespace: GameLogic
+  summary: why the day ended (Timer or NoClientsLeft), for the log
+  example: []
+  syntax:
+    content: public DayEndReason EndReason
+    return:
+      type: GameLogic.DayEndReason
+    content.vb: Public EndReason As DayEndReason
+- uid: GameLogic.DayResult.Results
+  commentId: P:GameLogic.DayResult.Results
+  id: Results
+  parent: GameLogic.DayResult
+  langs:
+  - csharp
+  - vb
+  name: Results
+  nameWithType: DayResult.Results
+  fullName: GameLogic.DayResult.Results
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Results
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+    startLine: 67
+  namespace: GameLogic
+  summary: Every client finished today, in the order they finished (the day summary's cards).
+  example: []
+  syntax:
+    content: public IReadOnlyList<ClientResult> Results { get; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyList{GameLogic.ClientResult}
+    content.vb: Public ReadOnly Property Results As IReadOnlyList(Of ClientResult)
+  overload: GameLogic.DayResult.Results*
+- uid: GameLogic.DayResult.LevelUps
+  commentId: P:GameLogic.DayResult.LevelUps
+  id: LevelUps
+  parent: GameLogic.DayResult
+  langs:
+  - csharp
+  - vb
+  name: LevelUps
+  nameWithType: DayResult.LevelUps
+  fullName: GameLogic.DayResult.LevelUps
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: LevelUps
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+    startLine: 70
+  namespace: GameLogic
+  summary: Every level a researcher reached today (the day summary's level-up cards).
+  example: []
+  syntax:
+    content: public IReadOnlyList<ResearcherLevelUp> LevelUps { get; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyList{GameLogic.ResearcherLevelUp}
+    content.vb: Public ReadOnly Property LevelUps As IReadOnlyList(Of ResearcherLevelUp)
+  overload: GameLogic.DayResult.LevelUps*
+- uid: GameLogic.DayResult.Best
+  commentId: P:GameLogic.DayResult.Best
+  id: Best
+  parent: GameLogic.DayResult
+  langs:
+  - csharp
+  - vb
+  name: Best
+  nameWithType: DayResult.Best
+  fullName: GameLogic.DayResult.Best
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Best
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+    startLine: 75
+  namespace: GameLogic
+  summary: one count per outcome (ClientOutcome in StudyScoring.cs)
+  example: []
+  syntax:
+    content: public int Best { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property Best As Integer
+  overload: GameLogic.DayResult.Best*
+- uid: GameLogic.DayResult.Good
+  commentId: P:GameLogic.DayResult.Good
+  id: Good
+  parent: GameLogic.DayResult
+  langs:
+  - csharp
+  - vb
+  name: Good
+  nameWithType: DayResult.Good
+  fullName: GameLogic.DayResult.Good
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Good
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+    startLine: 77
+  namespace: GameLogic
+  summary: Clients with a good match.
+  example: []
+  syntax:
+    content: public int Good { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property Good As Integer
+  overload: GameLogic.DayResult.Good*
+- uid: GameLogic.DayResult.Wrong
+  commentId: P:GameLogic.DayResult.Wrong
+  id: Wrong
+  parent: GameLogic.DayResult
+  langs:
+  - csharp
+  - vb
+  name: Wrong
+  nameWithType: DayResult.Wrong
+  fullName: GameLogic.DayResult.Wrong
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Wrong
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+    startLine: 79
+  namespace: GameLogic
+  summary: Clients with a wrong match.
+  example: []
+  syntax:
+    content: public int Wrong { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property Wrong As Integer
+  overload: GameLogic.DayResult.Wrong*
+- uid: GameLogic.DayResult.CorrectRejects
+  commentId: P:GameLogic.DayResult.CorrectRejects
+  id: CorrectRejects
+  parent: GameLogic.DayResult
+  langs:
+  - csharp
+  - vb
+  name: CorrectRejects
+  nameWithType: DayResult.CorrectRejects
+  fullName: GameLogic.DayResult.CorrectRejects
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: CorrectRejects
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+    startLine: 81
+  namespace: GameLogic
+  summary: Requests rightly turned away.
+  example: []
+  syntax:
+    content: public int CorrectRejects { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property CorrectRejects As Integer
+  overload: GameLogic.DayResult.CorrectRejects*
+- uid: GameLogic.DayResult.WrongRejects
+  commentId: P:GameLogic.DayResult.WrongRejects
+  id: WrongRejects
+  parent: GameLogic.DayResult
+  langs:
+  - csharp
+  - vb
+  name: WrongRejects
+  nameWithType: DayResult.WrongRejects
+  fullName: GameLogic.DayResult.WrongRejects
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: WrongRejects
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+    startLine: 83
+  namespace: GameLogic
+  summary: Requests wrongly turned away.
+  example: []
+  syntax:
+    content: public int WrongRejects { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property WrongRejects As Integer
+  overload: GameLogic.DayResult.WrongRejects*
+- uid: GameLogic.DayResult.Lost
+  commentId: P:GameLogic.DayResult.Lost
+  id: Lost
+  parent: GameLogic.DayResult
+  langs:
+  - csharp
+  - vb
+  name: Lost
+  nameWithType: DayResult.Lost
+  fullName: GameLogic.DayResult.Lost
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Lost
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+    startLine: 85
+  namespace: GameLogic
+  summary: Clients who ran out of patience.
+  example: []
+  syntax:
+    content: public int Lost { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property Lost As Integer
+  overload: GameLogic.DayResult.Lost*
+- uid: GameLogic.DayResult.RightApproach
+  commentId: P:GameLogic.DayResult.RightApproach
+  id: RightApproach
+  parent: GameLogic.DayResult
+  langs:
+  - csharp
+  - vb
+  name: RightApproach
+  nameWithType: DayResult.RightApproach
+  fullName: GameLogic.DayResult.RightApproach
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: RightApproach
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+    startLine: 88
+  namespace: GameLogic
+  summary: Matches where step one (the approach) was right, whatever the methodology.
+  example: []
+  syntax:
+    content: public int RightApproach { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property RightApproach As Integer
+  overload: GameLogic.DayResult.RightApproach*
+- uid: GameLogic.DayResult.Earned
+  commentId: P:GameLogic.DayResult.Earned
+  id: Earned
+  parent: GameLogic.DayResult
+  langs:
+  - csharp
+  - vb
+  name: Earned
+  nameWithType: DayResult.Earned
+  fullName: GameLogic.DayResult.Earned
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Earned
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+    startLine: 100
+  namespace: GameLogic
+  summary: Money today's clients paid. Every reward in a result was paid, since a request is only answered once.
+  example: []
+  syntax:
+    content: public int Earned { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property Earned As Integer
+  overload: GameLogic.DayResult.Earned*
+- uid: GameLogic.DayResult.Unhelped
+  commentId: F:GameLogic.DayResult.Unhelped
+  id: Unhelped
+  parent: GameLogic.DayResult
+  langs:
+  - csharp
+  - vb
+  name: Unhelped
+  nameWithType: DayResult.Unhelped
+  fullName: GameLogic.DayResult.Unhelped
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Unhelped
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+    startLine: 116
+  namespace: GameLogic
+  summary: >-
+    Clients nobody finished helping when the day ended: still at the entrance, in the waiting room,
+
+    following the player, or still in the queue outside. Counted as failed when FirmController's
+
+    "Count Unhelped As Failed" is ticked (so a player can't dodge a game over by doing nothing).
+
+    Clients sent home with "come back tomorrow" are not today's requests any more, so they aren't counted.
+  example: []
+  syntax:
+    content: public int Unhelped
+    return:
+      type: System.Int32
+    content.vb: Public Unhelped As Integer
+- uid: GameLogic.DayResult.OvertimeSeconds
+  commentId: F:GameLogic.DayResult.OvertimeSeconds
+  id: OvertimeSeconds
+  parent: GameLogic.DayResult
+  langs:
+  - csharp
+  - vb
+  name: OvertimeSeconds
+  nameWithType: DayResult.OvertimeSeconds
+  fullName: GameLogic.DayResult.OvertimeSeconds
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: OvertimeSeconds
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+    startLine: 119
+  namespace: GameLogic
+  summary: Seconds the day went on after the timer ran out, waiting for the last clients to leave (0 if it didn't).
+  example: []
+  syntax:
+    content: public float OvertimeSeconds
+    return:
+      type: System.Single
+    content.vb: Public OvertimeSeconds As Single
+- uid: GameLogic.DayResult.IsGameOver
+  commentId: F:GameLogic.DayResult.IsGameOver
+  id: IsGameOver
+  parent: GameLogic.DayResult
+  langs:
+  - csharp
+  - vb
+  name: IsGameOver
+  nameWithType: DayResult.IsGameOver
+  fullName: GameLogic.DayResult.IsGameOver
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: IsGameOver
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+    startLine: 122
+  namespace: GameLogic
+  summary: True when this day was a game over. Set by FirmController.EndDay.
+  example: []
+  syntax:
+    content: public bool IsGameOver
+    return:
+      type: System.Boolean
+    content.vb: Public IsGameOver As Boolean
+- uid: GameLogic.DayResult.Total
+  commentId: P:GameLogic.DayResult.Total
+  id: Total
+  parent: GameLogic.DayResult
+  langs:
+  - csharp
+  - vb
+  name: Total
+  nameWithType: DayResult.Total
+  fullName: GameLogic.DayResult.Total
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Total
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+    startLine: 125
+  namespace: GameLogic
+  summary: Every request that counts for today.
+  example: []
+  syntax:
+    content: public int Total { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property Total As Integer
+  overload: GameLogic.DayResult.Total*
+- uid: GameLogic.DayResult.Failed
+  commentId: P:GameLogic.DayResult.Failed
+  id: Failed
+  parent: GameLogic.DayResult
+  langs:
+  - csharp
+  - vb
+  name: Failed
+  nameWithType: DayResult.Failed
+  fullName: GameLogic.DayResult.Failed
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Failed
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+    startLine: 128
+  namespace: GameLogic
+  summary: Requests that went wrong today.
+  example: []
+  syntax:
+    content: public int Failed { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property Failed As Integer
+  overload: GameLogic.DayResult.Failed*
+- uid: GameLogic.DayResult.Passed
+  commentId: P:GameLogic.DayResult.Passed
+  id: Passed
+  parent: GameLogic.DayResult
+  langs:
+  - csharp
+  - vb
+  name: Passed
+  nameWithType: DayResult.Passed
+  fullName: GameLogic.DayResult.Passed
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Passed
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+    startLine: 131
+  namespace: GameLogic
+  summary: Requests that went right (or good enough) today.
+  example: []
+  syntax:
+    content: public int Passed { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property Passed As Integer
+  overload: GameLogic.DayResult.Passed*
+- uid: GameLogic.DayResult.FailShare
+  commentId: P:GameLogic.DayResult.FailShare
+  id: FailShare
+  parent: GameLogic.DayResult
+  langs:
+  - csharp
+  - vb
+  name: FailShare
+  nameWithType: DayResult.FailShare
+  fullName: GameLogic.DayResult.FailShare
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: FailShare
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+    startLine: 134
+  namespace: GameLogic
+  summary: 0 to 1. 0.5 = half of today's requests failed. 0 when there were no requests.
+  example: []
+  syntax:
+    content: public float FailShare { get; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public ReadOnly Property FailShare As Single
+  overload: GameLogic.DayResult.FailShare*
+- uid: GameLogic.DayResult.#ctor(System.Int32)
+  commentId: M:GameLogic.DayResult.#ctor(System.Int32)
+  id: '#ctor(System.Int32)'
+  parent: GameLogic.DayResult
+  langs:
+  - csharp
+  - vb
+  name: DayResult(int)
+  nameWithType: DayResult.DayResult(int)
+  fullName: GameLogic.DayResult.DayResult(int)
+  type: Constructor
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: .ctor
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+    startLine: 137
+  namespace: GameLogic
+  summary: Starts an empty result for the day.
+  example: []
+  syntax:
+    content: public DayResult(int day)
+    parameters:
+    - id: day
+      type: System.Int32
+    content.vb: Public Sub New(day As Integer)
+  overload: GameLogic.DayResult.#ctor*
+  nameWithType.vb: DayResult.New(Integer)
+  fullName.vb: GameLogic.DayResult.New(Integer)
+  name.vb: New(Integer)
+- uid: GameLogic.DayResult.Add(GameLogic.ClientResult)
+  commentId: M:GameLogic.DayResult.Add(GameLogic.ClientResult)
+  id: Add(GameLogic.ClientResult)
+  parent: GameLogic.DayResult
+  langs:
+  - csharp
+  - vb
+  name: Add(ClientResult)
+  nameWithType: DayResult.Add(ClientResult)
+  fullName: GameLogic.DayResult.Add(GameLogic.ClientResult)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Add
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+    startLine: 143
+  namespace: GameLogic
+  summary: Adds one finished client.
+  example: []
+  syntax:
+    content: public void Add(ClientResult result)
+    parameters:
+    - id: result
+      type: GameLogic.ClientResult
+    content.vb: Public Sub Add(result As ClientResult)
+  overload: GameLogic.DayResult.Add*
+- uid: GameLogic.DayResult.Add(GameLogic.ResearcherLevelUp)
+  commentId: M:GameLogic.DayResult.Add(GameLogic.ResearcherLevelUp)
+  id: Add(GameLogic.ResearcherLevelUp)
+  parent: GameLogic.DayResult
+  langs:
+  - csharp
+  - vb
+  name: Add(ResearcherLevelUp)
+  nameWithType: DayResult.Add(ResearcherLevelUp)
+  fullName: GameLogic.DayResult.Add(GameLogic.ResearcherLevelUp)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Add
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+    startLine: 149
+  namespace: GameLogic
+  summary: Adds one level a researcher reached.
+  example: []
+  syntax:
+    content: public void Add(ResearcherLevelUp levelUp)
+    parameters:
+    - id: levelUp
+      type: GameLogic.ResearcherLevelUp
+    content.vb: Public Sub Add(levelUp As ResearcherLevelUp)
+  overload: GameLogic.DayResult.Add*
+- uid: GameLogic.DayResult.Count(GameLogic.ClientOutcome)
+  commentId: M:GameLogic.DayResult.Count(GameLogic.ClientOutcome)
+  id: Count(GameLogic.ClientOutcome)
+  parent: GameLogic.DayResult
+  langs:
+  - csharp
+  - vb
+  name: Count(ClientOutcome)
+  nameWithType: DayResult.Count(ClientOutcome)
+  fullName: GameLogic.DayResult.Count(GameLogic.ClientOutcome)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Count
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+    startLine: 155
+  namespace: GameLogic
+  summary: How many of today's clients ended with this outcome.
+  example: []
+  syntax:
+    content: public int Count(ClientOutcome outcome)
+    parameters:
+    - id: outcome
+      type: GameLogic.ClientOutcome
+    return:
+      type: System.Int32
+    content.vb: Public Function Count(outcome As ClientOutcome) As Integer
+  overload: GameLogic.DayResult.Count*
+- uid: GameLogic.DayResult.IsFailure(GameLogic.ClientOutcome)
+  commentId: M:GameLogic.DayResult.IsFailure(GameLogic.ClientOutcome)
+  id: IsFailure(GameLogic.ClientOutcome)
+  parent: GameLogic.DayResult
+  langs:
+  - csharp
+  - vb
+  name: IsFailure(ClientOutcome)
+  nameWithType: DayResult.IsFailure(ClientOutcome)
+  fullName: GameLogic.DayResult.IsFailure(GameLogic.ClientOutcome)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: IsFailure
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+    startLine: 168
+  namespace: GameLogic
+  summary: >-
+    THE rule for a failed request: a wrong methodology, turning away a request that could be researched,
+
+    or the client leaving before they were helped. A GOOD (not best) methodology is not a failure, and
+
+    neither is a wrong approach with a best/good methodology (the day summary already marks those).
+  example: []
+  syntax:
+    content: public static bool IsFailure(ClientOutcome outcome)
+    parameters:
+    - id: outcome
+      type: GameLogic.ClientOutcome
+    return:
+      type: System.Boolean
+    content.vb: Public Shared Function IsFailure(outcome As ClientOutcome) As Boolean
+  overload: GameLogic.DayResult.IsFailure*
+references:
+- uid: GameLogic
+  commentId: N:GameLogic
+  href: GameLogic.html
+  name: GameLogic
+  nameWithType: GameLogic
+  fullName: GameLogic
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: GameLogic.DayEndReason
+  commentId: T:GameLogic.DayEndReason
+  parent: GameLogic
+  href: GameLogic.DayEndReason.html
+  name: DayEndReason
+  nameWithType: DayEndReason
+  fullName: GameLogic.DayEndReason
+- uid: GameLogic.DayResult.Results*
+  commentId: Overload:GameLogic.DayResult.Results
+  href: GameLogic.DayResult.html#GameLogic_DayResult_Results
+  name: Results
+  nameWithType: DayResult.Results
+  fullName: GameLogic.DayResult.Results
+- uid: System.Collections.Generic.IReadOnlyList{GameLogic.ClientResult}
+  commentId: T:System.Collections.Generic.IReadOnlyList{GameLogic.ClientResult}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<ClientResult>
+  nameWithType: IReadOnlyList<ClientResult>
+  fullName: System.Collections.Generic.IReadOnlyList<GameLogic.ClientResult>
+  nameWithType.vb: IReadOnlyList(Of ClientResult)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of GameLogic.ClientResult)
+  name.vb: IReadOnlyList(Of ClientResult)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: GameLogic.ClientResult
+    name: ClientResult
+    href: GameLogic.ClientResult.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: GameLogic.ClientResult
+    name: ClientResult
+    href: GameLogic.ClientResult.html
+  - name: )
+- uid: System.Collections.Generic.IReadOnlyList`1
+  commentId: T:System.Collections.Generic.IReadOnlyList`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<T>
+  nameWithType: IReadOnlyList<T>
+  fullName: System.Collections.Generic.IReadOnlyList<T>
+  nameWithType.vb: IReadOnlyList(Of T)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of T)
+  name.vb: IReadOnlyList(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: GameLogic.DayResult.LevelUps*
+  commentId: Overload:GameLogic.DayResult.LevelUps
+  href: GameLogic.DayResult.html#GameLogic_DayResult_LevelUps
+  name: LevelUps
+  nameWithType: DayResult.LevelUps
+  fullName: GameLogic.DayResult.LevelUps
+- uid: System.Collections.Generic.IReadOnlyList{GameLogic.ResearcherLevelUp}
+  commentId: T:System.Collections.Generic.IReadOnlyList{GameLogic.ResearcherLevelUp}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<ResearcherLevelUp>
+  nameWithType: IReadOnlyList<ResearcherLevelUp>
+  fullName: System.Collections.Generic.IReadOnlyList<GameLogic.ResearcherLevelUp>
+  nameWithType.vb: IReadOnlyList(Of ResearcherLevelUp)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of GameLogic.ResearcherLevelUp)
+  name.vb: IReadOnlyList(Of ResearcherLevelUp)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: GameLogic.ResearcherLevelUp
+    name: ResearcherLevelUp
+    href: GameLogic.ResearcherLevelUp.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: GameLogic.ResearcherLevelUp
+    name: ResearcherLevelUp
+    href: GameLogic.ResearcherLevelUp.html
+  - name: )
+- uid: GameLogic.DayResult.Best*
+  commentId: Overload:GameLogic.DayResult.Best
+  href: GameLogic.DayResult.html#GameLogic_DayResult_Best
+  name: Best
+  nameWithType: DayResult.Best
+  fullName: GameLogic.DayResult.Best
+- uid: GameLogic.DayResult.Good*
+  commentId: Overload:GameLogic.DayResult.Good
+  href: GameLogic.DayResult.html#GameLogic_DayResult_Good
+  name: Good
+  nameWithType: DayResult.Good
+  fullName: GameLogic.DayResult.Good
+- uid: GameLogic.DayResult.Wrong*
+  commentId: Overload:GameLogic.DayResult.Wrong
+  href: GameLogic.DayResult.html#GameLogic_DayResult_Wrong
+  name: Wrong
+  nameWithType: DayResult.Wrong
+  fullName: GameLogic.DayResult.Wrong
+- uid: GameLogic.DayResult.CorrectRejects*
+  commentId: Overload:GameLogic.DayResult.CorrectRejects
+  href: GameLogic.DayResult.html#GameLogic_DayResult_CorrectRejects
+  name: CorrectRejects
+  nameWithType: DayResult.CorrectRejects
+  fullName: GameLogic.DayResult.CorrectRejects
+- uid: GameLogic.DayResult.WrongRejects*
+  commentId: Overload:GameLogic.DayResult.WrongRejects
+  href: GameLogic.DayResult.html#GameLogic_DayResult_WrongRejects
+  name: WrongRejects
+  nameWithType: DayResult.WrongRejects
+  fullName: GameLogic.DayResult.WrongRejects
+- uid: GameLogic.DayResult.Lost*
+  commentId: Overload:GameLogic.DayResult.Lost
+  href: GameLogic.DayResult.html#GameLogic_DayResult_Lost
+  name: Lost
+  nameWithType: DayResult.Lost
+  fullName: GameLogic.DayResult.Lost
+- uid: GameLogic.DayResult.RightApproach*
+  commentId: Overload:GameLogic.DayResult.RightApproach
+  href: GameLogic.DayResult.html#GameLogic_DayResult_RightApproach
+  name: RightApproach
+  nameWithType: DayResult.RightApproach
+  fullName: GameLogic.DayResult.RightApproach
+- uid: GameLogic.DayResult.Earned*
+  commentId: Overload:GameLogic.DayResult.Earned
+  href: GameLogic.DayResult.html#GameLogic_DayResult_Earned
+  name: Earned
+  nameWithType: DayResult.Earned
+  fullName: GameLogic.DayResult.Earned
+- uid: System.Single
+  commentId: T:System.Single
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.single
+  name: float
+  nameWithType: float
+  fullName: float
+  nameWithType.vb: Single
+  fullName.vb: Single
+  name.vb: Single
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: GameLogic.DayResult.Total*
+  commentId: Overload:GameLogic.DayResult.Total
+  href: GameLogic.DayResult.html#GameLogic_DayResult_Total
+  name: Total
+  nameWithType: DayResult.Total
+  fullName: GameLogic.DayResult.Total
+- uid: GameLogic.DayResult.Failed*
+  commentId: Overload:GameLogic.DayResult.Failed
+  href: GameLogic.DayResult.html#GameLogic_DayResult_Failed
+  name: Failed
+  nameWithType: DayResult.Failed
+  fullName: GameLogic.DayResult.Failed
+- uid: GameLogic.DayResult.Passed*
+  commentId: Overload:GameLogic.DayResult.Passed
+  href: GameLogic.DayResult.html#GameLogic_DayResult_Passed
+  name: Passed
+  nameWithType: DayResult.Passed
+  fullName: GameLogic.DayResult.Passed
+- uid: GameLogic.DayResult.FailShare*
+  commentId: Overload:GameLogic.DayResult.FailShare
+  href: GameLogic.DayResult.html#GameLogic_DayResult_FailShare
+  name: FailShare
+  nameWithType: DayResult.FailShare
+  fullName: GameLogic.DayResult.FailShare
+- uid: GameLogic.DayResult.#ctor*
+  commentId: Overload:GameLogic.DayResult.#ctor
+  href: GameLogic.DayResult.html#GameLogic_DayResult__ctor_System_Int32_
+  name: DayResult
+  nameWithType: DayResult.DayResult
+  fullName: GameLogic.DayResult.DayResult
+  nameWithType.vb: DayResult.New
+  fullName.vb: GameLogic.DayResult.New
+  name.vb: New
+- uid: GameLogic.DayResult.Add*
+  commentId: Overload:GameLogic.DayResult.Add
+  href: GameLogic.DayResult.html#GameLogic_DayResult_Add_GameLogic_ClientResult_
+  name: Add
+  nameWithType: DayResult.Add
+  fullName: GameLogic.DayResult.Add
+- uid: GameLogic.ClientResult
+  commentId: T:GameLogic.ClientResult
+  parent: GameLogic
+  href: GameLogic.ClientResult.html
+  name: ClientResult
+  nameWithType: ClientResult
+  fullName: GameLogic.ClientResult
+- uid: GameLogic.ResearcherLevelUp
+  commentId: T:GameLogic.ResearcherLevelUp
+  parent: GameLogic
+  href: GameLogic.ResearcherLevelUp.html
+  name: ResearcherLevelUp
+  nameWithType: ResearcherLevelUp
+  fullName: GameLogic.ResearcherLevelUp
+- uid: GameLogic.DayResult.Count*
+  commentId: Overload:GameLogic.DayResult.Count
+  href: GameLogic.DayResult.html#GameLogic_DayResult_Count_GameLogic_ClientOutcome_
+  name: Count
+  nameWithType: DayResult.Count
+  fullName: GameLogic.DayResult.Count
+- uid: GameLogic.ClientOutcome
+  commentId: T:GameLogic.ClientOutcome
+  parent: GameLogic
+  href: GameLogic.ClientOutcome.html
+  name: ClientOutcome
+  nameWithType: ClientOutcome
+  fullName: GameLogic.ClientOutcome
+- uid: GameLogic.DayResult.IsFailure*
+  commentId: Overload:GameLogic.DayResult.IsFailure
+  href: GameLogic.DayResult.html#GameLogic_DayResult_IsFailure_GameLogic_ClientOutcome_
+  name: IsFailure
+  nameWithType: DayResult.IsFailure
+  fullName: GameLogic.DayResult.IsFailure

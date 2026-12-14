@@ -1,0 +1,828 @@
+### YamlMime:ManagedReference
+items:
+- uid: DataLogging.GameLog
+  commentId: T:DataLogging.GameLog
+  id: GameLog
+  parent: DataLogging
+  children:
+  - DataLogging.GameLog.AttachDayClock(System.Func{System.Int32},System.Func{System.Single})
+  - DataLogging.GameLog.Enabled
+  - DataLogging.GameLog.EndSession(System.String)
+  - DataLogging.GameLog.GameStarted(System.Boolean,Researchers.ResearcherData,System.Collections.Generic.IEnumerable{Researchers.ResearcherData})
+  - DataLogging.GameLog.IsSessionOpen
+  - DataLogging.GameLog.SaveLoaded(DataLogging.SessionInfo)
+  - DataLogging.GameLog.SessionId
+  - DataLogging.GameLog.StartSession(DataLogging.SessionInfo)
+  langs:
+  - csharp
+  - vb
+  name: GameLog
+  nameWithType: GameLog
+  fullName: DataLogging.GameLog
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Core/GameLog.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: GameLog
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Core/GameLog.cs
+    startLine: 26
+  namespace: DataLogging
+  summary: >-
+    The heart of the data log: it runs the session and writes every line.
+
+    The events themselves are split by topic into their own classes (in DataLogging/Events):
+  remarks: "  GameLog    the session: start, save loaded, game start, end, tab hidden/closed       (this file)\r\n  DayLog     day start, day end, end-of-day save\r\n  ClientLog  a client's path through the lab (the process events)\r\n  AnswerLog  the player's answers about clients (the learning / performance events)\r\n  QuizLog    the mid and post quizzes\r\n\r\nThey all build a Dictionary of fields and call GameLog.Emit, which wraps it in a LogEvent (timestamp, seq,\r\nday...) and hands it to the sink. The sink decides where it's stored: see CreateSink below and IDataLogSink.cs.\r\nEvery event, its fields and where it's called from is in the Data Logging Guide (DATA_LOGGING.md).\r\n\r\nLogging must never break the game, so every event function runs inside GameLog.Safe, which catches errors."
+  example: []
+  syntax:
+    content: public static class GameLog
+    content.vb: Public Module GameLog
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: DataLogging.GameLog.Enabled
+  commentId: F:DataLogging.GameLog.Enabled
+  id: Enabled
+  parent: DataLogging.GameLog
+  langs:
+  - csharp
+  - vb
+  name: Enabled
+  nameWithType: GameLog.Enabled
+  fullName: DataLogging.GameLog.Enabled
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Core/GameLog.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Enabled
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Core/GameLog.cs
+    startLine: 29
+  namespace: DataLogging
+  summary: Set false to turn all logging off, e.g. for dev playtests that shouldn't be in the data.
+  example: []
+  syntax:
+    content: public static bool Enabled
+    return:
+      type: System.Boolean
+    content.vb: Public Shared Enabled As Boolean
+- uid: DataLogging.GameLog.IsSessionOpen
+  commentId: P:DataLogging.GameLog.IsSessionOpen
+  id: IsSessionOpen
+  parent: DataLogging.GameLog
+  langs:
+  - csharp
+  - vb
+  name: IsSessionOpen
+  nameWithType: GameLog.IsSessionOpen
+  fullName: DataLogging.GameLog.IsSessionOpen
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Core/GameLog.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: IsSessionOpen
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Core/GameLog.cs
+    startLine: 60
+  namespace: DataLogging
+  summary: True between session_start and session_end.
+  example: []
+  syntax:
+    content: public static bool IsSessionOpen { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public Shared ReadOnly Property IsSessionOpen As Boolean
+  overload: DataLogging.GameLog.IsSessionOpen*
+- uid: DataLogging.GameLog.SessionId
+  commentId: P:DataLogging.GameLog.SessionId
+  id: SessionId
+  parent: DataLogging.GameLog
+  langs:
+  - csharp
+  - vb
+  name: SessionId
+  nameWithType: GameLog.SessionId
+  fullName: DataLogging.GameLog.SessionId
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Core/GameLog.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: SessionId
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Core/GameLog.cs
+    startLine: 62
+  namespace: DataLogging
+  summary: Id of the open session, written on every event.
+  example: []
+  syntax:
+    content: public static string SessionId { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Shared ReadOnly Property SessionId As String
+  overload: DataLogging.GameLog.SessionId*
+- uid: DataLogging.GameLog.StartSession(DataLogging.SessionInfo)
+  commentId: M:DataLogging.GameLog.StartSession(DataLogging.SessionInfo)
+  id: StartSession(DataLogging.SessionInfo)
+  parent: DataLogging.GameLog
+  langs:
+  - csharp
+  - vb
+  name: StartSession(SessionInfo)
+  nameWithType: GameLog.StartSession(SessionInfo)
+  fullName: DataLogging.GameLog.StartSession(DataLogging.SessionInfo)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Core/GameLog.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: StartSession
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Core/GameLog.cs
+    startLine: 75
+  namespace: DataLogging
+  summary: >-
+    Starts the log for this play session. GameInitializer calls it once the save has loaded.
+
+    Also logs save_loaded, and closes off the previous session if it never ended properly.
+  example: []
+  syntax:
+    content: public static void StartSession(SessionInfo info)
+    parameters:
+    - id: info
+      type: DataLogging.SessionInfo
+    content.vb: Public Shared Sub StartSession(info As SessionInfo)
+  overload: DataLogging.GameLog.StartSession*
+- uid: DataLogging.GameLog.SaveLoaded(DataLogging.SessionInfo)
+  commentId: M:DataLogging.GameLog.SaveLoaded(DataLogging.SessionInfo)
+  id: SaveLoaded(DataLogging.SessionInfo)
+  parent: DataLogging.GameLog
+  langs:
+  - csharp
+  - vb
+  name: SaveLoaded(SessionInfo)
+  nameWithType: GameLog.SaveLoaded(SessionInfo)
+  fullName: DataLogging.GameLog.SaveLoaded(DataLogging.SessionInfo)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Core/GameLog.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: SaveLoaded
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Core/GameLog.cs
+    startLine: 128
+  namespace: DataLogging
+  summary: >-
+    A save was loaded. Logged at startup by StartSession. If a "Load game" button is ever added, call this
+
+    when it loads: anything still open (clients, a quiz) is logged as interrupted by the load first.
+  example: []
+  syntax:
+    content: public static void SaveLoaded(SessionInfo info)
+    parameters:
+    - id: info
+      type: DataLogging.SessionInfo
+    content.vb: Public Shared Sub SaveLoaded(info As SessionInfo)
+  overload: DataLogging.GameLog.SaveLoaded*
+- uid: DataLogging.GameLog.GameStarted(System.Boolean,Researchers.ResearcherData,System.Collections.Generic.IEnumerable{Researchers.ResearcherData})
+  commentId: M:DataLogging.GameLog.GameStarted(System.Boolean,Researchers.ResearcherData,System.Collections.Generic.IEnumerable{Researchers.ResearcherData})
+  id: GameStarted(System.Boolean,Researchers.ResearcherData,System.Collections.Generic.IEnumerable{Researchers.ResearcherData})
+  parent: DataLogging.GameLog
+  langs:
+  - csharp
+  - vb
+  name: GameStarted(bool, ResearcherData, IEnumerable<ResearcherData>)
+  nameWithType: GameLog.GameStarted(bool, ResearcherData, IEnumerable<ResearcherData>)
+  fullName: DataLogging.GameLog.GameStarted(bool, Researchers.ResearcherData, System.Collections.Generic.IEnumerable<Researchers.ResearcherData>)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Core/GameLog.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: GameStarted
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Core/GameLog.cs
+    startLine: 148
+  namespace: DataLogging
+  summary: The game started (Start Day 1 pressed, or a loaded game carried on).
+  example: []
+  syntax:
+    content: public static void GameStarted(bool pickedStarter, ResearcherData starter, IEnumerable<ResearcherData> hired)
+    parameters:
+    - id: pickedStarter
+      type: System.Boolean
+    - id: starter
+      type: Researchers.ResearcherData
+    - id: hired
+      type: System.Collections.Generic.IEnumerable{Researchers.ResearcherData}
+    content.vb: Public Shared Sub GameStarted(pickedStarter As Boolean, starter As ResearcherData, hired As IEnumerable(Of ResearcherData))
+  overload: DataLogging.GameLog.GameStarted*
+  nameWithType.vb: GameLog.GameStarted(Boolean, ResearcherData, IEnumerable(Of ResearcherData))
+  fullName.vb: DataLogging.GameLog.GameStarted(Boolean, Researchers.ResearcherData, System.Collections.Generic.IEnumerable(Of Researchers.ResearcherData))
+  name.vb: GameStarted(Boolean, ResearcherData, IEnumerable(Of ResearcherData))
+- uid: DataLogging.GameLog.EndSession(System.String)
+  commentId: M:DataLogging.GameLog.EndSession(System.String)
+  id: EndSession(System.String)
+  parent: DataLogging.GameLog
+  langs:
+  - csharp
+  - vb
+  name: EndSession(string)
+  nameWithType: GameLog.EndSession(string)
+  fullName: DataLogging.GameLog.EndSession(string)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Core/GameLog.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: EndSession
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Core/GameLog.cs
+    startLine: 163
+  namespace: DataLogging
+  summary: >-
+    Ends the session: logs every open client and quiz as interrupted, writes session_end and saves everything now.
+
+    Called automatically when the game closes. A Save &amp; Quit button should call EndSession(EndReason.SaveAndQuit).
+  example: []
+  syntax:
+    content: public static void EndSession(string reason)
+    parameters:
+    - id: reason
+      type: System.String
+    content.vb: Public Shared Sub EndSession(reason As String)
+  overload: DataLogging.GameLog.EndSession*
+  nameWithType.vb: GameLog.EndSession(String)
+  fullName.vb: DataLogging.GameLog.EndSession(String)
+  name.vb: EndSession(String)
+- uid: DataLogging.GameLog.AttachDayClock(System.Func{System.Int32},System.Func{System.Single})
+  commentId: M:DataLogging.GameLog.AttachDayClock(System.Func{System.Int32},System.Func{System.Single})
+  id: AttachDayClock(System.Func{System.Int32},System.Func{System.Single})
+  parent: DataLogging.GameLog
+  langs:
+  - csharp
+  - vb
+  name: AttachDayClock(Func<int>, Func<float>)
+  nameWithType: GameLog.AttachDayClock(Func<int>, Func<float>)
+  fullName: DataLogging.GameLog.AttachDayClock(System.Func<int>, System.Func<float>)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Core/GameLog.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: AttachDayClock
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Core/GameLog.cs
+    startLine: 199
+  namespace: DataLogging
+  summary: FirmController hands over its day number and timer, so every event can say when in the game it happened.
+  example: []
+  syntax:
+    content: public static void AttachDayClock(Func<int> currentDay, Func<float> timeLeft)
+    parameters:
+    - id: currentDay
+      type: System.Func{System.Int32}
+    - id: timeLeft
+      type: System.Func{System.Single}
+    content.vb: Public Shared Sub AttachDayClock(currentDay As Func(Of Integer), timeLeft As Func(Of Single))
+  overload: DataLogging.GameLog.AttachDayClock*
+  nameWithType.vb: GameLog.AttachDayClock(Func(Of Integer), Func(Of Single))
+  fullName.vb: DataLogging.GameLog.AttachDayClock(System.Func(Of Integer), System.Func(Of Single))
+  name.vb: AttachDayClock(Func(Of Integer), Func(Of Single))
+references:
+- uid: DataLogging
+  commentId: N:DataLogging
+  href: DataLogging.html
+  name: DataLogging
+  nameWithType: DataLogging
+  fullName: DataLogging
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: DataLogging.GameLog.IsSessionOpen*
+  commentId: Overload:DataLogging.GameLog.IsSessionOpen
+  href: DataLogging.GameLog.html#DataLogging_GameLog_IsSessionOpen
+  name: IsSessionOpen
+  nameWithType: GameLog.IsSessionOpen
+  fullName: DataLogging.GameLog.IsSessionOpen
+- uid: DataLogging.GameLog.SessionId*
+  commentId: Overload:DataLogging.GameLog.SessionId
+  href: DataLogging.GameLog.html#DataLogging_GameLog_SessionId
+  name: SessionId
+  nameWithType: GameLog.SessionId
+  fullName: DataLogging.GameLog.SessionId
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: DataLogging.GameLog.StartSession*
+  commentId: Overload:DataLogging.GameLog.StartSession
+  href: DataLogging.GameLog.html#DataLogging_GameLog_StartSession_DataLogging_SessionInfo_
+  name: StartSession
+  nameWithType: GameLog.StartSession
+  fullName: DataLogging.GameLog.StartSession
+- uid: DataLogging.SessionInfo
+  commentId: T:DataLogging.SessionInfo
+  parent: DataLogging
+  href: DataLogging.SessionInfo.html
+  name: SessionInfo
+  nameWithType: SessionInfo
+  fullName: DataLogging.SessionInfo
+- uid: DataLogging.GameLog.SaveLoaded*
+  commentId: Overload:DataLogging.GameLog.SaveLoaded
+  href: DataLogging.GameLog.html#DataLogging_GameLog_SaveLoaded_DataLogging_SessionInfo_
+  name: SaveLoaded
+  nameWithType: GameLog.SaveLoaded
+  fullName: DataLogging.GameLog.SaveLoaded
+- uid: DataLogging.GameLog.GameStarted*
+  commentId: Overload:DataLogging.GameLog.GameStarted
+  href: DataLogging.GameLog.html#DataLogging_GameLog_GameStarted_System_Boolean_Researchers_ResearcherData_System_Collections_Generic_IEnumerable_Researchers_ResearcherData__
+  name: GameStarted
+  nameWithType: GameLog.GameStarted
+  fullName: DataLogging.GameLog.GameStarted
+- uid: Researchers.ResearcherData
+  commentId: T:Researchers.ResearcherData
+  parent: Researchers
+  href: Researchers.ResearcherData.html
+  name: ResearcherData
+  nameWithType: ResearcherData
+  fullName: Researchers.ResearcherData
+- uid: System.Collections.Generic.IEnumerable{Researchers.ResearcherData}
+  commentId: T:System.Collections.Generic.IEnumerable{Researchers.ResearcherData}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IEnumerable`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<ResearcherData>
+  nameWithType: IEnumerable<ResearcherData>
+  fullName: System.Collections.Generic.IEnumerable<Researchers.ResearcherData>
+  nameWithType.vb: IEnumerable(Of ResearcherData)
+  fullName.vb: System.Collections.Generic.IEnumerable(Of Researchers.ResearcherData)
+  name.vb: IEnumerable(Of ResearcherData)
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - uid: Researchers.ResearcherData
+    name: ResearcherData
+    href: Researchers.ResearcherData.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Researchers.ResearcherData
+    name: ResearcherData
+    href: Researchers.ResearcherData.html
+  - name: )
+- uid: Researchers
+  commentId: N:Researchers
+  href: Researchers.html
+  name: Researchers
+  nameWithType: Researchers
+  fullName: Researchers
+- uid: System.Collections.Generic.IEnumerable`1
+  commentId: T:System.Collections.Generic.IEnumerable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<T>
+  nameWithType: IEnumerable<T>
+  fullName: System.Collections.Generic.IEnumerable<T>
+  nameWithType.vb: IEnumerable(Of T)
+  fullName.vb: System.Collections.Generic.IEnumerable(Of T)
+  name.vb: IEnumerable(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: DataLogging.GameLog.EndSession*
+  commentId: Overload:DataLogging.GameLog.EndSession
+  href: DataLogging.GameLog.html#DataLogging_GameLog_EndSession_System_String_
+  name: EndSession
+  nameWithType: GameLog.EndSession
+  fullName: DataLogging.GameLog.EndSession
+- uid: DataLogging.GameLog.AttachDayClock*
+  commentId: Overload:DataLogging.GameLog.AttachDayClock
+  href: DataLogging.GameLog.html#DataLogging_GameLog_AttachDayClock_System_Func_System_Int32__System_Func_System_Single__
+  name: AttachDayClock
+  nameWithType: GameLog.AttachDayClock
+  fullName: DataLogging.GameLog.AttachDayClock
+- uid: System.Func{System.Int32}
+  commentId: T:System.Func{System.Int32}
+  parent: System
+  definition: System.Func`1
+  href: https://learn.microsoft.com/dotnet/api/system.func-1
+  name: Func<int>
+  nameWithType: Func<int>
+  fullName: System.Func<int>
+  nameWithType.vb: Func(Of Integer)
+  fullName.vb: System.Func(Of Integer)
+  name.vb: Func(Of Integer)
+  spec.csharp:
+  - uid: System.Func`1
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-1
+  - name: <
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: '>'
+  spec.vb:
+  - uid: System.Func`1
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: System.Func{System.Single}
+  commentId: T:System.Func{System.Single}
+  parent: System
+  definition: System.Func`1
+  href: https://learn.microsoft.com/dotnet/api/system.func-1
+  name: Func<float>
+  nameWithType: Func<float>
+  fullName: System.Func<float>
+  nameWithType.vb: Func(Of Single)
+  fullName.vb: System.Func(Of Single)
+  name.vb: Func(Of Single)
+  spec.csharp:
+  - uid: System.Func`1
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-1
+  - name: <
+  - uid: System.Single
+    name: float
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: '>'
+  spec.vb:
+  - uid: System.Func`1
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Single
+    name: Single
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: )
+- uid: System.Func`1
+  commentId: T:System.Func`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.func-1
+  name: Func<TResult>
+  nameWithType: Func<TResult>
+  fullName: System.Func<TResult>
+  nameWithType.vb: Func(Of TResult)
+  fullName.vb: System.Func(Of TResult)
+  name.vb: Func(Of TResult)
+  spec.csharp:
+  - uid: System.Func`1
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-1
+  - name: <
+  - name: TResult
+  - name: '>'
+  spec.vb:
+  - uid: System.Func`1
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TResult
+  - name: )

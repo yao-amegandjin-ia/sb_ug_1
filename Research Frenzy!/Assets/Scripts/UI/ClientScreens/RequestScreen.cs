@@ -20,6 +20,7 @@ namespace UI.ClientScreens
             if (referral == null) referral = FindAnyObjectByType<ReferralScreen>();
         }
 
+        /// <inheritdoc/>
         protected override void BindUI(VisualElement root)
         {
             base.BindUI(root);   // client name + problem text
@@ -28,7 +29,9 @@ namespace UI.ClientScreens
             HookButton("deny-btn", DenyClicked);
         }
 
-        // opening this screen is the player greeting the client
+        /// <summary>
+        /// opening this screen is the player greeting the client
+        /// </summary>
         public void Open(Client client)
         {
             OpenFor(client);

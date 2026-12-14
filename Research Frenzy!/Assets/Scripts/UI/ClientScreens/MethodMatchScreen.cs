@@ -37,6 +37,7 @@ namespace UI.ClientScreens
         private ResearchApproach approach = ResearchApproach.None; // step 1 pick, None = nothing picked yet
         private int selected = -1;                               // step 2 pick: index of the tray button, -1 = nothing picked yet
 
+        /// <inheritdoc/>
         protected override void BindUI(VisualElement root)
         {
             base.BindUI(root);   // client name + problem text
@@ -71,6 +72,7 @@ namespace UI.ClientScreens
             tray = new MethodologyTray(Find<VisualElement>("method-tray-slot"), SelectMethod);
         }
 
+        /// <summary>Opens the match screen for this client and researcher.</summary>
         public void Open(Client client, Researcher researcher)
         {
             if (!client || !researcher) return;
@@ -86,6 +88,7 @@ namespace UI.ClientScreens
             Close();
         }
 
+        /// <inheritdoc/>
         protected override void OnShown()
         {
             base.OnShown();
@@ -98,6 +101,7 @@ namespace UI.ClientScreens
             ShowApproachStep();
         }
 
+        /// <inheritdoc/>
         protected override void OnHidden()
         {
             base.OnHidden();
@@ -106,7 +110,9 @@ namespace UI.ClientScreens
             selected = -1;
         }
 
-        // the client leaving (base) or the researcher getting removed both close it
+        /// <summary>
+        /// the client leaving (base) or the researcher getting removed both close it
+        /// </summary>
         protected override bool ShouldAutoClose()
         {
             return base.ShouldAutoClose() || !researcher;

@@ -1,0 +1,605 @@
+### YamlMime:ManagedReference
+items:
+- uid: GameLogic.MatchTable
+  commentId: T:GameLogic.MatchTable
+  id: MatchTable
+  parent: GameLogic
+  children:
+  - GameLogic.MatchTable.#ctor
+  - GameLogic.MatchTable.#ctor(System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32)
+  - GameLogic.MatchTable.For(GameLogic.MatchGrade)
+  - GameLogic.MatchTable.approachRightMethodBest
+  - GameLogic.MatchTable.approachRightMethodGood
+  - GameLogic.MatchTable.approachRightMethodWrong
+  - GameLogic.MatchTable.approachWrongMethodBest
+  - GameLogic.MatchTable.approachWrongMethodGood
+  - GameLogic.MatchTable.approachWrongMethodWrong
+  langs:
+  - csharp
+  - vb
+  name: MatchTable
+  nameWithType: MatchTable
+  fullName: GameLogic.MatchTable
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: MatchTable
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+    startLine: 62
+  namespace: GameLogic
+  summary: >-
+    A number for each of the six ways a match can go (approach right or wrong x methodology best, good or wrong).
+
+    FirmController has two of these: the money a match pays ("Match Rewards") and the XP the researcher gets
+
+    ("Match Experience"). [Serializable] makes each show up as a foldout in FirmController's Inspector, so the
+
+    numbers can be tuned there without touching code. The defaults are given where FirmController makes them.
+  example: []
+  syntax:
+    content: >-
+      [Serializable]
+
+      public class MatchTable
+    content.vb: >-
+      <Serializable>
+
+      Public Class MatchTable
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+  attributes:
+  - type: System.SerializableAttribute
+    ctor: System.SerializableAttribute.#ctor
+    arguments: []
+- uid: GameLogic.MatchTable.approachRightMethodBest
+  commentId: F:GameLogic.MatchTable.approachRightMethodBest
+  id: approachRightMethodBest
+  parent: GameLogic.MatchTable
+  langs:
+  - csharp
+  - vb
+  name: approachRightMethodBest
+  nameWithType: MatchTable.approachRightMethodBest
+  fullName: GameLogic.MatchTable.approachRightMethodBest
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: approachRightMethodBest
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+    startLine: 67
+  namespace: GameLogic
+  summary: Approach right, methodology best.
+  example: []
+  syntax:
+    content: public int approachRightMethodBest
+    return:
+      type: System.Int32
+    content.vb: Public approachRightMethodBest As Integer
+- uid: GameLogic.MatchTable.approachRightMethodGood
+  commentId: F:GameLogic.MatchTable.approachRightMethodGood
+  id: approachRightMethodGood
+  parent: GameLogic.MatchTable
+  langs:
+  - csharp
+  - vb
+  name: approachRightMethodGood
+  nameWithType: MatchTable.approachRightMethodGood
+  fullName: GameLogic.MatchTable.approachRightMethodGood
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: approachRightMethodGood
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+    startLine: 70
+  namespace: GameLogic
+  summary: Approach right, methodology good.
+  example: []
+  syntax:
+    content: public int approachRightMethodGood
+    return:
+      type: System.Int32
+    content.vb: Public approachRightMethodGood As Integer
+- uid: GameLogic.MatchTable.approachRightMethodWrong
+  commentId: F:GameLogic.MatchTable.approachRightMethodWrong
+  id: approachRightMethodWrong
+  parent: GameLogic.MatchTable
+  langs:
+  - csharp
+  - vb
+  name: approachRightMethodWrong
+  nameWithType: MatchTable.approachRightMethodWrong
+  fullName: GameLogic.MatchTable.approachRightMethodWrong
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: approachRightMethodWrong
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+    startLine: 73
+  namespace: GameLogic
+  summary: Approach right, methodology incorrect.
+  example: []
+  syntax:
+    content: public int approachRightMethodWrong
+    return:
+      type: System.Int32
+    content.vb: Public approachRightMethodWrong As Integer
+- uid: GameLogic.MatchTable.approachWrongMethodBest
+  commentId: F:GameLogic.MatchTable.approachWrongMethodBest
+  id: approachWrongMethodBest
+  parent: GameLogic.MatchTable
+  langs:
+  - csharp
+  - vb
+  name: approachWrongMethodBest
+  nameWithType: MatchTable.approachWrongMethodBest
+  fullName: GameLogic.MatchTable.approachWrongMethodBest
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: approachWrongMethodBest
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+    startLine: 76
+  namespace: GameLogic
+  summary: Approach wrong, methodology best.
+  example: []
+  syntax:
+    content: public int approachWrongMethodBest
+    return:
+      type: System.Int32
+    content.vb: Public approachWrongMethodBest As Integer
+- uid: GameLogic.MatchTable.approachWrongMethodGood
+  commentId: F:GameLogic.MatchTable.approachWrongMethodGood
+  id: approachWrongMethodGood
+  parent: GameLogic.MatchTable
+  langs:
+  - csharp
+  - vb
+  name: approachWrongMethodGood
+  nameWithType: MatchTable.approachWrongMethodGood
+  fullName: GameLogic.MatchTable.approachWrongMethodGood
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: approachWrongMethodGood
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+    startLine: 79
+  namespace: GameLogic
+  summary: Approach wrong, methodology good.
+  example: []
+  syntax:
+    content: public int approachWrongMethodGood
+    return:
+      type: System.Int32
+    content.vb: Public approachWrongMethodGood As Integer
+- uid: GameLogic.MatchTable.approachWrongMethodWrong
+  commentId: F:GameLogic.MatchTable.approachWrongMethodWrong
+  id: approachWrongMethodWrong
+  parent: GameLogic.MatchTable
+  langs:
+  - csharp
+  - vb
+  name: approachWrongMethodWrong
+  nameWithType: MatchTable.approachWrongMethodWrong
+  fullName: GameLogic.MatchTable.approachWrongMethodWrong
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: approachWrongMethodWrong
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+    startLine: 82
+  namespace: GameLogic
+  summary: Approach wrong, methodology incorrect.
+  example: []
+  syntax:
+    content: public int approachWrongMethodWrong
+    return:
+      type: System.Int32
+    content.vb: Public approachWrongMethodWrong As Integer
+- uid: GameLogic.MatchTable.#ctor
+  commentId: M:GameLogic.MatchTable.#ctor
+  id: '#ctor'
+  parent: GameLogic.MatchTable
+  langs:
+  - csharp
+  - vb
+  name: MatchTable()
+  nameWithType: MatchTable.MatchTable()
+  fullName: GameLogic.MatchTable.MatchTable()
+  type: Constructor
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: .ctor
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+    startLine: 87
+  namespace: GameLogic
+  summary: Unity needs a constructor with no parameters to load the Inspector values
+  example: []
+  syntax:
+    content: public MatchTable()
+    content.vb: Public Sub New()
+  overload: GameLogic.MatchTable.#ctor*
+  nameWithType.vb: MatchTable.New()
+  fullName.vb: GameLogic.MatchTable.New()
+  name.vb: New()
+- uid: GameLogic.MatchTable.#ctor(System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32)
+  commentId: M:GameLogic.MatchTable.#ctor(System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32)
+  id: '#ctor(System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32)'
+  parent: GameLogic.MatchTable
+  langs:
+  - csharp
+  - vb
+  name: MatchTable(int, int, int, int, int, int)
+  nameWithType: MatchTable.MatchTable(int, int, int, int, int, int)
+  fullName: GameLogic.MatchTable.MatchTable(int, int, int, int, int, int)
+  type: Constructor
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: .ctor
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+    startLine: 90
+  namespace: GameLogic
+  summary: 'The six numbers in the order of the Inspector: right approach (best, good, wrong), then wrong approach.'
+  example: []
+  syntax:
+    content: public MatchTable(int rightBest, int rightGood, int rightWrong, int wrongBest, int wrongGood, int wrongWrong)
+    parameters:
+    - id: rightBest
+      type: System.Int32
+    - id: rightGood
+      type: System.Int32
+    - id: rightWrong
+      type: System.Int32
+    - id: wrongBest
+      type: System.Int32
+    - id: wrongGood
+      type: System.Int32
+    - id: wrongWrong
+      type: System.Int32
+    content.vb: Public Sub New(rightBest As Integer, rightGood As Integer, rightWrong As Integer, wrongBest As Integer, wrongGood As Integer, wrongWrong As Integer)
+  overload: GameLogic.MatchTable.#ctor*
+  nameWithType.vb: MatchTable.New(Integer, Integer, Integer, Integer, Integer, Integer)
+  fullName.vb: GameLogic.MatchTable.New(Integer, Integer, Integer, Integer, Integer, Integer)
+  name.vb: New(Integer, Integer, Integer, Integer, Integer, Integer)
+- uid: GameLogic.MatchTable.For(GameLogic.MatchGrade)
+  commentId: M:GameLogic.MatchTable.For(GameLogic.MatchGrade)
+  id: For(GameLogic.MatchGrade)
+  parent: GameLogic.MatchTable
+  langs:
+  - csharp
+  - vb
+  name: For(MatchGrade)
+  nameWithType: MatchTable.For(MatchGrade)
+  fullName: GameLogic.MatchTable.For(GameLogic.MatchGrade)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: For
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/StudyScoring.cs
+    startLine: 101
+  namespace: GameLogic
+  summary: The number for a graded match.
+  example: []
+  syntax:
+    content: public int For(MatchGrade grade)
+    parameters:
+    - id: grade
+      type: GameLogic.MatchGrade
+    return:
+      type: System.Int32
+    content.vb: Public Function [For](grade As MatchGrade) As Integer
+  overload: GameLogic.MatchTable.For*
+references:
+- uid: GameLogic
+  commentId: N:GameLogic
+  href: GameLogic.html
+  name: GameLogic
+  nameWithType: GameLogic
+  fullName: GameLogic
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: GameLogic.MatchTable.#ctor*
+  commentId: Overload:GameLogic.MatchTable.#ctor
+  href: GameLogic.MatchTable.html#GameLogic_MatchTable__ctor
+  name: MatchTable
+  nameWithType: MatchTable.MatchTable
+  fullName: GameLogic.MatchTable.MatchTable
+  nameWithType.vb: MatchTable.New
+  fullName.vb: GameLogic.MatchTable.New
+  name.vb: New
+- uid: GameLogic.MatchTable.For*
+  commentId: Overload:GameLogic.MatchTable.For
+  href: GameLogic.MatchTable.html#GameLogic_MatchTable_For_GameLogic_MatchGrade_
+  name: For
+  nameWithType: MatchTable.For
+  fullName: GameLogic.MatchTable.For
+- uid: GameLogic.MatchGrade
+  commentId: T:GameLogic.MatchGrade
+  parent: GameLogic
+  href: GameLogic.MatchGrade.html
+  name: MatchGrade
+  nameWithType: MatchGrade
+  fullName: GameLogic.MatchGrade

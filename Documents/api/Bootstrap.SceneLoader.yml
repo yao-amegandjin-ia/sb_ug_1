@@ -1,0 +1,408 @@
+### YamlMime:ManagedReference
+items:
+- uid: Bootstrap.SceneLoader
+  commentId: T:Bootstrap.SceneLoader
+  id: SceneLoader
+  parent: Bootstrap
+  children:
+  - Bootstrap.SceneLoader.AddScenes
+  langs:
+  - csharp
+  - vb
+  name: SceneLoader
+  nameWithType: SceneLoader
+  fullName: Bootstrap.SceneLoader
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/SceneLoader.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: SceneLoader
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/SceneLoader.cs
+    startLine: 12
+  namespace: Bootstrap
+  summary: Loads the game scenes additively on startup.
+  example: []
+  syntax:
+    content: public class SceneLoader
+    content.vb: Public Class SceneLoader
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: Bootstrap.SceneLoader.AddScenes
+  commentId: M:Bootstrap.SceneLoader.AddScenes
+  id: AddScenes
+  parent: Bootstrap.SceneLoader
+  langs:
+  - csharp
+  - vb
+  name: AddScenes()
+  nameWithType: SceneLoader.AddScenes()
+  fullName: Bootstrap.SceneLoader.AddScenes()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/SceneLoader.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: AddScenes
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/SceneLoader.cs
+    startLine: 21
+  namespace: Bootstrap
+  summary: >-
+    Loads the UI scene, waits for the start screen, then loads the lab behind it.
+
+    Returns (lab, UI) in that order.
+  example: []
+  syntax:
+    content: public Awaitable<(ISceneInitializable first, ISceneInitializable second)> AddScenes()
+    return:
+      type: Awaitable{System.ValueTuple{Interfaces.ISceneInitializable,Interfaces.ISceneInitializable}}
+    content.vb: Public Function AddScenes() As Awaitable(Of (first As ISceneInitializable, second As ISceneInitializable))
+  overload: Bootstrap.SceneLoader.AddScenes*
+references:
+- uid: Bootstrap
+  commentId: N:Bootstrap
+  href: Bootstrap.html
+  name: Bootstrap
+  nameWithType: Bootstrap
+  fullName: Bootstrap
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Bootstrap.SceneLoader.AddScenes*
+  commentId: Overload:Bootstrap.SceneLoader.AddScenes
+  href: Bootstrap.SceneLoader.html#Bootstrap_SceneLoader_AddScenes
+  name: AddScenes
+  nameWithType: SceneLoader.AddScenes
+  fullName: Bootstrap.SceneLoader.AddScenes
+- uid: Awaitable{System.ValueTuple{Interfaces.ISceneInitializable,Interfaces.ISceneInitializable}}
+  commentId: '!:Awaitable{System.ValueTuple{Interfaces.ISceneInitializable,Interfaces.ISceneInitializable}}'
+  definition: Awaitable`1
+  href: Interfaces.ISceneInitializable.html
+  name: Awaitable<(ISceneInitializable first, ISceneInitializable second)>
+  nameWithType: Awaitable<(ISceneInitializable first, ISceneInitializable second)>
+  fullName: Awaitable<(Interfaces.ISceneInitializable first, Interfaces.ISceneInitializable second)>
+  nameWithType.vb: Awaitable(Of (first As ISceneInitializable, second As ISceneInitializable))
+  fullName.vb: Awaitable(Of (first As Interfaces.ISceneInitializable, second As Interfaces.ISceneInitializable))
+  name.vb: Awaitable(Of (first As ISceneInitializable, second As ISceneInitializable))
+  spec.csharp:
+  - uid: Awaitable`1
+    name: Awaitable
+    isExternal: true
+  - name: <
+  - name: (
+  - uid: Interfaces.ISceneInitializable
+    name: ISceneInitializable
+    href: Interfaces.ISceneInitializable.html
+  - name: " "
+  - uid: System.ValueTuple{Interfaces.ISceneInitializable,Interfaces.ISceneInitializable}.first
+    name: first
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-interfaces.isceneinitializable,interfaces.isceneinitializable-.first
+  - name: ','
+  - name: " "
+  - uid: Interfaces.ISceneInitializable
+    name: ISceneInitializable
+    href: Interfaces.ISceneInitializable.html
+  - name: " "
+  - uid: System.ValueTuple{Interfaces.ISceneInitializable,Interfaces.ISceneInitializable}.second
+    name: second
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-interfaces.isceneinitializable,interfaces.isceneinitializable-.second
+  - name: )
+  - name: '>'
+  spec.vb:
+  - uid: Awaitable`1
+    name: Awaitable
+    isExternal: true
+  - name: (
+  - name: Of
+  - name: " "
+  - name: (
+  - uid: System.ValueTuple{Interfaces.ISceneInitializable,Interfaces.ISceneInitializable}.first
+    name: first
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-interfaces.isceneinitializable,interfaces.isceneinitializable-.first
+  - name: " "
+  - name: As
+  - name: " "
+  - uid: Interfaces.ISceneInitializable
+    name: ISceneInitializable
+    href: Interfaces.ISceneInitializable.html
+  - name: ','
+  - name: " "
+  - uid: System.ValueTuple{Interfaces.ISceneInitializable,Interfaces.ISceneInitializable}.second
+    name: second
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-interfaces.isceneinitializable,interfaces.isceneinitializable-.second
+  - name: " "
+  - name: As
+  - name: " "
+  - uid: Interfaces.ISceneInitializable
+    name: ISceneInitializable
+    href: Interfaces.ISceneInitializable.html
+  - name: )
+  - name: )
+- uid: Awaitable`1
+  isExternal: true
+  name: Awaitable<>
+  nameWithType: Awaitable<>
+  fullName: Awaitable<>
+  nameWithType.vb: Awaitable(Of )
+  fullName.vb: Awaitable(Of )
+  name.vb: Awaitable(Of )
+  spec.csharp:
+  - uid: Awaitable`1
+    name: Awaitable
+    isExternal: true
+  - name: <
+  - name: ''
+  - name: '>'
+  spec.vb:
+  - uid: Awaitable`1
+    name: Awaitable
+    isExternal: true
+  - name: (
+  - name: Of
+  - name: " "
+  - name: ''
+  - name: )

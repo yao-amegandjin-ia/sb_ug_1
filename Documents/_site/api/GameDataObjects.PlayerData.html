@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class PlayerData | Research Frenzy </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class PlayerData | Research Frenzy ">
+      
+      <meta name="description" content="The player&#39;s saved progress. DataManager owns the instance; everything else reads it through PlayerDataReadonly.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Research Frenzy">
+            Research Frenzy
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="GameDataObjects.PlayerData">
+
+
+
+  <h1 id="GameDataObjects_PlayerData" data-uid="GameDataObjects.PlayerData" class="text-break">
+Class PlayerData  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="GameDataObjects.html">GameDataObjects</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>The player's saved progress. DataManager owns the instance; everything else reads it through PlayerDataReadonly.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class PlayerData</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">PlayerData</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="GameDataObjects_PlayerData_CurrentDay_" data-uid="GameDataObjects.PlayerData.CurrentDay*"></a>
+
+  <h3 id="GameDataObjects_PlayerData_CurrentDay" data-uid="GameDataObjects.PlayerData.CurrentDay">
+  CurrentDay
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The day being played, from 1.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int CurrentDay { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameDataObjects_PlayerData_CurrentMoney_" data-uid="GameDataObjects.PlayerData.CurrentMoney*"></a>
+
+  <h3 id="GameDataObjects_PlayerData_CurrentMoney" data-uid="GameDataObjects.PlayerData.CurrentMoney">
+  CurrentMoney
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Money now.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int CurrentMoney { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameDataObjects_PlayerData_GameOverCount_" data-uid="GameDataObjects.PlayerData.GameOverCount*"></a>
+
+  <h3 id="GameDataObjects_PlayerData_GameOverCount" data-uid="GameDataObjects.PlayerData.GameOverCount">
+  GameOverCount
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>how many days ended in a game over. Never rolled back by Restart Day, and kept by
+Restart Game when FirmController's &quot;Keep Game Overs On Restart Game&quot; is ticked.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int GameOverCount { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameDataObjects_PlayerData_GameOverPending_" data-uid="GameDataObjects.PlayerData.GameOverPending*"></a>
+
+  <h3 id="GameDataObjects_PlayerData_GameOverPending" data-uid="GameDataObjects.PlayerData.GameOverPending">
+  GameOverPending
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>true while the player is on the game over screen (a game over was saved, and they
+haven't picked Restart Day / Restart Game yet). CONTINUE on the start screen shows the game over screen again.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool GameOverPending { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameDataObjects_PlayerData_MidGameQuizTaken_" data-uid="GameDataObjects.PlayerData.MidGameQuizTaken*"></a>
+
+  <h3 id="GameDataObjects_PlayerData_MidGameQuizTaken" data-uid="GameDataObjects.PlayerData.MidGameQuizTaken">
+  MidGameQuizTaken
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True once the mid-game quiz is done.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool MidGameQuizTaken { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameDataObjects_PlayerData_OwnedUpgrades_" data-uid="GameDataObjects.PlayerData.OwnedUpgrades*"></a>
+
+  <h3 id="GameDataObjects_PlayerData_OwnedUpgrades" data-uid="GameDataObjects.PlayerData.OwnedUpgrades">
+  OwnedUpgrades
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Upgrade level, by upgrade id.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Dictionary&lt;string, int&gt; OwnedUpgrades { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2">Dictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameDataObjects_PlayerData_QuizCorrect_" data-uid="GameDataObjects.PlayerData.QuizCorrect*"></a>
+
+  <h3 id="GameDataObjects_PlayerData_QuizCorrect" data-uid="GameDataObjects.PlayerData.QuizCorrect">
+  QuizCorrect
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Quiz answers right.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int QuizCorrect { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameDataObjects_PlayerData_QuizIncorrect_" data-uid="GameDataObjects.PlayerData.QuizIncorrect*"></a>
+
+  <h3 id="GameDataObjects_PlayerData_QuizIncorrect" data-uid="GameDataObjects.PlayerData.QuizIncorrect">
+  QuizIncorrect
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Quiz answers wrong.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int QuizIncorrect { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameDataObjects_PlayerData_RequestsCorrect_" data-uid="GameDataObjects.PlayerData.RequestsCorrect*"></a>
+
+  <h3 id="GameDataObjects_PlayerData_RequestsCorrect" data-uid="GameDataObjects.PlayerData.RequestsCorrect">
+  RequestsCorrect
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>running totals for the game summary. Client requests (DayResult.IsFailure decides
+which are incorrect) and quiz questions (mid-game + final)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int RequestsCorrect { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameDataObjects_PlayerData_RequestsIncorrect_" data-uid="GameDataObjects.PlayerData.RequestsIncorrect*"></a>
+
+  <h3 id="GameDataObjects_PlayerData_RequestsIncorrect" data-uid="GameDataObjects.PlayerData.RequestsIncorrect">
+  RequestsIncorrect
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Requests handled wrongly.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int RequestsIncorrect { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameDataObjects_PlayerData_Studies_" data-uid="GameDataObjects.PlayerData.Studies*"></a>
+
+  <h3 id="GameDataObjects_PlayerData_Studies" data-uid="GameDataObjects.PlayerData.Studies">
+  Studies
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>request ID -&gt; what the player answered. One dictionary, so the methodology and the approach of a request
+can't get out of step. The save file still has them as two lists (&quot;study_results&quot; and &quot;study_approaches&quot;),
+SaveDataMapper splits and joins them</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Dictionary&lt;int, StudyRecord&gt; Studies { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2">Dictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>, <a class="xref" href="GameDataObjects.StudyRecord.html">StudyRecord</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameDataObjects_PlayerData_TotalMoneyEarned_" data-uid="GameDataObjects.PlayerData.TotalMoneyEarned*"></a>
+
+  <h3 id="GameDataObjects_PlayerData_TotalMoneyEarned" data-uid="GameDataObjects.PlayerData.TotalMoneyEarned">
+  TotalMoneyEarned
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>All money earned this game.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int TotalMoneyEarned { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

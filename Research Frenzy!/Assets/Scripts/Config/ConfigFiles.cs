@@ -1,15 +1,17 @@
-// ConfigFiles - where the config spreadsheets live and how they're read.
-// The only config script that touches Unity (Resources, Debug). The parsers stay plain C#.
-//
-// Folder: Assets/Resources/Config/
-// Unity imports a .csv file as a TextAsset, and everything in a folder named Resources is packed into the build.
-// So the spreadsheets travel inside the game itself (including WebGL) and are read instantly with Resources.Load:
-// no download, no waiting. The trade-off: after editing a spreadsheet, the game has to be built again.
-
 using UnityEngine;
 
 namespace Config
 {
+    /// <summary>
+    /// Where the config spreadsheets live and how they're read.
+    /// The only config script that touches Unity (Resources, Debug). The parsers stay plain C#.
+    /// </summary>
+    /// <remarks>
+    /// Folder: Assets/Resources/Config/
+    /// Unity imports a .csv file as a TextAsset, and everything in a folder named Resources is packed into the build.
+    /// So the spreadsheets travel inside the game itself (including WebGL) and are read instantly with Resources.Load:
+    /// no download, no waiting. The trade-off: after editing a spreadsheet, the game has to be built again.
+    /// </remarks>
     public static class ConfigFiles
     {
         /// <summary>The folder inside Assets/Resources that holds the spreadsheets.</summary>

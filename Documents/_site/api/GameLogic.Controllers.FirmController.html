@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class FirmController | Research Frenzy </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class FirmController | Research Frenzy ">
+      
+      <meta name="description" content="The game&#39;s settings, and the day-to-day progress of the game. It makes and connects the DayClock, ClientController, ResearchController and MoneyController, which have the rest of the rules.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Research Frenzy">
+            Research Frenzy
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="GameLogic.Controllers.FirmController">
+
+
+
+  <h1 id="GameLogic_Controllers_FirmController" data-uid="GameLogic.Controllers.FirmController" class="text-break">
+Class FirmController  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="GameLogic.html">GameLogic</a>.<a class="xref" href="GameLogic.Controllers.html">Controllers</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>The game's settings, and the day-to-day progress of the game. It makes and connects the
+DayClock, ClientController, ResearchController and MoneyController, which have the rest of the rules.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class FirmController : MonoBehaviour, ISceneInitializable</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">FirmController</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="Interfaces.ISceneInitializable.html">ISceneInitializable</a></div>
+    </dd>
+  </dl>
+
+
+
+
+
+
+  <h2 id="GameLogic_Controllers_FirmController_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>FirmController - goes on the Lab Systems object in the Research_Lab scene (it's the scene's ISceneInitializable).
+It holds the game's settings (everything in its Inspector) and connects the pieces that run the game:
+Clock    (DayClock)     the day timer and which part of the day it is (DayPhase)
+Clients  (ClientController)   the entrance, waiting room, following, &quot;We can't help&quot;, &quot;Come back tomorrow&quot;, lost clients
+Research (ResearchController) MATCH, research sessions, collecting results, researcher XP and levels
+MoneyController   (MoneyController)       every change to the money
+The screens only show things and pass on clicks to those pieces (Firm.Clients.TakeOnClient, Firm.Research.StartResearch...).
+What's left in this file is the game's progress from day to day:
+a new game / continuing a save -&gt; StartDay -&gt; Update (the timer, letting clients in) -&gt; EndDay
+-&gt; the shop and day summary (DayEnded), or a game over (DayFailed) -&gt; NextDay / RestartDay ... -&gt; the win.
+Every finished client ends in FinishClient: the answer is saved and paid for, added to Today (a DayResult, the one
+record of the day), counted for the game summary, and then announced with ClientResolved.
+EndDay checks Today: if at least Fail Share For Game Over (half) of today's requests failed, the game is rolled back
+to how it was when the day started (DataManager.RestoreDayStart), the game over is counted and saved, and DayFailed
+fires INSTEAD of DayEnded, so there's no shop and no day summary. The game over screen then calls RestartDay or
+PrepareRestartGame.
+day 1 of a new game is scripted around the starter: an unresearchable request first, then two the
+starter can answer with their best method.</p>
+</div>
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="GameLogic_Controllers_FirmController_CanAffordHire_" data-uid="GameLogic.Controllers.FirmController.CanAffordHire*"></a>
+
+  <h3 id="GameLogic_Controllers_FirmController_CanAffordHire" data-uid="GameLogic.Controllers.FirmController.CanAffordHire">
+  CanAffordHire
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True if the player has at least HireCost. The hire tab greys out HIRE when they don't.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool CanAffordHire { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_FirmController_Clients_" data-uid="GameLogic.Controllers.FirmController.Clients*"></a>
+
+  <h3 id="GameLogic_Controllers_FirmController_Clients" data-uid="GameLogic.Controllers.FirmController.Clients">
+  Clients
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Clients before they reach a researcher (the request and referral screens use this).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ClientController Clients { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="GameLogic.Controllers.ClientController.html">ClientController</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_FirmController_Clock_" data-uid="GameLogic.Controllers.FirmController.Clock*"></a>
+
+  <h3 id="GameLogic_Controllers_FirmController_Clock" data-uid="GameLogic.Controllers.FirmController.Clock">
+  Clock
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The day timer and the day's phase. Made in Awake, so it's there before the game systems are.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DayClock Clock { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="GameLogic.DayClock.html">DayClock</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_FirmController_CurrentDay_" data-uid="GameLogic.Controllers.FirmController.CurrentDay*"></a>
+
+  <h3 id="GameLogic_Controllers_FirmController_CurrentDay" data-uid="GameLogic.Controllers.FirmController.CurrentDay">
+  CurrentDay
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The day being played, from the save, so it carries over between sessions.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int CurrentDay { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_FirmController_DayLength_" data-uid="GameLogic.Controllers.FirmController.DayLength*"></a>
+
+  <h3 id="GameLogic_Controllers_FirmController_DayLength" data-uid="GameLogic.Controllers.FirmController.DayLength">
+  DayLength
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Today's length: the base length, plus Extra Seconds Per Day for each day after day 1, plus the Clock upgrade.
+A Clock bought during the day counts from the next day.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float DayLength { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_FirmController_GameOverCount_" data-uid="GameLogic.Controllers.FirmController.GameOverCount*"></a>
+
+  <h3 id="GameLogic_Controllers_FirmController_GameOverCount" data-uid="GameLogic.Controllers.FirmController.GameOverCount">
+  GameOverCount
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>How many days ended in a game over (saved with the game).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int GameOverCount { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_FirmController_GameOverPending_" data-uid="GameLogic.Controllers.FirmController.GameOverPending*"></a>
+
+  <h3 id="GameLogic_Controllers_FirmController_GameOverPending" data-uid="GameLogic.Controllers.FirmController.GameOverPending">
+  GameOverPending
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True when the save is waiting on the game over screen (CONTINUE shows it again).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool GameOverPending { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_FirmController_HasSavedGame_" data-uid="GameLogic.Controllers.FirmController.HasSavedGame*"></a>
+
+  <h3 id="GameLogic_Controllers_FirmController_HasSavedGame" data-uid="GameLogic.Controllers.FirmController.HasSavedGame">
+  HasSavedGame
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True when there's a saved game to carry on (the start screen shows CONTINUE).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool HasSavedGame { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_FirmController_HireCost_" data-uid="GameLogic.Controllers.FirmController.HireCost*"></a>
+
+  <h3 id="GameLogic_Controllers_FirmController_HireCost" data-uid="GameLogic.Controllers.FirmController.HireCost">
+  HireCost
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>What hiring one researcher in the shop costs ($200 by default, &quot;Hire Cost&quot; in the Inspector).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int HireCost { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_FirmController_IsLastDay_" data-uid="GameLogic.Controllers.FirmController.IsLastDay*"></a>
+
+  <h3 id="GameLogic_Controllers_FirmController_IsLastDay" data-uid="GameLogic.Controllers.FirmController.IsLastDay">
+  IsLastDay
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True on the final day.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsLastDay { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_FirmController_IsMidDay_" data-uid="GameLogic.Controllers.FirmController.IsMidDay*"></a>
+
+  <h3 id="GameLogic_Controllers_FirmController_IsMidDay" data-uid="GameLogic.Controllers.FirmController.IsMidDay">
+  IsMidDay
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True on the day the mid-game quiz comes after (Mid Game Quiz Day in the Inspector).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsMidDay { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_FirmController_LastSaveError_" data-uid="GameLogic.Controllers.FirmController.LastSaveError*"></a>
+
+  <h3 id="GameLogic_Controllers_FirmController_LastSaveError" data-uid="GameLogic.Controllers.FirmController.LastSaveError">
+  LastSaveError
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Last error from SaveGame, or null if the last save worked. The day summary shows it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string LastSaveError { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_FirmController_MidGameQuizTaken_" data-uid="GameLogic.Controllers.FirmController.MidGameQuizTaken*"></a>
+
+  <h3 id="GameLogic_Controllers_FirmController_MidGameQuizTaken" data-uid="GameLogic.Controllers.FirmController.MidGameQuizTaken">
+  MidGameQuizTaken
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True once the day 4 quiz is done, so carrying on from a save doesn't ask it twice.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool MidGameQuizTaken { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_FirmController_MoneyController_" data-uid="GameLogic.Controllers.FirmController.MoneyController*"></a>
+
+  <h3 id="GameLogic_Controllers_FirmController_MoneyController" data-uid="GameLogic.Controllers.FirmController.MoneyController">
+  MoneyController
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Every change to the money goes through here. The HUD and shop listen to MoneyController.MoneyChanged.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MoneyController MoneyController { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="GameLogic.Controllers.MoneyController.html">MoneyController</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_FirmController_Research_" data-uid="GameLogic.Controllers.FirmController.Research*"></a>
+
+  <h3 id="GameLogic_Controllers_FirmController_Research" data-uid="GameLogic.Controllers.FirmController.Research">
+  Research
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>MATCH, research sessions and researcher XP (the match screen uses this).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ResearchController Research { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="GameLogic.Controllers.ResearchController.html">ResearchController</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_FirmController_Today_" data-uid="GameLogic.Controllers.FirmController.Today*"></a>
+
+  <h3 id="GameLogic_Controllers_FirmController_Today" data-uid="GameLogic.Controllers.FirmController.Today">
+  Today
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>How the current day is going (or how the last one went, until the next day starts): every finished client
+and level-up, the money they paid, and the counts. Null before the first day of this session.
+The HUD, Manage Firm and the day summary all read this, so they always show the same numbers.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DayResult Today { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="GameLogic.DayResult.html">DayResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_FirmController_TotalDays_" data-uid="GameLogic.Controllers.FirmController.TotalDays*"></a>
+
+  <h3 id="GameLogic_Controllers_FirmController_TotalDays" data-uid="GameLogic.Controllers.FirmController.TotalDays">
+  TotalDays
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Days in a full game.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int TotalDays { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_FirmController_Upgrades_" data-uid="GameLogic.Controllers.FirmController.Upgrades*"></a>
+
+  <h3 id="GameLogic_Controllers_FirmController_Upgrades" data-uid="GameLogic.Controllers.FirmController.Upgrades">
+  Upgrades
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The upgrades (on this same GameObject). Screens that show upgrades get them from here.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public UpgradeController Upgrades { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="GameLogic.Upgrades.UpgradeController.html">UpgradeController</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_FirmController_WaitingSeats_" data-uid="GameLogic.Controllers.FirmController.WaitingSeats*"></a>
+
+  <h3 id="GameLogic_Controllers_FirmController_WaitingSeats" data-uid="GameLogic.Controllers.FirmController.WaitingSeats">
+  WaitingSeats
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Seats in the waiting area: the base amount plus one per Couch level.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int WaitingSeats { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="GameLogic_Controllers_FirmController_ContinueSavedGame_" data-uid="GameLogic.Controllers.FirmController.ContinueSavedGame*"></a>
+
+  <h3 id="GameLogic_Controllers_FirmController_ContinueSavedGame" data-uid="GameLogic.Controllers.FirmController.ContinueSavedGame">
+  ContinueSavedGame()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>CONTINUE was pressed on the start screen. The save was loaded when the game opened, so this only puts it
+back in the lab: the hired researchers in their cubicles and the upgrades. It does NOT start a day.
+The save was made at a day summary, so UIInitializer carries on from there: the mid-game quiz if
+it's due, then NextDay (or the final quiz after the last day).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ContinueSavedGame()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_FirmController_DeleteSaveInBackground_" data-uid="GameLogic.Controllers.FirmController.DeleteSaveInBackground*"></a>
+
+  <h3 id="GameLogic_Controllers_FirmController_DeleteSaveInBackground" data-uid="GameLogic.Controllers.FirmController.DeleteSaveInBackground">
+  DeleteSaveInBackground()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Deletes the save (the game is over, or a new game replaced it). Errors only go to the Console.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void DeleteSaveInBackground()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_FirmController_EndDay_" data-uid="GameLogic.Controllers.FirmController.EndDay*"></a>
+
+  <h3 id="GameLogic_Controllers_FirmController_EndDay_GameLogic_DayEndReason_" data-uid="GameLogic.Controllers.FirmController.EndDay(GameLogic.DayEndReason)">
+  EndDay(DayEndReason)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Ends today: stops the timer, collects the last research sessions, checks for a game over and tells everyone.
+Called when the timer runs out and when there are no clients left (and by DebugSkipDay). Does nothing if the
+day already ended, so both happening doesn't open the day summary twice.
+reason is only for the data log (DayEndReason.Timer or NoClientsLeft; a game over is logged as Failed).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void EndDay(DayEndReason reason = DayEndReason.Other)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>reason</code> <a class="xref" href="GameLogic.DayEndReason.html">DayEndReason</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_FirmController_GetGameSummary_" data-uid="GameLogic.Controllers.FirmController.GetGameSummary*"></a>
+
+  <h3 id="GameLogic_Controllers_FirmController_GetGameSummary" data-uid="GameLogic.Controllers.FirmController.GetGameSummary">
+  GetGameSummary()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Everything the game summary screen shows, from the save data.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public GameSummary GetGameSummary()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="GameLogic.GameSummary.html">GameSummary</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_FirmController_GetHireCandidates_" data-uid="GameLogic.Controllers.FirmController.GetHireCandidates*"></a>
+
+  <h3 id="GameLogic_Controllers_FirmController_GetHireCandidates" data-uid="GameLogic.Controllers.FirmController.GetHireCandidates">
+  GetHireCandidates()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Researchers the player can hire right now (everyone not hired yet).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;ResearcherData&gt; GetHireCandidates()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="Researchers.ResearcherData.html">ResearcherData</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_FirmController_HasFreeCubicle_" data-uid="GameLogic.Controllers.FirmController.HasFreeCubicle*"></a>
+
+  <h3 id="GameLogic_Controllers_FirmController_HasFreeCubicle" data-uid="GameLogic.Controllers.FirmController.HasFreeCubicle">
+  HasFreeCubicle()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True if there's an empty cubicle. The hire tab greys out HIRE when there isn't.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool HasFreeCubicle()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_FirmController_Hire_" data-uid="GameLogic.Controllers.FirmController.Hire*"></a>
+
+  <h3 id="GameLogic_Controllers_FirmController_Hire_Researchers_ResearcherData_" data-uid="GameLogic.Controllers.FirmController.Hire(Researchers.ResearcherData)">
+  Hire(ResearcherData)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>HIRE in the shop. Checks the money, puts the researcher in the first free cubicle, then takes HireCost.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Hire(ResearcherData researcher)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>researcher</code> <a class="xref" href="Researchers.ResearcherData.html">ResearcherData</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>False (and nothing is paid) if the player can't afford it, there's no free cubicle, or they're already hired.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_FirmController_HiredResearchers_" data-uid="GameLogic.Controllers.FirmController.HiredResearchers*"></a>
+
+  <h3 id="GameLogic_Controllers_FirmController_HiredResearchers" data-uid="GameLogic.Controllers.FirmController.HiredResearchers">
+  HiredResearchers()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Every hired researcher in the lab, in cubicle order (DebugSkipDay picks from these).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public List&lt;Researcher&gt; HiredResearchers()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="Researchers.Researcher.html">Researcher</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_FirmController_InitializeScene_" data-uid="GameLogic.Controllers.FirmController.InitializeScene*"></a>
+
+  <h3 id="GameLogic_Controllers_FirmController_InitializeScene_Bootstrap_GameSystems_" data-uid="GameLogic.Controllers.FirmController.InitializeScene(Bootstrap.GameSystems)">
+  InitializeScene(GameSystems)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>This method should handle the initialization of dependencies for any systems you create on the scene level. Provided is the GameSystems object for accessing persistent systems.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void InitializeScene(GameSystems gameSystems)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>gameSystems</code> <a class="xref" href="Bootstrap.GameSystems.html">GameSystems</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_FirmController_MarkMidGameQuizTaken_" data-uid="GameLogic.Controllers.FirmController.MarkMidGameQuizTaken*"></a>
+
+  <h3 id="GameLogic_Controllers_FirmController_MarkMidGameQuizTaken" data-uid="GameLogic.Controllers.FirmController.MarkMidGameQuizTaken">
+  MarkMidGameQuizTaken()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The mid-game quiz was finished. Remembered in the save (call SaveGame after).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void MarkMidGameQuizTaken()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_FirmController_NextDay_" data-uid="GameLogic.Controllers.FirmController.NextDay*"></a>
+
+  <h3 id="GameLogic_Controllers_FirmController_NextDay" data-uid="GameLogic.Controllers.FirmController.NextDay">
+  NextDay()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Moves to the next day: day number +1 (saved), a fresh set of clients, the timer starts and the
+first client comes in. DaySummary calls this when the player presses Continue.
+Also how a saved game carries on (UIInitializer, after ContinueSavedGame).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void NextDay()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_FirmController_OnGameStarted_" data-uid="GameLogic.Controllers.FirmController.OnGameStarted*"></a>
+
+  <h3 id="GameLogic_Controllers_FirmController_OnGameStarted_System_Int32_" data-uid="GameLogic.Controllers.FirmController.OnGameStarted(System.Int32)">
+  OnGameStarted(int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>START DAY 1 was pressed (StartScreen.GameStarted). Always a NEW game. selectedStarter is the card the
+player picked (0 = first row of ResearcherGenerator's Starting Researchers list).
+Carrying on a save is ContinueSavedGame (below). If there was a save, it's thrown away here (one save at a time).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void OnGameStarted(int selectedStarter)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>selectedStarter</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_FirmController_PrepareRestartGame_" data-uid="GameLogic.Controllers.FirmController.PrepareRestartGame*"></a>
+
+  <h3 id="GameLogic_Controllers_FirmController_PrepareRestartGame" data-uid="GameLogic.Controllers.FirmController.PrepareRestartGame">
+  PrepareRestartGame()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>RESTART GAME on the game over screen. UIInitializer then shows the start screen's researcher pick,
+and START DAY 1 runs OnGameStarted as usual (which deletes the save and keeps the game over count).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void PrepareRestartGame()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_FirmController_RecordQuizResults_" data-uid="GameLogic.Controllers.FirmController.RecordQuizResults*"></a>
+
+  <h3 id="GameLogic_Controllers_FirmController_RecordQuizResults_System_Int32_System_Int32_" data-uid="GameLogic.Controllers.FirmController.RecordQuizResults(System.Int32,System.Int32)">
+  RecordQuizResults(int, int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>A quiz was finished: its right / wrong answers go into the game summary's totals (saved).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void RecordQuizResults(int correct, int incorrect)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>correct</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>incorrect</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_FirmController_RestartDay_" data-uid="GameLogic.Controllers.FirmController.RestartDay*"></a>
+
+  <h3 id="GameLogic_Controllers_FirmController_RestartDay" data-uid="GameLogic.Controllers.FirmController.RestartDay">
+  RestartDay()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>RESTART DAY on the game over screen. Plays the same day again with the same clients (the game was
+already rolled back in HandleGameOver). If the game over came from a save (CONTINUE) there are no
+clients remembered, so the day gets a fresh set, the same way NextDay makes one.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void RestartDay()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_FirmController_SaveGame_" data-uid="GameLogic.Controllers.FirmController.SaveGame*"></a>
+
+  <h3 id="GameLogic_Controllers_FirmController_SaveGame" data-uid="GameLogic.Controllers.FirmController.SaveGame">
+  SaveGame()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Saves the game: money, day, answers, researchers (hired, XP, cubicle), upgrades and returning clients.
+The day summary calls this from SAVE &amp; CONTINUE and SAVE &amp; QUIT. Returns false if it failed
+(LastSaveError says why).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Awaitable&lt;bool&gt; SaveGame()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Awaitable</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_FirmController_SpawnNextClient_" data-uid="GameLogic.Controllers.FirmController.SpawnNextClient*"></a>
+
+  <h3 id="GameLogic_Controllers_FirmController_SpawnNextClient" data-uid="GameLogic.Controllers.FirmController.SpawnNextClient">
+  SpawnNextClient()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sends the next client of the day in through the entrance, if the doors are open and the entrance is free.
+Update does this every Seconds Between Clients. The demo &quot;Spawn Client&quot; button calls it too.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SpawnNextClient()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_Controllers_FirmController_WinGame_" data-uid="GameLogic.Controllers.FirmController.WinGame*"></a>
+
+  <h3 id="GameLogic_Controllers_FirmController_WinGame" data-uid="GameLogic.Controllers.FirmController.WinGame">
+  WinGame()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The final quiz is done: the game is won. Logs game_won and returns the summary to show.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public GameSummary WinGame()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="GameLogic.GameSummary.html">GameSummary</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="events">Events
+</h2>
+
+
+
+  <h3 id="GameLogic_Controllers_FirmController_ClientResolved" data-uid="GameLogic.Controllers.FirmController.ClientResolved">
+  ClientResolved
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Any client finished (matched, turned away or lost), with their request and the methodology picked.
+It's already in Today when this fires, so listeners (the HUD) can just re-read Today.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event Action&lt;ClientResult&gt; ClientResolved</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="GameLogic.ClientResult.html">ClientResult</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="GameLogic_Controllers_FirmController_DayEnded" data-uid="GameLogic.Controllers.FirmController.DayEnded">
+  DayEnded
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The day is over: the timer ran out, or there are no clients left today. Gives the day number.
+Fires once per day. DaySummary opens on this.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event Action&lt;int&gt; DayEnded</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="GameLogic_Controllers_FirmController_DayFailed" data-uid="GameLogic.Controllers.FirmController.DayFailed">
+  DayFailed
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The day ended in a game over (at least half of its requests failed). Fires INSTEAD of DayEnded, after the
+game was rolled back to the start of the day. UIInitializer opens the game over screen on this.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event Action&lt;DayResult&gt; DayFailed</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="GameLogic.DayResult.html">DayResult</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="GameLogic_Controllers_FirmController_DayStarted" data-uid="GameLogic.Controllers.FirmController.DayStarted">
+  DayStarted
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>A day began (the timer is running). Gives the day number. Today is a fresh DayResult from here.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event Action&lt;int&gt; DayStarted</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

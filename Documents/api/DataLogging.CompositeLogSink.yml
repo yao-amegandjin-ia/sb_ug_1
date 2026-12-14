@@ -1,0 +1,579 @@
+### YamlMime:ManagedReference
+items:
+- uid: DataLogging.CompositeLogSink
+  commentId: T:DataLogging.CompositeLogSink
+  id: CompositeLogSink
+  parent: DataLogging
+  children:
+  - DataLogging.CompositeLogSink.#ctor(DataLogging.IDataLogSink[])
+  - DataLogging.CompositeLogSink.Describe
+  - DataLogging.CompositeLogSink.Flush(System.Boolean)
+  - DataLogging.CompositeLogSink.Write(DataLogging.LogEvent)
+  langs:
+  - csharp
+  - vb
+  name: CompositeLogSink
+  nameWithType: CompositeLogSink
+  fullName: DataLogging.CompositeLogSink
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Storage/IDataLogSink.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: CompositeLogSink
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Storage/IDataLogSink.cs
+    startLine: 45
+  namespace: DataLogging
+  summary: Sends every event to several sinks, e.g. the JSON files AND an API. Not used yet.
+  example: []
+  syntax:
+    content: 'public class CompositeLogSink : IDataLogSink'
+    content.vb: Public Class CompositeLogSink Implements IDataLogSink
+  inheritance:
+  - System.Object
+  implements:
+  - DataLogging.IDataLogSink
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: DataLogging.CompositeLogSink.#ctor(DataLogging.IDataLogSink[])
+  commentId: M:DataLogging.CompositeLogSink.#ctor(DataLogging.IDataLogSink[])
+  id: '#ctor(DataLogging.IDataLogSink[])'
+  parent: DataLogging.CompositeLogSink
+  langs:
+  - csharp
+  - vb
+  name: CompositeLogSink(params IDataLogSink[])
+  nameWithType: CompositeLogSink.CompositeLogSink(params IDataLogSink[])
+  fullName: DataLogging.CompositeLogSink.CompositeLogSink(params DataLogging.IDataLogSink[])
+  type: Constructor
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Storage/IDataLogSink.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: .ctor
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Storage/IDataLogSink.cs
+    startLine: 50
+  namespace: DataLogging
+  summary: Sends every event to all these sinks.
+  example: []
+  syntax:
+    content: public CompositeLogSink(params IDataLogSink[] sinks)
+    parameters:
+    - id: sinks
+      type: DataLogging.IDataLogSink[]
+    content.vb: Public Sub New(ParamArray sinks As IDataLogSink())
+  overload: DataLogging.CompositeLogSink.#ctor*
+  nameWithType.vb: CompositeLogSink.New(ParamArray IDataLogSink())
+  fullName.vb: DataLogging.CompositeLogSink.New(ParamArray DataLogging.IDataLogSink())
+  name.vb: New(ParamArray IDataLogSink())
+- uid: DataLogging.CompositeLogSink.Write(DataLogging.LogEvent)
+  commentId: M:DataLogging.CompositeLogSink.Write(DataLogging.LogEvent)
+  id: Write(DataLogging.LogEvent)
+  parent: DataLogging.CompositeLogSink
+  langs:
+  - csharp
+  - vb
+  name: Write(LogEvent)
+  nameWithType: CompositeLogSink.Write(LogEvent)
+  fullName: DataLogging.CompositeLogSink.Write(DataLogging.LogEvent)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Storage/IDataLogSink.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Write
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Storage/IDataLogSink.cs
+    startLine: 56
+  namespace: DataLogging
+  summary: Stores one event. Called on the main thread. Should be quick (buffer it, don't block).
+  example: []
+  syntax:
+    content: public void Write(LogEvent logEvent)
+    parameters:
+    - id: logEvent
+      type: DataLogging.LogEvent
+    content.vb: Public Sub Write(logEvent As LogEvent)
+  overload: DataLogging.CompositeLogSink.Write*
+  implements:
+  - DataLogging.IDataLogSink.Write(DataLogging.LogEvent)
+- uid: DataLogging.CompositeLogSink.Flush(System.Boolean)
+  commentId: M:DataLogging.CompositeLogSink.Flush(System.Boolean)
+  id: Flush(System.Boolean)
+  parent: DataLogging.CompositeLogSink
+  langs:
+  - csharp
+  - vb
+  name: Flush(bool)
+  nameWithType: CompositeLogSink.Flush(bool)
+  fullName: DataLogging.CompositeLogSink.Flush(bool)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Storage/IDataLogSink.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Flush
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Storage/IDataLogSink.cs
+    startLine: 62
+  namespace: DataLogging
+  summary: >-
+    Makes sure everything written so far is actually saved (to disk / IndexedDB / the server).
+
+    force = true for important moments (end of session, end of a quiz, tab hidden), where it must happen now.
+
+    force = false is the regular timer, and a sink may skip it if it saved very recently.
+  example: []
+  syntax:
+    content: public void Flush(bool force)
+    parameters:
+    - id: force
+      type: System.Boolean
+    content.vb: Public Sub Flush(force As Boolean)
+  overload: DataLogging.CompositeLogSink.Flush*
+  implements:
+  - DataLogging.IDataLogSink.Flush(System.Boolean)
+  nameWithType.vb: CompositeLogSink.Flush(Boolean)
+  fullName.vb: DataLogging.CompositeLogSink.Flush(Boolean)
+  name.vb: Flush(Boolean)
+- uid: DataLogging.CompositeLogSink.Describe
+  commentId: M:DataLogging.CompositeLogSink.Describe
+  id: Describe
+  parent: DataLogging.CompositeLogSink
+  langs:
+  - csharp
+  - vb
+  name: Describe()
+  nameWithType: CompositeLogSink.Describe()
+  fullName: DataLogging.CompositeLogSink.Describe()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Storage/IDataLogSink.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Describe
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Storage/IDataLogSink.cs
+    startLine: 68
+  namespace: DataLogging
+  summary: Where the data ends up, for the Console message at startup (a folder path, a URL...).
+  example: []
+  syntax:
+    content: public string Describe()
+    return:
+      type: System.String
+    content.vb: Public Function Describe() As String
+  overload: DataLogging.CompositeLogSink.Describe*
+  implements:
+  - DataLogging.IDataLogSink.Describe
+references:
+- uid: DataLogging
+  commentId: N:DataLogging
+  href: DataLogging.html
+  name: DataLogging
+  nameWithType: DataLogging
+  fullName: DataLogging
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: DataLogging.IDataLogSink
+  commentId: T:DataLogging.IDataLogSink
+  parent: DataLogging
+  href: DataLogging.IDataLogSink.html
+  name: IDataLogSink
+  nameWithType: IDataLogSink
+  fullName: DataLogging.IDataLogSink
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: DataLogging.CompositeLogSink.#ctor*
+  commentId: Overload:DataLogging.CompositeLogSink.#ctor
+  href: DataLogging.CompositeLogSink.html#DataLogging_CompositeLogSink__ctor_DataLogging_IDataLogSink___
+  name: CompositeLogSink
+  nameWithType: CompositeLogSink.CompositeLogSink
+  fullName: DataLogging.CompositeLogSink.CompositeLogSink
+  nameWithType.vb: CompositeLogSink.New
+  fullName.vb: DataLogging.CompositeLogSink.New
+  name.vb: New
+- uid: DataLogging.IDataLogSink[]
+  isExternal: true
+  href: DataLogging.IDataLogSink.html
+  name: IDataLogSink[]
+  nameWithType: IDataLogSink[]
+  fullName: DataLogging.IDataLogSink[]
+  nameWithType.vb: IDataLogSink()
+  fullName.vb: DataLogging.IDataLogSink()
+  name.vb: IDataLogSink()
+  spec.csharp:
+  - uid: DataLogging.IDataLogSink
+    name: IDataLogSink
+    href: DataLogging.IDataLogSink.html
+  - name: '['
+  - name: ']'
+  spec.vb:
+  - uid: DataLogging.IDataLogSink
+    name: IDataLogSink
+    href: DataLogging.IDataLogSink.html
+  - name: (
+  - name: )
+- uid: DataLogging.CompositeLogSink.Write*
+  commentId: Overload:DataLogging.CompositeLogSink.Write
+  href: DataLogging.CompositeLogSink.html#DataLogging_CompositeLogSink_Write_DataLogging_LogEvent_
+  name: Write
+  nameWithType: CompositeLogSink.Write
+  fullName: DataLogging.CompositeLogSink.Write
+- uid: DataLogging.IDataLogSink.Write(DataLogging.LogEvent)
+  commentId: M:DataLogging.IDataLogSink.Write(DataLogging.LogEvent)
+  parent: DataLogging.IDataLogSink
+  href: DataLogging.IDataLogSink.html#DataLogging_IDataLogSink_Write_DataLogging_LogEvent_
+  name: Write(LogEvent)
+  nameWithType: IDataLogSink.Write(LogEvent)
+  fullName: DataLogging.IDataLogSink.Write(DataLogging.LogEvent)
+  spec.csharp:
+  - uid: DataLogging.IDataLogSink.Write(DataLogging.LogEvent)
+    name: Write
+    href: DataLogging.IDataLogSink.html#DataLogging_IDataLogSink_Write_DataLogging_LogEvent_
+  - name: (
+  - uid: DataLogging.LogEvent
+    name: LogEvent
+    href: DataLogging.LogEvent.html
+  - name: )
+  spec.vb:
+  - uid: DataLogging.IDataLogSink.Write(DataLogging.LogEvent)
+    name: Write
+    href: DataLogging.IDataLogSink.html#DataLogging_IDataLogSink_Write_DataLogging_LogEvent_
+  - name: (
+  - uid: DataLogging.LogEvent
+    name: LogEvent
+    href: DataLogging.LogEvent.html
+  - name: )
+- uid: DataLogging.LogEvent
+  commentId: T:DataLogging.LogEvent
+  parent: DataLogging
+  href: DataLogging.LogEvent.html
+  name: LogEvent
+  nameWithType: LogEvent
+  fullName: DataLogging.LogEvent
+- uid: DataLogging.CompositeLogSink.Flush*
+  commentId: Overload:DataLogging.CompositeLogSink.Flush
+  href: DataLogging.CompositeLogSink.html#DataLogging_CompositeLogSink_Flush_System_Boolean_
+  name: Flush
+  nameWithType: CompositeLogSink.Flush
+  fullName: DataLogging.CompositeLogSink.Flush
+- uid: DataLogging.IDataLogSink.Flush(System.Boolean)
+  commentId: M:DataLogging.IDataLogSink.Flush(System.Boolean)
+  parent: DataLogging.IDataLogSink
+  isExternal: true
+  href: DataLogging.IDataLogSink.html#DataLogging_IDataLogSink_Flush_System_Boolean_
+  name: Flush(bool)
+  nameWithType: IDataLogSink.Flush(bool)
+  fullName: DataLogging.IDataLogSink.Flush(bool)
+  nameWithType.vb: IDataLogSink.Flush(Boolean)
+  fullName.vb: DataLogging.IDataLogSink.Flush(Boolean)
+  name.vb: Flush(Boolean)
+  spec.csharp:
+  - uid: DataLogging.IDataLogSink.Flush(System.Boolean)
+    name: Flush
+    href: DataLogging.IDataLogSink.html#DataLogging_IDataLogSink_Flush_System_Boolean_
+  - name: (
+  - uid: System.Boolean
+    name: bool
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: )
+  spec.vb:
+  - uid: DataLogging.IDataLogSink.Flush(System.Boolean)
+    name: Flush
+    href: DataLogging.IDataLogSink.html#DataLogging_IDataLogSink_Flush_System_Boolean_
+  - name: (
+  - uid: System.Boolean
+    name: Boolean
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: )
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: DataLogging.CompositeLogSink.Describe*
+  commentId: Overload:DataLogging.CompositeLogSink.Describe
+  href: DataLogging.CompositeLogSink.html#DataLogging_CompositeLogSink_Describe
+  name: Describe
+  nameWithType: CompositeLogSink.Describe
+  fullName: DataLogging.CompositeLogSink.Describe
+- uid: DataLogging.IDataLogSink.Describe
+  commentId: M:DataLogging.IDataLogSink.Describe
+  parent: DataLogging.IDataLogSink
+  href: DataLogging.IDataLogSink.html#DataLogging_IDataLogSink_Describe
+  name: Describe()
+  nameWithType: IDataLogSink.Describe()
+  fullName: DataLogging.IDataLogSink.Describe()
+  spec.csharp:
+  - uid: DataLogging.IDataLogSink.Describe
+    name: Describe
+    href: DataLogging.IDataLogSink.html#DataLogging_IDataLogSink_Describe
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DataLogging.IDataLogSink.Describe
+    name: Describe
+    href: DataLogging.IDataLogSink.html#DataLogging_IDataLogSink_Describe
+  - name: (
+  - name: )
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String

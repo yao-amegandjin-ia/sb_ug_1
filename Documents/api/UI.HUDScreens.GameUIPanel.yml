@@ -1,0 +1,131 @@
+### YamlMime:ManagedReference
+items:
+- uid: UI.HUDScreens.GameUIPanel
+  commentId: T:UI.HUDScreens.GameUIPanel
+  id: GameUIPanel
+  parent: UI.HUDScreens
+  children:
+  - UI.HUDScreens.GameUIPanel.IsReady
+  langs:
+  - csharp
+  - vb
+  name: GameUIPanel
+  nameWithType: GameUIPanel
+  fullName: UI.HUDScreens.GameUIPanel
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/GameUIPanel.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: GameUIPanel
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/GameUIPanel.cs
+    startLine: 22
+  namespace: UI.HUDScreens
+  summary: >-
+    Goes on the GameUI object, next to its PanelRenderer
+
+    (Source Asset = GameUI.uxml, Panel Settings = GameUIPanelSettings).
+
+    the start screen, HUD, codex, manage firm and day summary all live in that one UXML.
+
+    a PanelRenderer builds its UI on its own schedule and tells us through the reload callback,
+
+    so the lookups happen there instead of in Start. this hands the root to every IGameUIPart on this object.
+
+    the callback runs again if the UI is rebuilt (e.g. you swap the Source Asset), and every part just looks everything up again.
+
+    most parts derive from GameUIPart or GamePanel (GamePanel.cs), which do the lookups and the opening and closing.
+  example: []
+  syntax:
+    content: 'public class GameUIPanel : MonoBehaviour'
+    content.vb: Public Class GameUIPanel Inherits MonoBehaviour
+  inheritance:
+  - System.Object
+- uid: UI.HUDScreens.GameUIPanel.IsReady
+  commentId: P:UI.HUDScreens.GameUIPanel.IsReady
+  id: IsReady
+  parent: UI.HUDScreens.GameUIPanel
+  langs:
+  - csharp
+  - vb
+  name: IsReady
+  nameWithType: GameUIPanel.IsReady
+  fullName: UI.HUDScreens.GameUIPanel.IsReady
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/GameUIPanel.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: IsReady
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/GameUIPanel.cs
+    startLine: 30
+  namespace: UI.HUDScreens
+  summary: True once the PanelRenderer has built the UI.
+  example: []
+  syntax:
+    content: public bool IsReady { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property IsReady As Boolean
+  overload: UI.HUDScreens.GameUIPanel.IsReady*
+references:
+- uid: UI.HUDScreens
+  commentId: N:UI.HUDScreens
+  href: UI.html
+  name: UI.HUDScreens
+  nameWithType: UI.HUDScreens
+  fullName: UI.HUDScreens
+  spec.csharp:
+  - uid: UI
+    name: UI
+    href: UI.html
+  - name: .
+  - uid: UI.HUDScreens
+    name: HUDScreens
+    href: UI.HUDScreens.html
+  spec.vb:
+  - uid: UI
+    name: UI
+    href: UI.html
+  - name: .
+  - uid: UI.HUDScreens
+    name: HUDScreens
+    href: UI.HUDScreens.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: UI.HUDScreens.GameUIPanel.IsReady*
+  commentId: Overload:UI.HUDScreens.GameUIPanel.IsReady
+  href: UI.HUDScreens.GameUIPanel.html#UI_HUDScreens_GameUIPanel_IsReady
+  name: IsReady
+  nameWithType: GameUIPanel.IsReady
+  fullName: UI.HUDScreens.GameUIPanel.IsReady
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean

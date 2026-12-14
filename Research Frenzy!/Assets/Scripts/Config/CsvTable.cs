@@ -1,14 +1,15 @@
-// CsvTable - reads a spreadsheet that was saved as a .csv file (Excel, Google Sheets, LibreOffice, Numbers).
-// The first row is the header row. Columns are found by their header name, so the person writing the
-// file can put the columns in any order and add their own extra columns (like "Notes") without breaking anything.
-// Plain C#, no Unity objects, so it can be used anywhere (and tested outside Unity).
-
 using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace Config
 {
+    /// <summary>
+    /// Reads a spreadsheet that was saved as a .csv file (Excel, Google Sheets, LibreOffice, Numbers).
+    /// The first row is the header row. Columns are found by their header name, so the person writing the
+    /// file can put the columns in any order and add their own extra columns (like "Notes") without breaking anything.
+    /// Plain C#, no Unity objects, so it can be used anywhere (and tested outside Unity).
+    /// </summary>
     public class CsvTable
     {
         /// <summary>The file this came from, only used in error messages.</summary>

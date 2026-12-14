@@ -1,20 +1,23 @@
-// MethodologyConfig - turns methodologies.csv into the list of MethodEntry the game uses.
-//
-// Columns (any order, extra columns are ignored):
-//   ID          a whole number, 1 or more, never reused. Researchers and saves remember methods by this number.
-//   Name        what the player sees, e.g. "Field Research"
-//   Description shown on the match screen and in the codex
-//   Also Called optional other names the requests file may use, e.g. "RCT; Randomized Controlled Trial"
-//
-// Adding a methodology = adding a row. No code changes.
-
 using System.Collections.Generic;
 using GameDataObjects;
 
 namespace Config
 {
+    /// <summary>
+    /// Turns methodologies.csv into the list of MethodEntry the game uses.
+    /// </summary>
+    /// <remarks>
+    /// Columns (any order, extra columns are ignored):
+    ///   ID          a whole number, 1 or more, never reused. Researchers and saves remember methods by this number.
+    ///   Name        what the player sees, e.g. "Field Research"
+    ///   Description shown on the match screen and in the codex
+    ///   Also Called optional other names the requests file may use, e.g. "RCT; Randomized Controlled Trial"
+    ///
+    /// Adding a methodology = adding a row. No code changes.
+    /// </remarks>
     public static class MethodologyConfig
     {
+        /// <summary>The CSV file name in Resources/Config.</summary>
         public const string FileName = "ResearchFrenzyMethodologies.csv";
 
         static readonly string[] IdColumn = { "ID", "Number", "Method ID" };
