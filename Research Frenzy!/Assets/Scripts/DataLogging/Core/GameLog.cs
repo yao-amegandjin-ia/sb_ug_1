@@ -1,18 +1,3 @@
-// GameLog - the heart of the data log: it runs the session and writes every line.
-// The events themselves are split by topic into their own classes (in DataLogging/Events):
-//
-//   GameLog    the session: start, save loaded, game start, end, tab hidden/closed       (this file)
-//   DayLog     day start, day end, end-of-day save
-//   ClientLog  a client's path through the lab (the process events)
-//   AnswerLog  the player's answers about clients (the learning / performance events)
-//   QuizLog    the mid and post quizzes
-//
-// They all build a Dictionary of fields and call GameLog.Emit, which wraps it in a LogEvent (timestamp, seq,
-// day...) and hands it to the sink. The sink decides where it's stored: see CreateSink below and IDataLogSink.cs.
-// Every event, its fields and where it's called from is in the Data Logging Guide (DATA_LOGGING.md).
-//
-// Logging must never break the game, so every event function runs inside GameLog.Safe, which catches errors.
-
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -22,6 +7,23 @@ using UnityEngine;
 
 namespace DataLogging
 {
+    /// <summary>
+    /// The heart of the data log: it runs the session and writes every line.
+    /// The events themselves are split by topic into their own classes (in DataLogging/Events):
+    /// </summary>
+    /// <remarks>
+    ///   GameLog    the session: start, save loaded, game start, end, tab hidden/closed       (this file)
+    ///   DayLog     day start, day end, end-of-day save
+    ///   ClientLog  a client's path through the lab (the process events)
+    ///   AnswerLog  the player's answers about clients (the learning / performance events)
+    ///   QuizLog    the mid and post quizzes
+    ///
+    /// They all build a Dictionary of fields and call GameLog.Emit, which wraps it in a LogEvent (timestamp, seq,
+    /// day...) and hands it to the sink. The sink decides where it's stored: see CreateSink below and IDataLogSink.cs.
+    /// Every event, its fields and where it's called from is in the Data Logging Guide (DATA_LOGGING.md).
+    ///
+    /// Logging must never break the game, so every event function runs inside GameLog.Safe, which catches errors.
+    /// </remarks>
     public static class GameLog
     {
         /// <summary>Set false to turn all logging off, e.g. for dev playtests that shouldn't be in the data.</summary>
@@ -55,7 +57,9 @@ namespace DataLogging
         private static Func<int> dayProvider;
         private static Func<float> timeLeftProvider;
 
+        /// <summary>True between session_start and session_end.</summary>
         public static bool IsSessionOpen => sessionOpen;
+        /// <summary>Id of the open session, written on every event.</summary>
         public static string SessionId => sessionId;
 
         /// <summary>Player ID, quiz counts and the open-session marker. QuizLog uses it for all-time attempt counts.</summary>

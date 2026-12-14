@@ -1,0 +1,2127 @@
+### YamlMime:ManagedReference
+items:
+- uid: GameLogic.Controllers.FirmController
+  commentId: T:GameLogic.Controllers.FirmController
+  id: FirmController
+  parent: GameLogic.Controllers
+  children:
+  - GameLogic.Controllers.FirmController.CanAffordHire
+  - GameLogic.Controllers.FirmController.ClientResolved
+  - GameLogic.Controllers.FirmController.Clients
+  - GameLogic.Controllers.FirmController.Clock
+  - GameLogic.Controllers.FirmController.ContinueSavedGame
+  - GameLogic.Controllers.FirmController.CurrentDay
+  - GameLogic.Controllers.FirmController.DayEnded
+  - GameLogic.Controllers.FirmController.DayFailed
+  - GameLogic.Controllers.FirmController.DayLength
+  - GameLogic.Controllers.FirmController.DayStarted
+  - GameLogic.Controllers.FirmController.DeleteSaveInBackground
+  - GameLogic.Controllers.FirmController.EndDay(GameLogic.DayEndReason)
+  - GameLogic.Controllers.FirmController.GameOverCount
+  - GameLogic.Controllers.FirmController.GameOverPending
+  - GameLogic.Controllers.FirmController.GetGameSummary
+  - GameLogic.Controllers.FirmController.GetHireCandidates
+  - GameLogic.Controllers.FirmController.HasFreeCubicle
+  - GameLogic.Controllers.FirmController.HasSavedGame
+  - GameLogic.Controllers.FirmController.Hire(Researchers.ResearcherData)
+  - GameLogic.Controllers.FirmController.HireCost
+  - GameLogic.Controllers.FirmController.HiredResearchers
+  - GameLogic.Controllers.FirmController.InitializeScene(Bootstrap.GameSystems)
+  - GameLogic.Controllers.FirmController.IsLastDay
+  - GameLogic.Controllers.FirmController.IsMidDay
+  - GameLogic.Controllers.FirmController.LastSaveError
+  - GameLogic.Controllers.FirmController.MarkMidGameQuizTaken
+  - GameLogic.Controllers.FirmController.MidGameQuizTaken
+  - GameLogic.Controllers.FirmController.MoneyController
+  - GameLogic.Controllers.FirmController.NextDay
+  - GameLogic.Controllers.FirmController.OnGameStarted(System.Int32)
+  - GameLogic.Controllers.FirmController.PrepareRestartGame
+  - GameLogic.Controllers.FirmController.RecordQuizResults(System.Int32,System.Int32)
+  - GameLogic.Controllers.FirmController.Research
+  - GameLogic.Controllers.FirmController.RestartDay
+  - GameLogic.Controllers.FirmController.SaveGame
+  - GameLogic.Controllers.FirmController.SpawnNextClient
+  - GameLogic.Controllers.FirmController.Today
+  - GameLogic.Controllers.FirmController.TotalDays
+  - GameLogic.Controllers.FirmController.Upgrades
+  - GameLogic.Controllers.FirmController.WaitingSeats
+  - GameLogic.Controllers.FirmController.WinGame
+  langs:
+  - csharp
+  - vb
+  name: FirmController
+  nameWithType: FirmController
+  fullName: GameLogic.Controllers.FirmController
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: FirmController
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+    startLine: 37
+  namespace: GameLogic.Controllers
+  summary: >-
+    The game's settings, and the day-to-day progress of the game. It makes and connects the
+
+    DayClock, ClientController, ResearchController and MoneyController, which have the rest of the rules.
+  remarks: >-
+    FirmController - goes on the Lab Systems object in the Research_Lab scene (it's the scene's ISceneInitializable).
+
+    It holds the game's settings (everything in its Inspector) and connects the pieces that run the game:
+      Clock    (DayClock)     the day timer and which part of the day it is (DayPhase)
+      Clients  (ClientController)   the entrance, waiting room, following, "We can't help", "Come back tomorrow", lost clients
+      Research (ResearchController) MATCH, research sessions, collecting results, researcher XP and levels
+      MoneyController   (MoneyController)       every change to the money
+    The screens only show things and pass on clicks to those pieces (Firm.Clients.TakeOnClient, Firm.Research.StartResearch...).
+
+    What's left in this file is the game's progress from day to day:
+      a new game / continuing a save -&gt; StartDay -&gt; Update (the timer, letting clients in) -&gt; EndDay
+      -&gt; the shop and day summary (DayEnded), or a game over (DayFailed) -&gt; NextDay / RestartDay ... -&gt; the win.
+    Every finished client ends in FinishClient: the answer is saved and paid for, added to Today (a DayResult, the one
+
+    record of the day), counted for the game summary, and then announced with ClientResolved.
+
+    EndDay checks Today: if at least Fail Share For Game Over (half) of today's requests failed, the game is rolled back
+
+    to how it was when the day started (DataManager.RestoreDayStart), the game over is counted and saved, and DayFailed
+
+    fires INSTEAD of DayEnded, so there's no shop and no day summary. The game over screen then calls RestartDay or
+
+    PrepareRestartGame.
+
+    day 1 of a new game is scripted around the starter: an unresearchable request first, then two the
+
+    starter can answer with their best method.
+  example: []
+  syntax:
+    content: 'public class FirmController : MonoBehaviour, ISceneInitializable'
+    content.vb: Public Class FirmController Inherits MonoBehaviour Implements ISceneInitializable
+  inheritance:
+  - System.Object
+  implements:
+  - Interfaces.ISceneInitializable
+- uid: GameLogic.Controllers.FirmController.DayStarted
+  commentId: E:GameLogic.Controllers.FirmController.DayStarted
+  id: DayStarted
+  parent: GameLogic.Controllers.FirmController
+  langs:
+  - csharp
+  - vb
+  name: DayStarted
+  nameWithType: FirmController.DayStarted
+  fullName: GameLogic.Controllers.FirmController.DayStarted
+  type: Event
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: DayStarted
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+    startLine: 127
+  namespace: GameLogic.Controllers
+  summary: A day began (the timer is running). Gives the day number. Today is a fresh DayResult from here.
+  example: []
+  syntax:
+    content: public event Action<int> DayStarted
+    return:
+      type: System.Action{System.Int32}
+    content.vb: Public Event DayStarted As Action(Of Integer)
+- uid: GameLogic.Controllers.FirmController.DayEnded
+  commentId: E:GameLogic.Controllers.FirmController.DayEnded
+  id: DayEnded
+  parent: GameLogic.Controllers.FirmController
+  langs:
+  - csharp
+  - vb
+  name: DayEnded
+  nameWithType: FirmController.DayEnded
+  fullName: GameLogic.Controllers.FirmController.DayEnded
+  type: Event
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: DayEnded
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+    startLine: 133
+  namespace: GameLogic.Controllers
+  summary: >-
+    The day is over: the timer ran out, or there are no clients left today. Gives the day number.
+
+    Fires once per day. DaySummary opens on this.
+  example: []
+  syntax:
+    content: public event Action<int> DayEnded
+    return:
+      type: System.Action{System.Int32}
+    content.vb: Public Event DayEnded As Action(Of Integer)
+- uid: GameLogic.Controllers.FirmController.DayFailed
+  commentId: E:GameLogic.Controllers.FirmController.DayFailed
+  id: DayFailed
+  parent: GameLogic.Controllers.FirmController
+  langs:
+  - csharp
+  - vb
+  name: DayFailed
+  nameWithType: FirmController.DayFailed
+  fullName: GameLogic.Controllers.FirmController.DayFailed
+  type: Event
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: DayFailed
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+    startLine: 139
+  namespace: GameLogic.Controllers
+  summary: >-
+    The day ended in a game over (at least half of its requests failed). Fires INSTEAD of DayEnded, after the
+
+    game was rolled back to the start of the day. UIInitializer opens the game over screen on this.
+  example: []
+  syntax:
+    content: public event Action<DayResult> DayFailed
+    return:
+      type: System.Action{GameLogic.DayResult}
+    content.vb: Public Event DayFailed As Action(Of DayResult)
+- uid: GameLogic.Controllers.FirmController.ClientResolved
+  commentId: E:GameLogic.Controllers.FirmController.ClientResolved
+  id: ClientResolved
+  parent: GameLogic.Controllers.FirmController
+  langs:
+  - csharp
+  - vb
+  name: ClientResolved
+  nameWithType: FirmController.ClientResolved
+  fullName: GameLogic.Controllers.FirmController.ClientResolved
+  type: Event
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ClientResolved
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+    startLine: 145
+  namespace: GameLogic.Controllers
+  summary: >-
+    Any client finished (matched, turned away or lost), with their request and the methodology picked.
+
+    It's already in Today when this fires, so listeners (the HUD) can just re-read Today.
+  example: []
+  syntax:
+    content: public event Action<ClientResult> ClientResolved
+    return:
+      type: System.Action{GameLogic.ClientResult}
+    content.vb: Public Event ClientResolved As Action(Of ClientResult)
+- uid: GameLogic.Controllers.FirmController.Clock
+  commentId: P:GameLogic.Controllers.FirmController.Clock
+  id: Clock
+  parent: GameLogic.Controllers.FirmController
+  langs:
+  - csharp
+  - vb
+  name: Clock
+  nameWithType: FirmController.Clock
+  fullName: GameLogic.Controllers.FirmController.Clock
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Clock
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+    startLine: 150
+  namespace: GameLogic.Controllers
+  summary: The day timer and the day's phase. Made in Awake, so it's there before the game systems are.
+  example: []
+  syntax:
+    content: public DayClock Clock { get; }
+    parameters: []
+    return:
+      type: GameLogic.DayClock
+    content.vb: Public Property Clock As DayClock
+  overload: GameLogic.Controllers.FirmController.Clock*
+- uid: GameLogic.Controllers.FirmController.Clients
+  commentId: P:GameLogic.Controllers.FirmController.Clients
+  id: Clients
+  parent: GameLogic.Controllers.FirmController
+  langs:
+  - csharp
+  - vb
+  name: Clients
+  nameWithType: FirmController.Clients
+  fullName: GameLogic.Controllers.FirmController.Clients
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Clients
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+    startLine: 153
+  namespace: GameLogic.Controllers
+  summary: Clients before they reach a researcher (the request and referral screens use this).
+  example: []
+  syntax:
+    content: public ClientController Clients { get; }
+    parameters: []
+    return:
+      type: GameLogic.Controllers.ClientController
+    content.vb: Public Property Clients As ClientController
+  overload: GameLogic.Controllers.FirmController.Clients*
+- uid: GameLogic.Controllers.FirmController.Research
+  commentId: P:GameLogic.Controllers.FirmController.Research
+  id: Research
+  parent: GameLogic.Controllers.FirmController
+  langs:
+  - csharp
+  - vb
+  name: Research
+  nameWithType: FirmController.Research
+  fullName: GameLogic.Controllers.FirmController.Research
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Research
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+    startLine: 156
+  namespace: GameLogic.Controllers
+  summary: MATCH, research sessions and researcher XP (the match screen uses this).
+  example: []
+  syntax:
+    content: public ResearchController Research { get; }
+    parameters: []
+    return:
+      type: GameLogic.Controllers.ResearchController
+    content.vb: Public Property Research As ResearchController
+  overload: GameLogic.Controllers.FirmController.Research*
+- uid: GameLogic.Controllers.FirmController.MoneyController
+  commentId: P:GameLogic.Controllers.FirmController.MoneyController
+  id: MoneyController
+  parent: GameLogic.Controllers.FirmController
+  langs:
+  - csharp
+  - vb
+  name: MoneyController
+  nameWithType: FirmController.MoneyController
+  fullName: GameLogic.Controllers.FirmController.MoneyController
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: MoneyController
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+    startLine: 159
+  namespace: GameLogic.Controllers
+  summary: Every change to the money goes through here. The HUD and shop listen to MoneyController.MoneyChanged.
+  example: []
+  syntax:
+    content: public MoneyController MoneyController { get; }
+    parameters: []
+    return:
+      type: GameLogic.Controllers.MoneyController
+    content.vb: Public Property MoneyController As MoneyController
+  overload: GameLogic.Controllers.FirmController.MoneyController*
+- uid: GameLogic.Controllers.FirmController.Upgrades
+  commentId: P:GameLogic.Controllers.FirmController.Upgrades
+  id: Upgrades
+  parent: GameLogic.Controllers.FirmController
+  langs:
+  - csharp
+  - vb
+  name: Upgrades
+  nameWithType: FirmController.Upgrades
+  fullName: GameLogic.Controllers.FirmController.Upgrades
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Upgrades
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+    startLine: 162
+  namespace: GameLogic.Controllers
+  summary: The upgrades (on this same GameObject). Screens that show upgrades get them from here.
+  example: []
+  syntax:
+    content: public UpgradeController Upgrades { get; }
+    parameters: []
+    return:
+      type: GameLogic.Upgrades.UpgradeController
+    content.vb: Public ReadOnly Property Upgrades As UpgradeController
+  overload: GameLogic.Controllers.FirmController.Upgrades*
+- uid: GameLogic.Controllers.FirmController.Today
+  commentId: P:GameLogic.Controllers.FirmController.Today
+  id: Today
+  parent: GameLogic.Controllers.FirmController
+  langs:
+  - csharp
+  - vb
+  name: Today
+  nameWithType: FirmController.Today
+  fullName: GameLogic.Controllers.FirmController.Today
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Today
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+    startLine: 169
+  namespace: GameLogic.Controllers
+  summary: >-
+    How the current day is going (or how the last one went, until the next day starts): every finished client
+
+    and level-up, the money they paid, and the counts. Null before the first day of this session.
+
+    The HUD, Manage Firm and the day summary all read this, so they always show the same numbers.
+  example: []
+  syntax:
+    content: public DayResult Today { get; }
+    parameters: []
+    return:
+      type: GameLogic.DayResult
+    content.vb: Public Property Today As DayResult
+  overload: GameLogic.Controllers.FirmController.Today*
+- uid: GameLogic.Controllers.FirmController.InitializeScene(Bootstrap.GameSystems)
+  commentId: M:GameLogic.Controllers.FirmController.InitializeScene(Bootstrap.GameSystems)
+  id: InitializeScene(Bootstrap.GameSystems)
+  parent: GameLogic.Controllers.FirmController
+  langs:
+  - csharp
+  - vb
+  name: InitializeScene(GameSystems)
+  nameWithType: FirmController.InitializeScene(GameSystems)
+  fullName: GameLogic.Controllers.FirmController.InitializeScene(Bootstrap.GameSystems)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: InitializeScene
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+    startLine: 195
+  namespace: GameLogic.Controllers
+  summary: This method should handle the initialization of dependencies for any systems you create on the scene level. Provided is the GameSystems object for accessing persistent systems.
+  example: []
+  syntax:
+    content: public void InitializeScene(GameSystems gameSystems)
+    parameters:
+    - id: gameSystems
+      type: Bootstrap.GameSystems
+    content.vb: Public Sub InitializeScene(gameSystems As GameSystems)
+  overload: GameLogic.Controllers.FirmController.InitializeScene*
+  implements:
+  - Interfaces.ISceneInitializable.InitializeScene(Bootstrap.GameSystems)
+- uid: GameLogic.Controllers.FirmController.GetHireCandidates
+  commentId: M:GameLogic.Controllers.FirmController.GetHireCandidates
+  id: GetHireCandidates
+  parent: GameLogic.Controllers.FirmController
+  langs:
+  - csharp
+  - vb
+  name: GetHireCandidates()
+  nameWithType: FirmController.GetHireCandidates()
+  fullName: GameLogic.Controllers.FirmController.GetHireCandidates()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: GetHireCandidates
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+    startLine: 314
+  namespace: GameLogic.Controllers
+  summary: Researchers the player can hire right now (everyone not hired yet).
+  example: []
+  syntax:
+    content: public IReadOnlyList<ResearcherData> GetHireCandidates()
+    return:
+      type: System.Collections.Generic.IReadOnlyList{Researchers.ResearcherData}
+    content.vb: Public Function GetHireCandidates() As IReadOnlyList(Of ResearcherData)
+  overload: GameLogic.Controllers.FirmController.GetHireCandidates*
+- uid: GameLogic.Controllers.FirmController.HasFreeCubicle
+  commentId: M:GameLogic.Controllers.FirmController.HasFreeCubicle
+  id: HasFreeCubicle
+  parent: GameLogic.Controllers.FirmController
+  langs:
+  - csharp
+  - vb
+  name: HasFreeCubicle()
+  nameWithType: FirmController.HasFreeCubicle()
+  fullName: GameLogic.Controllers.FirmController.HasFreeCubicle()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: HasFreeCubicle
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+    startLine: 320
+  namespace: GameLogic.Controllers
+  summary: True if there's an empty cubicle. The hire tab greys out HIRE when there isn't.
+  example: []
+  syntax:
+    content: public bool HasFreeCubicle()
+    return:
+      type: System.Boolean
+    content.vb: Public Function HasFreeCubicle() As Boolean
+  overload: GameLogic.Controllers.FirmController.HasFreeCubicle*
+- uid: GameLogic.Controllers.FirmController.HireCost
+  commentId: P:GameLogic.Controllers.FirmController.HireCost
+  id: HireCost
+  parent: GameLogic.Controllers.FirmController
+  langs:
+  - csharp
+  - vb
+  name: HireCost
+  nameWithType: FirmController.HireCost
+  fullName: GameLogic.Controllers.FirmController.HireCost
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: HireCost
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+    startLine: 323
+  namespace: GameLogic.Controllers
+  summary: What hiring one researcher in the shop costs ($200 by default, "Hire Cost" in the Inspector).
+  example: []
+  syntax:
+    content: public int HireCost { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property HireCost As Integer
+  overload: GameLogic.Controllers.FirmController.HireCost*
+- uid: GameLogic.Controllers.FirmController.CanAffordHire
+  commentId: P:GameLogic.Controllers.FirmController.CanAffordHire
+  id: CanAffordHire
+  parent: GameLogic.Controllers.FirmController
+  langs:
+  - csharp
+  - vb
+  name: CanAffordHire
+  nameWithType: FirmController.CanAffordHire
+  fullName: GameLogic.Controllers.FirmController.CanAffordHire
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: CanAffordHire
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+    startLine: 326
+  namespace: GameLogic.Controllers
+  summary: True if the player has at least HireCost. The hire tab greys out HIRE when they don't.
+  example: []
+  syntax:
+    content: public bool CanAffordHire { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property CanAffordHire As Boolean
+  overload: GameLogic.Controllers.FirmController.CanAffordHire*
+- uid: GameLogic.Controllers.FirmController.Hire(Researchers.ResearcherData)
+  commentId: M:GameLogic.Controllers.FirmController.Hire(Researchers.ResearcherData)
+  id: Hire(Researchers.ResearcherData)
+  parent: GameLogic.Controllers.FirmController
+  langs:
+  - csharp
+  - vb
+  name: Hire(ResearcherData)
+  nameWithType: FirmController.Hire(ResearcherData)
+  fullName: GameLogic.Controllers.FirmController.Hire(Researchers.ResearcherData)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Hire
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+    startLine: 330
+  namespace: GameLogic.Controllers
+  summary: HIRE in the shop. Checks the money, puts the researcher in the first free cubicle, then takes HireCost.
+  example: []
+  syntax:
+    content: public bool Hire(ResearcherData researcher)
+    parameters:
+    - id: researcher
+      type: Researchers.ResearcherData
+    return:
+      type: System.Boolean
+      description: False (and nothing is paid) if the player can't afford it, there's no free cubicle, or they're already hired.
+    content.vb: Public Function Hire(researcher As ResearcherData) As Boolean
+  overload: GameLogic.Controllers.FirmController.Hire*
+- uid: GameLogic.Controllers.FirmController.HiredResearchers
+  commentId: M:GameLogic.Controllers.FirmController.HiredResearchers
+  id: HiredResearchers
+  parent: GameLogic.Controllers.FirmController
+  langs:
+  - csharp
+  - vb
+  name: HiredResearchers()
+  nameWithType: FirmController.HiredResearchers()
+  fullName: GameLogic.Controllers.FirmController.HiredResearchers()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: HiredResearchers
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+    startLine: 371
+  namespace: GameLogic.Controllers
+  summary: Every hired researcher in the lab, in cubicle order (DebugSkipDay picks from these).
+  example: []
+  syntax:
+    content: public List<Researcher> HiredResearchers()
+    return:
+      type: System.Collections.Generic.List{Researchers.Researcher}
+    content.vb: Public Function HiredResearchers() As List(Of Researcher)
+  overload: GameLogic.Controllers.FirmController.HiredResearchers*
+- uid: GameLogic.Controllers.FirmController.WaitingSeats
+  commentId: P:GameLogic.Controllers.FirmController.WaitingSeats
+  id: WaitingSeats
+  parent: GameLogic.Controllers.FirmController
+  langs:
+  - csharp
+  - vb
+  name: WaitingSeats
+  nameWithType: FirmController.WaitingSeats
+  fullName: GameLogic.Controllers.FirmController.WaitingSeats
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: WaitingSeats
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+    startLine: 383
+  namespace: GameLogic.Controllers
+  summary: 'Seats in the waiting area: the base amount plus one per Couch level.'
+  example: []
+  syntax:
+    content: public int WaitingSeats { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property WaitingSeats As Integer
+  overload: GameLogic.Controllers.FirmController.WaitingSeats*
+- uid: GameLogic.Controllers.FirmController.HasSavedGame
+  commentId: P:GameLogic.Controllers.FirmController.HasSavedGame
+  id: HasSavedGame
+  parent: GameLogic.Controllers.FirmController
+  langs:
+  - csharp
+  - vb
+  name: HasSavedGame
+  nameWithType: FirmController.HasSavedGame
+  fullName: GameLogic.Controllers.FirmController.HasSavedGame
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: HasSavedGame
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+    startLine: 388
+  namespace: GameLogic.Controllers
+  summary: True when there's a saved game to carry on (the start screen shows CONTINUE).
+  example: []
+  syntax:
+    content: public bool HasSavedGame { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property HasSavedGame As Boolean
+  overload: GameLogic.Controllers.FirmController.HasSavedGame*
+- uid: GameLogic.Controllers.FirmController.OnGameStarted(System.Int32)
+  commentId: M:GameLogic.Controllers.FirmController.OnGameStarted(System.Int32)
+  id: OnGameStarted(System.Int32)
+  parent: GameLogic.Controllers.FirmController
+  langs:
+  - csharp
+  - vb
+  name: OnGameStarted(int)
+  nameWithType: FirmController.OnGameStarted(int)
+  fullName: GameLogic.Controllers.FirmController.OnGameStarted(int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: OnGameStarted
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+    startLine: 395
+  namespace: GameLogic.Controllers
+  summary: >-
+    START DAY 1 was pressed (StartScreen.GameStarted). Always a NEW game. selectedStarter is the card the
+
+    player picked (0 = first row of ResearcherGenerator's Starting Researchers list).
+
+    Carrying on a save is ContinueSavedGame (below). If there was a save, it's thrown away here (one save at a time).
+  example: []
+  syntax:
+    content: public void OnGameStarted(int selectedStarter)
+    parameters:
+    - id: selectedStarter
+      type: System.Int32
+    content.vb: Public Sub OnGameStarted(selectedStarter As Integer)
+  overload: GameLogic.Controllers.FirmController.OnGameStarted*
+  nameWithType.vb: FirmController.OnGameStarted(Integer)
+  fullName.vb: GameLogic.Controllers.FirmController.OnGameStarted(Integer)
+  name.vb: OnGameStarted(Integer)
+- uid: GameLogic.Controllers.FirmController.ContinueSavedGame
+  commentId: M:GameLogic.Controllers.FirmController.ContinueSavedGame
+  id: ContinueSavedGame
+  parent: GameLogic.Controllers.FirmController
+  langs:
+  - csharp
+  - vb
+  name: ContinueSavedGame()
+  nameWithType: FirmController.ContinueSavedGame()
+  fullName: GameLogic.Controllers.FirmController.ContinueSavedGame()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ContinueSavedGame
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+    startLine: 434
+  namespace: GameLogic.Controllers
+  summary: >-
+    CONTINUE was pressed on the start screen. The save was loaded when the game opened, so this only puts it
+
+    back in the lab: the hired researchers in their cubicles and the upgrades. It does NOT start a day.
+
+    The save was made at a day summary, so UIInitializer carries on from there: the mid-game quiz if
+
+    it's due, then NextDay (or the final quiz after the last day).
+  example: []
+  syntax:
+    content: public void ContinueSavedGame()
+    content.vb: Public Sub ContinueSavedGame()
+  overload: GameLogic.Controllers.FirmController.ContinueSavedGame*
+- uid: GameLogic.Controllers.FirmController.LastSaveError
+  commentId: P:GameLogic.Controllers.FirmController.LastSaveError
+  id: LastSaveError
+  parent: GameLogic.Controllers.FirmController
+  langs:
+  - csharp
+  - vb
+  name: LastSaveError
+  nameWithType: FirmController.LastSaveError
+  fullName: GameLogic.Controllers.FirmController.LastSaveError
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: LastSaveError
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+    startLine: 447
+  namespace: GameLogic.Controllers
+  summary: Last error from SaveGame, or null if the last save worked. The day summary shows it.
+  example: []
+  syntax:
+    content: public string LastSaveError { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property LastSaveError As String
+  overload: GameLogic.Controllers.FirmController.LastSaveError*
+- uid: GameLogic.Controllers.FirmController.SaveGame
+  commentId: M:GameLogic.Controllers.FirmController.SaveGame
+  id: SaveGame
+  parent: GameLogic.Controllers.FirmController
+  langs:
+  - csharp
+  - vb
+  name: SaveGame()
+  nameWithType: FirmController.SaveGame()
+  fullName: GameLogic.Controllers.FirmController.SaveGame()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: SaveGame
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+    startLine: 454
+  namespace: GameLogic.Controllers
+  summary: >-
+    Saves the game: money, day, answers, researchers (hired, XP, cubicle), upgrades and returning clients.
+
+    The day summary calls this from SAVE &amp; CONTINUE and SAVE &amp; QUIT. Returns false if it failed
+
+    (LastSaveError says why).
+  example: []
+  syntax:
+    content: public Awaitable<bool> SaveGame()
+    return:
+      type: Awaitable{System.Boolean}
+    content.vb: Public Function SaveGame() As Awaitable(Of Boolean)
+  overload: GameLogic.Controllers.FirmController.SaveGame*
+- uid: GameLogic.Controllers.FirmController.DeleteSaveInBackground
+  commentId: M:GameLogic.Controllers.FirmController.DeleteSaveInBackground
+  id: DeleteSaveInBackground
+  parent: GameLogic.Controllers.FirmController
+  langs:
+  - csharp
+  - vb
+  name: DeleteSaveInBackground()
+  nameWithType: FirmController.DeleteSaveInBackground()
+  fullName: GameLogic.Controllers.FirmController.DeleteSaveInBackground()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: DeleteSaveInBackground
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+    startLine: 480
+  namespace: GameLogic.Controllers
+  summary: Deletes the save (the game is over, or a new game replaced it). Errors only go to the Console.
+  example: []
+  syntax:
+    content: public void DeleteSaveInBackground()
+    content.vb: Public Sub DeleteSaveInBackground()
+  overload: GameLogic.Controllers.FirmController.DeleteSaveInBackground*
+- uid: GameLogic.Controllers.FirmController.MidGameQuizTaken
+  commentId: P:GameLogic.Controllers.FirmController.MidGameQuizTaken
+  id: MidGameQuizTaken
+  parent: GameLogic.Controllers.FirmController
+  langs:
+  - csharp
+  - vb
+  name: MidGameQuizTaken
+  nameWithType: FirmController.MidGameQuizTaken
+  fullName: GameLogic.Controllers.FirmController.MidGameQuizTaken
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: MidGameQuizTaken
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+    startLine: 493
+  namespace: GameLogic.Controllers
+  summary: True once the day 4 quiz is done, so carrying on from a save doesn't ask it twice.
+  example: []
+  syntax:
+    content: public bool MidGameQuizTaken { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property MidGameQuizTaken As Boolean
+  overload: GameLogic.Controllers.FirmController.MidGameQuizTaken*
+- uid: GameLogic.Controllers.FirmController.MarkMidGameQuizTaken
+  commentId: M:GameLogic.Controllers.FirmController.MarkMidGameQuizTaken
+  id: MarkMidGameQuizTaken
+  parent: GameLogic.Controllers.FirmController
+  langs:
+  - csharp
+  - vb
+  name: MarkMidGameQuizTaken()
+  nameWithType: FirmController.MarkMidGameQuizTaken()
+  fullName: GameLogic.Controllers.FirmController.MarkMidGameQuizTaken()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: MarkMidGameQuizTaken
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+    startLine: 496
+  namespace: GameLogic.Controllers
+  summary: The mid-game quiz was finished. Remembered in the save (call SaveGame after).
+  example: []
+  syntax:
+    content: public void MarkMidGameQuizTaken()
+    content.vb: Public Sub MarkMidGameQuizTaken()
+  overload: GameLogic.Controllers.FirmController.MarkMidGameQuizTaken*
+- uid: GameLogic.Controllers.FirmController.DayLength
+  commentId: P:GameLogic.Controllers.FirmController.DayLength
+  id: DayLength
+  parent: GameLogic.Controllers.FirmController
+  langs:
+  - csharp
+  - vb
+  name: DayLength
+  nameWithType: FirmController.DayLength
+  fullName: GameLogic.Controllers.FirmController.DayLength
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: DayLength
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+    startLine: 504
+  namespace: GameLogic.Controllers
+  summary: >-
+    Today's length: the base length, plus Extra Seconds Per Day for each day after day 1, plus the Clock upgrade.
+
+    A Clock bought during the day counts from the next day.
+  example: []
+  syntax:
+    content: public float DayLength { get; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public ReadOnly Property DayLength As Single
+  overload: GameLogic.Controllers.FirmController.DayLength*
+- uid: GameLogic.Controllers.FirmController.CurrentDay
+  commentId: P:GameLogic.Controllers.FirmController.CurrentDay
+  id: CurrentDay
+  parent: GameLogic.Controllers.FirmController
+  langs:
+  - csharp
+  - vb
+  name: CurrentDay
+  nameWithType: FirmController.CurrentDay
+  fullName: GameLogic.Controllers.FirmController.CurrentDay
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: CurrentDay
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+    startLine: 510
+  namespace: GameLogic.Controllers
+  summary: The day being played, from the save, so it carries over between sessions.
+  example: []
+  syntax:
+    content: public int CurrentDay { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property CurrentDay As Integer
+  overload: GameLogic.Controllers.FirmController.CurrentDay*
+- uid: GameLogic.Controllers.FirmController.TotalDays
+  commentId: P:GameLogic.Controllers.FirmController.TotalDays
+  id: TotalDays
+  parent: GameLogic.Controllers.FirmController
+  langs:
+  - csharp
+  - vb
+  name: TotalDays
+  nameWithType: FirmController.TotalDays
+  fullName: GameLogic.Controllers.FirmController.TotalDays
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: TotalDays
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+    startLine: 513
+  namespace: GameLogic.Controllers
+  summary: Days in a full game.
+  example: []
+  syntax:
+    content: public int TotalDays { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property TotalDays As Integer
+  overload: GameLogic.Controllers.FirmController.TotalDays*
+- uid: GameLogic.Controllers.FirmController.IsMidDay
+  commentId: P:GameLogic.Controllers.FirmController.IsMidDay
+  id: IsMidDay
+  parent: GameLogic.Controllers.FirmController
+  langs:
+  - csharp
+  - vb
+  name: IsMidDay
+  nameWithType: FirmController.IsMidDay
+  fullName: GameLogic.Controllers.FirmController.IsMidDay
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: IsMidDay
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+    startLine: 516
+  namespace: GameLogic.Controllers
+  summary: True on the day the mid-game quiz comes after (Mid Game Quiz Day in the Inspector).
+  example: []
+  syntax:
+    content: public bool IsMidDay { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property IsMidDay As Boolean
+  overload: GameLogic.Controllers.FirmController.IsMidDay*
+- uid: GameLogic.Controllers.FirmController.IsLastDay
+  commentId: P:GameLogic.Controllers.FirmController.IsLastDay
+  id: IsLastDay
+  parent: GameLogic.Controllers.FirmController
+  langs:
+  - csharp
+  - vb
+  name: IsLastDay
+  nameWithType: FirmController.IsLastDay
+  fullName: GameLogic.Controllers.FirmController.IsLastDay
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: IsLastDay
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+    startLine: 518
+  namespace: GameLogic.Controllers
+  summary: True on the final day.
+  example: []
+  syntax:
+    content: public bool IsLastDay { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property IsLastDay As Boolean
+  overload: GameLogic.Controllers.FirmController.IsLastDay*
+- uid: GameLogic.Controllers.FirmController.SpawnNextClient
+  commentId: M:GameLogic.Controllers.FirmController.SpawnNextClient
+  id: SpawnNextClient
+  parent: GameLogic.Controllers.FirmController
+  langs:
+  - csharp
+  - vb
+  name: SpawnNextClient()
+  nameWithType: FirmController.SpawnNextClient()
+  fullName: GameLogic.Controllers.FirmController.SpawnNextClient()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: SpawnNextClient
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+    startLine: 554
+  namespace: GameLogic.Controllers
+  summary: >-
+    Sends the next client of the day in through the entrance, if the doors are open and the entrance is free.
+
+    Update does this every Seconds Between Clients. The demo "Spawn Client" button calls it too.
+  example: []
+  syntax:
+    content: public void SpawnNextClient()
+    content.vb: Public Sub SpawnNextClient()
+  overload: GameLogic.Controllers.FirmController.SpawnNextClient*
+- uid: GameLogic.Controllers.FirmController.EndDay(GameLogic.DayEndReason)
+  commentId: M:GameLogic.Controllers.FirmController.EndDay(GameLogic.DayEndReason)
+  id: EndDay(GameLogic.DayEndReason)
+  parent: GameLogic.Controllers.FirmController
+  langs:
+  - csharp
+  - vb
+  name: EndDay(DayEndReason)
+  nameWithType: FirmController.EndDay(DayEndReason)
+  fullName: GameLogic.Controllers.FirmController.EndDay(GameLogic.DayEndReason)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: EndDay
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+    startLine: 611
+  namespace: GameLogic.Controllers
+  summary: >-
+    Ends today: stops the timer, collects the last research sessions, checks for a game over and tells everyone.
+
+    Called when the timer runs out and when there are no clients left (and by DebugSkipDay). Does nothing if the
+
+    day already ended, so both happening doesn't open the day summary twice.
+
+    reason is only for the data log (DayEndReason.Timer or NoClientsLeft; a game over is logged as Failed).
+  example: []
+  syntax:
+    content: public void EndDay(DayEndReason reason = DayEndReason.Other)
+    parameters:
+    - id: reason
+      type: GameLogic.DayEndReason
+    content.vb: Public Sub EndDay(reason As DayEndReason = DayEndReason.Other)
+  overload: GameLogic.Controllers.FirmController.EndDay*
+- uid: GameLogic.Controllers.FirmController.NextDay
+  commentId: M:GameLogic.Controllers.FirmController.NextDay
+  id: NextDay
+  parent: GameLogic.Controllers.FirmController
+  langs:
+  - csharp
+  - vb
+  name: NextDay()
+  nameWithType: FirmController.NextDay()
+  fullName: GameLogic.Controllers.FirmController.NextDay()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: NextDay
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+    startLine: 665
+  namespace: GameLogic.Controllers
+  summary: >-
+    Moves to the next day: day number +1 (saved), a fresh set of clients, the timer starts and the
+
+    first client comes in. DaySummary calls this when the player presses Continue.
+
+    Also how a saved game carries on (UIInitializer, after ContinueSavedGame).
+  example: []
+  syntax:
+    content: public void NextDay()
+    content.vb: Public Sub NextDay()
+  overload: GameLogic.Controllers.FirmController.NextDay*
+- uid: GameLogic.Controllers.FirmController.GameOverPending
+  commentId: P:GameLogic.Controllers.FirmController.GameOverPending
+  id: GameOverPending
+  parent: GameLogic.Controllers.FirmController
+  langs:
+  - csharp
+  - vb
+  name: GameOverPending
+  nameWithType: FirmController.GameOverPending
+  fullName: GameLogic.Controllers.FirmController.GameOverPending
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: GameOverPending
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+    startLine: 682
+  namespace: GameLogic.Controllers
+  summary: True when the save is waiting on the game over screen (CONTINUE shows it again).
+  example: []
+  syntax:
+    content: public bool GameOverPending { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property GameOverPending As Boolean
+  overload: GameLogic.Controllers.FirmController.GameOverPending*
+- uid: GameLogic.Controllers.FirmController.GameOverCount
+  commentId: P:GameLogic.Controllers.FirmController.GameOverCount
+  id: GameOverCount
+  parent: GameLogic.Controllers.FirmController
+  langs:
+  - csharp
+  - vb
+  name: GameOverCount
+  nameWithType: FirmController.GameOverCount
+  fullName: GameLogic.Controllers.FirmController.GameOverCount
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: GameOverCount
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+    startLine: 685
+  namespace: GameLogic.Controllers
+  summary: How many days ended in a game over (saved with the game).
+  example: []
+  syntax:
+    content: public int GameOverCount { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property GameOverCount As Integer
+  overload: GameLogic.Controllers.FirmController.GameOverCount*
+- uid: GameLogic.Controllers.FirmController.RestartDay
+  commentId: M:GameLogic.Controllers.FirmController.RestartDay
+  id: RestartDay
+  parent: GameLogic.Controllers.FirmController
+  langs:
+  - csharp
+  - vb
+  name: RestartDay()
+  nameWithType: FirmController.RestartDay()
+  fullName: GameLogic.Controllers.FirmController.RestartDay()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: RestartDay
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+    startLine: 727
+  namespace: GameLogic.Controllers
+  summary: >-
+    RESTART DAY on the game over screen. Plays the same day again with the same clients (the game was
+
+    already rolled back in HandleGameOver). If the game over came from a save (CONTINUE) there are no
+
+    clients remembered, so the day gets a fresh set, the same way NextDay makes one.
+  example: []
+  syntax:
+    content: public void RestartDay()
+    content.vb: Public Sub RestartDay()
+  overload: GameLogic.Controllers.FirmController.RestartDay*
+- uid: GameLogic.Controllers.FirmController.PrepareRestartGame
+  commentId: M:GameLogic.Controllers.FirmController.PrepareRestartGame
+  id: PrepareRestartGame
+  parent: GameLogic.Controllers.FirmController
+  langs:
+  - csharp
+  - vb
+  name: PrepareRestartGame()
+  nameWithType: FirmController.PrepareRestartGame()
+  fullName: GameLogic.Controllers.FirmController.PrepareRestartGame()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: PrepareRestartGame
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+    startLine: 757
+  namespace: GameLogic.Controllers
+  summary: >-
+    RESTART GAME on the game over screen. UIInitializer then shows the start screen's researcher pick,
+
+    and START DAY 1 runs OnGameStarted as usual (which deletes the save and keeps the game over count).
+  example: []
+  syntax:
+    content: public void PrepareRestartGame()
+    content.vb: Public Sub PrepareRestartGame()
+  overload: GameLogic.Controllers.FirmController.PrepareRestartGame*
+- uid: GameLogic.Controllers.FirmController.RecordQuizResults(System.Int32,System.Int32)
+  commentId: M:GameLogic.Controllers.FirmController.RecordQuizResults(System.Int32,System.Int32)
+  id: RecordQuizResults(System.Int32,System.Int32)
+  parent: GameLogic.Controllers.FirmController
+  langs:
+  - csharp
+  - vb
+  name: RecordQuizResults(int, int)
+  nameWithType: FirmController.RecordQuizResults(int, int)
+  fullName: GameLogic.Controllers.FirmController.RecordQuizResults(int, int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: RecordQuizResults
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+    startLine: 767
+  namespace: GameLogic.Controllers
+  summary: "A quiz was finished: its right / wrong answers go into the game summary's totals (saved)."
+  example: []
+  syntax:
+    content: public void RecordQuizResults(int correct, int incorrect)
+    parameters:
+    - id: correct
+      type: System.Int32
+    - id: incorrect
+      type: System.Int32
+    content.vb: Public Sub RecordQuizResults(correct As Integer, incorrect As Integer)
+  overload: GameLogic.Controllers.FirmController.RecordQuizResults*
+  nameWithType.vb: FirmController.RecordQuizResults(Integer, Integer)
+  fullName.vb: GameLogic.Controllers.FirmController.RecordQuizResults(Integer, Integer)
+  name.vb: RecordQuizResults(Integer, Integer)
+- uid: GameLogic.Controllers.FirmController.GetGameSummary
+  commentId: M:GameLogic.Controllers.FirmController.GetGameSummary
+  id: GetGameSummary
+  parent: GameLogic.Controllers.FirmController
+  langs:
+  - csharp
+  - vb
+  name: GetGameSummary()
+  nameWithType: FirmController.GetGameSummary()
+  fullName: GameLogic.Controllers.FirmController.GetGameSummary()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: GetGameSummary
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+    startLine: 773
+  namespace: GameLogic.Controllers
+  summary: Everything the game summary screen shows, from the save data.
+  example: []
+  syntax:
+    content: public GameSummary GetGameSummary()
+    return:
+      type: GameLogic.GameSummary
+    content.vb: Public Function GetGameSummary() As GameSummary
+  overload: GameLogic.Controllers.FirmController.GetGameSummary*
+- uid: GameLogic.Controllers.FirmController.WinGame
+  commentId: M:GameLogic.Controllers.FirmController.WinGame
+  id: WinGame
+  parent: GameLogic.Controllers.FirmController
+  langs:
+  - csharp
+  - vb
+  name: WinGame()
+  nameWithType: FirmController.WinGame()
+  fullName: GameLogic.Controllers.FirmController.WinGame()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: WinGame
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/FirmController.cs
+    startLine: 789
+  namespace: GameLogic.Controllers
+  summary: 'The final quiz is done: the game is won. Logs game_won and returns the summary to show.'
+  example: []
+  syntax:
+    content: public GameSummary WinGame()
+    return:
+      type: GameLogic.GameSummary
+    content.vb: Public Function WinGame() As GameSummary
+  overload: GameLogic.Controllers.FirmController.WinGame*
+references:
+- uid: GameLogic.Controllers
+  commentId: N:GameLogic.Controllers
+  href: GameLogic.html
+  name: GameLogic.Controllers
+  nameWithType: GameLogic.Controllers
+  fullName: GameLogic.Controllers
+  spec.csharp:
+  - uid: GameLogic
+    name: GameLogic
+    href: GameLogic.html
+  - name: .
+  - uid: GameLogic.Controllers
+    name: Controllers
+    href: GameLogic.Controllers.html
+  spec.vb:
+  - uid: GameLogic
+    name: GameLogic
+    href: GameLogic.html
+  - name: .
+  - uid: GameLogic.Controllers
+    name: Controllers
+    href: GameLogic.Controllers.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: Interfaces.ISceneInitializable
+  commentId: T:Interfaces.ISceneInitializable
+  parent: Interfaces
+  href: Interfaces.ISceneInitializable.html
+  name: ISceneInitializable
+  nameWithType: ISceneInitializable
+  fullName: Interfaces.ISceneInitializable
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Interfaces
+  commentId: N:Interfaces
+  href: Interfaces.html
+  name: Interfaces
+  nameWithType: Interfaces
+  fullName: Interfaces
+- uid: System.Action{System.Int32}
+  commentId: T:System.Action{System.Int32}
+  parent: System
+  definition: System.Action`1
+  href: https://learn.microsoft.com/dotnet/api/system.action-1
+  name: Action<int>
+  nameWithType: Action<int>
+  fullName: System.Action<int>
+  nameWithType.vb: Action(Of Integer)
+  fullName.vb: System.Action(Of Integer)
+  name.vb: Action(Of Integer)
+  spec.csharp:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: '>'
+  spec.vb:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: System.Action`1
+  commentId: T:System.Action`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.action-1
+  name: Action<T>
+  nameWithType: Action<T>
+  fullName: System.Action<T>
+  nameWithType.vb: Action(Of T)
+  fullName.vb: System.Action(Of T)
+  name.vb: Action(Of T)
+  spec.csharp:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Action{GameLogic.DayResult}
+  commentId: T:System.Action{GameLogic.DayResult}
+  parent: System
+  definition: System.Action`1
+  href: https://learn.microsoft.com/dotnet/api/system.action-1
+  name: Action<DayResult>
+  nameWithType: Action<DayResult>
+  fullName: System.Action<GameLogic.DayResult>
+  nameWithType.vb: Action(Of DayResult)
+  fullName.vb: System.Action(Of GameLogic.DayResult)
+  name.vb: Action(Of DayResult)
+  spec.csharp:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - uid: GameLogic.DayResult
+    name: DayResult
+    href: GameLogic.DayResult.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: GameLogic.DayResult
+    name: DayResult
+    href: GameLogic.DayResult.html
+  - name: )
+- uid: System.Action{GameLogic.ClientResult}
+  commentId: T:System.Action{GameLogic.ClientResult}
+  parent: System
+  definition: System.Action`1
+  href: https://learn.microsoft.com/dotnet/api/system.action-1
+  name: Action<ClientResult>
+  nameWithType: Action<ClientResult>
+  fullName: System.Action<GameLogic.ClientResult>
+  nameWithType.vb: Action(Of ClientResult)
+  fullName.vb: System.Action(Of GameLogic.ClientResult)
+  name.vb: Action(Of ClientResult)
+  spec.csharp:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - uid: GameLogic.ClientResult
+    name: ClientResult
+    href: GameLogic.ClientResult.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: GameLogic.ClientResult
+    name: ClientResult
+    href: GameLogic.ClientResult.html
+  - name: )
+- uid: GameLogic.Controllers.FirmController.Clock*
+  commentId: Overload:GameLogic.Controllers.FirmController.Clock
+  href: GameLogic.Controllers.FirmController.html#GameLogic_Controllers_FirmController_Clock
+  name: Clock
+  nameWithType: FirmController.Clock
+  fullName: GameLogic.Controllers.FirmController.Clock
+- uid: GameLogic.DayClock
+  commentId: T:GameLogic.DayClock
+  parent: GameLogic
+  href: GameLogic.DayClock.html
+  name: DayClock
+  nameWithType: DayClock
+  fullName: GameLogic.DayClock
+- uid: GameLogic
+  commentId: N:GameLogic
+  href: GameLogic.html
+  name: GameLogic
+  nameWithType: GameLogic
+  fullName: GameLogic
+- uid: GameLogic.Controllers.FirmController.Clients*
+  commentId: Overload:GameLogic.Controllers.FirmController.Clients
+  href: GameLogic.Controllers.FirmController.html#GameLogic_Controllers_FirmController_Clients
+  name: Clients
+  nameWithType: FirmController.Clients
+  fullName: GameLogic.Controllers.FirmController.Clients
+- uid: GameLogic.Controllers.ClientController
+  commentId: T:GameLogic.Controllers.ClientController
+  parent: GameLogic.Controllers
+  href: GameLogic.Controllers.ClientController.html
+  name: ClientController
+  nameWithType: ClientController
+  fullName: GameLogic.Controllers.ClientController
+- uid: GameLogic.Controllers.FirmController.Research*
+  commentId: Overload:GameLogic.Controllers.FirmController.Research
+  href: GameLogic.Controllers.FirmController.html#GameLogic_Controllers_FirmController_Research
+  name: Research
+  nameWithType: FirmController.Research
+  fullName: GameLogic.Controllers.FirmController.Research
+- uid: GameLogic.Controllers.ResearchController
+  commentId: T:GameLogic.Controllers.ResearchController
+  parent: GameLogic.Controllers
+  href: GameLogic.Controllers.ResearchController.html
+  name: ResearchController
+  nameWithType: ResearchController
+  fullName: GameLogic.Controllers.ResearchController
+- uid: GameLogic.Controllers.FirmController.MoneyController*
+  commentId: Overload:GameLogic.Controllers.FirmController.MoneyController
+  href: GameLogic.Controllers.FirmController.html#GameLogic_Controllers_FirmController_MoneyController
+  name: MoneyController
+  nameWithType: FirmController.MoneyController
+  fullName: GameLogic.Controllers.FirmController.MoneyController
+- uid: GameLogic.Controllers.MoneyController
+  commentId: T:GameLogic.Controllers.MoneyController
+  parent: GameLogic.Controllers
+  href: GameLogic.Controllers.MoneyController.html
+  name: MoneyController
+  nameWithType: MoneyController
+  fullName: GameLogic.Controllers.MoneyController
+- uid: GameLogic.Controllers.FirmController.Upgrades*
+  commentId: Overload:GameLogic.Controllers.FirmController.Upgrades
+  href: GameLogic.Controllers.FirmController.html#GameLogic_Controllers_FirmController_Upgrades
+  name: Upgrades
+  nameWithType: FirmController.Upgrades
+  fullName: GameLogic.Controllers.FirmController.Upgrades
+- uid: GameLogic.Upgrades.UpgradeController
+  commentId: T:GameLogic.Upgrades.UpgradeController
+  parent: GameLogic.Upgrades
+  href: GameLogic.Upgrades.UpgradeController.html
+  name: UpgradeController
+  nameWithType: UpgradeController
+  fullName: GameLogic.Upgrades.UpgradeController
+- uid: GameLogic.Upgrades
+  commentId: N:GameLogic.Upgrades
+  href: GameLogic.html
+  name: GameLogic.Upgrades
+  nameWithType: GameLogic.Upgrades
+  fullName: GameLogic.Upgrades
+  spec.csharp:
+  - uid: GameLogic
+    name: GameLogic
+    href: GameLogic.html
+  - name: .
+  - uid: GameLogic.Upgrades
+    name: Upgrades
+    href: GameLogic.Upgrades.html
+  spec.vb:
+  - uid: GameLogic
+    name: GameLogic
+    href: GameLogic.html
+  - name: .
+  - uid: GameLogic.Upgrades
+    name: Upgrades
+    href: GameLogic.Upgrades.html
+- uid: GameLogic.Controllers.FirmController.Today*
+  commentId: Overload:GameLogic.Controllers.FirmController.Today
+  href: GameLogic.Controllers.FirmController.html#GameLogic_Controllers_FirmController_Today
+  name: Today
+  nameWithType: FirmController.Today
+  fullName: GameLogic.Controllers.FirmController.Today
+- uid: GameLogic.DayResult
+  commentId: T:GameLogic.DayResult
+  parent: GameLogic
+  href: GameLogic.DayResult.html
+  name: DayResult
+  nameWithType: DayResult
+  fullName: GameLogic.DayResult
+- uid: GameLogic.Controllers.FirmController.InitializeScene*
+  commentId: Overload:GameLogic.Controllers.FirmController.InitializeScene
+  href: GameLogic.Controllers.FirmController.html#GameLogic_Controllers_FirmController_InitializeScene_Bootstrap_GameSystems_
+  name: InitializeScene
+  nameWithType: FirmController.InitializeScene
+  fullName: GameLogic.Controllers.FirmController.InitializeScene
+- uid: Interfaces.ISceneInitializable.InitializeScene(Bootstrap.GameSystems)
+  commentId: M:Interfaces.ISceneInitializable.InitializeScene(Bootstrap.GameSystems)
+  parent: Interfaces.ISceneInitializable
+  href: Interfaces.ISceneInitializable.html#Interfaces_ISceneInitializable_InitializeScene_Bootstrap_GameSystems_
+  name: InitializeScene(GameSystems)
+  nameWithType: ISceneInitializable.InitializeScene(GameSystems)
+  fullName: Interfaces.ISceneInitializable.InitializeScene(Bootstrap.GameSystems)
+  spec.csharp:
+  - uid: Interfaces.ISceneInitializable.InitializeScene(Bootstrap.GameSystems)
+    name: InitializeScene
+    href: Interfaces.ISceneInitializable.html#Interfaces_ISceneInitializable_InitializeScene_Bootstrap_GameSystems_
+  - name: (
+  - uid: Bootstrap.GameSystems
+    name: GameSystems
+    href: Bootstrap.GameSystems.html
+  - name: )
+  spec.vb:
+  - uid: Interfaces.ISceneInitializable.InitializeScene(Bootstrap.GameSystems)
+    name: InitializeScene
+    href: Interfaces.ISceneInitializable.html#Interfaces_ISceneInitializable_InitializeScene_Bootstrap_GameSystems_
+  - name: (
+  - uid: Bootstrap.GameSystems
+    name: GameSystems
+    href: Bootstrap.GameSystems.html
+  - name: )
+- uid: Bootstrap.GameSystems
+  commentId: T:Bootstrap.GameSystems
+  parent: Bootstrap
+  href: Bootstrap.GameSystems.html
+  name: GameSystems
+  nameWithType: GameSystems
+  fullName: Bootstrap.GameSystems
+- uid: Bootstrap
+  commentId: N:Bootstrap
+  href: Bootstrap.html
+  name: Bootstrap
+  nameWithType: Bootstrap
+  fullName: Bootstrap
+- uid: GameLogic.Controllers.FirmController.GetHireCandidates*
+  commentId: Overload:GameLogic.Controllers.FirmController.GetHireCandidates
+  href: GameLogic.Controllers.FirmController.html#GameLogic_Controllers_FirmController_GetHireCandidates
+  name: GetHireCandidates
+  nameWithType: FirmController.GetHireCandidates
+  fullName: GameLogic.Controllers.FirmController.GetHireCandidates
+- uid: System.Collections.Generic.IReadOnlyList{Researchers.ResearcherData}
+  commentId: T:System.Collections.Generic.IReadOnlyList{Researchers.ResearcherData}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<ResearcherData>
+  nameWithType: IReadOnlyList<ResearcherData>
+  fullName: System.Collections.Generic.IReadOnlyList<Researchers.ResearcherData>
+  nameWithType.vb: IReadOnlyList(Of ResearcherData)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of Researchers.ResearcherData)
+  name.vb: IReadOnlyList(Of ResearcherData)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: Researchers.ResearcherData
+    name: ResearcherData
+    href: Researchers.ResearcherData.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Researchers.ResearcherData
+    name: ResearcherData
+    href: Researchers.ResearcherData.html
+  - name: )
+- uid: System.Collections.Generic.IReadOnlyList`1
+  commentId: T:System.Collections.Generic.IReadOnlyList`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<T>
+  nameWithType: IReadOnlyList<T>
+  fullName: System.Collections.Generic.IReadOnlyList<T>
+  nameWithType.vb: IReadOnlyList(Of T)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of T)
+  name.vb: IReadOnlyList(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: GameLogic.Controllers.FirmController.HasFreeCubicle*
+  commentId: Overload:GameLogic.Controllers.FirmController.HasFreeCubicle
+  href: GameLogic.Controllers.FirmController.html#GameLogic_Controllers_FirmController_HasFreeCubicle
+  name: HasFreeCubicle
+  nameWithType: FirmController.HasFreeCubicle
+  fullName: GameLogic.Controllers.FirmController.HasFreeCubicle
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: GameLogic.Controllers.FirmController.HireCost*
+  commentId: Overload:GameLogic.Controllers.FirmController.HireCost
+  href: GameLogic.Controllers.FirmController.html#GameLogic_Controllers_FirmController_HireCost
+  name: HireCost
+  nameWithType: FirmController.HireCost
+  fullName: GameLogic.Controllers.FirmController.HireCost
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: GameLogic.Controllers.FirmController.CanAffordHire*
+  commentId: Overload:GameLogic.Controllers.FirmController.CanAffordHire
+  href: GameLogic.Controllers.FirmController.html#GameLogic_Controllers_FirmController_CanAffordHire
+  name: CanAffordHire
+  nameWithType: FirmController.CanAffordHire
+  fullName: GameLogic.Controllers.FirmController.CanAffordHire
+- uid: GameLogic.Controllers.FirmController.Hire*
+  commentId: Overload:GameLogic.Controllers.FirmController.Hire
+  href: GameLogic.Controllers.FirmController.html#GameLogic_Controllers_FirmController_Hire_Researchers_ResearcherData_
+  name: Hire
+  nameWithType: FirmController.Hire
+  fullName: GameLogic.Controllers.FirmController.Hire
+- uid: Researchers.ResearcherData
+  commentId: T:Researchers.ResearcherData
+  parent: Researchers
+  href: Researchers.ResearcherData.html
+  name: ResearcherData
+  nameWithType: ResearcherData
+  fullName: Researchers.ResearcherData
+- uid: Researchers
+  commentId: N:Researchers
+  href: Researchers.html
+  name: Researchers
+  nameWithType: Researchers
+  fullName: Researchers
+- uid: GameLogic.Controllers.FirmController.HiredResearchers*
+  commentId: Overload:GameLogic.Controllers.FirmController.HiredResearchers
+  href: GameLogic.Controllers.FirmController.html#GameLogic_Controllers_FirmController_HiredResearchers
+  name: HiredResearchers
+  nameWithType: FirmController.HiredResearchers
+  fullName: GameLogic.Controllers.FirmController.HiredResearchers
+- uid: System.Collections.Generic.List{Researchers.Researcher}
+  commentId: T:System.Collections.Generic.List{Researchers.Researcher}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<Researcher>
+  nameWithType: List<Researcher>
+  fullName: System.Collections.Generic.List<Researchers.Researcher>
+  nameWithType.vb: List(Of Researcher)
+  fullName.vb: System.Collections.Generic.List(Of Researchers.Researcher)
+  name.vb: List(Of Researcher)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: Researchers.Researcher
+    name: Researcher
+    href: Researchers.Researcher.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Researchers.Researcher
+    name: Researcher
+    href: Researchers.Researcher.html
+  - name: )
+- uid: System.Collections.Generic.List`1
+  commentId: T:System.Collections.Generic.List`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<T>
+  nameWithType: List<T>
+  fullName: System.Collections.Generic.List<T>
+  nameWithType.vb: List(Of T)
+  fullName.vb: System.Collections.Generic.List(Of T)
+  name.vb: List(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: GameLogic.Controllers.FirmController.WaitingSeats*
+  commentId: Overload:GameLogic.Controllers.FirmController.WaitingSeats
+  href: GameLogic.Controllers.FirmController.html#GameLogic_Controllers_FirmController_WaitingSeats
+  name: WaitingSeats
+  nameWithType: FirmController.WaitingSeats
+  fullName: GameLogic.Controllers.FirmController.WaitingSeats
+- uid: GameLogic.Controllers.FirmController.HasSavedGame*
+  commentId: Overload:GameLogic.Controllers.FirmController.HasSavedGame
+  href: GameLogic.Controllers.FirmController.html#GameLogic_Controllers_FirmController_HasSavedGame
+  name: HasSavedGame
+  nameWithType: FirmController.HasSavedGame
+  fullName: GameLogic.Controllers.FirmController.HasSavedGame
+- uid: GameLogic.Controllers.FirmController.OnGameStarted*
+  commentId: Overload:GameLogic.Controllers.FirmController.OnGameStarted
+  href: GameLogic.Controllers.FirmController.html#GameLogic_Controllers_FirmController_OnGameStarted_System_Int32_
+  name: OnGameStarted
+  nameWithType: FirmController.OnGameStarted
+  fullName: GameLogic.Controllers.FirmController.OnGameStarted
+- uid: GameLogic.Controllers.FirmController.ContinueSavedGame*
+  commentId: Overload:GameLogic.Controllers.FirmController.ContinueSavedGame
+  href: GameLogic.Controllers.FirmController.html#GameLogic_Controllers_FirmController_ContinueSavedGame
+  name: ContinueSavedGame
+  nameWithType: FirmController.ContinueSavedGame
+  fullName: GameLogic.Controllers.FirmController.ContinueSavedGame
+- uid: GameLogic.Controllers.FirmController.LastSaveError*
+  commentId: Overload:GameLogic.Controllers.FirmController.LastSaveError
+  href: GameLogic.Controllers.FirmController.html#GameLogic_Controllers_FirmController_LastSaveError
+  name: LastSaveError
+  nameWithType: FirmController.LastSaveError
+  fullName: GameLogic.Controllers.FirmController.LastSaveError
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: GameLogic.Controllers.FirmController.SaveGame*
+  commentId: Overload:GameLogic.Controllers.FirmController.SaveGame
+  href: GameLogic.Controllers.FirmController.html#GameLogic_Controllers_FirmController_SaveGame
+  name: SaveGame
+  nameWithType: FirmController.SaveGame
+  fullName: GameLogic.Controllers.FirmController.SaveGame
+- uid: Awaitable{System.Boolean}
+  commentId: '!:Awaitable{System.Boolean}'
+  definition: Awaitable`1
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: Awaitable<bool>
+  nameWithType: Awaitable<bool>
+  fullName: Awaitable<bool>
+  nameWithType.vb: Awaitable(Of Boolean)
+  fullName.vb: Awaitable(Of Boolean)
+  name.vb: Awaitable(Of Boolean)
+  spec.csharp:
+  - uid: Awaitable`1
+    name: Awaitable
+    isExternal: true
+  - name: <
+  - uid: System.Boolean
+    name: bool
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: '>'
+  spec.vb:
+  - uid: Awaitable`1
+    name: Awaitable
+    isExternal: true
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Boolean
+    name: Boolean
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: )
+- uid: Awaitable`1
+  isExternal: true
+  name: Awaitable<>
+  nameWithType: Awaitable<>
+  fullName: Awaitable<>
+  nameWithType.vb: Awaitable(Of )
+  fullName.vb: Awaitable(Of )
+  name.vb: Awaitable(Of )
+  spec.csharp:
+  - uid: Awaitable`1
+    name: Awaitable
+    isExternal: true
+  - name: <
+  - name: ''
+  - name: '>'
+  spec.vb:
+  - uid: Awaitable`1
+    name: Awaitable
+    isExternal: true
+  - name: (
+  - name: Of
+  - name: " "
+  - name: ''
+  - name: )
+- uid: GameLogic.Controllers.FirmController.DeleteSaveInBackground*
+  commentId: Overload:GameLogic.Controllers.FirmController.DeleteSaveInBackground
+  href: GameLogic.Controllers.FirmController.html#GameLogic_Controllers_FirmController_DeleteSaveInBackground
+  name: DeleteSaveInBackground
+  nameWithType: FirmController.DeleteSaveInBackground
+  fullName: GameLogic.Controllers.FirmController.DeleteSaveInBackground
+- uid: GameLogic.Controllers.FirmController.MidGameQuizTaken*
+  commentId: Overload:GameLogic.Controllers.FirmController.MidGameQuizTaken
+  href: GameLogic.Controllers.FirmController.html#GameLogic_Controllers_FirmController_MidGameQuizTaken
+  name: MidGameQuizTaken
+  nameWithType: FirmController.MidGameQuizTaken
+  fullName: GameLogic.Controllers.FirmController.MidGameQuizTaken
+- uid: GameLogic.Controllers.FirmController.MarkMidGameQuizTaken*
+  commentId: Overload:GameLogic.Controllers.FirmController.MarkMidGameQuizTaken
+  href: GameLogic.Controllers.FirmController.html#GameLogic_Controllers_FirmController_MarkMidGameQuizTaken
+  name: MarkMidGameQuizTaken
+  nameWithType: FirmController.MarkMidGameQuizTaken
+  fullName: GameLogic.Controllers.FirmController.MarkMidGameQuizTaken
+- uid: GameLogic.Controllers.FirmController.DayLength*
+  commentId: Overload:GameLogic.Controllers.FirmController.DayLength
+  href: GameLogic.Controllers.FirmController.html#GameLogic_Controllers_FirmController_DayLength
+  name: DayLength
+  nameWithType: FirmController.DayLength
+  fullName: GameLogic.Controllers.FirmController.DayLength
+- uid: System.Single
+  commentId: T:System.Single
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.single
+  name: float
+  nameWithType: float
+  fullName: float
+  nameWithType.vb: Single
+  fullName.vb: Single
+  name.vb: Single
+- uid: GameLogic.Controllers.FirmController.CurrentDay*
+  commentId: Overload:GameLogic.Controllers.FirmController.CurrentDay
+  href: GameLogic.Controllers.FirmController.html#GameLogic_Controllers_FirmController_CurrentDay
+  name: CurrentDay
+  nameWithType: FirmController.CurrentDay
+  fullName: GameLogic.Controllers.FirmController.CurrentDay
+- uid: GameLogic.Controllers.FirmController.TotalDays*
+  commentId: Overload:GameLogic.Controllers.FirmController.TotalDays
+  href: GameLogic.Controllers.FirmController.html#GameLogic_Controllers_FirmController_TotalDays
+  name: TotalDays
+  nameWithType: FirmController.TotalDays
+  fullName: GameLogic.Controllers.FirmController.TotalDays
+- uid: GameLogic.Controllers.FirmController.IsMidDay*
+  commentId: Overload:GameLogic.Controllers.FirmController.IsMidDay
+  href: GameLogic.Controllers.FirmController.html#GameLogic_Controllers_FirmController_IsMidDay
+  name: IsMidDay
+  nameWithType: FirmController.IsMidDay
+  fullName: GameLogic.Controllers.FirmController.IsMidDay
+- uid: GameLogic.Controllers.FirmController.IsLastDay*
+  commentId: Overload:GameLogic.Controllers.FirmController.IsLastDay
+  href: GameLogic.Controllers.FirmController.html#GameLogic_Controllers_FirmController_IsLastDay
+  name: IsLastDay
+  nameWithType: FirmController.IsLastDay
+  fullName: GameLogic.Controllers.FirmController.IsLastDay
+- uid: GameLogic.Controllers.FirmController.SpawnNextClient*
+  commentId: Overload:GameLogic.Controllers.FirmController.SpawnNextClient
+  href: GameLogic.Controllers.FirmController.html#GameLogic_Controllers_FirmController_SpawnNextClient
+  name: SpawnNextClient
+  nameWithType: FirmController.SpawnNextClient
+  fullName: GameLogic.Controllers.FirmController.SpawnNextClient
+- uid: GameLogic.Controllers.FirmController.EndDay*
+  commentId: Overload:GameLogic.Controllers.FirmController.EndDay
+  href: GameLogic.Controllers.FirmController.html#GameLogic_Controllers_FirmController_EndDay_GameLogic_DayEndReason_
+  name: EndDay
+  nameWithType: FirmController.EndDay
+  fullName: GameLogic.Controllers.FirmController.EndDay
+- uid: GameLogic.DayEndReason
+  commentId: T:GameLogic.DayEndReason
+  parent: GameLogic
+  href: GameLogic.DayEndReason.html
+  name: DayEndReason
+  nameWithType: DayEndReason
+  fullName: GameLogic.DayEndReason
+- uid: GameLogic.Controllers.FirmController.NextDay*
+  commentId: Overload:GameLogic.Controllers.FirmController.NextDay
+  href: GameLogic.Controllers.FirmController.html#GameLogic_Controllers_FirmController_NextDay
+  name: NextDay
+  nameWithType: FirmController.NextDay
+  fullName: GameLogic.Controllers.FirmController.NextDay
+- uid: GameLogic.Controllers.FirmController.GameOverPending*
+  commentId: Overload:GameLogic.Controllers.FirmController.GameOverPending
+  href: GameLogic.Controllers.FirmController.html#GameLogic_Controllers_FirmController_GameOverPending
+  name: GameOverPending
+  nameWithType: FirmController.GameOverPending
+  fullName: GameLogic.Controllers.FirmController.GameOverPending
+- uid: GameLogic.Controllers.FirmController.GameOverCount*
+  commentId: Overload:GameLogic.Controllers.FirmController.GameOverCount
+  href: GameLogic.Controllers.FirmController.html#GameLogic_Controllers_FirmController_GameOverCount
+  name: GameOverCount
+  nameWithType: FirmController.GameOverCount
+  fullName: GameLogic.Controllers.FirmController.GameOverCount
+- uid: GameLogic.Controllers.FirmController.RestartDay*
+  commentId: Overload:GameLogic.Controllers.FirmController.RestartDay
+  href: GameLogic.Controllers.FirmController.html#GameLogic_Controllers_FirmController_RestartDay
+  name: RestartDay
+  nameWithType: FirmController.RestartDay
+  fullName: GameLogic.Controllers.FirmController.RestartDay
+- uid: GameLogic.Controllers.FirmController.PrepareRestartGame*
+  commentId: Overload:GameLogic.Controllers.FirmController.PrepareRestartGame
+  href: GameLogic.Controllers.FirmController.html#GameLogic_Controllers_FirmController_PrepareRestartGame
+  name: PrepareRestartGame
+  nameWithType: FirmController.PrepareRestartGame
+  fullName: GameLogic.Controllers.FirmController.PrepareRestartGame
+- uid: GameLogic.Controllers.FirmController.RecordQuizResults*
+  commentId: Overload:GameLogic.Controllers.FirmController.RecordQuizResults
+  href: GameLogic.Controllers.FirmController.html#GameLogic_Controllers_FirmController_RecordQuizResults_System_Int32_System_Int32_
+  name: RecordQuizResults
+  nameWithType: FirmController.RecordQuizResults
+  fullName: GameLogic.Controllers.FirmController.RecordQuizResults
+- uid: GameLogic.Controllers.FirmController.GetGameSummary*
+  commentId: Overload:GameLogic.Controllers.FirmController.GetGameSummary
+  href: GameLogic.Controllers.FirmController.html#GameLogic_Controllers_FirmController_GetGameSummary
+  name: GetGameSummary
+  nameWithType: FirmController.GetGameSummary
+  fullName: GameLogic.Controllers.FirmController.GetGameSummary
+- uid: GameLogic.GameSummary
+  commentId: T:GameLogic.GameSummary
+  parent: GameLogic
+  href: GameLogic.GameSummary.html
+  name: GameSummary
+  nameWithType: GameSummary
+  fullName: GameLogic.GameSummary
+- uid: GameLogic.Controllers.FirmController.WinGame*
+  commentId: Overload:GameLogic.Controllers.FirmController.WinGame
+  href: GameLogic.Controllers.FirmController.html#GameLogic_Controllers_FirmController_WinGame
+  name: WinGame
+  nameWithType: FirmController.WinGame
+  fullName: GameLogic.Controllers.FirmController.WinGame

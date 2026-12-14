@@ -1,9 +1,3 @@
-// UpgradeController - the rules for buying upgrades and the bonuses they give.
-// goes on the same GameObject as FirmController (Lab Systems, in the Research_Lab scene).
-// it knows the upgrade assets in its list. The levels the player owns are kept in the save data (DataManager).
-// the scripts that use a bonus ask for it (HUD for day time, ClientGenerator for patience, ...),
-// so this script never has to change when a new upgrade asset is added.
-
 using System;
 using System.Collections.Generic;
 using Bootstrap;
@@ -19,6 +13,13 @@ namespace GameLogic.Upgrades
     /// (PlayerData.OwnedUpgrades, through the DataManager), so there is only one copy of it.
     /// The scripts that have the effect call here, so this doesn't change when new upgrade assets are added.
     /// </summary>
+    /// <remarks>
+    /// UpgradeController - the rules for buying upgrades and the bonuses they give.
+    /// goes on the same GameObject as FirmController (Lab Systems, in the Research_Lab scene).
+    /// it knows the upgrade assets in its list. The levels the player owns are kept in the save data (DataManager).
+    /// the scripts that use a bonus ask for it (HUD for day time, ClientGenerator for patience, ...),
+    /// so this script never has to change when a new upgrade asset is added.
+    /// </remarks>
     public class UpgradeController : MonoBehaviour
     {
         [Tooltip("Every upgrade in the shop, in the order the cards appear. Drag the Upgrade assets in here.")]
@@ -33,6 +34,7 @@ namespace GameLogic.Upgrades
         private MoneyController _moneyController;   // FirmController's, handed in by Initialize. Buying goes through it like every other payment
         private DataManager dataManager;
 
+        /// <summary>Every upgrade in the shop.</summary>
         public IReadOnlyList<UpgradeDefinition> All => upgrades;
 
         private void Awake()
@@ -57,6 +59,7 @@ namespace GameLogic.Upgrades
             return Mathf.Clamp(level, 0, upgrade.MaxLevel);   // a save from before a MaxLevel change can't go over it
         }
 
+        /// <summary>True if the upgrade is at its max level.</summary>
         public bool IsMaxed(UpgradeDefinition upgrade)
         {
             return upgrade != null && GetLevel(upgrade) >= upgrade.MaxLevel;
@@ -111,10 +114,15 @@ namespace GameLogic.Upgrades
             return total;
         }
 
-        // shortcuts for the four effects that exist now, so callers don't have to round
+        /// <summary>
+        /// shortcuts for the four effects that exist now, so callers don't have to round
+        /// </summary>
         public float ExtraDaySeconds => Total(UpgradeEffect.DayLengthUpgrade);
+        /// <summary>Extra clients per day from upgrades.</summary>
         public int ExtraDailyClients => Mathf.RoundToInt(Total(UpgradeEffect.DailyClientsUpgrade));
+        /// <summary>Extra waiting room seats from upgrades.</summary>
         public int ExtraWaitingSeats => Mathf.RoundToInt(Total(UpgradeEffect.WaitingRoomSeatsUpgrade));
+        /// <summary>Extra seconds of client patience from upgrades.</summary>
         public float ExtraPatienceSeconds => Total(UpgradeEffect.PatienceUpgrade);
 
         // --- after the save data changes ---

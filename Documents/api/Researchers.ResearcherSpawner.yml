@@ -1,0 +1,471 @@
+### YamlMime:ManagedReference
+items:
+- uid: Researchers.ResearcherSpawner
+  commentId: T:Researchers.ResearcherSpawner
+  id: ResearcherSpawner
+  parent: Researchers
+  children:
+  - Researchers.ResearcherSpawner.Clear
+  - Researchers.ResearcherSpawner.CubicleCount
+  - Researchers.ResearcherSpawner.GetAtCubicle(System.Int32)
+  - Researchers.ResearcherSpawner.Hire(Researchers.ResearcherData,System.Int32)
+  - Researchers.ResearcherSpawner.IsCubicleFree(System.Int32)
+  - Researchers.ResearcherSpawner.IsValidCubicle(System.Int32)
+  - Researchers.ResearcherSpawner.SpawnHired(System.Collections.Generic.IEnumerable{Researchers.ResearcherData})
+  langs:
+  - csharp
+  - vb
+  name: ResearcherSpawner
+  nameWithType: ResearcherSpawner
+  fullName: Researchers.ResearcherSpawner
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherSpawner.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ResearcherSpawner
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherSpawner.cs
+    startLine: 9
+  namespace: Researchers
+  summary: >-
+    Puts hired researchers into the world. A researcher's data exists from the start of the game;
+
+    this creates the GameObject only when they're hired (or restored from a save).
+  example: []
+  syntax:
+    content: 'public class ResearcherSpawner : MonoBehaviour'
+    content.vb: Public Class ResearcherSpawner Inherits MonoBehaviour
+  inheritance:
+  - System.Object
+- uid: Researchers.ResearcherSpawner.CubicleCount
+  commentId: P:Researchers.ResearcherSpawner.CubicleCount
+  id: CubicleCount
+  parent: Researchers.ResearcherSpawner
+  langs:
+  - csharp
+  - vb
+  name: CubicleCount
+  nameWithType: ResearcherSpawner.CubicleCount
+  fullName: Researchers.ResearcherSpawner.CubicleCount
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherSpawner.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: CubicleCount
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherSpawner.cs
+    startLine: 23
+  namespace: Researchers
+  summary: Number of cubicles in the lab.
+  example: []
+  syntax:
+    content: public int CubicleCount { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property CubicleCount As Integer
+  overload: Researchers.ResearcherSpawner.CubicleCount*
+- uid: Researchers.ResearcherSpawner.IsValidCubicle(System.Int32)
+  commentId: M:Researchers.ResearcherSpawner.IsValidCubicle(System.Int32)
+  id: IsValidCubicle(System.Int32)
+  parent: Researchers.ResearcherSpawner
+  langs:
+  - csharp
+  - vb
+  name: IsValidCubicle(int)
+  nameWithType: ResearcherSpawner.IsValidCubicle(int)
+  fullName: Researchers.ResearcherSpawner.IsValidCubicle(int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherSpawner.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: IsValidCubicle
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherSpawner.cs
+    startLine: 26
+  namespace: Researchers
+  summary: Cubicles are numbered 1 to CubicleCount (0 means "not placed").
+  example: []
+  syntax:
+    content: public bool IsValidCubicle(int cubicle)
+    parameters:
+    - id: cubicle
+      type: System.Int32
+    return:
+      type: System.Boolean
+    content.vb: Public Function IsValidCubicle(cubicle As Integer) As Boolean
+  overload: Researchers.ResearcherSpawner.IsValidCubicle*
+  nameWithType.vb: ResearcherSpawner.IsValidCubicle(Integer)
+  fullName.vb: Researchers.ResearcherSpawner.IsValidCubicle(Integer)
+  name.vb: IsValidCubicle(Integer)
+- uid: Researchers.ResearcherSpawner.IsCubicleFree(System.Int32)
+  commentId: M:Researchers.ResearcherSpawner.IsCubicleFree(System.Int32)
+  id: IsCubicleFree(System.Int32)
+  parent: Researchers.ResearcherSpawner
+  langs:
+  - csharp
+  - vb
+  name: IsCubicleFree(int)
+  nameWithType: ResearcherSpawner.IsCubicleFree(int)
+  fullName: Researchers.ResearcherSpawner.IsCubicleFree(int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherSpawner.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: IsCubicleFree
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherSpawner.cs
+    startLine: 29
+  namespace: Researchers
+  summary: True if no researcher sits in that cubicle.
+  example: []
+  syntax:
+    content: public bool IsCubicleFree(int cubicle)
+    parameters:
+    - id: cubicle
+      type: System.Int32
+    return:
+      type: System.Boolean
+    content.vb: Public Function IsCubicleFree(cubicle As Integer) As Boolean
+  overload: Researchers.ResearcherSpawner.IsCubicleFree*
+  nameWithType.vb: ResearcherSpawner.IsCubicleFree(Integer)
+  fullName.vb: Researchers.ResearcherSpawner.IsCubicleFree(Integer)
+  name.vb: IsCubicleFree(Integer)
+- uid: Researchers.ResearcherSpawner.GetAtCubicle(System.Int32)
+  commentId: M:Researchers.ResearcherSpawner.GetAtCubicle(System.Int32)
+  id: GetAtCubicle(System.Int32)
+  parent: Researchers.ResearcherSpawner
+  langs:
+  - csharp
+  - vb
+  name: GetAtCubicle(int)
+  nameWithType: ResearcherSpawner.GetAtCubicle(int)
+  fullName: Researchers.ResearcherSpawner.GetAtCubicle(int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherSpawner.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: GetAtCubicle
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherSpawner.cs
+    startLine: 34
+  namespace: Researchers
+  summary: returns researcher at a given cubicle. if no researcher is there, return null
+  example: []
+  syntax:
+    content: public Researcher GetAtCubicle(int cubicle)
+    parameters:
+    - id: cubicle
+      type: System.Int32
+    return:
+      type: Researchers.Researcher
+    content.vb: Public Function GetAtCubicle(cubicle As Integer) As Researcher
+  overload: Researchers.ResearcherSpawner.GetAtCubicle*
+  nameWithType.vb: ResearcherSpawner.GetAtCubicle(Integer)
+  fullName.vb: Researchers.ResearcherSpawner.GetAtCubicle(Integer)
+  name.vb: GetAtCubicle(Integer)
+- uid: Researchers.ResearcherSpawner.Hire(Researchers.ResearcherData,System.Int32)
+  commentId: M:Researchers.ResearcherSpawner.Hire(Researchers.ResearcherData,System.Int32)
+  id: Hire(Researchers.ResearcherData,System.Int32)
+  parent: Researchers.ResearcherSpawner
+  langs:
+  - csharp
+  - vb
+  name: Hire(ResearcherData, int)
+  nameWithType: ResearcherSpawner.Hire(ResearcherData, int)
+  fullName: Researchers.ResearcherSpawner.Hire(Researchers.ResearcherData, int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherSpawner.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Hire
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherSpawner.cs
+    startLine: 45
+  namespace: Researchers
+  summary: >-
+    Hires a researcher and spawns them at their cubicle.
+
+    Null if the cubicle is invalid or taken, or if the researcher is already hired.
+
+    data.Purchase triggers the purchase event, so it is not needed here.
+  example: []
+  syntax:
+    content: public Researcher Hire(ResearcherData data, int cubicle)
+    parameters:
+    - id: data
+      type: Researchers.ResearcherData
+    - id: cubicle
+      type: System.Int32
+    return:
+      type: Researchers.Researcher
+    content.vb: Public Function Hire(data As ResearcherData, cubicle As Integer) As Researcher
+  overload: Researchers.ResearcherSpawner.Hire*
+  nameWithType.vb: ResearcherSpawner.Hire(ResearcherData, Integer)
+  fullName.vb: Researchers.ResearcherSpawner.Hire(Researchers.ResearcherData, Integer)
+  name.vb: Hire(ResearcherData, Integer)
+- uid: Researchers.ResearcherSpawner.SpawnHired(System.Collections.Generic.IEnumerable{Researchers.ResearcherData})
+  commentId: M:Researchers.ResearcherSpawner.SpawnHired(System.Collections.Generic.IEnumerable{Researchers.ResearcherData})
+  id: SpawnHired(System.Collections.Generic.IEnumerable{Researchers.ResearcherData})
+  parent: Researchers.ResearcherSpawner
+  langs:
+  - csharp
+  - vb
+  name: SpawnHired(IEnumerable<ResearcherData>)
+  nameWithType: ResearcherSpawner.SpawnHired(IEnumerable<ResearcherData>)
+  fullName: Researchers.ResearcherSpawner.SpawnHired(System.Collections.Generic.IEnumerable<Researchers.ResearcherData>)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherSpawner.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: SpawnHired
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherSpawner.cs
+    startLine: 68
+  namespace: Researchers
+  summary: Used after loading in a save. Spawns in hired researchers.
+  example: []
+  syntax:
+    content: public void SpawnHired(IEnumerable<ResearcherData> all)
+    parameters:
+    - id: all
+      type: System.Collections.Generic.IEnumerable{Researchers.ResearcherData}
+    content.vb: Public Sub SpawnHired(all As IEnumerable(Of ResearcherData))
+  overload: Researchers.ResearcherSpawner.SpawnHired*
+  nameWithType.vb: ResearcherSpawner.SpawnHired(IEnumerable(Of ResearcherData))
+  fullName.vb: Researchers.ResearcherSpawner.SpawnHired(System.Collections.Generic.IEnumerable(Of Researchers.ResearcherData))
+  name.vb: SpawnHired(IEnumerable(Of ResearcherData))
+- uid: Researchers.ResearcherSpawner.Clear
+  commentId: M:Researchers.ResearcherSpawner.Clear
+  id: Clear
+  parent: Researchers.ResearcherSpawner
+  langs:
+  - csharp
+  - vb
+  name: Clear()
+  nameWithType: ResearcherSpawner.Clear()
+  fullName: Researchers.ResearcherSpawner.Clear()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/ResearcherSpawner.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Clear
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/ResearcherSpawner.cs
+    startLine: 86
+  namespace: Researchers
+  summary: Destroys all spawned researcher bodies (their data is untouched).
+  example: []
+  syntax:
+    content: public void Clear()
+    content.vb: Public Sub Clear()
+  overload: Researchers.ResearcherSpawner.Clear*
+references:
+- uid: Researchers
+  commentId: N:Researchers
+  href: Researchers.html
+  name: Researchers
+  nameWithType: Researchers
+  fullName: Researchers
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Researchers.ResearcherSpawner.CubicleCount*
+  commentId: Overload:Researchers.ResearcherSpawner.CubicleCount
+  href: Researchers.ResearcherSpawner.html#Researchers_ResearcherSpawner_CubicleCount
+  name: CubicleCount
+  nameWithType: ResearcherSpawner.CubicleCount
+  fullName: Researchers.ResearcherSpawner.CubicleCount
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: Researchers.ResearcherSpawner.IsValidCubicle*
+  commentId: Overload:Researchers.ResearcherSpawner.IsValidCubicle
+  href: Researchers.ResearcherSpawner.html#Researchers_ResearcherSpawner_IsValidCubicle_System_Int32_
+  name: IsValidCubicle
+  nameWithType: ResearcherSpawner.IsValidCubicle
+  fullName: Researchers.ResearcherSpawner.IsValidCubicle
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: Researchers.ResearcherSpawner.IsCubicleFree*
+  commentId: Overload:Researchers.ResearcherSpawner.IsCubicleFree
+  href: Researchers.ResearcherSpawner.html#Researchers_ResearcherSpawner_IsCubicleFree_System_Int32_
+  name: IsCubicleFree
+  nameWithType: ResearcherSpawner.IsCubicleFree
+  fullName: Researchers.ResearcherSpawner.IsCubicleFree
+- uid: Researchers.ResearcherSpawner.GetAtCubicle*
+  commentId: Overload:Researchers.ResearcherSpawner.GetAtCubicle
+  href: Researchers.ResearcherSpawner.html#Researchers_ResearcherSpawner_GetAtCubicle_System_Int32_
+  name: GetAtCubicle
+  nameWithType: ResearcherSpawner.GetAtCubicle
+  fullName: Researchers.ResearcherSpawner.GetAtCubicle
+- uid: Researchers.Researcher
+  commentId: T:Researchers.Researcher
+  parent: Researchers
+  href: Researchers.Researcher.html
+  name: Researcher
+  nameWithType: Researcher
+  fullName: Researchers.Researcher
+- uid: Researchers.ResearcherSpawner.Hire*
+  commentId: Overload:Researchers.ResearcherSpawner.Hire
+  href: Researchers.ResearcherSpawner.html#Researchers_ResearcherSpawner_Hire_Researchers_ResearcherData_System_Int32_
+  name: Hire
+  nameWithType: ResearcherSpawner.Hire
+  fullName: Researchers.ResearcherSpawner.Hire
+- uid: Researchers.ResearcherData
+  commentId: T:Researchers.ResearcherData
+  parent: Researchers
+  href: Researchers.ResearcherData.html
+  name: ResearcherData
+  nameWithType: ResearcherData
+  fullName: Researchers.ResearcherData
+- uid: Researchers.ResearcherSpawner.SpawnHired*
+  commentId: Overload:Researchers.ResearcherSpawner.SpawnHired
+  href: Researchers.ResearcherSpawner.html#Researchers_ResearcherSpawner_SpawnHired_System_Collections_Generic_IEnumerable_Researchers_ResearcherData__
+  name: SpawnHired
+  nameWithType: ResearcherSpawner.SpawnHired
+  fullName: Researchers.ResearcherSpawner.SpawnHired
+- uid: System.Collections.Generic.IEnumerable{Researchers.ResearcherData}
+  commentId: T:System.Collections.Generic.IEnumerable{Researchers.ResearcherData}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IEnumerable`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<ResearcherData>
+  nameWithType: IEnumerable<ResearcherData>
+  fullName: System.Collections.Generic.IEnumerable<Researchers.ResearcherData>
+  nameWithType.vb: IEnumerable(Of ResearcherData)
+  fullName.vb: System.Collections.Generic.IEnumerable(Of Researchers.ResearcherData)
+  name.vb: IEnumerable(Of ResearcherData)
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - uid: Researchers.ResearcherData
+    name: ResearcherData
+    href: Researchers.ResearcherData.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Researchers.ResearcherData
+    name: ResearcherData
+    href: Researchers.ResearcherData.html
+  - name: )
+- uid: System.Collections.Generic.IEnumerable`1
+  commentId: T:System.Collections.Generic.IEnumerable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<T>
+  nameWithType: IEnumerable<T>
+  fullName: System.Collections.Generic.IEnumerable<T>
+  nameWithType.vb: IEnumerable(Of T)
+  fullName.vb: System.Collections.Generic.IEnumerable(Of T)
+  name.vb: IEnumerable(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: Researchers.ResearcherSpawner.Clear*
+  commentId: Overload:Researchers.ResearcherSpawner.Clear
+  href: Researchers.ResearcherSpawner.html#Researchers_ResearcherSpawner_Clear
+  name: Clear
+  nameWithType: ResearcherSpawner.Clear
+  fullName: Researchers.ResearcherSpawner.Clear

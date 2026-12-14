@@ -1,13 +1,14 @@
-// ButtonClickSound - plays one click sound whenever a UI button is clicked, at the Clicks volume from the Sound panel.
-// Put it on the UIRoot object in the UI scene (next to UIInitializer), then drag a sound into Click Sound.
-// It adds its own AudioSource if the object doesn't have one.
-// ButtonClicks (in the same folder) is what notices the clicks; this only plays the sound.
-
 using GameLogic;
 using UnityEngine;
 
 namespace UI
 {
+    /// <summary>
+    /// Plays one click sound whenever a UI button is clicked, at the Clicks volume from the Sound panel.
+    /// Put it on the UIRoot object in the UI scene (next to UIInitializer), then drag a sound into Click Sound.
+    /// It adds its own AudioSource if the object doesn't have one.
+    /// ButtonClicks (in the same folder) is what notices the clicks; this only plays the sound.
+    /// </summary>
     [RequireComponent(typeof(AudioSource))]
     public class ButtonClickSound : MonoBehaviour
     {

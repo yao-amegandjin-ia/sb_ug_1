@@ -1,0 +1,59 @@
+### YamlMime:ManagedReference
+items:
+- uid: Clients
+  commentId: N:Clients
+  id: Clients
+  children:
+  - Clients.Client
+  - Clients.ClientData
+  - Clients.ClientGenerator
+  - Clients.ClientSpawner
+  - Clients.ClientState
+  langs:
+  - csharp
+  - vb
+  name: Clients
+  nameWithType: Clients
+  fullName: Clients
+  type: Namespace
+references:
+- uid: Clients.Client
+  commentId: T:Clients.Client
+  parent: Clients
+  href: Clients.Client.html
+  name: Client
+  nameWithType: Client
+  fullName: Clients.Client
+- uid: Clients.ClientState
+  commentId: T:Clients.ClientState
+  parent: Clients
+  href: Clients.ClientState.html
+  name: ClientState
+  nameWithType: ClientState
+  fullName: Clients.ClientState
+- uid: Clients.ClientData
+  commentId: T:Clients.ClientData
+  parent: Clients
+  href: Clients.ClientData.html
+  name: ClientData
+  nameWithType: ClientData
+  fullName: Clients.ClientData
+- uid: Clients.ClientGenerator
+  commentId: T:Clients.ClientGenerator
+  href: Clients.ClientGenerator.html
+  name: ClientGenerator
+  nameWithType: ClientGenerator
+  fullName: Clients.ClientGenerator
+- uid: Clients.ClientSpawner
+  commentId: T:Clients.ClientSpawner
+  parent: Clients
+  href: Clients.ClientSpawner.html
+  name: ClientSpawner
+  nameWithType: ClientSpawner
+  fullName: Clients.ClientSpawner
+- uid: Clients
+  commentId: N:Clients
+  href: Clients.html
+  name: Clients
+  nameWithType: Clients
+  fullName: Clients

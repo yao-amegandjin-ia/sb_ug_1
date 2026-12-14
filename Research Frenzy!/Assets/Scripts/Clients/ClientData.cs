@@ -1,7 +1,3 @@
-// ClientData - one customer that walks into the lab.
-// keeps their request info, patience timer and current state.
-// the panel buttons call the public functions below to change what happens to them.
-
 using System;
 using Characters;
 using GameDataObjects;
@@ -21,13 +17,34 @@ namespace Clients
     /// </summary>
     public enum ClientState
     {
-        InProcess,        // just walked in, waiting at the door for the player to click them
-        Waiting,          // sitting in the waiting area
-        Assisted,         // in a consultation with a researcher
-        Returning,        // told to come back tomorrow
-        Completed,        // done (consultation finished or request rejected)
-        LeftDissatisfied, // patience ran out
-        Following,        // following the player
+        /// <summary>
+        /// just walked in, waiting at the door for the player to click them
+        /// </summary>
+        InProcess,
+        /// <summary>
+        /// sitting in the waiting area
+        /// </summary>
+        Waiting,
+        /// <summary>
+        /// in a consultation with a researcher
+        /// </summary>
+        Assisted,
+        /// <summary>
+        /// told to come back tomorrow
+        /// </summary>
+        Returning,
+        /// <summary>
+        /// done (consultation finished or request rejected)
+        /// </summary>
+        Completed,
+        /// <summary>
+        /// patience ran out
+        /// </summary>
+        LeftDissatisfied,
+        /// <summary>
+        /// following the player
+        /// </summary>
+        Following,
         ResearchDone
     }
 
@@ -36,6 +53,11 @@ namespace Clients
     /// (be generated, be returning tomorrow, be saved) without anyone standing in the lab.
     /// The Client component is the in-world body that displays one of these and calls Tick().
     /// </summary>
+    /// <remarks>
+    /// ClientData - one customer that walks into the lab.
+    /// keeps their request info, patience timer and current state.
+    /// the panel buttons call the public functions below to change what happens to them.
+    /// </remarks>
     [Serializable]
     public class ClientData
     {
@@ -62,20 +84,29 @@ namespace Clients
         [Header("State")]
         [SerializeField] private ClientState state = ClientState.InProcess;
 
+        /// <summary>Unique id of this client.</summary>
         public int Id => id;
+        /// <summary>Id of the request they bring.</summary>
         public int RequestId => requestId;
+        /// <summary>The request they bring.</summary>
         public RequestData Request => request;
+        /// <summary>How they look.</summary>
         public NpcLook Appearance => appearance;
         /// <summary>True while one of this client's screens is open. The Client body plays Talk while it's true.</summary>
         public bool IsBeingGreeted => beingGreeted;
+        /// <summary>Seconds of patience they start with.</summary>
         public float MaxPatience => maxPatience;
+        /// <summary>Seconds of patience left.</summary>
         public float Patience => currentPatience;
         /// <summary>Seconds left before they give up waiting at the entrance and go to the waiting room.</summary>
         public float EntranceTimeLeft => entranceTimeLeft;
         /// <summary>True while they stand at the entrance (walked in, not helped, not sent anywhere yet).</summary>
         public bool IsAtEntrance => state == ClientState.InProcess;
+        /// <summary>The researcher working on their request, or -1.</summary>
         public int AssignedResearcherId => assignedResearcherId;
+        /// <summary>The methodology picked for their request, or -1.</summary>
         public int AssignedMethodologyId => assignedMethodologyId;
+        /// <summary>Where they are in their visit.</summary>
         public ClientState State => state;
 
         /// <summary>Seconds left in the research session (0 when there's no session or it's over).</summary>
@@ -88,19 +119,29 @@ namespace Clients
         public bool IsInResearch => state == ClientState.Assisted;
         /// <summary>True when the session is over and the player can collect the result.</summary>
         public bool IsReadyToCollect => state == ClientState.ResearchDone;
+        /// <summary>The problem text of their request, or empty.</summary>
         public string RequestText => request != null ? request.ProblemText : "";
 
-        // The client's name comes from the request.
+        /// <summary>
+        /// The client's name comes from the request.
+        /// </summary>
         public string Name => request != null ? request.Name : "";
 
-        //Events
-        // the game manager can listen to these
+        /// <summary>
+        /// Events
+        /// the game manager can listen to these
+        /// </summary>
         public event Action<ClientData> OnStateChanged;
+        /// <summary>Patience ran out and the client left.</summary>
         public event Action<ClientData> OnLeftDissatisfied;
+        /// <summary>The researcher finished their study.</summary>
         public event Action<ClientData> OnResearchFinished;
+        /// <summary>Nobody greeted them at the entrance in time.</summary>
         public event Action<ClientData> OnEntranceWaitOver;
 
-        // The Client component calls this every frame with Time.deltaTime.
+        /// <summary>
+        /// The Client component calls this every frame with Time.deltaTime.
+        /// </summary>
         public void Tick(float deltaTime)
         {
             // client waits at entrance first, so entrance timer goes first
@@ -139,15 +180,19 @@ namespace Clients
             }
         }
 
-        // called when the client is created (by the ClientGenerator). Also stores the Request itself.
+        /// <summary>
+        /// called when the client is created (by the ClientGenerator). Also stores the Request itself.
+        /// </summary>
         public void Init(int id, RequestData request, float patience, NpcLook appearance)
         {
             Init(id, request?.RequestId ?? 0, appearance, patience);
             this.request = request;
         }
 
-        // Same as above, when you only have the request's ID (Request stays null). Remember if max patience changes
-        // the default value here needs to change as well.
+        /// <summary>
+        /// Same as above, when you only have the request's ID (Request stays null). Remember if max patience changes
+        /// the default value here needs to change as well.
+        /// </summary>
         public void Init(int id, int requestId, NpcLook appearance, float patience = 30f)
         {
             this.id = id;
@@ -196,28 +241,36 @@ namespace Clients
             beingGreeted = greeted;
         }
 
-        // for the patience bar UI (0 to 1)
+        /// <summary>
+        /// for the patience bar UI (0 to 1)
+        /// </summary>
         public float GetPatiencePercent()
         {
             if (maxPatience <= 0f) return 0f;
             return currentPatience / maxPatience;
         }
 
-        // "Ask them to wait". also works on a client who was following, if the player changes their mind
+        /// <summary>
+        /// "Ask them to wait". also works on a client who was following, if the player changes their mind
+        /// </summary>
         public void SendToWaitingRoom()
         {
             if (state == ClientState.InProcess || state == ClientState.Waiting || state == ClientState.Following)
                 SetState(ClientState.Waiting);
         }
 
-        // "We can help with that" - follows the player for now
+        /// <summary>
+        /// "We can help with that" - follows the player for now
+        /// </summary>
         public void StartFollowing()
         {
             if (state == ClientState.InProcess || state == ClientState.Waiting)
                 SetState(ClientState.Following);
         }
 
-        // "Assign" - researcher + methodology picked on the request screen
+        /// <summary>
+        /// "Assign" - researcher + methodology picked on the request screen
+        /// </summary>
         public void AssignTo(int researcherId, int methodologyId)
         {
             assignedResearcherId = researcherId;
@@ -249,13 +302,17 @@ namespace Clients
             OnResearchFinished?.Invoke(this);
         }
 
-        // "Ask them to come back tomorrow"
+        /// <summary>
+        /// "Ask them to come back tomorrow"
+        /// </summary>
         public void AskToReturnTomorrow()
         {
             SetState(ClientState.Returning);
         }
 
-        // returning client walks back in the next day (keeps same skin + request)
+        /// <summary>
+        /// returning client walks back in the next day (keeps same skin + request)
+        /// </summary>
         public void Reenter()
         {
             currentPatience = maxPatience;
@@ -269,7 +326,9 @@ namespace Clients
             SetState(ClientState.InProcess);
         }
 
-        // consultation finished, or the request was rejected
+        /// <summary>
+        /// consultation finished, or the request was rejected
+        /// </summary>
         public void Complete()
         {
             SetState(ClientState.Completed);

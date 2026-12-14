@@ -25,10 +25,13 @@ namespace Researchers
         [Tooltip("The NpcAnimator on this prefab. Found automatically if left empty.")]
         [SerializeField] private NpcAnimator npcAnimator;
 
+        /// <summary>This researcher's data.</summary>
         public ResearcherData Data => data;
 
+        /// <summary>The match screen opened when a client is brought here.</summary>
         [Header("Talking")]
         public MethodMatchScreen matchScreen;
+        /// <summary>The player.</summary>
         public PlayerMover player;
 
 
@@ -38,9 +41,12 @@ namespace Researchers
         /// <summary>The cubicle this researcher sits at. The ResearcherSpawner hands it in (Bind).</summary>
         public Cubicle Cubicle { get; private set; }
 
-        // where the player and the client stand: set on each Cubicle in the scene. A researcher with no cubicle
-        // (placed in a scene by hand, for testing) uses its own position
+        /// <summary>
+        /// where the player and the client stand: set on each Cubicle in the scene. A researcher with no cubicle
+        /// (placed in a scene by hand, for testing) uses its own position
+        /// </summary>
         public Transform PlayerSpot => Cubicle != null ? Cubicle.PlayerSpot : transform;
+        /// <summary>Where a client stands: the cubicle's spot, or this object.</summary>
         public Transform ClientSpot => Cubicle != null ? Cubicle.ClientSpot : transform;
 
         [Header("Research session (optional)")]
@@ -85,7 +91,9 @@ namespace Researchers
             if (busyIcon.activeSelf != busy) busyIcon.SetActive(busy);
         }
 
-        // only does something when you've brought a client over
+        /// <summary>
+        /// only does something when you've brought a client over
+        /// </summary>
         public void OnPointerClick(PointerEventData eventData)
         {
             if (matchScreen == null) matchScreen = FindAnyObjectByType<MethodMatchScreen>();

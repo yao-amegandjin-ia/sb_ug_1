@@ -1,9 +1,3 @@
-// TimerOptionsPanel - goes on the GameUI object. Its elements are in GameUI.uxml ("timer-options").
-// The accessibility choice for the time limits: STANDARD, EXTENDED TIME or NO TIME LIMIT (TimerSettings).
-// Opened from the start screen's TIMER OPTIONS button and from the HUD's SETTINGS button.
-// The game is paused while it's open (Time.timeScale = 0), so reading the options never costs the player time.
-// The option names and descriptions are on the Inspector.
-
 using DataLogging;
 using GameLogic;
 using GameLogic.Controllers;
@@ -12,6 +6,13 @@ using UnityEngine.UIElements;
 
 namespace UI.HUDScreens
 {
+    /// <summary>
+    /// Goes on the GameUI object. Its elements are in GameUI.uxml ("timer-options").
+    /// The accessibility choice for the time limits: STANDARD, EXTENDED TIME or NO TIME LIMIT (TimerSettings).
+    /// Opened from the start screen's TIMER OPTIONS button and from the HUD's SETTINGS button.
+    /// The game is paused while it's open (Time.timeScale = 0), so reading the options never costs the player time.
+    /// The option names and descriptions are on the Inspector.
+    /// </summary>
     public class TimerOptionsPanel : GamePanel
     {
         [Header("Text (change it here)")]
@@ -33,8 +34,12 @@ namespace UI.HUDScreens
 
         FirmController firm;   // handed in by UIInitializer.SendFirm. Only used to log whether a day was running
 
+        /// <inheritdoc/>
         protected override string PanelName => "timer-options";
-        protected override bool PausesGame => true;   // reading the options never costs the player time
+        /// <summary>
+        /// reading the options never costs the player time
+        /// </summary>
+        protected override bool PausesGame => true;
 
         /// <summary>UIInitializer.SendFirm calls this once the lab scene is up.</summary>
         public void Initialize(FirmController firmController)
@@ -42,6 +47,7 @@ namespace UI.HUDScreens
             firm = firmController;
         }
 
+        /// <inheritdoc/>
         protected override void BindPanel(VisualElement root)
         {
             options = Find<VisualElement>("timer-options-list");
@@ -58,13 +64,16 @@ namespace UI.HUDScreens
             Show();
         }
 
+        /// <summary>Opens the panel, or closes it if open. from names where it was opened, for the log.</summary>
         public void Toggle(string from)
         {
             if (IsOpen) Close();
             else Open(from);
         }
 
-        // fills the options. Again after a pick, so SELECTED moves to the new one
+        /// <summary>
+        /// fills the options. Again after a pick, so SELECTED moves to the new one
+        /// </summary>
         protected override void OnShown()
         {
             if (titleLabel != null) titleLabel.text = title;

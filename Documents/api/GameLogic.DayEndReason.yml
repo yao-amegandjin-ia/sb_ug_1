@@ -1,0 +1,150 @@
+### YamlMime:ManagedReference
+items:
+- uid: GameLogic.DayEndReason
+  commentId: T:GameLogic.DayEndReason
+  id: DayEndReason
+  parent: GameLogic
+  children:
+  - GameLogic.DayEndReason.Failed
+  - GameLogic.DayEndReason.NoClientsLeft
+  - GameLogic.DayEndReason.Other
+  - GameLogic.DayEndReason.Timer
+  langs:
+  - csharp
+  - vb
+  name: DayEndReason
+  nameWithType: DayEndReason
+  fullName: GameLogic.DayEndReason
+  type: Enum
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: DayEndReason
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+    startLine: 6
+  namespace: GameLogic
+  summary: Why a day ended. FirmController.EndDay is given one; the data log writes it as day_end's "reason".
+  example: []
+  syntax:
+    content: public enum DayEndReason
+    content.vb: Public Enum DayEndReason
+- uid: GameLogic.DayEndReason.Other
+  commentId: F:GameLogic.DayEndReason.Other
+  id: Other
+  parent: GameLogic.DayEndReason
+  langs:
+  - csharp
+  - vb
+  name: Other
+  nameWithType: DayEndReason.Other
+  fullName: GameLogic.DayEndReason.Other
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Other
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+    startLine: 11
+  namespace: GameLogic
+  summary: anything else (EndDay called without a reason)
+  example: []
+  syntax:
+    content: Other = 0
+    return:
+      type: GameLogic.DayEndReason
+- uid: GameLogic.DayEndReason.Timer
+  commentId: F:GameLogic.DayEndReason.Timer
+  id: Timer
+  parent: GameLogic.DayEndReason
+  langs:
+  - csharp
+  - vb
+  name: Timer
+  nameWithType: DayEndReason.Timer
+  fullName: GameLogic.DayEndReason.Timer
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Timer
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+    startLine: 15
+  namespace: GameLogic
+  summary: the day timer ran out
+  example: []
+  syntax:
+    content: Timer = 1
+    return:
+      type: GameLogic.DayEndReason
+- uid: GameLogic.DayEndReason.NoClientsLeft
+  commentId: F:GameLogic.DayEndReason.NoClientsLeft
+  id: NoClientsLeft
+  parent: GameLogic.DayEndReason
+  langs:
+  - csharp
+  - vb
+  name: NoClientsLeft
+  nameWithType: DayEndReason.NoClientsLeft
+  fullName: GameLogic.DayEndReason.NoClientsLeft
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: NoClientsLeft
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+    startLine: 19
+  namespace: GameLogic
+  summary: every client for the day has come in and left
+  example: []
+  syntax:
+    content: NoClientsLeft = 2
+    return:
+      type: GameLogic.DayEndReason
+- uid: GameLogic.DayEndReason.Failed
+  commentId: F:GameLogic.DayEndReason.Failed
+  id: Failed
+  parent: GameLogic.DayEndReason
+  langs:
+  - csharp
+  - vb
+  name: Failed
+  nameWithType: DayEndReason.Failed
+  fullName: GameLogic.DayEndReason.Failed
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Failed
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/DayResult.cs
+    startLine: 23
+  namespace: GameLogic
+  summary: "GAME OVER: at least half of today's requests failed. Interrupts open clients in the log"
+  example: []
+  syntax:
+    content: Failed = 3
+    return:
+      type: GameLogic.DayEndReason
+references:
+- uid: GameLogic
+  commentId: N:GameLogic
+  href: GameLogic.html
+  name: GameLogic
+  nameWithType: GameLogic
+  fullName: GameLogic
+- uid: GameLogic.DayEndReason
+  commentId: T:GameLogic.DayEndReason
+  parent: GameLogic
+  href: GameLogic.DayEndReason.html
+  name: DayEndReason
+  nameWithType: DayEndReason
+  fullName: GameLogic.DayEndReason

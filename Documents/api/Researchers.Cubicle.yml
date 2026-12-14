@@ -1,0 +1,145 @@
+### YamlMime:ManagedReference
+items:
+- uid: Researchers.Cubicle
+  commentId: T:Researchers.Cubicle
+  id: Cubicle
+  parent: Researchers
+  children:
+  - Researchers.Cubicle.ClientSpot
+  - Researchers.Cubicle.PlayerSpot
+  langs:
+  - csharp
+  - vb
+  name: Cubicle
+  nameWithType: Cubicle
+  fullName: Researchers.Cubicle
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/Cubicle.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Cubicle
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/Cubicle.cs
+    startLine: 13
+  namespace: Researchers
+  summary: >-
+    Cubicle: the Player Spot and Client Spot for ONE cubicle, so each cubicle can be tuned on its own
+
+    (a desk facing left wants the spots somewhere different from a desk facing right).
+
+    Put it on each cubicle object: the same Transforms that are in ResearcherSpawner's Cubicle Spots list.
+
+    Give it two empty children, "Player Spot" and "Client Spot", and drag them in. Then just move them in the scene.
+
+    The researcher who sits at this cubicle walks the player and client to these spots.
+
+    How a researcher knows its cubicle: the ResearcherSpawner hands it in when it spawns them (Researcher.Bind).
+
+    A cubicle spot with no Cubicle gets one added by the spawner, with the spots at the default offsets.
+  example: []
+  syntax:
+    content: 'public class Cubicle : MonoBehaviour'
+    content.vb: Public Class Cubicle Inherits MonoBehaviour
+  inheritance:
+  - System.Object
+- uid: Researchers.Cubicle.PlayerSpot
+  commentId: P:Researchers.Cubicle.PlayerSpot
+  id: PlayerSpot
+  parent: Researchers.Cubicle
+  langs:
+  - csharp
+  - vb
+  name: PlayerSpot
+  nameWithType: Cubicle.PlayerSpot
+  fullName: Researchers.Cubicle.PlayerSpot
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/Cubicle.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: PlayerSpot
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/Cubicle.cs
+    startLine: 27
+  namespace: Researchers
+  summary: Where the player stands at this cubicle.
+  example: []
+  syntax:
+    content: public Transform PlayerSpot { get; }
+    parameters: []
+    return:
+      type: Transform
+    content.vb: Public ReadOnly Property PlayerSpot As Transform
+  overload: Researchers.Cubicle.PlayerSpot*
+- uid: Researchers.Cubicle.ClientSpot
+  commentId: P:Researchers.Cubicle.ClientSpot
+  id: ClientSpot
+  parent: Researchers.Cubicle
+  langs:
+  - csharp
+  - vb
+  name: ClientSpot
+  nameWithType: Cubicle.ClientSpot
+  fullName: Researchers.Cubicle.ClientSpot
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Researchers/Cubicle.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ClientSpot
+    path: ../Research Frenzy!/Assets/Scripts/Researchers/Cubicle.cs
+    startLine: 29
+  namespace: Researchers
+  summary: Where the client stands at this cubicle.
+  example: []
+  syntax:
+    content: public Transform ClientSpot { get; }
+    parameters: []
+    return:
+      type: Transform
+    content.vb: Public ReadOnly Property ClientSpot As Transform
+  overload: Researchers.Cubicle.ClientSpot*
+references:
+- uid: Researchers
+  commentId: N:Researchers
+  href: Researchers.html
+  name: Researchers
+  nameWithType: Researchers
+  fullName: Researchers
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Researchers.Cubicle.PlayerSpot*
+  commentId: Overload:Researchers.Cubicle.PlayerSpot
+  href: Researchers.Cubicle.html#Researchers_Cubicle_PlayerSpot
+  name: PlayerSpot
+  nameWithType: Cubicle.PlayerSpot
+  fullName: Researchers.Cubicle.PlayerSpot
+- uid: Transform
+  isExternal: true
+  name: Transform
+  nameWithType: Transform
+  fullName: Transform
+- uid: Researchers.Cubicle.ClientSpot*
+  commentId: Overload:Researchers.Cubicle.ClientSpot
+  href: Researchers.Cubicle.html#Researchers_Cubicle_ClientSpot
+  name: ClientSpot
+  nameWithType: Cubicle.ClientSpot
+  fullName: Researchers.Cubicle.ClientSpot

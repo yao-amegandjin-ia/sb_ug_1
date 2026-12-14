@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Open items | Research Frenzy </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Open items | Research Frenzy ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Research Frenzy">
+            Research Frenzy
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="open-items">Open items</h1>
+
+<p>The game is playable end to end. What is left is mostly the hookup to the Cyclone Commons platform, which was waiting on its API, plus some housekeeping. Search the code for <code>TODO</code> to find the marked spots.</p>
+<h2 id="platform-hookup">Platform hookup</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Where</th>
+<th>What is needed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Real save API address and player login</td>
+<td><code>GameInitializer</code> (<code>_apiUrl</code>, <code>_playerId</code>, TODO)</td>
+<td>Replace <code>http://localhost:8080</code> and the fixed test player UUID with the production URL and the logged-in player's id</td>
+</tr>
+<tr>
+<td>Quiz answers are not sent</td>
+<td><code>QuizScreen</code> (TODO), <code>BaseSaveSystem.SaveQuizData</code></td>
+<td>Call <code>SaveQuizData(type, {questionId: optionIndex})</code> when a quiz finishes. Both backends implement it; nothing calls it yet</td>
+</tr>
+<tr>
+<td>Final player state is not sent</td>
+<td><code>BaseSaveSystem.EndGame</code></td>
+<td>Call it when the game ends (for example in <code>UIInitializer</code>'s post-game quiz branch). Implemented, not called</td>
+</tr>
+<tr>
+<td>Return to the platform hub</td>
+<td><code>StartScreen</code> (TODO)</td>
+<td>Link Leave/Exit to the Cyclone Commons hub once its URL is known</td>
+</tr>
+<tr>
+<td>Final survey and leaderboard</td>
+<td><code>UIInitializer</code> (TODO)</td>
+<td>Placeholder where the post-game survey and leaderboard go</td>
+</tr>
+<tr>
+<td>Data logs stay on the device</td>
+<td><code>GameLog.CreateSink()</code></td>
+<td>Add an API sink. Steps in <a href="data-logging.html#sending-the-data-to-a-server">data-logging.md</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="before-a-release-build">Before a release build</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Where</th>
+<th>What is needed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Test and demo tools</td>
+<td><code>DemoButtons</code> (UI scene), <code>DebugSkipDay</code> (Lab Systems), quiz demo buttons (<code>QuizScreen.showDemoButtons</code>)</td>
+<td>Remove or turn off</td>
+</tr>
+<tr>
+<td>Log download button</td>
+<td><code>DataLogDownloadButton.showButton</code></td>
+<td>Untick for real players, unless they should download their logs</td>
+</tr>
+<tr>
+<td>Build version</td>
+<td>Player Settings &gt; Version</td>
+<td>Set it: every log line records it</td>
+</tr>
+</tbody>
+</table>
+<h2 id="housekeeping">Housekeeping</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Where</th>
+<th>What is needed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unused resources</td>
+<td><code>Resources/game_data.json</code>, <code>Resources/methodologies.json</code></td>
+<td>Not read by any script. Everything in <code>Resources</code> is packed into the build, so delete them once confirmed</td>
+</tr>
+<tr>
+<td>Asset typo</td>
+<td><code>Resources/Upgrades/Waiting Area Upgrade.asset</code></td>
+<td>Display name reads &quot;Waitin Area&quot;</td>
+</tr>
+<tr>
+<td>Assembly name</td>
+<td><code>Assets/Scripts/GameScripts.asmdef</code></td>
+<td>The assembly is still named <code>NewAssembly</code>. Renaming it means updating the Tests asmdef reference too</td>
+</tr>
+<tr>
+<td>Test coverage</td>
+<td><code>Assets/Tests</code></td>
+<td>One smoke test and API integration tests only. Edit Mode tests for the plain C# rules are the cheapest next step</td>
+</tr>
+</tbody>
+</table>
+<h2 id="suggested-refactors">Suggested refactors</h2>
+<p>None of these block the handover; they make later changes cheaper.</p>
+<ol>
+<li><strong>Day rules into a plain C# module.</strong> <code>FirmController</code>'s day flow and game-over rule could move into a class that can be unit-tested without a scene.</li>
+<li><strong>One &quot;client visit&quot; module.</strong> <code>ClientController</code> and <code>ResearchController</code> pass callbacks both ways (<code>ConnectResearch</code>); merging them would remove the loop.</li>
+<li><strong>Game progress order out of <code>UIInitializer</code>.</strong> The order mid quiz, final quiz, shop, day summary lives in UI code.</li>
+<li><strong><code>DataManager</code></strong> has many one-line setters and reads the config in its constructor; splitting config loading out would make it easier to test.</li>
+</ol>
+<h2 id="older-documents">Older documents</h2>
+<p>These are superseded by this documentation and are not part of the handover:</p>
+<ul>
+<li><code>Research-Frenzy-Code-Guide.pdf</code> (22 November 2026). It describes the code before the December restructuring.</li>
+<li>The <code>walkthrough/</code> folders. Each one was a step-by-step change that has since been applied to the project.</li>
+<li><code>DATA_LOGGING.md</code>, replaced by <a href="data-logging.html">data-logging.md</a>.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

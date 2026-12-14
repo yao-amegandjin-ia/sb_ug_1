@@ -1,0 +1,116 @@
+### YamlMime:ManagedReference
+items:
+- uid: GameLogic.Controllers
+  commentId: N:GameLogic.Controllers
+  id: GameLogic.Controllers
+  children:
+  - GameLogic.Controllers.ClientController
+  - GameLogic.Controllers.ClientController.Settings
+  - GameLogic.Controllers.FirmController
+  - GameLogic.Controllers.MoneyController
+  - GameLogic.Controllers.ResearchController
+  - GameLogic.Controllers.ResearchController.Settings
+  langs:
+  - csharp
+  - vb
+  name: GameLogic.Controllers
+  nameWithType: GameLogic.Controllers
+  fullName: GameLogic.Controllers
+  type: Namespace
+references:
+- uid: GameLogic.Controllers.ClientController
+  commentId: T:GameLogic.Controllers.ClientController
+  parent: GameLogic.Controllers
+  href: GameLogic.Controllers.ClientController.html
+  name: ClientController
+  nameWithType: ClientController
+  fullName: GameLogic.Controllers.ClientController
+- uid: GameLogic.Controllers.ClientController.Settings
+  commentId: T:GameLogic.Controllers.ClientController.Settings
+  parent: GameLogic.Controllers
+  href: GameLogic.Controllers.ClientController.html
+  name: ClientController.Settings
+  nameWithType: ClientController.Settings
+  fullName: GameLogic.Controllers.ClientController.Settings
+  spec.csharp:
+  - uid: GameLogic.Controllers.ClientController
+    name: ClientController
+    href: GameLogic.Controllers.ClientController.html
+  - name: .
+  - uid: GameLogic.Controllers.ClientController.Settings
+    name: Settings
+    href: GameLogic.Controllers.ClientController.Settings.html
+  spec.vb:
+  - uid: GameLogic.Controllers.ClientController
+    name: ClientController
+    href: GameLogic.Controllers.ClientController.html
+  - name: .
+  - uid: GameLogic.Controllers.ClientController.Settings
+    name: Settings
+    href: GameLogic.Controllers.ClientController.Settings.html
+- uid: GameLogic.Controllers.FirmController
+  commentId: T:GameLogic.Controllers.FirmController
+  parent: GameLogic.Controllers
+  href: GameLogic.Controllers.FirmController.html
+  name: FirmController
+  nameWithType: FirmController
+  fullName: GameLogic.Controllers.FirmController
+- uid: GameLogic.Controllers.MoneyController
+  commentId: T:GameLogic.Controllers.MoneyController
+  parent: GameLogic.Controllers
+  href: GameLogic.Controllers.MoneyController.html
+  name: MoneyController
+  nameWithType: MoneyController
+  fullName: GameLogic.Controllers.MoneyController
+- uid: GameLogic.Controllers.ResearchController
+  commentId: T:GameLogic.Controllers.ResearchController
+  parent: GameLogic.Controllers
+  href: GameLogic.Controllers.ResearchController.html
+  name: ResearchController
+  nameWithType: ResearchController
+  fullName: GameLogic.Controllers.ResearchController
+- uid: GameLogic.Controllers.ResearchController.Settings
+  commentId: T:GameLogic.Controllers.ResearchController.Settings
+  parent: GameLogic.Controllers
+  href: GameLogic.Controllers.ResearchController.html
+  name: ResearchController.Settings
+  nameWithType: ResearchController.Settings
+  fullName: GameLogic.Controllers.ResearchController.Settings
+  spec.csharp:
+  - uid: GameLogic.Controllers.ResearchController
+    name: ResearchController
+    href: GameLogic.Controllers.ResearchController.html
+  - name: .
+  - uid: GameLogic.Controllers.ResearchController.Settings
+    name: Settings
+    href: GameLogic.Controllers.ResearchController.Settings.html
+  spec.vb:
+  - uid: GameLogic.Controllers.ResearchController
+    name: ResearchController
+    href: GameLogic.Controllers.ResearchController.html
+  - name: .
+  - uid: GameLogic.Controllers.ResearchController.Settings
+    name: Settings
+    href: GameLogic.Controllers.ResearchController.Settings.html
+- uid: GameLogic.Controllers
+  commentId: N:GameLogic.Controllers
+  href: GameLogic.html
+  name: GameLogic.Controllers
+  nameWithType: GameLogic.Controllers
+  fullName: GameLogic.Controllers
+  spec.csharp:
+  - uid: GameLogic
+    name: GameLogic
+    href: GameLogic.html
+  - name: .
+  - uid: GameLogic.Controllers
+    name: Controllers
+    href: GameLogic.Controllers.html
+  spec.vb:
+  - uid: GameLogic
+    name: GameLogic
+    href: GameLogic.html
+  - name: .
+  - uid: GameLogic.Controllers
+    name: Controllers
+    href: GameLogic.Controllers.html

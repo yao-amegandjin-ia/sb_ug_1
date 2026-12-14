@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Namespace DataLogging | Research Frenzy </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Namespace DataLogging | Research Frenzy ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Research Frenzy">
+            Research Frenzy
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="DataLogging">
+
+  <h1 id="DataLogging" data-uid="DataLogging" class="text-break">Namespace DataLogging</h1>
+  <div class="markdown level0 summary"></div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="markdown level0 remarks"></div>
+
+    <h3 id="classes">
+Classes
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="DataLogging.AnswerLog.html">AnswerLog</a></dt>
+      <dd><p>The LEARNING / PERFORMANCE events: what the player answered about each client, what the right
+answer was, whether they got it right, and how long it took. The &quot;question&quot; is the client's request, and
+question_id is the request ID from the requests spreadsheet.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="DataLogging.ClientLog.html">ClientLog</a></dt>
+      <dd><p>The PROCESS events: a client's path through the lab, with timestamps.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="DataLogging.CompositeLogSink.html">CompositeLogSink</a></dt>
+      <dd><p>Sends every event to several sinks, e.g. the JSON files AND an API. Not used yet.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="DataLogging.DataLogRunner.html">DataLogRunner</a></dt>
+      <dd><p>An invisible GameObject that GameLog creates by itself when a session starts.
+You don't add it to a scene. It's kept between scene loads (DontDestroyOnLoad) and does three jobs that
+need a MonoBehaviour:</p>
+<ol>
+<li>every frame: lets the sink save what's been written (at most every 2 seconds in WebGL)</li>
+<li>Editor / desktop: closing the game (or pressing Stop in the Editor) ends the session in the log</li>
+<li>WebGL: hears the tab being hidden, shown again or closed, through DataLogging.jslib</li>
+</ol>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="DataLogging.DataLogWebGL.html">DataLogWebGL</a></dt>
+      <dd><p>The C# side of Assets/Plugins/WebGL/DataLogging.jslib (small JavaScript functions that only
+exist in a WebGL build). Outside WebGL (the Editor, a Windows build) every function here does nothing,
+so the rest of the logging code never needs an #if.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="DataLogging.DayLog.html">DayLog</a></dt>
+      <dd><p>The DAY events: a day starting, ending (and why), and the end-of-day save.
+Called from FirmController (StartDay, EndDay, SaveGame).
+day_result is logged for every day just before day_end (whether it was a game over).</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="DataLogging.EndReason.html">EndReason</a></dt>
+      <dd><p>Why a session ended. Used as session_end's &quot;reason&quot; and the interrupted lines' &quot;interrupted_by&quot;.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="DataLogging.FinalScreenAction.html">FinalScreenAction</a></dt>
+      <dd><p>What the player clicked on the final screen. Used as final_screen_action's &quot;action&quot;.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="DataLogging.GameEndLog.html">GameEndLog</a></dt>
+      <dd><p>The events for how a game ends: a game over (and what the player picked after it), winning,
+and the buttons on the final screen. Called from FirmController (game over, restart, win) and UIInitializer
+(final screen). Each one is listed in the Data Logging Guide (DATA_LOGGING.md).</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="DataLogging.GameLog.html">GameLog</a></dt>
+      <dd><p>The heart of the data log: it runs the session and writes every line.
+The events themselves are split by topic into their own classes (in DataLogging/Events):</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="DataLogging.GameOverChoice.html">GameOverChoice</a></dt>
+      <dd><p>What the player picked on the game over screen. Used as game_over_choice's &quot;choice&quot;.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="DataLogging.JsonFileLogSink.html">JsonFileLogSink</a></dt>
+      <dd><p>The current way logs are stored: one file per play session, one JSON object per line
+(a format called &quot;JSON Lines&quot;, .jsonl), in a DataLogs folder of its own, away from the save data.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="DataLogging.LogDownload.html">LogDownload</a></dt>
+      <dd><p>Gets the log files out of the game. Needed for WebGL, where the DataLogs folder is inside the
+browser's storage and the player can't open it. DataLogDownloadButton calls this.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="DataLogging.LogEvent.html">LogEvent</a></dt>
+      <dd><p>One line in the data log.
+Every event has the same outer fields (the &quot;envelope&quot;, below), so every line can be read the same way,
+and a &quot;data&quot; object with the fields for that kind of event (see the Data Logging Guide for each type).</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="DataLogging.LoggerState.html">LoggerState</a></dt>
+      <dd><p>The few things the logger has to remember between play sessions, kept in
+DataLogs/logger_state.json (next to the log files, not in the save):</p>
+<ul>
+<li>an anonymous player ID, so sessions from the same browser can be linked</li>
+<li>which session is still open, so a session that was cut off (tab closed, crash, power off)
+gets a &quot;session_interrupted&quot; line the next time the game starts</li>
+<li>how many times each quiz has been taken, ever, on this device</li>
+</ul>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="DataLogging.QuizLog.html">QuizLog</a></dt>
+      <dd><p>The QUIZ events: the mid and post quizzes, overall and per question. Called from QuizScreen.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="DataLogging.ResearcherLog.html">ResearcherLog</a></dt>
+      <dd><p>The FIRM events about researchers: hiring one, a researcher getting XP, and a level up.
+Same pattern as DayLog / ClientLog: each function wraps GameLog.Emit in GameLog.Safe, so a logging problem
+can never break the game.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="DataLogging.SessionInfo.html">SessionInfo</a></dt>
+      <dd><p>What GameInitializer knows about the save when the game starts.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="DataLogging.SettingsLog.html">SettingsLog</a></dt>
+      <dd><p>The player changing an accessibility setting. Called from TimerOptionsPanel.
+day_start and day_result also say which timer option the day was played with (timer_mode).</p>
+</dd>
+    </dl>
+    <h3 id="interfaces">
+Interfaces
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="DataLogging.IDataLogSink.html">IDataLogSink</a></dt>
+      <dd><p>Where logged events GO. GameLog builds the events, a sink stores them.
+Right now the only sink is JsonFileLogSink (one JSON Lines file per play session, in a DataLogs folder).</p>
+</dd>
+    </dl>
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

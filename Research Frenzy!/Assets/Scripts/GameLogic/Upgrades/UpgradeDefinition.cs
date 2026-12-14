@@ -32,13 +32,21 @@ namespace GameLogic.Upgrades
         [Tooltip("How much each level adds. Seconds for time effects, a count for clients and seats.")]
         [SerializeField] private float amountPerLevel = 1f;
 
-        // falls back to the asset's file name if the Id box was left empty
+        /// <summary>
+        /// falls back to the asset's file name if the Id box was left empty
+        /// </summary>
         public string Id => string.IsNullOrWhiteSpace(id) ? name : id.Trim();
+        /// <summary>Name shown in the shop.</summary>
         public string DisplayName => displayName;
+        /// <summary>Text shown in the shop.</summary>
         public string Description => description;
+        /// <summary>Shop icon.</summary>
         public Sprite Icon => icon;
+        /// <summary>Highest level that can be bought.</summary>
         public int MaxLevel => maxLevel;
+        /// <summary>What it changes.</summary>
         public UpgradeEffect Effect => effect;
+        /// <summary>How much each level adds.</summary>
         public float AmountPerLevel => amountPerLevel;
 
         /// <summary>Price to go from currentLevel to currentLevel + 1.</summary>

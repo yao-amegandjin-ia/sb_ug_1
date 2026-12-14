@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Namespace UI.HUDScreens | Research Frenzy </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Namespace UI.HUDScreens | Research Frenzy ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Research Frenzy">
+            Research Frenzy
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="UI.HUDScreens">
+
+  <h1 id="UI_HUDScreens" data-uid="UI.HUDScreens" class="text-break">Namespace UI.HUDScreens</h1>
+  <div class="markdown level0 summary"></div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="markdown level0 remarks"></div>
+
+    <h3 id="classes">
+Classes
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="UI.HUDScreens.CodexPanel.html">CodexPanel</a></dt>
+      <dd><p>Left side panel that lists every research method.
+clicking a method opens its description under it. only one can be open at a time.
+the three approaches (QN / QL / MM) are listed first, under their own heading, then the methods.
+Their text comes from ApproachLibrary, the same place the match screen gets it.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="UI.HUDScreens.DataLogDownloadButton.html">DataLogDownloadButton</a></dt>
+      <dd><p>OPTIONAL. Add it to the GameUI object (next to HUD, QuizScreen...) to get a
+&quot;Download Logs&quot; button under the other demo buttons. In a WebGL build it downloads every session's log
+as one .jsonl file. In the Editor it prints where the DataLogs folder is.
+Handy for playtests while there's no server collecting the logs. Remove it (or untick showButton) for real players.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="UI.HUDScreens.DaySummary.html">DaySummary</a></dt>
+      <dd><p>UIInitializer shows it when the day ends, after the end-of-day shop (Show(day)).
+SAVE &amp; CONTINUE fires Closed, and UIInitializer asks FirmController for the next day.
+top: how many of each result today. middle: every client from today, what the player answered
+(approach + methodology), what it paid, the best answer and why (the Rationale column of the requests
+spreadsheet). bottom: money and Continue.
+it keeps no list of its own: everything comes from FirmController.Today (a DayResult), which holds every client
+from today (request, methodology picked, outcome, reward), the level-ups, and the money earned.
+SAVE &amp; CONTINUE and SAVE &amp; QUIT both save first
+(FirmController.SaveGame). If saving fails the error shows above the buttons, and the continue button turns into
+CONTINUE WITHOUT SAVING so the player is never stuck.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="UI.HUDScreens.FinalScreen.html">FinalScreen</a></dt>
+      <dd><p>Goes on the GameUI object. Its elements are in GameUI.uxml (&quot;final-screen&quot;).
+The very last screen, after the game summary: a title, some text tying back to the game, a hyperlink,
+and LEAVE / PLAY AGAIN at the bottom.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="UI.HUDScreens.GameOverScreen.html">GameOverScreen</a></dt>
+      <dd><p>Goes on the GameUI object (next to HUD, DaySummary, QuizScreen...). Its elements are in GameUI.uxml
+(&quot;game-over-screen&quot;). Opens at the end of a day where at least half of the requests failed, INSTEAD of the shop and
+the day summary (UIInitializer.OnDayFailed). Two buttons: RESTART DAY and RESTART GAME. This only shows things and
+passes the click on; FirmController.RestartDay / PrepareRestartGame do the work.
+The words are on the Inspector, so they can be changed without opening code or UXML.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="UI.HUDScreens.GamePanel.html">GamePanel</a></dt>
+      <dd><p>One panel of GameUI.uxml that opens and closes. See the notes at the top of this file.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="UI.HUDScreens.GameSummaryScreen.html">GameSummaryScreen</a></dt>
+      <dd><p>Goes on the GameUI object. Its elements are in GameUI.uxml (&quot;game-summary-screen&quot;).
+Opens after the final quiz (UIInitializer.OnQuizFinished): client requests right / wrong, quiz questions
+right / wrong, how many game overs, and the score at the bottom (all the money earned in the game).
+CONTINUE goes to the final screen (Closed -&gt; UIInitializer -&gt; FinalScreen.Open).</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="UI.HUDScreens.GameUIPanel.html">GameUIPanel</a></dt>
+      <dd><p>Goes on the GameUI object, next to its PanelRenderer
+(Source Asset = GameUI.uxml, Panel Settings = GameUIPanelSettings).
+the start screen, HUD, codex, manage firm and day summary all live in that one UXML.
+a PanelRenderer builds its UI on its own schedule and tells us through the reload callback,
+so the lookups happen there instead of in Start. this hands the root to every IGameUIPart on this object.
+the callback runs again if the UI is rebuilt (e.g. you swap the Source Asset), and every part just looks everything up again.
+most parts derive from GameUIPart or GamePanel (GamePanel.cs), which do the lookups and the opening and closing.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="UI.HUDScreens.GameUIPart.html">GameUIPart</a></dt>
+      <dd><p>A script that reads elements from GameUI.uxml. See the notes at the top of this file.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="UI.HUDScreens.HUD.html">HUD</a></dt>
+      <dd><p>Goes on the GameUI object. bottom bar: codex, manage firm, studies, money, day, timer.
+adding this script also adds the other UI scripts it needs (RequireComponent).
+the HUD keeps no counts of its own. best / good / wrong are read from FirmController.Today (the one record of the
+day), and ongoing from FirmController.Research.ActiveCount. The events only say WHEN to re-read them.
+the day timer lives in FirmController.Clock. the HUD only shows it: Update reads Clock.TimeLeft.
+the labels are looked up in Bind (called by GameUIPanel when the PanelRenderer has built the UI),
+the FirmController is handed in by UIInitializer.SendFirm. either one can come first.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="UI.HUDScreens.HelpPage.html">HelpPage</a></dt>
+      <dd><p>One page of the help screen.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="UI.HUDScreens.HelpPanel.html">HelpPanel</a></dt>
+      <dd><p>Goes on the GameUI object. Its elements are in GameUI.uxml (&quot;help-screen&quot;).
+Opened by the HELP button on the start screen and the HUD. Pages you click through with BACK and NEXT.
+The game is paused while it's open (Time.timeScale = 0), like TimerOptionsPanel.
+The text is on the Inspector (Pages). A page can also have Frames: cut a GIF into frames and they loop.
+Frames are in Assets/UI/HelpFrames (one folder per page).</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="UI.HUDScreens.ManageFirmPanel.html">ManageFirmPanel</a></dt>
+      <dd><p>Left side panel with the firm's current state:
+hired researchers, upgrades, and stats for this session. it rebuilds every time it opens.
+upgrades come from the UpgradeController (buying them is in the shop screen, this only shows them).</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="UI.HUDScreens.QuizScreen.html">QuizScreen</a></dt>
+      <dd><p>Goes on the GameUI object. mid game and post game quiz, questions from QuizLibrary
+(Resources/Config/ResearchFrenzyQuizzes.csv, read at startup).
+same questions every time, order is shuffled with the game seed. results only show at the end.
+TODO: sending the answers with SaveQuizData</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="UI.HUDScreens.SoundPanel.html">SoundPanel</a></dt>
+      <dd><p>Goes on the GameUI object. Its elements are in GameUI.uxml (&quot;sound-panel&quot;).
+Opened by the HUD's SOUND button. Three sliders: Master, Game Sounds and Button Clicks (SoundSettings).
+Moving a slider changes the volume straight away and remembers it on this device.
+The game is paused while it's open, like the help and timer options.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="UI.HUDScreens.StartScreen.html">StartScreen</a></dt>
+      <dd><p>Goes on the GameUI object (the one with the PanelRenderer and GameUIPanel).
+page 1 is the research link (intro), page 2 is picking the starting researcher.
+when the player hits Start Day 1 the start screen hides and GameStarted fires.
+page 1 has LEAVE, CONTINUE (only when there's a save: loads it, ContinueRequested fires)
+and NEW GAME (goes to page 2).</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="UI.HUDScreens.SummaryUI.html">SummaryUI</a></dt>
+      <dd><p>Builds the pieces the results screens share, so each screen only says WHAT to show.
+The day summary, the quiz results, the game over screen and the game summary all use the same tiles, cards and
+answer rows (the summary-tile, study-card and answer-row classes in GameUI.uss).</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="UI.HUDScreens.TimerOptionsPanel.html">TimerOptionsPanel</a></dt>
+      <dd><p>Goes on the GameUI object. Its elements are in GameUI.uxml (&quot;timer-options&quot;).
+The accessibility choice for the time limits: STANDARD, EXTENDED TIME or NO TIME LIMIT (TimerSettings).
+Opened from the start screen's TIMER OPTIONS button and from the HUD's SETTINGS button.
+The game is paused while it's open (Time.timeScale = 0), so reading the options never costs the player time.
+The option names and descriptions are on the Inspector.</p>
+</dd>
+    </dl>
+    <h3 id="interfaces">
+Interfaces
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="UI.HUDScreens.IGameUIPart.html">IGameUIPart</a></dt>
+      <dd><p>anything on the GameUI object that needs the elements from GameUI.uxml</p>
+</dd>
+    </dl>
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

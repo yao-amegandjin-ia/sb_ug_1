@@ -1,15 +1,17 @@
-// UpgradeVisual - shows things in the lab once an upgrade is bought, e.g. Flyer.png after Advertisements,
-// UpgradedWaitingArea.png after the Couch. Put it on an object in the Research_Lab scene that is ALWAYS active
-// (an empty "Upgrade Visuals" object is easiest), NOT on the sprite it hides, or it would switch itself off.
-//
-// It listens to UpgradeController.UpgradesChanged, which fires when something is bought in the shop, when a save
-// is loaded, when a new game clears the upgrades, and when a failed day is rolled back. So the sprite is always
-// right without anything else having to call it. One component per upgrade (add two for Flyer + Couch).
-
 using UnityEngine;
 
 namespace GameLogic.Upgrades
 {
+    /// <summary>
+    /// Shows things in the lab once an upgrade is bought, e.g. Flyer.png after Advertisements,
+    /// UpgradedWaitingArea.png after the Couch. Put it on an object in the Research_Lab scene that is ALWAYS active
+    /// (an empty "Upgrade Visuals" object is easiest), NOT on the sprite it hides, or it would switch itself off.
+    /// </summary>
+    /// <remarks>
+    /// It listens to UpgradeController.UpgradesChanged, which fires when something is bought in the shop, when a save
+    /// is loaded, when a new game clears the upgrades, and when a failed day is rolled back. So the sprite is always
+    /// right without anything else having to call it. One component per upgrade (add two for Flyer + Couch).
+    /// </remarks>
     public class UpgradeVisual : MonoBehaviour
     {
         [Tooltip("The upgrade asset (Resources/Upgrades), e.g. Advertisements or Couch Upgrade.")]

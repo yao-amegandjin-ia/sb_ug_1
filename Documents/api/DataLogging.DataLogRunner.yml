@@ -1,0 +1,96 @@
+### YamlMime:ManagedReference
+items:
+- uid: DataLogging.DataLogRunner
+  commentId: T:DataLogging.DataLogRunner
+  id: DataLogRunner
+  parent: DataLogging
+  children:
+  - DataLogging.DataLogRunner.EnsureExists
+  langs:
+  - csharp
+  - vb
+  name: DataLogRunner
+  nameWithType: DataLogRunner
+  fullName: DataLogging.DataLogRunner
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Core/DataLogRunner.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: DataLogRunner
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Core/DataLogRunner.cs
+    startLine: 12
+  namespace: DataLogging
+  summary: >-
+    An invisible GameObject that GameLog creates by itself when a session starts.
+
+    You don't add it to a scene. It's kept between scene loads (DontDestroyOnLoad) and does three jobs that
+
+    need a MonoBehaviour:
+      1. every frame: lets the sink save what's been written (at most every 2 seconds in WebGL)
+      2. Editor / desktop: closing the game (or pressing Stop in the Editor) ends the session in the log
+      3. WebGL: hears the tab being hidden, shown again or closed, through DataLogging.jslib
+  example: []
+  syntax:
+    content: 'public class DataLogRunner : MonoBehaviour'
+    content.vb: Public Class DataLogRunner Inherits MonoBehaviour
+  inheritance:
+  - System.Object
+- uid: DataLogging.DataLogRunner.EnsureExists
+  commentId: M:DataLogging.DataLogRunner.EnsureExists
+  id: EnsureExists
+  parent: DataLogging.DataLogRunner
+  langs:
+  - csharp
+  - vb
+  name: EnsureExists()
+  nameWithType: DataLogRunner.EnsureExists()
+  fullName: DataLogging.DataLogRunner.EnsureExists()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Core/DataLogRunner.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: EnsureExists
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Core/DataLogRunner.cs
+    startLine: 17
+  namespace: DataLogging
+  summary: Creates the hidden DataLogRunner object once and hooks up the browser page events.
+  example: []
+  syntax:
+    content: public static void EnsureExists()
+    content.vb: Public Shared Sub EnsureExists()
+  overload: DataLogging.DataLogRunner.EnsureExists*
+references:
+- uid: DataLogging
+  commentId: N:DataLogging
+  href: DataLogging.html
+  name: DataLogging
+  nameWithType: DataLogging
+  fullName: DataLogging
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: DataLogging.DataLogRunner.EnsureExists*
+  commentId: Overload:DataLogging.DataLogRunner.EnsureExists
+  href: DataLogging.DataLogRunner.html#DataLogging_DataLogRunner_EnsureExists
+  name: EnsureExists
+  nameWithType: DataLogRunner.EnsureExists
+  fullName: DataLogging.DataLogRunner.EnsureExists

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class AnswerLog | Research Frenzy </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class AnswerLog | Research Frenzy ">
+      
+      <meta name="description" content="The LEARNING / PERFORMANCE events: what the player answered about each client, what the right answer was, whether they got it right, and how long it took. The &amp;quot;question&amp;quot; is the client&#39;s request, and question_id is the request ID from the requests spreadsheet.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Research Frenzy">
+            Research Frenzy
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="DataLogging.AnswerLog">
+
+
+
+  <h1 id="DataLogging_AnswerLog" data-uid="DataLogging.AnswerLog" class="text-break">
+Class AnswerLog  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="DataLogging.html">DataLogging</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>The LEARNING / PERFORMANCE events: what the player answered about each client, what the right
+answer was, whether they got it right, and how long it took. The &quot;question&quot; is the client's request, and
+question_id is the request ID from the requests spreadsheet.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static class AnswerLog</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">AnswerLog</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+  <h2 id="DataLogging_AnswerLog_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>question posted            -&gt; QuestionPosted    (question_posted)
+&quot;can we help?&quot; answered    -&gt; QuestionAnswered  (question_answered: correct answer, player response, accuracy, time)
+step 1 approach picked     -&gt; ApproachChosen    (approach_chosen)
+MATCH                      -&gt; MatchAnswered     (match_answered: possible correct researchers, actual pick, accuracy)</p>
+<p>These sit in between ClientLog's process events in the log (same visit_id).</p>
+</div>
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="DataLogging_AnswerLog_ApproachChosen_" data-uid="DataLogging.AnswerLog.ApproachChosen*"></a>
+
+  <h3 id="DataLogging_AnswerLog_ApproachChosen_Clients_ClientData_Researchers_ResearcherData_GameDataObjects_ResearchApproach_" data-uid="DataLogging.AnswerLog.ApproachChosen(Clients.ClientData,Researchers.ResearcherData,GameDataObjects.ResearchApproach)">
+  ApproachChosen(ClientData, ResearcherData, ResearchApproach)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Step one of matching: the player picked an approach and pressed NEXT.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void ApproachChosen(ClientData client, ResearcherData researcher, ResearchApproach approach)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>client</code> <a class="xref" href="Clients.ClientData.html">ClientData</a></dt>
+    <dd></dd>
+    <dt><code>researcher</code> <a class="xref" href="Researchers.ResearcherData.html">ResearcherData</a></dt>
+    <dd></dd>
+    <dt><code>approach</code> <a class="xref" href="GameDataObjects.ResearchApproach.html">ResearchApproach</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="DataLogging_AnswerLog_FindCorrectResearchers_" data-uid="DataLogging.AnswerLog.FindCorrectResearchers*"></a>
+
+  <h3 id="DataLogging_AnswerLog_FindCorrectResearchers_GameDataObjects_RequestData_System_Collections_Generic_IEnumerable_Researchers_ResearcherData__" data-uid="DataLogging.AnswerLog.FindCorrectResearchers(GameDataObjects.RequestData,System.Collections.Generic.IEnumerable{Researchers.ResearcherData})">
+  FindCorrectResearchers(RequestData, IEnumerable&lt;ResearcherData&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Every hired researcher who could correctly take this request: &quot;best&quot; if one of their usable methods is the
+request's best methodology, &quot;good&quot; if one is a partial-credit methodology. Empty for unresearchable requests.
+&quot;Usable&quot; methods are each researcher's own UnlockedMethodCount, which grows with their level.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static List&lt;object&gt; FindCorrectResearchers(RequestData request, IEnumerable&lt;ResearcherData&gt; hired)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>request</code> <a class="xref" href="GameDataObjects.RequestData.html">RequestData</a></dt>
+    <dd></dd>
+    <dt><code>hired</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="Researchers.ResearcherData.html">ResearcherData</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="DataLogging_AnswerLog_MatchAnswered_" data-uid="DataLogging.AnswerLog.MatchAnswered*"></a>
+
+  <h3 id="DataLogging_AnswerLog_MatchAnswered_Clients_ClientData_Researchers_ResearcherData_GameDataObjects_ResearchApproach_System_Int32_GameLogic_MatchGrade_System_Int32_System_Collections_Generic_List_System_Object__" data-uid="DataLogging.AnswerLog.MatchAnswered(Clients.ClientData,Researchers.ResearcherData,GameDataObjects.ResearchApproach,System.Int32,GameLogic.MatchGrade,System.Int32,System.Collections.Generic.List{System.Object})">
+  MatchAnswered(ClientData, ResearcherData, ResearchApproach, int, MatchGrade, int, List&lt;object&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>MATCH pressed (ResearchController.StartResearch). Logs every correct option, what the player picked, and how right it was.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void MatchAnswered(ClientData client, ResearcherData researcher, ResearchApproach approach, int methodologyId, MatchGrade grade, int reward, List&lt;object&gt; possibleResearchers)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>client</code> <a class="xref" href="Clients.ClientData.html">ClientData</a></dt>
+    <dd></dd>
+    <dt><code>researcher</code> <a class="xref" href="Researchers.ResearcherData.html">ResearcherData</a></dt>
+    <dd></dd>
+    <dt><code>approach</code> <a class="xref" href="GameDataObjects.ResearchApproach.html">ResearchApproach</a></dt>
+    <dd></dd>
+    <dt><code>methodologyId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>grade</code> <a class="xref" href="GameLogic.MatchGrade.html">MatchGrade</a></dt>
+    <dd></dd>
+    <dt><code>reward</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>possibleResearchers</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a>&gt;</dt>
+    <dd><p>From FindCorrectResearchers, worked out BEFORE the client is assigned.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="DataLogging_AnswerLog_QuestionAnswered_" data-uid="DataLogging.AnswerLog.QuestionAnswered*"></a>
+
+  <h3 id="DataLogging_AnswerLog_QuestionAnswered_Clients_ClientData_System_Boolean_" data-uid="DataLogging.AnswerLog.QuestionAnswered(Clients.ClientData,System.Boolean)">
+  QuestionAnswered(ClientData, bool)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>&quot;We can help&quot; (true) or &quot;We can't help&quot; (false) on the request screen.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void QuestionAnswered(ClientData client, bool playerSaysCanHelp)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>client</code> <a class="xref" href="Clients.ClientData.html">ClientData</a></dt>
+    <dd></dd>
+    <dt><code>playerSaysCanHelp</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="DataLogging_AnswerLog_QuestionDismissed_" data-uid="DataLogging.AnswerLog.QuestionDismissed*"></a>
+
+  <h3 id="DataLogging_AnswerLog_QuestionDismissed_Clients_ClientData_" data-uid="DataLogging.AnswerLog.QuestionDismissed(Clients.ClientData)">
+  QuestionDismissed(ClientData)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The request screen was closed with X, without answering.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void QuestionDismissed(ClientData client)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>client</code> <a class="xref" href="Clients.ClientData.html">ClientData</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="DataLogging_AnswerLog_QuestionPosted_" data-uid="DataLogging.AnswerLog.QuestionPosted*"></a>
+
+  <h3 id="DataLogging_AnswerLog_QuestionPosted_Clients_ClientData_" data-uid="DataLogging.AnswerLog.QuestionPosted(Clients.ClientData)">
+  QuestionPosted(ClientData)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The client's question is shown to the player. RequestScreen.Open, right after ClientLog.Greeted.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void QuestionPosted(ClientData client)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>client</code> <a class="xref" href="Clients.ClientData.html">ClientData</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

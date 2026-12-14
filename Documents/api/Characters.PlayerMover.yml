@@ -1,0 +1,307 @@
+### YamlMime:ManagedReference
+items:
+- uid: Characters.PlayerMover
+  commentId: T:Characters.PlayerMover
+  id: PlayerMover
+  parent: Characters
+  children:
+  - Characters.PlayerMover.FaceTowards(Vector2)
+  - Characters.PlayerMover.IsWalkingUpTo(Transform)
+  - Characters.PlayerMover.MoveTo(Vector2)
+  - Characters.PlayerMover.WalkUpTo(Transform,System.Single,System.Action)
+  - Characters.PlayerMover.speed
+  - Characters.PlayerMover.stopDistance
+  langs:
+  - csharp
+  - vb
+  name: PlayerMover
+  nameWithType: PlayerMover
+  fullName: Characters.PlayerMover
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/PlayerMover.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: PlayerMover
+    path: ../Research Frenzy!/Assets/Scripts/Characters/PlayerMover.cs
+    startLine: 6
+  namespace: Characters
+  summary: 'Moves the player character: click to walk, or walk up to something and get a callback on arrival.'
+  example: []
+  syntax:
+    content: 'public class PlayerMover : MonoBehaviour'
+    content.vb: Public Class PlayerMover Inherits MonoBehaviour
+  inheritance:
+  - System.Object
+- uid: Characters.PlayerMover.speed
+  commentId: F:Characters.PlayerMover.speed
+  id: speed
+  parent: Characters.PlayerMover
+  langs:
+  - csharp
+  - vb
+  name: speed
+  nameWithType: PlayerMover.speed
+  fullName: Characters.PlayerMover.speed
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/PlayerMover.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: speed
+    path: ../Research Frenzy!/Assets/Scripts/Characters/PlayerMover.cs
+    startLine: 10
+  namespace: Characters
+  summary: Walking speed in units per second.
+  example: []
+  syntax:
+    content: public float speed
+    return:
+      type: System.Single
+    content.vb: Public speed As Single
+- uid: Characters.PlayerMover.stopDistance
+  commentId: F:Characters.PlayerMover.stopDistance
+  id: stopDistance
+  parent: Characters.PlayerMover
+  langs:
+  - csharp
+  - vb
+  name: stopDistance
+  nameWithType: PlayerMover.stopDistance
+  fullName: Characters.PlayerMover.stopDistance
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/PlayerMover.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: stopDistance
+    path: ../Research Frenzy!/Assets/Scripts/Characters/PlayerMover.cs
+    startLine: 12
+  namespace: Characters
+  summary: How close counts as arrived.
+  example: []
+  syntax:
+    content: public float stopDistance
+    return:
+      type: System.Single
+    content.vb: Public stopDistance As Single
+- uid: Characters.PlayerMover.MoveTo(Vector2)
+  commentId: M:Characters.PlayerMover.MoveTo(Vector2)
+  id: MoveTo(Vector2)
+  parent: Characters.PlayerMover
+  langs:
+  - csharp
+  - vb
+  name: MoveTo(Vector2)
+  nameWithType: PlayerMover.MoveTo(Vector2)
+  fullName: Characters.PlayerMover.MoveTo(Vector2)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/PlayerMover.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: MoveTo
+    path: ../Research Frenzy!/Assets/Scripts/Characters/PlayerMover.cs
+    startLine: 91
+  namespace: Characters
+  summary: Walks to a point. Cancels any WalkUpTo in progress.
+  example: []
+  syntax:
+    content: public void MoveTo(Vector2 point)
+    parameters:
+    - id: point
+      type: Vector2
+    content.vb: Public Sub MoveTo(point As Vector2)
+  overload: Characters.PlayerMover.MoveTo*
+- uid: Characters.PlayerMover.WalkUpTo(Transform,System.Single,System.Action)
+  commentId: M:Characters.PlayerMover.WalkUpTo(Transform,System.Single,System.Action)
+  id: WalkUpTo(Transform,System.Single,System.Action)
+  parent: Characters.PlayerMover
+  langs:
+  - csharp
+  - vb
+  name: WalkUpTo(Transform, float, Action)
+  nameWithType: PlayerMover.WalkUpTo(Transform, float, Action)
+  fullName: Characters.PlayerMover.WalkUpTo(Transform, float, System.Action)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/PlayerMover.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: WalkUpTo
+    path: ../Research Frenzy!/Assets/Scripts/Characters/PlayerMover.cs
+    startLine: 104
+  namespace: Characters
+  summary: Walks toward a moving or still object and calls arrived once within distance of it.
+  example: []
+  syntax:
+    content: public void WalkUpTo(Transform thing, float distance, Action arrived)
+    parameters:
+    - id: thing
+      type: Transform
+    - id: distance
+      type: System.Single
+    - id: arrived
+      type: System.Action
+    content.vb: Public Sub WalkUpTo(thing As Transform, distance As Single, arrived As Action)
+  overload: Characters.PlayerMover.WalkUpTo*
+  nameWithType.vb: PlayerMover.WalkUpTo(Transform, Single, Action)
+  fullName.vb: Characters.PlayerMover.WalkUpTo(Transform, Single, System.Action)
+  name.vb: WalkUpTo(Transform, Single, Action)
+- uid: Characters.PlayerMover.IsWalkingUpTo(Transform)
+  commentId: M:Characters.PlayerMover.IsWalkingUpTo(Transform)
+  id: IsWalkingUpTo(Transform)
+  parent: Characters.PlayerMover
+  langs:
+  - csharp
+  - vb
+  name: IsWalkingUpTo(Transform)
+  nameWithType: PlayerMover.IsWalkingUpTo(Transform)
+  fullName: Characters.PlayerMover.IsWalkingUpTo(Transform)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/PlayerMover.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: IsWalkingUpTo
+    path: ../Research Frenzy!/Assets/Scripts/Characters/PlayerMover.cs
+    startLine: 119
+  namespace: Characters
+  summary: >-
+    true while the player is walking over to this thing because it was clicked.
+
+    The client checks this so it stands still and waits instead of walking away from the player.
+  example: []
+  syntax:
+    content: public bool IsWalkingUpTo(Transform thing)
+    parameters:
+    - id: thing
+      type: Transform
+    return:
+      type: System.Boolean
+    content.vb: Public Function IsWalkingUpTo(thing As Transform) As Boolean
+  overload: Characters.PlayerMover.IsWalkingUpTo*
+- uid: Characters.PlayerMover.FaceTowards(Vector2)
+  commentId: M:Characters.PlayerMover.FaceTowards(Vector2)
+  id: FaceTowards(Vector2)
+  parent: Characters.PlayerMover
+  langs:
+  - csharp
+  - vb
+  name: FaceTowards(Vector2)
+  nameWithType: PlayerMover.FaceTowards(Vector2)
+  fullName: Characters.PlayerMover.FaceTowards(Vector2)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/PlayerMover.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: FaceTowards
+    path: ../Research Frenzy!/Assets/Scripts/Characters/PlayerMover.cs
+    startLine: 122
+  namespace: Characters
+  summary: Turns the player to face a point without moving.
+  example: []
+  syntax:
+    content: public void FaceTowards(Vector2 point)
+    parameters:
+    - id: point
+      type: Vector2
+    content.vb: Public Sub FaceTowards(point As Vector2)
+  overload: Characters.PlayerMover.FaceTowards*
+references:
+- uid: Characters
+  commentId: N:Characters
+  href: Characters.html
+  name: Characters
+  nameWithType: Characters
+  fullName: Characters
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.Single
+  commentId: T:System.Single
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.single
+  name: float
+  nameWithType: float
+  fullName: float
+  nameWithType.vb: Single
+  fullName.vb: Single
+  name.vb: Single
+- uid: Characters.PlayerMover.MoveTo*
+  commentId: Overload:Characters.PlayerMover.MoveTo
+  href: Characters.PlayerMover.html#Characters_PlayerMover_MoveTo_Vector2_
+  name: MoveTo
+  nameWithType: PlayerMover.MoveTo
+  fullName: Characters.PlayerMover.MoveTo
+- uid: Vector2
+  isExternal: true
+  name: Vector2
+  nameWithType: Vector2
+  fullName: Vector2
+- uid: Characters.PlayerMover.WalkUpTo*
+  commentId: Overload:Characters.PlayerMover.WalkUpTo
+  href: Characters.PlayerMover.html#Characters_PlayerMover_WalkUpTo_Transform_System_Single_System_Action_
+  name: WalkUpTo
+  nameWithType: PlayerMover.WalkUpTo
+  fullName: Characters.PlayerMover.WalkUpTo
+- uid: Transform
+  isExternal: true
+  name: Transform
+  nameWithType: Transform
+  fullName: Transform
+- uid: System.Action
+  commentId: T:System.Action
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.action
+  name: Action
+  nameWithType: Action
+  fullName: System.Action
+- uid: Characters.PlayerMover.IsWalkingUpTo*
+  commentId: Overload:Characters.PlayerMover.IsWalkingUpTo
+  href: Characters.PlayerMover.html#Characters_PlayerMover_IsWalkingUpTo_Transform_
+  name: IsWalkingUpTo
+  nameWithType: PlayerMover.IsWalkingUpTo
+  fullName: Characters.PlayerMover.IsWalkingUpTo
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: Characters.PlayerMover.FaceTowards*
+  commentId: Overload:Characters.PlayerMover.FaceTowards
+  href: Characters.PlayerMover.html#Characters_PlayerMover_FaceTowards_Vector2_
+  name: FaceTowards
+  nameWithType: PlayerMover.FaceTowards
+  fullName: Characters.PlayerMover.FaceTowards

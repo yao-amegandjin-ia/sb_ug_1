@@ -1,11 +1,12 @@
-// LogHelpers - small shared helpers for the clock and number formatting, so every log class does them the same way.
-
 using System;
 using System.Globalization;
 using UnityEngine;
 
 namespace DataLogging
 {
+    /// <summary>
+    /// Small shared helpers for the clock and number formatting, so every log class does them the same way.
+    /// </summary>
     internal static class LogHelpers
     {
         /// <summary>Seconds since the game started (real time, not paused by Time.timeScale).</summary>

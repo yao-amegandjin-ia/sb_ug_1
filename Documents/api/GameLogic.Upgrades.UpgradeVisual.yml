@@ -1,0 +1,129 @@
+### YamlMime:ManagedReference
+items:
+- uid: GameLogic.Upgrades.UpgradeVisual
+  commentId: T:GameLogic.Upgrades.UpgradeVisual
+  id: UpgradeVisual
+  parent: GameLogic.Upgrades
+  children:
+  - GameLogic.Upgrades.UpgradeVisual.IsOwned
+  langs:
+  - csharp
+  - vb
+  name: UpgradeVisual
+  nameWithType: UpgradeVisual
+  fullName: GameLogic.Upgrades.UpgradeVisual
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeVisual.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: UpgradeVisual
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeVisual.cs
+    startLine: 14
+  namespace: GameLogic.Upgrades
+  summary: >-
+    Shows things in the lab once an upgrade is bought, e.g. Flyer.png after Advertisements,
+
+    UpgradedWaitingArea.png after the Couch. Put it on an object in the Research_Lab scene that is ALWAYS active
+
+    (an empty "Upgrade Visuals" object is easiest), NOT on the sprite it hides, or it would switch itself off.
+  remarks: >-
+    It listens to UpgradeController.UpgradesChanged, which fires when something is bought in the shop, when a save
+
+    is loaded, when a new game clears the upgrades, and when a failed day is rolled back. So the sprite is always
+
+    right without anything else having to call it. One component per upgrade (add two for Flyer + Couch).
+  example: []
+  syntax:
+    content: 'public class UpgradeVisual : MonoBehaviour'
+    content.vb: Public Class UpgradeVisual Inherits MonoBehaviour
+  inheritance:
+  - System.Object
+- uid: GameLogic.Upgrades.UpgradeVisual.IsOwned
+  commentId: P:GameLogic.Upgrades.UpgradeVisual.IsOwned
+  id: IsOwned
+  parent: GameLogic.Upgrades.UpgradeVisual
+  langs:
+  - csharp
+  - vb
+  name: IsOwned
+  nameWithType: UpgradeVisual.IsOwned
+  fullName: GameLogic.Upgrades.UpgradeVisual.IsOwned
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeVisual.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: IsOwned
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Upgrades/UpgradeVisual.cs
+    startLine: 51
+  namespace: GameLogic.Upgrades
+  summary: True when the player owns at least Minimum Level of the upgrade.
+  example: []
+  syntax:
+    content: public bool IsOwned { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property IsOwned As Boolean
+  overload: GameLogic.Upgrades.UpgradeVisual.IsOwned*
+references:
+- uid: GameLogic.Upgrades
+  commentId: N:GameLogic.Upgrades
+  href: GameLogic.html
+  name: GameLogic.Upgrades
+  nameWithType: GameLogic.Upgrades
+  fullName: GameLogic.Upgrades
+  spec.csharp:
+  - uid: GameLogic
+    name: GameLogic
+    href: GameLogic.html
+  - name: .
+  - uid: GameLogic.Upgrades
+    name: Upgrades
+    href: GameLogic.Upgrades.html
+  spec.vb:
+  - uid: GameLogic
+    name: GameLogic
+    href: GameLogic.html
+  - name: .
+  - uid: GameLogic.Upgrades
+    name: Upgrades
+    href: GameLogic.Upgrades.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: GameLogic.Upgrades.UpgradeVisual.IsOwned*
+  commentId: Overload:GameLogic.Upgrades.UpgradeVisual.IsOwned
+  href: GameLogic.Upgrades.UpgradeVisual.html#GameLogic_Upgrades_UpgradeVisual_IsOwned
+  name: IsOwned
+  nameWithType: UpgradeVisual.IsOwned
+  fullName: GameLogic.Upgrades.UpgradeVisual.IsOwned
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean

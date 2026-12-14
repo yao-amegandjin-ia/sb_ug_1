@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class ResearchSession | Research Frenzy </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class ResearchSession | Research Frenzy ">
+      
+      <meta name="description" content="One research session: who, what was picked, how it was graded and what it will pay. A plain class (not a MonoBehaviour), it&#39;s only data that the ResearchController holds on to.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Research Frenzy">
+            Research Frenzy
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="GameLogic.ResearchSession">
+
+
+
+  <h1 id="GameLogic_ResearchSession" data-uid="GameLogic.ResearchSession" class="text-break">
+Class ResearchSession  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="GameLogic.html">GameLogic</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>One research session: who, what was picked, how it was graded and what it will pay.
+A plain class (not a MonoBehaviour), it's only data that the ResearchController holds on to.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class ResearchSession</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">ResearchSession</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+  <h2 id="GameLogic_ResearchSession_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>ResearchSession - one client working with one researcher, from MATCH until the player collects the result.
+ResearchController keeps one of these per client that is with a researcher (or waiting to be collected).
+The grade and the money are worked out when MATCH is pressed and kept here, so collecting later just pays
+what was already decided. The timer itself lives in ClientData (like the patience timer) and is ticked by Client.
+speed   -&gt; Duration: higher speed = shorter session
+quality -&gt; Reward:   higher quality = more money
+Speed uses ResearcherData.GetAdjustedDuration.
+Quality is NOT a straight multiplier: each level above 1 adds a bonus,
+set on FirmController as &quot;Quality Bonus Per Level&quot; (0.25): quality 1 = x1, 2 = x1.25, 3 = x1.5.</p>
+</div>
+
+
+  <h2 class="section" id="fields">Fields
+</h2>
+
+
+
+  <h3 id="GameLogic_ResearchSession_Approach" data-uid="GameLogic.ResearchSession.Approach">
+  Approach
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>step one pick</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ResearchApproach Approach</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="GameDataObjects.ResearchApproach.html">ResearchApproach</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="GameLogic_ResearchSession_BaseReward" data-uid="GameLogic.ResearchSession.BaseReward">
+  BaseReward
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>from the Match Rewards table, before quality</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int BaseReward</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="GameLogic_ResearchSession_Client" data-uid="GameLogic.ResearchSession.Client">
+  Client
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>the body in the lab (the client stands next to the researcher)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Client Client</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Clients.Client.html">Client</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="GameLogic_ResearchSession_Duration" data-uid="GameLogic.ResearchSession.Duration">
+  Duration
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>seconds, after speed</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float Duration</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="GameLogic_ResearchSession_Experience" data-uid="GameLogic.ResearchSession.Experience">
+  Experience
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>XP the researcher gets when it's collected.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Experience</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="GameLogic_ResearchSession_Grade" data-uid="GameLogic.ResearchSession.Grade">
+  Grade
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>graded at MATCH time</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MatchGrade Grade</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="GameLogic.MatchGrade.html">MatchGrade</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="GameLogic_ResearchSession_MethodologyId" data-uid="GameLogic.ResearchSession.MethodologyId">
+  MethodologyId
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>step two pick</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int MethodologyId</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="GameLogic_ResearchSession_Researcher" data-uid="GameLogic.ResearchSession.Researcher">
+  Researcher
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>the researcher's body. Can become null if they're removed</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Researcher Researcher</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Researchers.Researcher.html">Researcher</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="GameLogic_ResearchSession_ResearcherData" data-uid="GameLogic.ResearchSession.ResearcherData">
+  ResearcherData
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>kept separately so the data is still there if the body is gone</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ResearcherData ResearcherData</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Researchers.ResearcherData.html">ResearcherData</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="GameLogic_ResearchSession_Reward" data-uid="GameLogic.ResearchSession.Reward">
+  Reward
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>after quality. 0 stays 0, so a wrong match still pays nothing</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Reward</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="GameLogic_ResearchSession_DurationFor_" data-uid="GameLogic.ResearchSession.DurationFor*"></a>
+
+  <h3 id="GameLogic_ResearchSession_DurationFor_Researchers_ResearcherData_System_Single_" data-uid="GameLogic.ResearchSession.DurationFor(Researchers.ResearcherData,System.Single)">
+  DurationFor(ResearcherData, float)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>How long a session with this researcher lasts. baseSeconds is FirmController's &quot;Base Research Seconds&quot; (20).
+ResearcherData.GetAdjustedDuration divides by speed: speed 1 = 20s, speed 2 = 10s, speed 3 = about 6.7s.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static float DurationFor(ResearcherData researcher, float baseSeconds)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>researcher</code> <a class="xref" href="Researchers.ResearcherData.html">ResearcherData</a></dt>
+    <dd></dd>
+    <dt><code>baseSeconds</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_ResearchSession_QualityMultiplier_" data-uid="GameLogic.ResearchSession.QualityMultiplier*"></a>
+
+  <h3 id="GameLogic_ResearchSession_QualityMultiplier_Researchers_ResearcherData_System_Single_" data-uid="GameLogic.ResearchSession.QualityMultiplier(Researchers.ResearcherData,System.Single)">
+  QualityMultiplier(ResearcherData, float)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>How much the researcher's quality multiplies the money: 1 + bonusPerLevel for every level above 1.
+With bonusPerLevel 0.25: quality 1 = 1, quality 2 = 1.25, quality 3 = 1.5.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static float QualityMultiplier(ResearcherData researcher, float bonusPerLevel)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>researcher</code> <a class="xref" href="Researchers.ResearcherData.html">ResearcherData</a></dt>
+    <dd></dd>
+    <dt><code>bonusPerLevel</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="GameLogic_ResearchSession_RewardFor_" data-uid="GameLogic.ResearchSession.RewardFor*"></a>
+
+  <h3 id="GameLogic_ResearchSession_RewardFor_System_Int32_System_Single_" data-uid="GameLogic.ResearchSession.RewardFor(System.Int32,System.Single)">
+  RewardFor(int, float)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The money for a match after quality, rounded to whole dollars. $100 at quality 2 = $125, at quality 3 = $150.
+0 stays 0, so a wrong match still pays nothing.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static int RewardFor(int baseReward, float qualityMultiplier)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>baseReward</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>qualityMultiplier</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

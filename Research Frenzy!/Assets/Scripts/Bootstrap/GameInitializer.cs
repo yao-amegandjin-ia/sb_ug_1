@@ -18,10 +18,17 @@ namespace Bootstrap
     /// </summary>
     public class GameInitializer : MonoBehaviour
     {
+        /// <summary>Which save system GameInitializer builds at startup.</summary>
         public enum SaveBackend
         {
-            Local,   // a JSON file in the Editor / desktop, the browser's localStorage in WebGL (LocalSaveSystem)
-            Api      // the save API (SaveSystem). Falls back to Local if it can't be reached
+            /// <summary>
+            /// a JSON file in the Editor / desktop, the browser's localStorage in WebGL (LocalSaveSystem)
+            /// </summary>
+            Local,
+            /// <summary>
+            /// the save API (SaveSystem). Falls back to Local if it can't be reached
+            /// </summary>
+            Api
         }
 
         [Header("Saving")]

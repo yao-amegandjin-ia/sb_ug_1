@@ -1,17 +1,20 @@
-// QuizConfig - turns ResearchFrenzyQuizzes.csv into the list of QuizQuestion the quizzes use.
-//
-// Columns: ID, Quiz (Mid or Post), Question, A, B, C, D, Answer (the letter of the right option).
-// Empty option cells are skipped, so a question can have 2 or 3 options too.
-// Plain C# like the other parsers: QuizLibrary reads the file and keeps the questions.
-
 using System.Collections.Generic;
 using GameDataObjects;
 using Interfaces;
 
 namespace Config
 {
+    /// <summary>
+    /// Turns ResearchFrenzyQuizzes.csv into the list of QuizQuestion the quizzes use.
+    /// </summary>
+    /// <remarks>
+    /// Columns: ID, Quiz (Mid or Post), Question, A, B, C, D, Answer (the letter of the right option).
+    /// Empty option cells are skipped, so a question can have 2 or 3 options too.
+    /// Plain C# like the other parsers: QuizLibrary reads the file and keeps the questions.
+    /// </remarks>
     public static class QuizConfig
     {
+        /// <summary>The CSV file name in Resources/Config.</summary>
         public const string FileName = "ResearchFrenzyQuizzes.csv";
 
         static readonly string[] OptionLetters = { "A", "B", "C", "D" };

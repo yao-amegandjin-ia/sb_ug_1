@@ -1,10 +1,3 @@
-// PreviousSessionCheck - handles a session that never ended properly (the tab was killed, the game crashed,
-// the power went out). Nothing can be logged at that moment, so the next time the game starts, GameLog calls
-// this to add a "session_interrupted" line to the end of the old session's file.
-//
-// ===== WITH AN API OR DATABASE =====
-// The server could do this itself: any session with no session_end after a while counts as interrupted.
-
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -14,8 +7,18 @@ using UnityEngine;
 
 namespace DataLogging
 {
+    /// <summary>
+    /// Handles a session that never ended properly (the tab was killed, the game crashed,
+    /// the power went out). Nothing can be logged at that moment, so the next time the game starts, GameLog calls
+    /// this to add a "session_interrupted" line to the end of the old session's file.
+    /// </summary>
+    /// <remarks>
+    /// ===== WITH AN API OR DATABASE =====
+    /// The server could do this itself: any session with no session_end after a while counts as interrupted.
+    /// </remarks>
     internal static class PreviousSessionCheck
     {
+        /// <summary>Writes a session_interrupted line for a session that never wrote session_end.</summary>
         public static void MarkInterrupted(IDataLogSink sink, string oldSessionId, string playerId)
         {
             try

@@ -1,18 +1,20 @@
-// HireTab - the shop's hire tab. goes on the ShopUI object next to the ShopScreen.
-// one ResearcherCard.uxml per researcher the FirmController says can be hired.
-// HIRE asks the FirmController to put them in a cubicle. the screen stays open and the list rebuilds without them.
-
 using Researchers;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace UI
 {
+    /// <summary>
+    /// The shop's hire tab. goes on the ShopUI object next to the ShopScreen.
+    /// one ResearcherCard.uxml per researcher the FirmController says can be hired.
+    /// HIRE asks the FirmController to put them in a cubicle. the screen stays open and the list rebuilds without them.
+    /// </summary>
     public class HireTab : ShopTab
     {
         // drag ResearcherCard.uxml in here (UI/Researcher Hire Screen)
         [SerializeField] private VisualTreeAsset researcherCard;
 
+        /// <inheritdoc/>
         public override void Fill(VisualElement list)
         {
             if (!Firm) return;

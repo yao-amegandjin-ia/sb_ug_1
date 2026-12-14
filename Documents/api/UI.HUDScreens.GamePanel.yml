@@ -1,0 +1,674 @@
+### YamlMime:ManagedReference
+items:
+- uid: UI.HUDScreens.GamePanel
+  commentId: T:UI.HUDScreens.GamePanel
+  id: GamePanel
+  parent: UI.HUDScreens
+  children:
+  - UI.HUDScreens.GamePanel.BindPanel(VisualElement)
+  - UI.HUDScreens.GamePanel.Close
+  - UI.HUDScreens.GamePanel.IsOpen
+  - UI.HUDScreens.GamePanel.OnBind(VisualElement)
+  - UI.HUDScreens.GamePanel.OnDisable
+  - UI.HUDScreens.GamePanel.OnHidden
+  - UI.HUDScreens.GamePanel.OnShown
+  - UI.HUDScreens.GamePanel.Panel
+  - UI.HUDScreens.GamePanel.PanelName
+  - UI.HUDScreens.GamePanel.PausesGame
+  - UI.HUDScreens.GamePanel.Show
+  langs:
+  - csharp
+  - vb
+  name: GamePanel
+  nameWithType: GamePanel
+  fullName: UI.HUDScreens.GamePanel
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/GamePanel.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: GamePanel
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/GamePanel.cs
+    startLine: 57
+  namespace: UI.HUDScreens
+  summary: One panel of GameUI.uxml that opens and closes. See the notes at the top of this file.
+  remarks: >-
+    GameUIPart and GamePanel - the base classes for the scripts on the GameUI object (HUD, codex, day summary, quiz...).
+
+    They do for GameUI.uxml what ModalScreen does for the popups: look things up with a warning instead of a
+
+    NullReferenceException, hook up buttons, and (GamePanel) open and close a panel with the "hidden" USS class.
+
+      GameUIPart  anything that reads GameUI.uxml: Find&lt;T&gt;(name), HookButton(name, onClick). The HUD uses only this.
+      GamePanel   a part that is ONE panel you can open and close (the codex, the quiz, the game over screen...).
+                  Give it the panel's element name (PanelName), and it handles IsOpen, Show(), Close() and the
+                  "hidden" class. Panels that pause the game while open (help, timer options, sound) say so with
+                  PausesGame, and the pausing is shared, so two paused panels can't unfreeze the game early.
+
+    GameUIPanel calls Bind(root) once the PanelRenderer has built the UI (and again if it rebuilds it).
+
+    A panel can be opened before that (IsOpen is remembered), and it appears as soon as the UI is there.
+  example: []
+  syntax:
+    content: 'public abstract class GamePanel : GameUIPart, IGameUIPart'
+    content.vb: Public MustInherit Class GamePanel Inherits GameUIPart Implements IGameUIPart
+  inheritance:
+  - System.Object
+  - UI.HUDScreens.GameUIPart
+  derivedClasses:
+  - UI.HUDScreens.CodexPanel
+  - UI.HUDScreens.DaySummary
+  - UI.HUDScreens.FinalScreen
+  - UI.HUDScreens.GameOverScreen
+  - UI.HUDScreens.GameSummaryScreen
+  - UI.HUDScreens.HelpPanel
+  - UI.HUDScreens.ManageFirmPanel
+  - UI.HUDScreens.QuizScreen
+  - UI.HUDScreens.SoundPanel
+  - UI.HUDScreens.StartScreen
+  - UI.HUDScreens.TimerOptionsPanel
+  implements:
+  - UI.HUDScreens.IGameUIPart
+  inheritedMembers:
+  - UI.HUDScreens.GameUIPart.Root
+  - UI.HUDScreens.GameUIPart.Bind(VisualElement)
+  - UI.HUDScreens.GameUIPart.Find``1(System.String)
+  - UI.HUDScreens.GameUIPart.HookButton(System.String,System.Action)
+- uid: UI.HUDScreens.GamePanel.PanelName
+  commentId: P:UI.HUDScreens.GamePanel.PanelName
+  id: PanelName
+  parent: UI.HUDScreens.GamePanel
+  langs:
+  - csharp
+  - vb
+  name: PanelName
+  nameWithType: GamePanel.PanelName
+  fullName: UI.HUDScreens.GamePanel.PanelName
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/GamePanel.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: PanelName
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/GamePanel.cs
+    startLine: 71
+  namespace: UI.HUDScreens
+  summary: The name of this panel's element in GameUI.uxml, e.g. "codex".
+  example: []
+  syntax:
+    content: protected abstract string PanelName { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Protected MustOverride ReadOnly Property PanelName As String
+  overload: UI.HUDScreens.GamePanel.PanelName*
+- uid: UI.HUDScreens.GamePanel.PausesGame
+  commentId: P:UI.HUDScreens.GamePanel.PausesGame
+  id: PausesGame
+  parent: UI.HUDScreens.GamePanel
+  langs:
+  - csharp
+  - vb
+  name: PausesGame
+  nameWithType: GamePanel.PausesGame
+  fullName: UI.HUDScreens.GamePanel.PausesGame
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/GamePanel.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: PausesGame
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/GamePanel.cs
+    startLine: 74
+  namespace: UI.HUDScreens
+  summary: 'True: the game is paused (Time.timeScale = 0) while this panel is open.'
+  example: []
+  syntax:
+    content: protected virtual bool PausesGame { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Protected Overridable ReadOnly Property PausesGame As Boolean
+  overload: UI.HUDScreens.GamePanel.PausesGame*
+- uid: UI.HUDScreens.GamePanel.Panel
+  commentId: P:UI.HUDScreens.GamePanel.Panel
+  id: Panel
+  parent: UI.HUDScreens.GamePanel
+  langs:
+  - csharp
+  - vb
+  name: Panel
+  nameWithType: GamePanel.Panel
+  fullName: UI.HUDScreens.GamePanel.Panel
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/GamePanel.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Panel
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/GamePanel.cs
+    startLine: 77
+  namespace: UI.HUDScreens
+  summary: The panel's element. Null until the UI has loaded (or if the UXML doesn't have it).
+  example: []
+  syntax:
+    content: protected VisualElement Panel { get; }
+    parameters: []
+    return:
+      type: VisualElement
+    content.vb: Protected Property Panel As VisualElement
+  overload: UI.HUDScreens.GamePanel.Panel*
+- uid: UI.HUDScreens.GamePanel.IsOpen
+  commentId: P:UI.HUDScreens.GamePanel.IsOpen
+  id: IsOpen
+  parent: UI.HUDScreens.GamePanel
+  langs:
+  - csharp
+  - vb
+  name: IsOpen
+  nameWithType: GamePanel.IsOpen
+  fullName: UI.HUDScreens.GamePanel.IsOpen
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/GamePanel.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: IsOpen
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/GamePanel.cs
+    startLine: 80
+  namespace: UI.HUDScreens
+  summary: True while the panel is open.
+  example: []
+  syntax:
+    content: public bool IsOpen { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public Property IsOpen As Boolean
+  overload: UI.HUDScreens.GamePanel.IsOpen*
+- uid: UI.HUDScreens.GamePanel.OnBind(VisualElement)
+  commentId: M:UI.HUDScreens.GamePanel.OnBind(VisualElement)
+  id: OnBind(VisualElement)
+  parent: UI.HUDScreens.GamePanel
+  langs:
+  - csharp
+  - vb
+  name: OnBind(VisualElement)
+  nameWithType: GamePanel.OnBind(VisualElement)
+  fullName: UI.HUDScreens.GamePanel.OnBind(VisualElement)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/GamePanel.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: OnBind
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/GamePanel.cs
+    startLine: 83
+  namespace: UI.HUDScreens
+  summary: Look up elements and hook up buttons here. Root is already set.
+  example: []
+  syntax:
+    content: protected override sealed void OnBind(VisualElement root)
+    parameters:
+    - id: root
+      type: VisualElement
+    content.vb: Protected NotOverridable Overrides Sub OnBind(root As VisualElement)
+  overridden: UI.HUDScreens.GameUIPart.OnBind(VisualElement)
+  overload: UI.HUDScreens.GamePanel.OnBind*
+- uid: UI.HUDScreens.GamePanel.BindPanel(VisualElement)
+  commentId: M:UI.HUDScreens.GamePanel.BindPanel(VisualElement)
+  id: BindPanel(VisualElement)
+  parent: UI.HUDScreens.GamePanel
+  langs:
+  - csharp
+  - vb
+  name: BindPanel(VisualElement)
+  nameWithType: GamePanel.BindPanel(VisualElement)
+  fullName: UI.HUDScreens.GamePanel.BindPanel(VisualElement)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/GamePanel.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: BindPanel
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/GamePanel.cs
+    startLine: 98
+  namespace: UI.HUDScreens
+  summary: Look up the panel's elements and hook up its buttons. Panel and Root are already set.
+  example: []
+  syntax:
+    content: protected abstract void BindPanel(VisualElement root)
+    parameters:
+    - id: root
+      type: VisualElement
+    content.vb: Protected MustOverride Sub BindPanel(root As VisualElement)
+  overload: UI.HUDScreens.GamePanel.BindPanel*
+- uid: UI.HUDScreens.GamePanel.OnShown
+  commentId: M:UI.HUDScreens.GamePanel.OnShown
+  id: OnShown
+  parent: UI.HUDScreens.GamePanel
+  langs:
+  - csharp
+  - vb
+  name: OnShown()
+  nameWithType: GamePanel.OnShown()
+  fullName: UI.HUDScreens.GamePanel.OnShown()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/GamePanel.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: OnShown
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/GamePanel.cs
+    startLine: 101
+  namespace: UI.HUDScreens
+  summary: The panel just opened (or the UI reloaded while it was open). Fill in what it shows here.
+  example: []
+  syntax:
+    content: protected virtual void OnShown()
+    content.vb: Protected Overridable Sub OnShown()
+  overload: UI.HUDScreens.GamePanel.OnShown*
+- uid: UI.HUDScreens.GamePanel.OnHidden
+  commentId: M:UI.HUDScreens.GamePanel.OnHidden
+  id: OnHidden
+  parent: UI.HUDScreens.GamePanel
+  langs:
+  - csharp
+  - vb
+  name: OnHidden()
+  nameWithType: GamePanel.OnHidden()
+  fullName: UI.HUDScreens.GamePanel.OnHidden()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/GamePanel.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: OnHidden
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/GamePanel.cs
+    startLine: 104
+  namespace: UI.HUDScreens
+  summary: The panel just closed. Forget whatever it was showing here.
+  example: []
+  syntax:
+    content: protected virtual void OnHidden()
+    content.vb: Protected Overridable Sub OnHidden()
+  overload: UI.HUDScreens.GamePanel.OnHidden*
+- uid: UI.HUDScreens.GamePanel.Show
+  commentId: M:UI.HUDScreens.GamePanel.Show
+  id: Show
+  parent: UI.HUDScreens.GamePanel
+  langs:
+  - csharp
+  - vb
+  name: Show()
+  nameWithType: GamePanel.Show()
+  fullName: UI.HUDScreens.GamePanel.Show()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/GamePanel.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Show
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/GamePanel.cs
+    startLine: 110
+  namespace: UI.HUDScreens
+  summary: >-
+    Opens the panel and fills it (OnShown). Each panel wraps this in its own public Open or Show, so callers
+
+    have to pass what the panel needs. Calling it again while open fills the panel again.
+  example: []
+  syntax:
+    content: protected void Show()
+    content.vb: Protected Sub Show()
+  overload: UI.HUDScreens.GamePanel.Show*
+- uid: UI.HUDScreens.GamePanel.Close
+  commentId: M:UI.HUDScreens.GamePanel.Close
+  id: Close
+  parent: UI.HUDScreens.GamePanel
+  langs:
+  - csharp
+  - vb
+  name: Close()
+  nameWithType: GamePanel.Close()
+  fullName: UI.HUDScreens.GamePanel.Close()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/GamePanel.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Close
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/GamePanel.cs
+    startLine: 120
+  namespace: UI.HUDScreens
+  summary: Hides the panel. Does nothing if it's already closed.
+  example: []
+  syntax:
+    content: public void Close()
+    content.vb: Public Sub Close()
+  overload: UI.HUDScreens.GamePanel.Close*
+- uid: UI.HUDScreens.GamePanel.OnDisable
+  commentId: M:UI.HUDScreens.GamePanel.OnDisable
+  id: OnDisable
+  parent: UI.HUDScreens.GamePanel
+  langs:
+  - csharp
+  - vb
+  name: OnDisable()
+  nameWithType: GamePanel.OnDisable()
+  fullName: UI.HUDScreens.GamePanel.OnDisable()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/GamePanel.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: OnDisable
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/GamePanel.cs
+    startLine: 131
+  namespace: UI.HUDScreens
+  summary: Unpauses the game if the UI is unloaded while a pausing panel is open.
+  example: []
+  syntax:
+    content: protected virtual void OnDisable()
+    content.vb: Protected Overridable Sub OnDisable()
+  overload: UI.HUDScreens.GamePanel.OnDisable*
+references:
+- uid: UI.HUDScreens
+  commentId: N:UI.HUDScreens
+  href: UI.html
+  name: UI.HUDScreens
+  nameWithType: UI.HUDScreens
+  fullName: UI.HUDScreens
+  spec.csharp:
+  - uid: UI
+    name: UI
+    href: UI.html
+  - name: .
+  - uid: UI.HUDScreens
+    name: HUDScreens
+    href: UI.HUDScreens.html
+  spec.vb:
+  - uid: UI
+    name: UI
+    href: UI.html
+  - name: .
+  - uid: UI.HUDScreens
+    name: HUDScreens
+    href: UI.HUDScreens.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: UI.HUDScreens.GameUIPart
+  commentId: T:UI.HUDScreens.GameUIPart
+  parent: UI.HUDScreens
+  href: UI.HUDScreens.GameUIPart.html
+  name: GameUIPart
+  nameWithType: GameUIPart
+  fullName: UI.HUDScreens.GameUIPart
+- uid: UI.HUDScreens.IGameUIPart
+  commentId: T:UI.HUDScreens.IGameUIPart
+  parent: UI.HUDScreens
+  href: UI.HUDScreens.IGameUIPart.html
+  name: IGameUIPart
+  nameWithType: IGameUIPart
+  fullName: UI.HUDScreens.IGameUIPart
+- uid: UI.HUDScreens.GameUIPart.Root
+  commentId: P:UI.HUDScreens.GameUIPart.Root
+  parent: UI.HUDScreens.GameUIPart
+  href: UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_Root
+  name: Root
+  nameWithType: GameUIPart.Root
+  fullName: UI.HUDScreens.GameUIPart.Root
+- uid: UI.HUDScreens.GameUIPart.Bind(VisualElement)
+  commentId: M:UI.HUDScreens.GameUIPart.Bind(VisualElement)
+  parent: UI.HUDScreens.GameUIPart
+  isExternal: true
+  href: UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_Bind_VisualElement_
+  name: Bind(VisualElement)
+  nameWithType: GameUIPart.Bind(VisualElement)
+  fullName: UI.HUDScreens.GameUIPart.Bind(VisualElement)
+  spec.csharp:
+  - uid: UI.HUDScreens.GameUIPart.Bind(VisualElement)
+    name: Bind
+    href: UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_Bind_VisualElement_
+  - name: (
+  - uid: VisualElement
+    name: VisualElement
+    isExternal: true
+  - name: )
+  spec.vb:
+  - uid: UI.HUDScreens.GameUIPart.Bind(VisualElement)
+    name: Bind
+    href: UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_Bind_VisualElement_
+  - name: (
+  - uid: VisualElement
+    name: VisualElement
+    isExternal: true
+  - name: )
+- uid: UI.HUDScreens.GameUIPart.Find``1(System.String)
+  commentId: M:UI.HUDScreens.GameUIPart.Find``1(System.String)
+  parent: UI.HUDScreens.GameUIPart
+  isExternal: true
+  href: UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_Find__1_System_String_
+  name: Find<T>(string)
+  nameWithType: GameUIPart.Find<T>(string)
+  fullName: UI.HUDScreens.GameUIPart.Find<T>(string)
+  nameWithType.vb: GameUIPart.Find(Of T)(String)
+  fullName.vb: UI.HUDScreens.GameUIPart.Find(Of T)(String)
+  name.vb: Find(Of T)(String)
+  spec.csharp:
+  - uid: UI.HUDScreens.GameUIPart.Find``1(System.String)
+    name: Find
+    href: UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_Find__1_System_String_
+  - name: <
+  - name: T
+  - name: '>'
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: UI.HUDScreens.GameUIPart.Find``1(System.String)
+    name: Find
+    href: UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_Find__1_System_String_
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: UI.HUDScreens.GameUIPart.HookButton(System.String,System.Action)
+  commentId: M:UI.HUDScreens.GameUIPart.HookButton(System.String,System.Action)
+  parent: UI.HUDScreens.GameUIPart
+  isExternal: true
+  href: UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_HookButton_System_String_System_Action_
+  name: HookButton(string, Action)
+  nameWithType: GameUIPart.HookButton(string, Action)
+  fullName: UI.HUDScreens.GameUIPart.HookButton(string, System.Action)
+  nameWithType.vb: GameUIPart.HookButton(String, Action)
+  fullName.vb: UI.HUDScreens.GameUIPart.HookButton(String, System.Action)
+  name.vb: HookButton(String, Action)
+  spec.csharp:
+  - uid: UI.HUDScreens.GameUIPart.HookButton(System.String,System.Action)
+    name: HookButton
+    href: UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_HookButton_System_String_System_Action_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Action
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action
+  - name: )
+  spec.vb:
+  - uid: UI.HUDScreens.GameUIPart.HookButton(System.String,System.Action)
+    name: HookButton
+    href: UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_HookButton_System_String_System_Action_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Action
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: UI.HUDScreens.GamePanel.PanelName*
+  commentId: Overload:UI.HUDScreens.GamePanel.PanelName
+  href: UI.HUDScreens.GamePanel.html#UI_HUDScreens_GamePanel_PanelName
+  name: PanelName
+  nameWithType: GamePanel.PanelName
+  fullName: UI.HUDScreens.GamePanel.PanelName
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: UI.HUDScreens.GamePanel.PausesGame*
+  commentId: Overload:UI.HUDScreens.GamePanel.PausesGame
+  href: UI.HUDScreens.GamePanel.html#UI_HUDScreens_GamePanel_PausesGame
+  name: PausesGame
+  nameWithType: GamePanel.PausesGame
+  fullName: UI.HUDScreens.GamePanel.PausesGame
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: UI.HUDScreens.GamePanel.Panel*
+  commentId: Overload:UI.HUDScreens.GamePanel.Panel
+  href: UI.HUDScreens.GamePanel.html#UI_HUDScreens_GamePanel_Panel
+  name: Panel
+  nameWithType: GamePanel.Panel
+  fullName: UI.HUDScreens.GamePanel.Panel
+- uid: VisualElement
+  isExternal: true
+  name: VisualElement
+  nameWithType: VisualElement
+  fullName: VisualElement
+- uid: UI.HUDScreens.GamePanel.IsOpen*
+  commentId: Overload:UI.HUDScreens.GamePanel.IsOpen
+  href: UI.HUDScreens.GamePanel.html#UI_HUDScreens_GamePanel_IsOpen
+  name: IsOpen
+  nameWithType: GamePanel.IsOpen
+  fullName: UI.HUDScreens.GamePanel.IsOpen
+- uid: UI.HUDScreens.GameUIPart.OnBind(VisualElement)
+  commentId: M:UI.HUDScreens.GameUIPart.OnBind(VisualElement)
+  parent: UI.HUDScreens.GameUIPart
+  isExternal: true
+  href: UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_OnBind_VisualElement_
+  name: OnBind(VisualElement)
+  nameWithType: GameUIPart.OnBind(VisualElement)
+  fullName: UI.HUDScreens.GameUIPart.OnBind(VisualElement)
+  spec.csharp:
+  - uid: UI.HUDScreens.GameUIPart.OnBind(VisualElement)
+    name: OnBind
+    href: UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_OnBind_VisualElement_
+  - name: (
+  - uid: VisualElement
+    name: VisualElement
+    isExternal: true
+  - name: )
+  spec.vb:
+  - uid: UI.HUDScreens.GameUIPart.OnBind(VisualElement)
+    name: OnBind
+    href: UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_OnBind_VisualElement_
+  - name: (
+  - uid: VisualElement
+    name: VisualElement
+    isExternal: true
+  - name: )
+- uid: UI.HUDScreens.GamePanel.OnBind*
+  commentId: Overload:UI.HUDScreens.GamePanel.OnBind
+  href: UI.HUDScreens.GamePanel.html#UI_HUDScreens_GamePanel_OnBind_VisualElement_
+  name: OnBind
+  nameWithType: GamePanel.OnBind
+  fullName: UI.HUDScreens.GamePanel.OnBind
+- uid: UI.HUDScreens.GamePanel.BindPanel*
+  commentId: Overload:UI.HUDScreens.GamePanel.BindPanel
+  href: UI.HUDScreens.GamePanel.html#UI_HUDScreens_GamePanel_BindPanel_VisualElement_
+  name: BindPanel
+  nameWithType: GamePanel.BindPanel
+  fullName: UI.HUDScreens.GamePanel.BindPanel
+- uid: UI.HUDScreens.GamePanel.OnShown*
+  commentId: Overload:UI.HUDScreens.GamePanel.OnShown
+  href: UI.HUDScreens.GamePanel.html#UI_HUDScreens_GamePanel_OnShown
+  name: OnShown
+  nameWithType: GamePanel.OnShown
+  fullName: UI.HUDScreens.GamePanel.OnShown
+- uid: UI.HUDScreens.GamePanel.OnHidden*
+  commentId: Overload:UI.HUDScreens.GamePanel.OnHidden
+  href: UI.HUDScreens.GamePanel.html#UI_HUDScreens_GamePanel_OnHidden
+  name: OnHidden
+  nameWithType: GamePanel.OnHidden
+  fullName: UI.HUDScreens.GamePanel.OnHidden
+- uid: UI.HUDScreens.GamePanel.Show*
+  commentId: Overload:UI.HUDScreens.GamePanel.Show
+  href: UI.HUDScreens.GamePanel.html#UI_HUDScreens_GamePanel_Show
+  name: Show
+  nameWithType: GamePanel.Show
+  fullName: UI.HUDScreens.GamePanel.Show
+- uid: UI.HUDScreens.GamePanel.Close*
+  commentId: Overload:UI.HUDScreens.GamePanel.Close
+  href: UI.HUDScreens.GamePanel.html#UI_HUDScreens_GamePanel_Close
+  name: Close
+  nameWithType: GamePanel.Close
+  fullName: UI.HUDScreens.GamePanel.Close
+- uid: UI.HUDScreens.GamePanel.OnDisable*
+  commentId: Overload:UI.HUDScreens.GamePanel.OnDisable
+  href: UI.HUDScreens.GamePanel.html#UI_HUDScreens_GamePanel_OnDisable
+  name: OnDisable
+  nameWithType: GamePanel.OnDisable
+  fullName: UI.HUDScreens.GamePanel.OnDisable

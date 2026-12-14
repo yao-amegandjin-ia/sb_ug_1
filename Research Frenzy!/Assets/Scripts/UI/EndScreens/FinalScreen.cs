@@ -1,19 +1,21 @@
-// FinalScreen - goes on the GameUI object. Its elements are in GameUI.uxml ("final-screen").
-// The very last screen, after the game summary: a title, some text tying back to the game, a hyperlink,
-// and LEAVE / PLAY AGAIN at the bottom.
-//
-// EVERYTHING ON IT IS SET ON THIS COMPONENT'S INSPECTOR: the title, the text, the link's words and address,
-// and the two button names. Change them there (even in Play mode: OnValidate shows the change straight away).
-//
-// The link uses Application.OpenURL, which opens a new browser tab in a WebGL build (and the default browser on
-// desktop). The buttons only fire events; UIInitializer logs them and leaves / starts again.
-
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace UI.HUDScreens
 {
+    /// <summary>
+    /// Goes on the GameUI object. Its elements are in GameUI.uxml ("final-screen").
+    /// The very last screen, after the game summary: a title, some text tying back to the game, a hyperlink,
+    /// and LEAVE / PLAY AGAIN at the bottom.
+    /// </summary>
+    /// <remarks>
+    /// EVERYTHING ON IT IS SET ON THIS COMPONENT'S INSPECTOR: the title, the text, the link's words and address,
+    /// and the two button names. Change them there (even in Play mode: OnValidate shows the change straight away).
+    ///
+    /// The link uses Application.OpenURL, which opens a new browser tab in a WebGL build (and the default browser on
+    /// desktop). The buttons only fire events; UIInitializer logs them and leaves / starts again.
+    /// </remarks>
     public class FinalScreen : GamePanel
     {
         [Header("Text (change it here)")]
@@ -42,6 +44,7 @@ namespace UI.HUDScreens
         /// <summary>PLAY AGAIN was pressed.</summary>
         public event Action PlayAgainClicked;
 
+        /// <summary>The page opened by the Leave button.</summary>
         public string LeaveUrl => leaveUrl;
 
         Label titleLabel;
@@ -50,8 +53,10 @@ namespace UI.HUDScreens
         Button leaveButton;
         Button playAgainButton;
 
+        /// <inheritdoc/>
         protected override string PanelName => "final-screen";
 
+        /// <inheritdoc/>
         protected override void BindPanel(VisualElement root)
         {
             titleLabel = Find<Label>("final-title");
@@ -68,8 +73,10 @@ namespace UI.HUDScreens
             if (Panel != null) ApplyText();
         }
 
+        /// <summary>Shows the final screen.</summary>
         public void Open() => Show();
 
+        /// <inheritdoc/>
         protected override void OnShown() => ApplyText();
 
         void ApplyText()

@@ -1,13 +1,3 @@
-// ResearchSession - one client working with one researcher, from MATCH until the player collects the result.
-// ResearchController keeps one of these per client that is with a researcher (or waiting to be collected).
-// The grade and the money are worked out when MATCH is pressed and kept here, so collecting later just pays
-// what was already decided. The timer itself lives in ClientData (like the patience timer) and is ticked by Client.
-//   speed   -> Duration: higher speed = shorter session
-//   quality -> Reward:   higher quality = more money
-// Speed uses ResearcherData.GetAdjustedDuration.
-// Quality is NOT a straight multiplier: each level above 1 adds a bonus,
-// set on FirmController as "Quality Bonus Per Level" (0.25): quality 1 = x1, 2 = x1.25, 3 = x1.5.
-
 using GameDataObjects;
 using Researchers;
 using UnityEngine;
@@ -19,17 +9,56 @@ namespace GameLogic
     /// One research session: who, what was picked, how it was graded and what it will pay.
     /// A plain class (not a MonoBehaviour), it's only data that the ResearchController holds on to.
     /// </summary>
+    /// <remarks>
+    /// ResearchSession - one client working with one researcher, from MATCH until the player collects the result.
+    /// ResearchController keeps one of these per client that is with a researcher (or waiting to be collected).
+    /// The grade and the money are worked out when MATCH is pressed and kept here, so collecting later just pays
+    /// what was already decided. The timer itself lives in ClientData (like the patience timer) and is ticked by Client.
+    ///   speed   -&gt; Duration: higher speed = shorter session
+    ///   quality -&gt; Reward:   higher quality = more money
+    /// Speed uses ResearcherData.GetAdjustedDuration.
+    /// Quality is NOT a straight multiplier: each level above 1 adds a bonus,
+    /// set on FirmController as "Quality Bonus Per Level" (0.25): quality 1 = x1, 2 = x1.25, 3 = x1.5.
+    /// </remarks>
     public class ResearchSession
     {
-        public Client Client;                 // the body in the lab (the client stands next to the researcher)
-        public Researcher Researcher;         // the researcher's body. Can become null if they're removed
-        public ResearcherData ResearcherData; // kept separately so the data is still there if the body is gone
-        public ResearchApproach Approach;     // step one pick
-        public int MethodologyId;             // step two pick
-        public MatchGrade Grade;              // graded at MATCH time
-        public int BaseReward;                // from the Match Rewards table, before quality
-        public int Reward;                    // after quality. 0 stays 0, so a wrong match still pays nothing
-        public float Duration;                // seconds, after speed
+        /// <summary>
+        /// the body in the lab (the client stands next to the researcher)
+        /// </summary>
+        public Client Client;
+        /// <summary>
+        /// the researcher's body. Can become null if they're removed
+        /// </summary>
+        public Researcher Researcher;
+        /// <summary>
+        /// kept separately so the data is still there if the body is gone
+        /// </summary>
+        public ResearcherData ResearcherData;
+        /// <summary>
+        /// step one pick
+        /// </summary>
+        public ResearchApproach Approach;
+        /// <summary>
+        /// step two pick
+        /// </summary>
+        public int MethodologyId;
+        /// <summary>
+        /// graded at MATCH time
+        /// </summary>
+        public MatchGrade Grade;
+        /// <summary>
+        /// from the Match Rewards table, before quality
+        /// </summary>
+        public int BaseReward;
+        /// <summary>
+        /// after quality. 0 stays 0, so a wrong match still pays nothing
+        /// </summary>
+        public int Reward;
+        /// <summary>
+        /// seconds, after speed
+        /// </summary>
+        public float Duration;
+        /// <summary>XP the researcher gets when it's collected.</summary>
         public int Experience;
 
         /// <summary>

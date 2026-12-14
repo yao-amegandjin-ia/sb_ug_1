@@ -1,0 +1,500 @@
+### YamlMime:TableOfContent
+items:
+- uid: Bootstrap
+  name: Bootstrap
+  type: Namespace
+  items:
+  - uid: Bootstrap.BaseSaveSystem
+    name: BaseSaveSystem
+    type: Class
+  - uid: Bootstrap.BrowserSaveStorage
+    name: BrowserSaveStorage
+    type: Class
+  - uid: Bootstrap.DataManager
+    name: DataManager
+    type: Class
+  - uid: Bootstrap.DayStartSnapshot
+    name: DayStartSnapshot
+    type: Class
+  - uid: Bootstrap.FileSaveStorage
+    name: FileSaveStorage
+    type: Class
+  - uid: Bootstrap.ForceBootstrapEntry
+    name: ForceBootstrapEntry
+    type: Class
+  - uid: Bootstrap.GameInitializer
+    name: GameInitializer
+    type: Class
+  - uid: Bootstrap.GameInitializer.SaveBackend
+    name: GameInitializer.SaveBackend
+    type: Enum
+  - uid: Bootstrap.GameSystems
+    name: GameSystems
+    type: Class
+  - uid: Bootstrap.ISaveStorage
+    name: ISaveStorage
+    type: Interface
+  - uid: Bootstrap.LocalSaveSystem
+    name: LocalSaveSystem
+    type: Class
+  - uid: Bootstrap.PlayerDataReadonly
+    name: PlayerDataReadonly
+    type: Class
+  - uid: Bootstrap.SaveDataMapper
+    name: SaveDataMapper
+    type: Class
+  - uid: Bootstrap.SaveSystem
+    name: SaveSystem
+    type: Class
+  - uid: Bootstrap.SceneLoader
+    name: SceneLoader
+    type: Class
+- uid: Characters
+  name: Characters
+  type: Namespace
+  items:
+  - uid: Characters.FloorClick
+    name: FloorClick
+    type: Class
+  - uid: Characters.NpcAnimState
+    name: NpcAnimState
+    type: Enum
+  - uid: Characters.NpcAnimator
+    name: NpcAnimator
+    type: Class
+  - uid: Characters.NpcBodyTypeParts
+    name: NpcBodyTypeParts
+    type: Class
+  - uid: Characters.NpcLook
+    name: NpcLook
+    type: Struct
+  - uid: Characters.NpcPartLibrary
+    name: NpcPartLibrary
+    type: Class
+  - uid: Characters.NpcPartSet
+    name: NpcPartSet
+    type: Class
+  - uid: Characters.PlayerMover
+    name: PlayerMover
+    type: Class
+  - uid: Characters.RoleIcon
+    name: RoleIcon
+    type: Class
+- uid: Clients
+  name: Clients
+  type: Namespace
+  items:
+  - uid: Clients.Client
+    name: Client
+    type: Class
+  - uid: Clients.ClientData
+    name: ClientData
+    type: Class
+  - uid: Clients.ClientGenerator
+    name: ClientGenerator
+    type: Class
+  - uid: Clients.ClientSpawner
+    name: ClientSpawner
+    type: Class
+  - uid: Clients.ClientState
+    name: ClientState
+    type: Enum
+- uid: Config
+  name: Config
+  type: Namespace
+  items:
+  - uid: Config.ApproachConfig
+    name: ApproachConfig
+    type: Class
+  - uid: Config.ConfigFiles
+    name: ConfigFiles
+    type: Class
+  - uid: Config.ConfigReport
+    name: ConfigReport
+    type: Class
+  - uid: Config.CsvTable
+    name: CsvTable
+    type: Class
+  - uid: Config.MethodologyConfig
+    name: MethodologyConfig
+    type: Class
+  - uid: Config.QuizConfig
+    name: QuizConfig
+    type: Class
+  - uid: Config.RequestConfig
+    name: RequestConfig
+    type: Class
+- uid: DataLogging
+  name: DataLogging
+  type: Namespace
+  items:
+  - uid: DataLogging.AnswerLog
+    name: AnswerLog
+    type: Class
+  - uid: DataLogging.ClientLog
+    name: ClientLog
+    type: Class
+  - uid: DataLogging.CompositeLogSink
+    name: CompositeLogSink
+    type: Class
+  - uid: DataLogging.DataLogRunner
+    name: DataLogRunner
+    type: Class
+  - uid: DataLogging.DataLogWebGL
+    name: DataLogWebGL
+    type: Class
+  - uid: DataLogging.DayLog
+    name: DayLog
+    type: Class
+  - uid: DataLogging.EndReason
+    name: EndReason
+    type: Class
+  - uid: DataLogging.FinalScreenAction
+    name: FinalScreenAction
+    type: Class
+  - uid: DataLogging.GameEndLog
+    name: GameEndLog
+    type: Class
+  - uid: DataLogging.GameLog
+    name: GameLog
+    type: Class
+  - uid: DataLogging.GameOverChoice
+    name: GameOverChoice
+    type: Class
+  - uid: DataLogging.IDataLogSink
+    name: IDataLogSink
+    type: Interface
+  - uid: DataLogging.JsonFileLogSink
+    name: JsonFileLogSink
+    type: Class
+  - uid: DataLogging.LogDownload
+    name: LogDownload
+    type: Class
+  - uid: DataLogging.LogEvent
+    name: LogEvent
+    type: Class
+  - uid: DataLogging.LoggerState
+    name: LoggerState
+    type: Class
+  - uid: DataLogging.QuizLog
+    name: QuizLog
+    type: Class
+  - uid: DataLogging.ResearcherLog
+    name: ResearcherLog
+    type: Class
+  - uid: DataLogging.SessionInfo
+    name: SessionInfo
+    type: Class
+  - uid: DataLogging.SettingsLog
+    name: SettingsLog
+    type: Class
+- uid: GameDataObjects
+  name: GameDataObjects
+  type: Namespace
+  items:
+  - uid: GameDataObjects.ApiClientDto
+    name: ApiClientDto
+    type: Class
+  - uid: GameDataObjects.ApiPlayerDto
+    name: ApiPlayerDto
+    type: Class
+  - uid: GameDataObjects.ApiResearcherDto
+    name: ApiResearcherDto
+    type: Class
+  - uid: GameDataObjects.ApiSaveDto
+    name: ApiSaveDto
+    type: Class
+  - uid: GameDataObjects.ApiSessionDto
+    name: ApiSessionDto
+    type: Class
+  - uid: GameDataObjects.ApproachEntry
+    name: ApproachEntry
+    type: Class
+  - uid: GameDataObjects.ApproachLibrary
+    name: ApproachLibrary
+    type: Class
+  - uid: GameDataObjects.MethodEntry
+    name: MethodEntry
+    type: Class
+  - uid: GameDataObjects.MethodLibrary
+    name: MethodLibrary
+    type: Class
+  - uid: GameDataObjects.PlayerData
+    name: PlayerData
+    type: Class
+  - uid: GameDataObjects.QuizAnswer
+    name: QuizAnswer
+    type: Class
+  - uid: GameDataObjects.QuizLibrary
+    name: QuizLibrary
+    type: Class
+  - uid: GameDataObjects.QuizQuestion
+    name: QuizQuestion
+    type: Class
+  - uid: GameDataObjects.RequestData
+    name: RequestData
+    type: Class
+  - uid: GameDataObjects.RequestList
+    name: RequestList
+    type: Class
+  - uid: GameDataObjects.ResearchApproach
+    name: ResearchApproach
+    type: Enum
+  - uid: GameDataObjects.SaveData
+    name: SaveData
+    type: Class
+  - uid: GameDataObjects.StudyRecord
+    name: StudyRecord
+    type: Struct
+- uid: GameLogic
+  name: GameLogic
+  type: Namespace
+  items:
+  - uid: GameLogic.ClientOutcome
+    name: ClientOutcome
+    type: Enum
+  - uid: GameLogic.ClientResult
+    name: ClientResult
+    type: Class
+  - uid: GameLogic.DayClock
+    name: DayClock
+    type: Class
+  - uid: GameLogic.DayEndReason
+    name: DayEndReason
+    type: Enum
+  - uid: GameLogic.DayPhase
+    name: DayPhase
+    type: Enum
+  - uid: GameLogic.DayResult
+    name: DayResult
+    type: Class
+  - uid: GameLogic.DebugSkipDay
+    name: DebugSkipDay
+    type: Class
+  - uid: GameLogic.GameSeed
+    name: GameSeed
+    type: Class
+  - uid: GameLogic.GameSummary
+    name: GameSummary
+    type: Class
+  - uid: GameLogic.MatchGrade
+    name: MatchGrade
+    type: Struct
+  - uid: GameLogic.MatchTable
+    name: MatchTable
+    type: Class
+  - uid: GameLogic.ResearchSession
+    name: ResearchSession
+    type: Class
+  - uid: GameLogic.ResearcherLevelUp
+    name: ResearcherLevelUp
+    type: Class
+  - uid: GameLogic.SoundChannel
+    name: SoundChannel
+    type: Enum
+  - uid: GameLogic.SoundSettings
+    name: SoundSettings
+    type: Class
+  - uid: GameLogic.StudyOutcome
+    name: StudyOutcome
+    type: Enum
+  - uid: GameLogic.StudyScoring
+    name: StudyScoring
+    type: Class
+  - uid: GameLogic.TimerMode
+    name: TimerMode
+    type: Enum
+  - uid: GameLogic.TimerSettings
+    name: TimerSettings
+    type: Class
+- uid: GameLogic.Controllers
+  name: GameLogic.Controllers
+  type: Namespace
+  items:
+  - uid: GameLogic.Controllers.ClientController
+    name: ClientController
+    type: Class
+  - uid: GameLogic.Controllers.ClientController.Settings
+    name: ClientController.Settings
+    type: Struct
+  - uid: GameLogic.Controllers.FirmController
+    name: FirmController
+    type: Class
+  - uid: GameLogic.Controllers.MoneyController
+    name: MoneyController
+    type: Class
+  - uid: GameLogic.Controllers.ResearchController
+    name: ResearchController
+    type: Class
+  - uid: GameLogic.Controllers.ResearchController.Settings
+    name: ResearchController.Settings
+    type: Struct
+- uid: GameLogic.Upgrades
+  name: GameLogic.Upgrades
+  type: Namespace
+  items:
+  - uid: GameLogic.Upgrades.UpgradeController
+    name: UpgradeController
+    type: Class
+  - uid: GameLogic.Upgrades.UpgradeDefinition
+    name: UpgradeDefinition
+    type: Class
+  - uid: GameLogic.Upgrades.UpgradeEffect
+    name: UpgradeEffect
+    type: Enum
+  - uid: GameLogic.Upgrades.UpgradeVisual
+    name: UpgradeVisual
+    type: Class
+- uid: Interfaces
+  name: Interfaces
+  type: Namespace
+  items:
+  - uid: Interfaces.ISaveSystem
+    name: ISaveSystem
+    type: Interface
+  - uid: Interfaces.ISceneInitializable
+    name: ISceneInitializable
+    type: Interface
+  - uid: Interfaces.QuizType
+    name: QuizType
+    type: Enum
+- uid: Researchers
+  name: Researchers
+  type: Namespace
+  items:
+  - uid: Researchers.Cubicle
+    name: Cubicle
+    type: Class
+  - uid: Researchers.Researcher
+    name: Researcher
+    type: Class
+  - uid: Researchers.ResearcherData
+    name: ResearcherData
+    type: Class
+  - uid: Researchers.ResearcherGenerator
+    name: ResearcherGenerator
+    type: Class
+  - uid: Researchers.ResearcherLevels
+    name: ResearcherLevels
+    type: Class
+  - uid: Researchers.ResearcherSpawner
+    name: ResearcherSpawner
+    type: Class
+  - uid: Researchers.ResearcherState
+    name: ResearcherState
+    type: Enum
+  - uid: Researchers.StarterResearcher
+    name: StarterResearcher
+    type: Class
+- uid: UI
+  name: UI
+  type: Namespace
+  items:
+  - uid: UI.ButtonClickSound
+    name: ButtonClickSound
+    type: Class
+  - uid: UI.ButtonClicks
+    name: ButtonClicks
+    type: Class
+  - uid: UI.ClientScreen
+    name: ClientScreen
+    type: Class
+  - uid: UI.DemoButtons
+    name: DemoButtons
+    type: Class
+  - uid: UI.HireTab
+    name: HireTab
+    type: Class
+  - uid: UI.MethodologyTray
+    name: MethodologyTray
+    type: Class
+  - uid: UI.ShopScreen
+    name: ShopScreen
+    type: Class
+  - uid: UI.ShopTab
+    name: ShopTab
+    type: Class
+  - uid: UI.UIInitializer
+    name: UIInitializer
+    type: Class
+  - uid: UI.UpgradesTab
+    name: UpgradesTab
+    type: Class
+- uid: UI.ClientScreens
+  name: UI.ClientScreens
+  type: Namespace
+  items:
+  - uid: UI.ClientScreens.MethodMatchScreen
+    name: MethodMatchScreen
+    type: Class
+  - uid: UI.ClientScreens.ModalScreen
+    name: ModalScreen
+    type: Class
+  - uid: UI.ClientScreens.ReferralScreen
+    name: ReferralScreen
+    type: Class
+  - uid: UI.ClientScreens.RequestScreen
+    name: RequestScreen
+    type: Class
+- uid: UI.HUDScreens
+  name: UI.HUDScreens
+  type: Namespace
+  items:
+  - uid: UI.HUDScreens.CodexPanel
+    name: CodexPanel
+    type: Class
+  - uid: UI.HUDScreens.DataLogDownloadButton
+    name: DataLogDownloadButton
+    type: Class
+  - uid: UI.HUDScreens.DaySummary
+    name: DaySummary
+    type: Class
+  - uid: UI.HUDScreens.FinalScreen
+    name: FinalScreen
+    type: Class
+  - uid: UI.HUDScreens.GameOverScreen
+    name: GameOverScreen
+    type: Class
+  - uid: UI.HUDScreens.GamePanel
+    name: GamePanel
+    type: Class
+  - uid: UI.HUDScreens.GameSummaryScreen
+    name: GameSummaryScreen
+    type: Class
+  - uid: UI.HUDScreens.GameUIPanel
+    name: GameUIPanel
+    type: Class
+  - uid: UI.HUDScreens.GameUIPart
+    name: GameUIPart
+    type: Class
+  - uid: UI.HUDScreens.HUD
+    name: HUD
+    type: Class
+  - uid: UI.HUDScreens.HelpPage
+    name: HelpPage
+    type: Class
+  - uid: UI.HUDScreens.HelpPanel
+    name: HelpPanel
+    type: Class
+  - uid: UI.HUDScreens.IGameUIPart
+    name: IGameUIPart
+    type: Interface
+  - uid: UI.HUDScreens.ManageFirmPanel
+    name: ManageFirmPanel
+    type: Class
+  - uid: UI.HUDScreens.QuizScreen
+    name: QuizScreen
+    type: Class
+  - uid: UI.HUDScreens.SoundPanel
+    name: SoundPanel
+    type: Class
+  - uid: UI.HUDScreens.StartScreen
+    name: StartScreen
+    type: Class
+  - uid: UI.HUDScreens.SummaryUI
+    name: SummaryUI
+    type: Class
+  - uid: UI.HUDScreens.TimerOptionsPanel
+    name: TimerOptionsPanel
+    type: Class
+memberLayout: SamePage

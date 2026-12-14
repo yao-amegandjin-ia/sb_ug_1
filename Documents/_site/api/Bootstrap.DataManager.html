@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class DataManager | Research Frenzy </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class DataManager | Research Frenzy ">
+      
+      <meta name="description" content="This class handles the creation of data objects on game startup.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Research Frenzy">
+            Research Frenzy
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Bootstrap.DataManager">
+
+
+
+  <h1 id="Bootstrap_DataManager" data-uid="Bootstrap.DataManager" class="text-break">
+Class DataManager  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="Bootstrap.html">Bootstrap</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>This class handles the creation of data objects on game startup.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class DataManager</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">DataManager</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Bootstrap_DataManager_Clients_" data-uid="Bootstrap.DataManager.Clients*"></a>
+
+  <h3 id="Bootstrap_DataManager_Clients" data-uid="Bootstrap.DataManager.Clients">
+  Clients
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Today's clients that haven't walked in yet. ClientController takes them from the front of this list.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;ClientData&gt; Clients { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="Clients.ClientData.html">ClientData</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Bootstrap_DataManager_ConfigReport_" data-uid="Bootstrap.DataManager.ConfigReport*"></a>
+
+  <h3 id="Bootstrap_DataManager_ConfigReport" data-uid="Bootstrap.DataManager.ConfigReport">
+  ConfigReport
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Everything that was wrong in the config spreadsheets this time (empty if all good).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ConfigReport ConfigReport { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Config.ConfigReport.html">ConfigReport</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Bootstrap_DataManager_HasSavedGame_" data-uid="Bootstrap.DataManager.HasSavedGame*"></a>
+
+  <h3 id="Bootstrap_DataManager_HasSavedGame" data-uid="Bootstrap.DataManager.HasSavedGame">
+  HasSavedGame
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True when there's a save to carry on: one was loaded at startup, or the game has been saved since.
+False after a new game deletes it, until the next save. The start screen shows CONTINUE when it's true.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool HasSavedGame { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Bootstrap_DataManager_PlayerData_" data-uid="Bootstrap.DataManager.PlayerData*"></a>
+
+  <h3 id="Bootstrap_DataManager_PlayerData" data-uid="Bootstrap.DataManager.PlayerData">
+  PlayerData
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Read-only view of the player's money, day, studies, upgrades and quiz counts. Change them through the DataManager methods.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PlayerDataReadonly PlayerData { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Bootstrap.PlayerDataReadonly.html">PlayerDataReadonly</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Bootstrap_DataManager_Researchers_" data-uid="Bootstrap.DataManager.Researchers*"></a>
+
+  <h3 id="Bootstrap_DataManager_Researchers" data-uid="Bootstrap.DataManager.Researchers">
+  Researchers
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Arrows make so cannot change reference!</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;ResearcherData&gt; Researchers { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="Researchers.ResearcherData.html">ResearcherData</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Bootstrap_DataManager_ReturningClients_" data-uid="Bootstrap.DataManager.ReturningClients*"></a>
+
+  <h3 id="Bootstrap_DataManager_ReturningClients" data-uid="Bootstrap.DataManager.ReturningClients">
+  ReturningClients
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Clients sent away with &quot;come back tomorrow&quot;. They are added to the front of the next day's list and saved with the game.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;ClientData&gt; ReturningClients { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="Clients.ClientData.html">ClientData</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Bootstrap_DataManager_SaveLocation_" data-uid="Bootstrap.DataManager.SaveLocation*"></a>
+
+  <h3 id="Bootstrap_DataManager_SaveLocation" data-uid="Bootstrap.DataManager.SaveLocation">
+  SaveLocation
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Where saves go, for the Console and the data log (&quot;browser localStorage&quot;, a folder, the API...).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string SaveLocation { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Bootstrap_DataManager_Seed_" data-uid="Bootstrap.DataManager.Seed*"></a>
+
+  <h3 id="Bootstrap_DataManager_Seed" data-uid="Bootstrap.DataManager.Seed">
+  Seed
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The seed for this playthrough. It comes from the save, so a loaded game replays the same random choices.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Seed { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Bootstrap_DataManager_AddMoney_" data-uid="Bootstrap.DataManager.AddMoney*"></a>
+
+  <h3 id="Bootstrap_DataManager_AddMoney_System_Int32_" data-uid="Bootstrap.DataManager.AddMoney(System.Int32)">
+  AddMoney(int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds earned money. It counts toward the total earned (the score) too.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void AddMoney(int amount)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>amount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Bootstrap_DataManager_AddReturningClient_" data-uid="Bootstrap.DataManager.AddReturningClient*"></a>
+
+  <h3 id="Bootstrap_DataManager_AddReturningClient_Clients_ClientData_" data-uid="Bootstrap.DataManager.AddReturningClient(Clients.ClientData)">
+  AddReturningClient(ClientData)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Marks a client to come back tomorrow. Does nothing if that client is already on the list.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void AddReturningClient(ClientData client)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>client</code> <a class="xref" href="Clients.ClientData.html">ClientData</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Bootstrap_DataManager_AdvanceDay_" data-uid="Bootstrap.DataManager.AdvanceDay*"></a>
+
+  <h3 id="Bootstrap_DataManager_AdvanceDay" data-uid="Bootstrap.DataManager.AdvanceDay">
+  AdvanceDay()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds one to the current day. Called when a day ends without a game over.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void AdvanceDay()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Bootstrap_DataManager_CaptureDayStart_" data-uid="Bootstrap.DataManager.CaptureDayStart*"></a>
+
+  <h3 id="Bootstrap_DataManager_CaptureDayStart" data-uid="Bootstrap.DataManager.CaptureDayStart">
+  CaptureDayStart()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Remembers everything a day can change, the moment the day starts (FirmController.StartDay calls this).
+The snapshot IS a save, kept in memory as JSON: the same mapper and the same JSON the save file uses.
+So anything that gets saved is also restored by Restart Day, with no list of fields to keep up to date.
+Turning it into JSON text also makes it a true copy: nothing the day changes can reach it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DayStartSnapshot CaptureDayStart()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Bootstrap.DayStartSnapshot.html">DayStartSnapshot</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Bootstrap_DataManager_ClearDailyClients_" data-uid="Bootstrap.DataManager.ClearDailyClients*"></a>
+
+  <h3 id="Bootstrap_DataManager_ClearDailyClients" data-uid="Bootstrap.DataManager.ClearDailyClients">
+  ClearDailyClients()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Empties today's client list.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ClearDailyClients()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Bootstrap_DataManager_CreateAsync_" data-uid="Bootstrap.DataManager.CreateAsync*"></a>
+
+  <h3 id="Bootstrap_DataManager_CreateAsync_Bootstrap_BaseSaveSystem_" data-uid="Bootstrap.DataManager.CreateAsync(Bootstrap.BaseSaveSystem)">
+  CreateAsync(BaseSaveSystem)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Loads the save (or a new game) through the given save system and returns a ready DataManager. The config CSVs are read in the constructor. A day below 1 is corrected to 1.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Awaitable&lt;DataManager&gt; CreateAsync(BaseSaveSystem saveSystem)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>saveSystem</code> <a class="xref" href="Bootstrap.BaseSaveSystem.html">BaseSaveSystem</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Awaitable</span>&lt;<a class="xref" href="Bootstrap.DataManager.html">DataManager</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Bootstrap_DataManager_DeleteSave_" data-uid="Bootstrap.DataManager.DeleteSave*"></a>
+
+  <h3 id="Bootstrap_DataManager_DeleteSave" data-uid="Bootstrap.DataManager.DeleteSave">
+  DeleteSave()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Deletes the save. There's nothing to CONTINUE afterwards.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Awaitable DeleteSave()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Awaitable</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Bootstrap_DataManager_GetRequests_" data-uid="Bootstrap.DataManager.GetRequests*"></a>
+
+  <h3 id="Bootstrap_DataManager_GetRequests" data-uid="Bootstrap.DataManager.GetRequests">
+  GetRequests()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Every request from ResearchFrenzyRequests.csv.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;RequestData&gt; GetRequests()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="GameDataObjects.RequestData.html">RequestData</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Bootstrap_DataManager_GetUsedRequestIds_" data-uid="Bootstrap.DataManager.GetUsedRequestIds*"></a>
+
+  <h3 id="Bootstrap_DataManager_GetUsedRequestIds" data-uid="Bootstrap.DataManager.GetUsedRequestIds">
+  GetUsedRequestIds()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Includes request ids of study results and ids of any returning clients!</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public List&lt;int&gt; GetUsedRequestIds()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Bootstrap_DataManager_RecordGameOver_" data-uid="Bootstrap.DataManager.RecordGameOver*"></a>
+
+  <h3 id="Bootstrap_DataManager_RecordGameOver" data-uid="Bootstrap.DataManager.RecordGameOver">
+  RecordGameOver()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>A day ended in a game over. Adds one to the count (a restore never takes it back).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void RecordGameOver()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Bootstrap_DataManager_RecordQuizResults_" data-uid="Bootstrap.DataManager.RecordQuizResults*"></a>
+
+  <h3 id="Bootstrap_DataManager_RecordQuizResults_System_Int32_System_Int32_" data-uid="Bootstrap.DataManager.RecordQuizResults(System.Int32,System.Int32)">
+  RecordQuizResults(int, int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>A quiz was finished: adds its right and wrong answers to the game summary's totals.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void RecordQuizResults(int correct, int incorrect)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>correct</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>incorrect</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Bootstrap_DataManager_RecordRequestResult_" data-uid="Bootstrap.DataManager.RecordRequestResult*"></a>
+
+  <h3 id="Bootstrap_DataManager_RecordRequestResult_System_Boolean_" data-uid="Bootstrap.DataManager.RecordRequestResult(System.Boolean)">
+  RecordRequestResult(bool)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>One client request finished. Counted for the game summary (DayResult.IsFailure decides which way).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void RecordRequestResult(bool correct)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>correct</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Bootstrap_DataManager_RecordStudy_" data-uid="Bootstrap.DataManager.RecordStudy*"></a>
+
+  <h3 id="Bootstrap_DataManager_RecordStudy_System_Int32_GameDataObjects_ResearchApproach_System_Int32_" data-uid="Bootstrap.DataManager.RecordStudy(System.Int32,GameDataObjects.ResearchApproach,System.Int32)">
+  RecordStudy(int, ResearchApproach, int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Saves the player's answer for a request: the methodology (step two) and the approach (step one).
+The request won't come back as a returning client after this. Pays nothing: the caller decides that.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool RecordStudy(int requestId, ResearchApproach approach, int methodologyId)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>requestId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>approach</code> <a class="xref" href="GameDataObjects.ResearchApproach.html">ResearchApproach</a></dt>
+    <dd></dd>
+    <dt><code>methodologyId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True the first time this request is answered (so it's worth paying for), false if it was answered before.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Bootstrap_DataManager_RemoveDailyClient_" data-uid="Bootstrap.DataManager.RemoveDailyClient*"></a>
+
+  <h3 id="Bootstrap_DataManager_RemoveDailyClient_System_Int32_" data-uid="Bootstrap.DataManager.RemoveDailyClient(System.Int32)">
+  RemoveDailyClient(int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Removes one client from today's list by its index.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void RemoveDailyClient(int index)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Bootstrap_DataManager_RestoreDayStart_" data-uid="Bootstrap.DataManager.RestoreDayStart*"></a>
+
+  <h3 id="Bootstrap_DataManager_RestoreDayStart_Bootstrap_DayStartSnapshot_" data-uid="Bootstrap.DataManager.RestoreDayStart(Bootstrap.DayStartSnapshot)">
+  RestoreDayStart(DayStartSnapshot)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Puts the game back to how it was when the day started (a game over), by loading the snapshot like a save.
+The game over count and GameOverPending are kept as they are now, so the game over itself isn't undone.
+Researchers and returning clients are copied back IN PLACE (ResearcherGenerator holds a view of that list).
+After this, FirmController respawns the researchers (their data objects are new) and refreshes the upgrades.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void RestoreDayStart(DayStartSnapshot snapshot)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>snapshot</code> <a class="xref" href="Bootstrap.DayStartSnapshot.html">DayStartSnapshot</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Bootstrap_DataManager_SaveGame_" data-uid="Bootstrap.DataManager.SaveGame*"></a>
+
+  <h3 id="Bootstrap_DataManager_SaveGame" data-uid="Bootstrap.DataManager.SaveGame">
+  SaveGame()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Saves the DataManager's SaveData object.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Awaitable SaveGame()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Awaitable</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Bootstrap_DataManager_SetGameOverPending_" data-uid="Bootstrap.DataManager.SetGameOverPending*"></a>
+
+  <h3 id="Bootstrap_DataManager_SetGameOverPending_System_Boolean_" data-uid="Bootstrap.DataManager.SetGameOverPending(System.Boolean)">
+  SetGameOverPending(bool)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True while the game over screen is waiting for Restart Day / Restart Game. Saved with the game.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetGameOverPending(bool pending)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>pending</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Bootstrap_DataManager_SetMidGameQuizTaken_" data-uid="Bootstrap.DataManager.SetMidGameQuizTaken*"></a>
+
+  <h3 id="Bootstrap_DataManager_SetMidGameQuizTaken_System_Boolean_" data-uid="Bootstrap.DataManager.SetMidGameQuizTaken(System.Boolean)">
+  SetMidGameQuizTaken(bool)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The day 4 quiz was finished (or not). Saved with the game.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetMidGameQuizTaken(bool taken)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>taken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Bootstrap_DataManager_SetUpgradeLevel_" data-uid="Bootstrap.DataManager.SetUpgradeLevel*"></a>
+
+  <h3 id="Bootstrap_DataManager_SetUpgradeLevel_System_String_System_Int32_" data-uid="Bootstrap.DataManager.SetUpgradeLevel(System.String,System.Int32)">
+  SetUpgradeLevel(string, int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sets one upgrade's level (upgrade id -&gt; level). Level 0 removes it, so the save only lists upgrades
+that were bought. UpgradeController calls this when an upgrade is bought.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetUpgradeLevel(string upgradeId, int level)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>upgradeId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>level</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Bootstrap_DataManager_SpendMoney_" data-uid="Bootstrap.DataManager.SpendMoney*"></a>
+
+  <h3 id="Bootstrap_DataManager_SpendMoney_System_Int32_" data-uid="Bootstrap.DataManager.SpendMoney(System.Int32)">
+  SpendMoney(int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Takes money for a purchase. MoneyController.TrySpend has already checked there's enough.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SpendMoney(int amount)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>amount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Bootstrap_DataManager_StartNewGame_" data-uid="Bootstrap.DataManager.StartNewGame*"></a>
+
+  <h3 id="Bootstrap_DataManager_StartNewGame_System_Int32_System_Boolean_" data-uid="Bootstrap.DataManager.StartNewGame(System.Int32,System.Boolean)">
+  StartNewGame(int, bool)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Wipes the game back to a fresh day 1 with a new seed (NEW GAME on the start screen).
+The player gets a brand new PlayerData, so every stat starts from its default without listing them here.
+The researcher and client lists are cleared IN PLACE instead, because ResearcherGenerator holds a read-only
+view of that exact list. Doesn't touch the save on disk: FirmController deletes that.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void StartNewGame(int seed, bool keepGameOverCount = false)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>seed</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>keepGameOverCount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Bootstrap_DataManager_UpdateDailyClients_" data-uid="Bootstrap.DataManager.UpdateDailyClients*"></a>
+
+  <h3 id="Bootstrap_DataManager_UpdateDailyClients_System_Collections_Generic_List_Clients_ClientData__System_Boolean_" data-uid="Bootstrap.DataManager.UpdateDailyClients(System.Collections.Generic.List{Clients.ClientData},System.Boolean)">
+  UpdateDailyClients(List&lt;ClientData&gt;, bool)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Clears and updates the daily clients from the new list.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void UpdateDailyClients(List&lt;ClientData&gt; clients, bool includesReturning)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>clients</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="Clients.ClientData.html">ClientData</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>includesReturning</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Bootstrap_DataManager_UpdateResearchers_" data-uid="Bootstrap.DataManager.UpdateResearchers*"></a>
+
+  <h3 id="Bootstrap_DataManager_UpdateResearchers_System_Collections_Generic_List_Researchers_ResearcherData__" data-uid="Bootstrap.DataManager.UpdateResearchers(System.Collections.Generic.List{Researchers.ResearcherData})">
+  UpdateResearchers(List&lt;ResearcherData&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Clears and updates the researchers from the new list.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void UpdateResearchers(List&lt;ResearcherData&gt; researchers)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>researchers</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="Researchers.ResearcherData.html">ResearcherData</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

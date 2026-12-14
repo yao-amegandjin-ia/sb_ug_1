@@ -1,0 +1,411 @@
+### YamlMime:ManagedReference
+items:
+- uid: GameLogic.Controllers.ResearchController.Settings
+  commentId: T:GameLogic.Controllers.ResearchController.Settings
+  id: ResearchController.Settings
+  parent: GameLogic.Controllers
+  children:
+  - GameLogic.Controllers.ResearchController.Settings.BaseResearchSeconds
+  - GameLogic.Controllers.ResearchController.Settings.Experience
+  - GameLogic.Controllers.ResearchController.Settings.QualityBonusPerLevel
+  - GameLogic.Controllers.ResearchController.Settings.Rewards
+  langs:
+  - csharp
+  - vb
+  name: ResearchController.Settings
+  nameWithType: ResearchController.Settings
+  fullName: GameLogic.Controllers.ResearchController.Settings
+  type: Struct
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ResearchController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Settings
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ResearchController.cs
+    startLine: 24
+  namespace: GameLogic.Controllers
+  summary: The numbers ResearchController needs from FirmController's Inspector.
+  example: []
+  syntax:
+    content: public struct ResearchController.Settings
+    content.vb: Public Structure ResearchController.Settings
+  inheritedMembers:
+  - System.ValueType.Equals(System.Object)
+  - System.ValueType.GetHashCode
+  - System.ValueType.ToString
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+- uid: GameLogic.Controllers.ResearchController.Settings.Rewards
+  commentId: F:GameLogic.Controllers.ResearchController.Settings.Rewards
+  id: Rewards
+  parent: GameLogic.Controllers.ResearchController.Settings
+  langs:
+  - csharp
+  - vb
+  name: Rewards
+  nameWithType: ResearchController.Settings.Rewards
+  fullName: GameLogic.Controllers.ResearchController.Settings.Rewards
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ResearchController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Rewards
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ResearchController.cs
+    startLine: 27
+  namespace: GameLogic.Controllers
+  summary: Money for each match grade.
+  example: []
+  syntax:
+    content: public MatchTable Rewards
+    return:
+      type: GameLogic.MatchTable
+    content.vb: Public Rewards As MatchTable
+- uid: GameLogic.Controllers.ResearchController.Settings.Experience
+  commentId: F:GameLogic.Controllers.ResearchController.Settings.Experience
+  id: Experience
+  parent: GameLogic.Controllers.ResearchController.Settings
+  langs:
+  - csharp
+  - vb
+  name: Experience
+  nameWithType: ResearchController.Settings.Experience
+  fullName: GameLogic.Controllers.ResearchController.Settings.Experience
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ResearchController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Experience
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ResearchController.cs
+    startLine: 29
+  namespace: GameLogic.Controllers
+  summary: XP for each match grade.
+  example: []
+  syntax:
+    content: public MatchTable Experience
+    return:
+      type: GameLogic.MatchTable
+    content.vb: Public Experience As MatchTable
+- uid: GameLogic.Controllers.ResearchController.Settings.BaseResearchSeconds
+  commentId: F:GameLogic.Controllers.ResearchController.Settings.BaseResearchSeconds
+  id: BaseResearchSeconds
+  parent: GameLogic.Controllers.ResearchController.Settings
+  langs:
+  - csharp
+  - vb
+  name: BaseResearchSeconds
+  nameWithType: ResearchController.Settings.BaseResearchSeconds
+  fullName: GameLogic.Controllers.ResearchController.Settings.BaseResearchSeconds
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ResearchController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: BaseResearchSeconds
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ResearchController.cs
+    startLine: 31
+  namespace: GameLogic.Controllers
+  summary: Research time at speed level 0.
+  example: []
+  syntax:
+    content: public float BaseResearchSeconds
+    return:
+      type: System.Single
+    content.vb: Public BaseResearchSeconds As Single
+- uid: GameLogic.Controllers.ResearchController.Settings.QualityBonusPerLevel
+  commentId: F:GameLogic.Controllers.ResearchController.Settings.QualityBonusPerLevel
+  id: QualityBonusPerLevel
+  parent: GameLogic.Controllers.ResearchController.Settings
+  langs:
+  - csharp
+  - vb
+  name: QualityBonusPerLevel
+  nameWithType: ResearchController.Settings.QualityBonusPerLevel
+  fullName: GameLogic.Controllers.ResearchController.Settings.QualityBonusPerLevel
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ResearchController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: QualityBonusPerLevel
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ResearchController.cs
+    startLine: 33
+  namespace: GameLogic.Controllers
+  summary: Extra reward share per quality level.
+  example: []
+  syntax:
+    content: public float QualityBonusPerLevel
+    return:
+      type: System.Single
+    content.vb: Public QualityBonusPerLevel As Single
+references:
+- uid: GameLogic.Controllers
+  commentId: N:GameLogic.Controllers
+  href: GameLogic.html
+  name: GameLogic.Controllers
+  nameWithType: GameLogic.Controllers
+  fullName: GameLogic.Controllers
+  spec.csharp:
+  - uid: GameLogic
+    name: GameLogic
+    href: GameLogic.html
+  - name: .
+  - uid: GameLogic.Controllers
+    name: Controllers
+    href: GameLogic.Controllers.html
+  spec.vb:
+  - uid: GameLogic
+    name: GameLogic
+    href: GameLogic.html
+  - name: .
+  - uid: GameLogic.Controllers
+    name: Controllers
+    href: GameLogic.Controllers.html
+- uid: System.ValueType.Equals(System.Object)
+  commentId: M:System.ValueType.Equals(System.Object)
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  name: Equals(object)
+  nameWithType: ValueType.Equals(object)
+  fullName: System.ValueType.Equals(object)
+  nameWithType.vb: ValueType.Equals(Object)
+  fullName.vb: System.ValueType.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.ValueType.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.ValueType.GetHashCode
+  commentId: M:System.ValueType.GetHashCode
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  name: GetHashCode()
+  nameWithType: ValueType.GetHashCode()
+  fullName: System.ValueType.GetHashCode()
+  spec.csharp:
+  - uid: System.ValueType.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  - name: (
+  - name: )
+- uid: System.ValueType.ToString
+  commentId: M:System.ValueType.ToString
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  name: ToString()
+  nameWithType: ValueType.ToString()
+  fullName: System.ValueType.ToString()
+  spec.csharp:
+  - uid: System.ValueType.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  - name: (
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.ValueType
+  commentId: T:System.ValueType
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype
+  name: ValueType
+  nameWithType: ValueType
+  fullName: System.ValueType
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: GameLogic.MatchTable
+  commentId: T:GameLogic.MatchTable
+  parent: GameLogic
+  href: GameLogic.MatchTable.html
+  name: MatchTable
+  nameWithType: MatchTable
+  fullName: GameLogic.MatchTable
+- uid: GameLogic
+  commentId: N:GameLogic
+  href: GameLogic.html
+  name: GameLogic
+  nameWithType: GameLogic
+  fullName: GameLogic
+- uid: System.Single
+  commentId: T:System.Single
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.single
+  name: float
+  nameWithType: float
+  fullName: float
+  nameWithType.vb: Single
+  fullName.vb: Single
+  name.vb: Single

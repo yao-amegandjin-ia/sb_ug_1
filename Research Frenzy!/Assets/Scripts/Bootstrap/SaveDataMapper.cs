@@ -7,9 +7,12 @@ using Researchers;
 
 namespace Bootstrap
 {
+    /// <summary>Converts between the game's SaveData and the snake_case DTOs that the REST API and the local save file use.</summary>
     public static class SaveDataMapper
     {
-        // Converts between the game's SaveData and the API's DTOs
+        /// <summary>
+        /// Converts a save from its API form, with the playthrough seed.
+        /// </summary>
         public static SaveData FromApiDto(ApiSaveDto api, int seed) => new SaveData
         {
             Seed = seed,
@@ -55,6 +58,7 @@ namespace Bootstrap
             }).ToList() ?? new List<ClientData>()
         };
 
+        /// <summary>Converts a whole save to its API form.</summary>
         public static ApiSaveDto ToApiDto(SaveData save) => new ApiSaveDto
         {
             Player = save.Player == null ? null : ToApiPlayer(save.Player),
@@ -79,6 +83,7 @@ namespace Bootstrap
             }).ToList()
         };
 
+        /// <summary>Converts the player's data to its API form.</summary>
         public static ApiPlayerDto ToApiPlayer(PlayerData player) => new ApiPlayerDto
         {
             CurrentMoney = player.CurrentMoney,

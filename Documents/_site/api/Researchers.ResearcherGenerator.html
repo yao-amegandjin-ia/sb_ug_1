@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class ResearcherGenerator | Research Frenzy </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class ResearcherGenerator | Research Frenzy ">
+      
+      <meta name="description" content="Generates the starting pool of researchers from the game seed. This only creates the data object, not game object. The starting researchers are the &amp;quot;Starting Researchers&amp;quot; list in this component&#39;s Inspector (name, description, speed, quality, methodologies in unlock order, look = positions in the NPC Part Library). The start screen shows the same list. They&#39;re added after the random pool, so their IDs are researcherCount + 1, + 2, ... (9 and 10 with the default 8).">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Research Frenzy">
+            Research Frenzy
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Researchers.ResearcherGenerator">
+
+
+
+  <h1 id="Researchers_ResearcherGenerator" data-uid="Researchers.ResearcherGenerator" class="text-break">
+Class ResearcherGenerator  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="Researchers.html">Researchers</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>Generates the starting pool of researchers from the game seed.
+This only creates the data object, not game object.
+The starting researchers are the &quot;Starting Researchers&quot; list in this component's
+Inspector (name, description, speed, quality, methodologies in unlock order, look = positions in the NPC Part Library). The start screen shows the same list.
+They're added after the random pool, so their IDs are researcherCount + 1, + 2, ...
+(9 and 10 with the default 8).</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class ResearcherGenerator : MonoBehaviour</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">ResearcherGenerator</span></div>
+    </dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Researchers_ResearcherGenerator_Researchers_" data-uid="Researchers.ResearcherGenerator.Researchers*"></a>
+
+  <h3 id="Researchers_ResearcherGenerator_Researchers" data-uid="Researchers.ResearcherGenerator.Researchers">
+  Researchers
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Every researcher, hired or for hire.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;ResearcherData&gt; Researchers { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="Researchers.ResearcherData.html">ResearcherData</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Researchers_ResearcherGenerator_StarterExperience_" data-uid="Researchers.ResearcherGenerator.StarterExperience*"></a>
+
+  <h3 id="Researchers_ResearcherGenerator_StarterExperience" data-uid="Researchers.ResearcherGenerator.StarterExperience">
+  StarterExperience
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>XP the starters begin with (Starter Experience in the Inspector). The start screen cards use it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int StarterExperience { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Researchers_ResearcherGenerator_StartingResearchers_" data-uid="Researchers.ResearcherGenerator.StartingResearchers*"></a>
+
+  <h3 id="Researchers_ResearcherGenerator_StartingResearchers" data-uid="Researchers.ResearcherGenerator.StartingResearchers">
+  StartingResearchers
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The starters, in Inspector order (= the order of the start screen cards).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;StarterResearcher&gt; StartingResearchers { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="Researchers.StarterResearcher.html">StarterResearcher</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Researchers_ResearcherGenerator_Generate_" data-uid="Researchers.ResearcherGenerator.Generate*"></a>
+
+  <h3 id="Researchers_ResearcherGenerator_Generate" data-uid="Researchers.ResearcherGenerator.Generate">
+  Generate()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a fresh set of researcher data from the seed (random pool, then the starters).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public List&lt;ResearcherData&gt; Generate()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="Researchers.ResearcherData.html">ResearcherData</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Researchers_ResearcherGenerator_GetById_" data-uid="Researchers.ResearcherGenerator.GetById*"></a>
+
+  <h3 id="Researchers_ResearcherGenerator_GetById_System_Int32_" data-uid="Researchers.ResearcherGenerator.GetById(System.Int32)">
+  GetById(int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Finds a researcher by ID, or null.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ResearcherData GetById(int id)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>id</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Researchers.ResearcherData.html">ResearcherData</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Researchers_ResearcherGenerator_GetHiredResearchers_" data-uid="Researchers.ResearcherGenerator.GetHiredResearchers*"></a>
+
+  <h3 id="Researchers_ResearcherGenerator_GetHiredResearchers" data-uid="Researchers.ResearcherGenerator.GetHiredResearchers">
+  GetHiredResearchers()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The hired researchers.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public List&lt;ResearcherData&gt; GetHiredResearchers()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="Researchers.ResearcherData.html">ResearcherData</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Researchers_ResearcherGenerator_GetStarter_" data-uid="Researchers.ResearcherGenerator.GetStarter*"></a>
+
+  <h3 id="Researchers_ResearcherGenerator_GetStarter_System_Int32_" data-uid="Researchers.ResearcherGenerator.GetStarter(System.Int32)">
+  GetStarter(int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The researcher made from a start screen card (0 = the first entry in Starting Researchers), or null.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ResearcherData GetStarter(int starterIndex)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>starterIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Researchers.ResearcherData.html">ResearcherData</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Researchers_ResearcherGenerator_GetUnhired_" data-uid="Researchers.ResearcherGenerator.GetUnhired*"></a>
+
+  <h3 id="Researchers_ResearcherGenerator_GetUnhired" data-uid="Researchers.ResearcherGenerator.GetUnhired">
+  GetUnhired()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Researchers who haven't been hired yet.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public List&lt;ResearcherData&gt; GetUnhired()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="Researchers.ResearcherData.html">ResearcherData</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Researchers_ResearcherGenerator_Initialize_" data-uid="Researchers.ResearcherGenerator.Initialize*"></a>
+
+  <h3 id="Researchers_ResearcherGenerator_Initialize_System_Collections_Generic_IReadOnlyList_Researchers_ResearcherData__" data-uid="Researchers.ResearcherGenerator.Initialize(System.Collections.Generic.IReadOnlyList{Researchers.ResearcherData})">
+  Initialize(IReadOnlyList&lt;ResearcherData&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gives the generator a read-only view of DataManager's researchers.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Initialize(IReadOnlyList&lt;ResearcherData&gt; researchers)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>researchers</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="Researchers.ResearcherData.html">ResearcherData</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Researchers_ResearcherGenerator_IsStarter_" data-uid="Researchers.ResearcherGenerator.IsStarter*"></a>
+
+  <h3 id="Researchers_ResearcherGenerator_IsStarter_Researchers_ResearcherData_" data-uid="Researchers.ResearcherGenerator.IsStarter(Researchers.ResearcherData)">
+  IsStarter(ResearcherData)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True for researchers made from the Starting Researchers list (ResearcherData.IsStarter, kept in the save).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsStarter(ResearcherData researcher)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>researcher</code> <a class="xref" href="Researchers.ResearcherData.html">ResearcherData</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

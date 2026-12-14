@@ -1,9 +1,10 @@
-// GameSummary - the numbers on the game summary screen after the final quiz. FirmController.GetGameSummary()
-// fills one in from the save data, so it's the same whether the game was played in one sitting or carried on
-// from a save. A plain class with no Unity objects, so the screen, the data log and a test can all use it.
-
 namespace GameLogic
 {
+    /// <summary>
+    /// The numbers on the game summary screen after the final quiz. FirmController.GetGameSummary()
+    /// fills one in from the save data, so it's the same whether the game was played in one sitting or carried on
+    /// from a save. A plain class with no Unity objects, so the screen, the data log and a test can all use it.
+    /// </summary>
     public class GameSummary
     {
         /// <summary>Client requests answered right over the whole game </summary>
@@ -14,6 +15,7 @@ namespace GameLogic
 
         /// <summary>Questions answered right in the mid-game quiz + the final quiz.</summary>
         public int QuizCorrect;
+        /// <summary>Questions answered wrong in both quizzes.</summary>
         public int QuizIncorrect;
 
         /// <summary>How many times a day ended in a game over.</summary>

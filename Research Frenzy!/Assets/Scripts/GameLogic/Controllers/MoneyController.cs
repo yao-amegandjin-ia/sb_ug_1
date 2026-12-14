@@ -1,8 +1,3 @@
-// MoneyController - the ONE way money changes in the game. FirmController makes it (FirmController.MoneyController) and hands it to
-// whoever pays or charges: studies and rejects (FirmController.FinishClient), the quiz reward, hiring and upgrades.
-// The money itself is still kept in the save data (DataManager), this only decides how it may change and tells
-// everyone when it did. The HUD and the shop listen to MoneyChanged to update their money labels.
-
 using System;
 using Bootstrap;
 
@@ -12,6 +7,12 @@ namespace GameLogic.Controllers
     /// Earning and spending money, with one event for both. A plain class (not a MonoBehaviour),
     /// because it has no Inspector settings and nothing in the scene to show.
     /// </summary>
+    /// <remarks>
+    /// MoneyController - the ONE way money changes in the game. FirmController makes it (FirmController.MoneyController) and hands it to
+    /// whoever pays or charges: studies and rejects (FirmController.FinishClient), the quiz reward, hiring and upgrades.
+    /// The money itself is still kept in the save data (DataManager), this only decides how it may change and tells
+    /// everyone when it did. The HUD and the shop listen to MoneyChanged to update their money labels.
+    /// </remarks>
     public class MoneyController
     {
         private readonly DataManager dataManager;
@@ -21,6 +22,7 @@ namespace GameLogic.Controllers
         /// </summary>
         public event Action<int> MoneyChanged;
 
+        /// <summary>Built by FirmController.InitializeScene.</summary>
         public MoneyController(DataManager dataManager)
         {
             this.dataManager = dataManager ?? throw new ArgumentNullException(nameof(dataManager));

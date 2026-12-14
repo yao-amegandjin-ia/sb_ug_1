@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Installation | Research Frenzy </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Installation | Research Frenzy ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Research Frenzy">
+            Research Frenzy
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="installation">Installation</h1>
+
+<h2 id="prerequisites">Prerequisites</h2>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unity Hub + Unity <strong>6000.6.0f1</strong></td>
+<td>The project is built with this version. The code relies on <code>Awaitable</code> and UI Toolkit <code>PanelRenderer</code>, which older versions lack</td>
+</tr>
+<tr>
+<td>WebGL Build Support module</td>
+<td>Add it to the editor in Unity Hub (Installs → Add modules) for release builds</td>
+</tr>
+<tr>
+<td>Git access to the GitLab repository</td>
+<td></td>
+</tr>
+<tr>
+<td>Save API server (optional)</td>
+<td>Only for <strong>Save Backend = Api</strong> and for the integration tests: Spring Boot API on <code>http://localhost:8080</code> with a test database</td>
+</tr>
+</tbody>
+</table>
+<p>Packages (Newtonsoft.Json, Unity Test Framework, URP and the rest) are listed in <code>Packages/manifest.json</code> and restored by the Package Manager on first open.</p>
+<h2 id="steps">Steps</h2>
+<ol>
+<li><p><strong>Clone the repository</strong></p>
+<pre><code class="lang-bash">git clone &lt;gitlab-repository-url&gt; research-frenzy
+</code></pre>
+</li>
+<li><p><strong>Open the project</strong></p>
+<p>Unity Hub → <strong>Add</strong> → <strong>Add project from disk</strong> → select the <code>research-frenzy</code> folder → open with the matching editor. The first import takes several minutes.</p>
+</li>
+<li><p><strong>Configuration</strong></p>
+<p>There are no environment variables. Settings live in the Inspector:</p>
+<table>
+<thead>
+<tr>
+<th>Object (scene)</th>
+<th>Field</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GameInitializer</code> (Bootstrap)</td>
+<td><strong>Save Backend</strong></td>
+<td><code>Local</code> (default) or <code>Api</code></td>
+</tr>
+<tr>
+<td><code>GameInitializer</code> (Bootstrap)</td>
+<td><strong>Override Seed</strong>, <strong>Seed Override</strong></td>
+<td>Repeatable clients and researchers</td>
+</tr>
+<tr>
+<td><code>FirmController</code> (Research_Lab, Lab Systems)</td>
+<td>all fields</td>
+<td>Game tuning, see <a href="usage.html">usage.md</a></td>
+</tr>
+</tbody>
+</table>
+<p>The API base URL and test player ID are constants in <code>Assets/Scripts/Bootstrap/GameInitializer.cs</code> (<code>_apiUrl</code>, <code>_playerId</code>).</p>
+</li>
+<li><p><strong>Database</strong></p>
+<p>None in the game. For <code>Api</code> mode, run the save API server locally on port 8080 (separate project).</p>
+</li>
+<li><p><strong>Run</strong></p>
+<p>Open any scene and press <strong>Play</strong>. <code>ForceBootstrapEntry</code> sets the Play Mode start scene to <code>Assets/Scenes/Bootstrap.unity</code>.</p>
+</li>
+</ol>
+<h2 id="verify-it-works">Verify it works</h2>
+<ul>
+<li>The Console shows, in order: <code>GameInitializer: game seed …</code>, <code>LocalSaveSystem: saves are kept in …</code>, <code>DataManager: loaded 12 methodologies, … requests …</code>, <code>GameInitializer: loading the Research_Lab and UI scenes</code>, <code>GameInitializer: startup finished</code>.</li>
+<li>No yellow config warning from <code>ConfigFiles</code> (that warning lists every bad CSV row).</li>
+<li>The start screen shows the starter researcher cards. After <strong>START DAY 1</strong>, the timer runs on the HUD and the first client walks in.</li>
+<li>After the first day summary with <strong>SAVE &amp; CONTINUE</strong>, <code>Assets/LocalSaves/save.json</code> exists.</li>
+</ul>
+<h2 id="webgl-build">WebGL build</h2>
+<ol>
+<li><p><strong>File → Build Profiles → Web</strong> → <strong>Switch Platform</strong>.</p>
+</li>
+<li><p>Scene list: <code>Bootstrap</code> (index 0), <code>UI</code>, <code>Research_Lab</code>. All three are required; <code>SceneLoader</code> loads the last two by name.</p>
+</li>
+<li><p>Set <strong>Player Settings → Version</strong> (written to every log line as <code>build_version</code>).</p>
+</li>
+<li><p>For player builds, remove or disable <code>DemoButtons</code> (GameUI object, UI scene) and <code>DebugSkipDay</code> (Lab Systems).</p>
+</li>
+<li><p><strong>Build</strong>, then serve the output folder from a web server:</p>
+<pre><code class="lang-bash">cd path/to/build
+python -m http.server 8000
+# open http://localhost:8000
+</code></pre>
+<p>If the build uses compressed files, the server must send the matching <code>Content-Encoding</code> header; Unity's <strong>Decompression Fallback</strong> player setting avoids that requirement.</p>
+</li>
+</ol>
+<p>If the game calls the save API from a hosted build, the API must allow the game's origin (CORS).</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

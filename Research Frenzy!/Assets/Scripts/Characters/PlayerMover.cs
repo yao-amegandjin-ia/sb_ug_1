@@ -3,10 +3,13 @@ using UnityEngine;
 
 namespace Characters
 {
+    /// <summary>Moves the player character: click to walk, or walk up to something and get a callback on arrival.</summary>
     [RequireComponent(typeof(Rigidbody2D))]
     public class PlayerMover : MonoBehaviour
     {
+        /// <summary>Walking speed in units per second.</summary>
         public float speed = 3f;
+        /// <summary>How close counts as arrived.</summary>
         public float stopDistance = 0.05f;
 
         Rigidbody2D rb;
@@ -85,6 +88,7 @@ namespace Characters
             lastPos = rb.position;
         }
 
+        /// <summary>Walks to a point. Cancels any WalkUpTo in progress.</summary>
         public void MoveTo(Vector2 point)
         {
             following = false;
@@ -97,6 +101,7 @@ namespace Characters
             stuckTimer = 0f;
         }
 
+        /// <summary>Walks toward a moving or still object and calls arrived once within distance of it.</summary>
         public void WalkUpTo(Transform thing, float distance, Action arrived)
         {
             following = true;
@@ -108,10 +113,13 @@ namespace Characters
             stuckTimer = 0f;
         }
 
-        // true while the player is walking over to this thing because it was clicked.
-        // The client checks this so it stands still and waits instead of walking away from the player.
+        /// <summary>
+        /// true while the player is walking over to this thing because it was clicked.
+        /// The client checks this so it stands still and waits instead of walking away from the player.
+        /// </summary>
         public bool IsWalkingUpTo(Transform thing) => moving && following && follow == thing;
 
+        /// <summary>Turns the player to face a point without moving.</summary>
         public void FaceTowards(Vector2 point)
         {
             Face(point - rb.position);

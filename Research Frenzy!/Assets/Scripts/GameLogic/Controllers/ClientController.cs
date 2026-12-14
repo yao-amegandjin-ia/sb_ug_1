@@ -1,16 +1,3 @@
-// ClientController - everything about clients before they reach a researcher: letting the next one in through the
-// entrance, the waiting room, the one client who follows the player, "We can't help", "Come back tomorrow",
-// and clients who leave dissatisfied.
-// FirmController makes one and the screens reach it as FirmController.Clients (ReferralScreen, RequestScreen).
-//
-// It is also the ONE place that listens to a client's events. Every client that comes in is tracked here
-// (Track), and the client body (Client.cs) no longer calls the firm back: it only walks, animates and handles clicks.
-//   patience ran out / no seat     -> HandleLeftDissatisfied (here)
-//   nobody greeted them in time    -> HandleEntranceWaitOver (here)
-//   research timer ran out         -> passed on to the ResearchController
-//   the player clicked to collect  -> passed on to the ResearchController
-//   told to come back tomorrow     -> remembered in the save (DataManager.AddReturningClient)
-
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -23,13 +10,30 @@ using Bootstrap;
 namespace GameLogic.Controllers
 {
     /// <summary>The rules for clients who haven't been matched with a researcher yet. A plain class, FirmController owns it.</summary>
+    /// <remarks>
+    /// ClientController - everything about clients before they reach a researcher: letting the next one in through the
+    /// entrance, the waiting room, the one client who follows the player, "We can't help", "Come back tomorrow",
+    /// and clients who leave dissatisfied.
+    /// FirmController makes one and the screens reach it as FirmController.Clients (ReferralScreen, RequestScreen).
+    ///
+    /// It is also the ONE place that listens to a client's events. Every client that comes in is tracked here
+    /// (Track), and the client body (Client.cs) no longer calls the firm back: it only walks, animates and handles clicks.
+    ///   patience ran out / no seat     -&gt; HandleLeftDissatisfied (here)
+    ///   nobody greeted them in time    -&gt; HandleEntranceWaitOver (here)
+    ///   research timer ran out         -&gt; passed on to the ResearchController
+    ///   the player clicked to collect  -&gt; passed on to the ResearchController
+    ///   told to come back tomorrow     -&gt; remembered in the save (DataManager.AddReturningClient)
+    /// </remarks>
     public class ClientController
     {
         /// <summary>The numbers ClientController needs from FirmController's Inspector.</summary>
         public struct Settings
         {
+            /// <summary>Seconds between one client and the next walking in.</summary>
             public float SecondsBetweenClients;
+            /// <summary>How long a client waits at the entrance to be greeted.</summary>
             public float EntranceWaitSeconds;
+            /// <summary>Money for turning away a request that can't be researched.</summary>
             public int CorrectRejectReward;
         }
 
@@ -50,6 +54,7 @@ namespace GameLogic.Controllers
         private Client atEntrance;    // the client standing at the entrance (null = free)
         private float sinceLastEntry; // seconds since the last client came in
 
+        /// <summary>Built by FirmController.InitializeScene.</summary>
         public ClientController(DataManager dataManager, ClientSpawner spawner, Settings settings,
                           Func<int> waitingSeats, Action<ClientResult> finishClient)
         {

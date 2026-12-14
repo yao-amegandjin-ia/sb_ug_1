@@ -1,14 +1,3 @@
-// DebugSkipDay - a testing tool, not part of the game. Add it to the Lab Systems object (next to FirmController).
-// While playing, press the "Skip Day" demo button on the HUD, or right-click the component's header in the
-// Inspector -> Debug/Skip Day.
-// Every client of the day (in the lab and still outside) gets the BEST answer the lab can give, then the day ends:
-//   1. a request that can't be researched        -> "We can't help" (the right answer)
-//   2. a researcher knows the BEST method          -> researched with the right approach + best method
-//   3. otherwise, a researcher knows a GOOD method -> researched with the right approach + that good method
-//   4. nobody can do either                         -> sent away until tomorrow (they come back)
-// It only uses the same actions the player has, so it can't break the game's rules.
-// It lives in its own component so a test tool doesn't share state with the real game.
-
 using System.Collections.Generic;
 using Clients;
 using GameDataObjects;
@@ -18,6 +7,18 @@ using UnityEngine;
 
 namespace GameLogic
 {
+    /// <summary>
+    /// A testing tool, not part of the game. Add it to the Lab Systems object (next to FirmController).
+    /// While playing, press the "Skip Day" demo button on the HUD, or right-click the component's header in the
+    /// Inspector -&gt; Debug/Skip Day.
+    /// Every client of the day (in the lab and still outside) gets the BEST answer the lab can give, then the day ends:
+    ///   1. a request that can't be researched        -&gt; "We can't help" (the right answer)
+    ///   2. a researcher knows the BEST method          -&gt; researched with the right approach + best method
+    ///   3. otherwise, a researcher knows a GOOD method -&gt; researched with the right approach + that good method
+    ///   4. nobody can do either                         -&gt; sent away until tomorrow (they come back)
+    /// It only uses the same actions the player has, so it can't break the game's rules.
+    /// It lives in its own component so a test tool doesn't share state with the real game.
+    /// </summary>
     [RequireComponent(typeof(FirmController))]
     public class DebugSkipDay : MonoBehaviour
     {
@@ -28,6 +29,7 @@ namespace GameLogic
             firm = GetComponent<FirmController>();
         }
 
+        /// <summary>Ends the day at once, resolving every client still in the lab or outside. Debug only.</summary>
         [ContextMenu("Debug/Skip Day")]
         public void SkipDay()
         {

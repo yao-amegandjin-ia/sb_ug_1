@@ -1,14 +1,15 @@
-// SoundPanel - goes on the GameUI object. Its elements are in GameUI.uxml ("sound-panel").
-// Opened by the HUD's SOUND button. Three sliders: Master, Game Sounds and Button Clicks (SoundSettings).
-// Moving a slider changes the volume straight away and remembers it on this device.
-// The game is paused while it's open, like the help and timer options.
-
 using GameLogic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace UI.HUDScreens
 {
+    /// <summary>
+    /// Goes on the GameUI object. Its elements are in GameUI.uxml ("sound-panel").
+    /// Opened by the HUD's SOUND button. Three sliders: Master, Game Sounds and Button Clicks (SoundSettings).
+    /// Moving a slider changes the volume straight away and remembers it on this device.
+    /// The game is paused while it's open, like the help and timer options.
+    /// </summary>
     public class SoundPanel : GamePanel
     {
         [Header("Text (change it here)")]
@@ -25,7 +26,9 @@ namespace UI.HUDScreens
         readonly Slider[] sliders = new Slider[3];
         readonly Label[] values = new Label[3];
 
+        /// <inheritdoc/>
         protected override string PanelName => "sound-panel";
+        /// <inheritdoc/>
         protected override bool PausesGame => true;
 
         /// <summary>Opens the panel (the HUD's SOUND button), or closes it if it's open.</summary>
@@ -35,6 +38,7 @@ namespace UI.HUDScreens
             else Show();
         }
 
+        /// <inheritdoc/>
         protected override void BindPanel(VisualElement root)
         {
             HookButton("sound-close", Close);
@@ -59,7 +63,9 @@ namespace UI.HUDScreens
             }
         }
 
-        // the sliders always show the saved volumes when the panel opens
+        /// <summary>
+        /// the sliders always show the saved volumes when the panel opens
+        /// </summary>
         protected override void OnShown()
         {
             for (int i = 0; i < Channels.Length; i++)

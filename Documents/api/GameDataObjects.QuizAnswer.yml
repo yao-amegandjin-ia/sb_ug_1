@@ -1,0 +1,441 @@
+### YamlMime:ManagedReference
+items:
+- uid: GameDataObjects.QuizAnswer
+  commentId: T:GameDataObjects.QuizAnswer
+  id: QuizAnswer
+  parent: GameDataObjects
+  children:
+  - GameDataObjects.QuizAnswer.IsCorrect
+  - GameDataObjects.QuizAnswer.picked
+  - GameDataObjects.QuizAnswer.question
+  - GameDataObjects.QuizAnswer.seconds
+  langs:
+  - csharp
+  - vb
+  name: QuizAnswer
+  nameWithType: QuizAnswer
+  fullName: GameDataObjects.QuizAnswer
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameDataObjects/QuizLibrary.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: QuizAnswer
+    path: ../Research Frenzy!/Assets/Scripts/GameDataObjects/QuizLibrary.cs
+    startLine: 26
+  namespace: GameDataObjects
+  summary: one question the player answered
+  example: []
+  syntax:
+    content: public class QuizAnswer
+    content.vb: Public Class QuizAnswer
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: GameDataObjects.QuizAnswer.question
+  commentId: F:GameDataObjects.QuizAnswer.question
+  id: question
+  parent: GameDataObjects.QuizAnswer
+  langs:
+  - csharp
+  - vb
+  name: question
+  nameWithType: QuizAnswer.question
+  fullName: GameDataObjects.QuizAnswer.question
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameDataObjects/QuizLibrary.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: question
+    path: ../Research Frenzy!/Assets/Scripts/GameDataObjects/QuizLibrary.cs
+    startLine: 29
+  namespace: GameDataObjects
+  summary: The question answered.
+  example: []
+  syntax:
+    content: public QuizQuestion question
+    return:
+      type: GameDataObjects.QuizQuestion
+    content.vb: Public question As QuizQuestion
+- uid: GameDataObjects.QuizAnswer.picked
+  commentId: F:GameDataObjects.QuizAnswer.picked
+  id: picked
+  parent: GameDataObjects.QuizAnswer
+  langs:
+  - csharp
+  - vb
+  name: picked
+  nameWithType: QuizAnswer.picked
+  fullName: GameDataObjects.QuizAnswer.picked
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameDataObjects/QuizLibrary.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: picked
+    path: ../Research Frenzy!/Assets/Scripts/GameDataObjects/QuizLibrary.cs
+    startLine: 31
+  namespace: GameDataObjects
+  summary: Index of the option picked.
+  example: []
+  syntax:
+    content: public int picked
+    return:
+      type: System.Int32
+    content.vb: Public picked As Integer
+- uid: GameDataObjects.QuizAnswer.seconds
+  commentId: F:GameDataObjects.QuizAnswer.seconds
+  id: seconds
+  parent: GameDataObjects.QuizAnswer
+  langs:
+  - csharp
+  - vb
+  name: seconds
+  nameWithType: QuizAnswer.seconds
+  fullName: GameDataObjects.QuizAnswer.seconds
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameDataObjects/QuizLibrary.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: seconds
+    path: ../Research Frenzy!/Assets/Scripts/GameDataObjects/QuizLibrary.cs
+    startLine: 33
+  namespace: GameDataObjects
+  summary: Seconds spent on the question.
+  example: []
+  syntax:
+    content: public float seconds
+    return:
+      type: System.Single
+    content.vb: Public seconds As Single
+- uid: GameDataObjects.QuizAnswer.IsCorrect
+  commentId: M:GameDataObjects.QuizAnswer.IsCorrect
+  id: IsCorrect
+  parent: GameDataObjects.QuizAnswer
+  langs:
+  - csharp
+  - vb
+  name: IsCorrect()
+  nameWithType: QuizAnswer.IsCorrect()
+  fullName: GameDataObjects.QuizAnswer.IsCorrect()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameDataObjects/QuizLibrary.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: IsCorrect
+    path: ../Research Frenzy!/Assets/Scripts/GameDataObjects/QuizLibrary.cs
+    startLine: 36
+  namespace: GameDataObjects
+  summary: True if the picked option is the right one.
+  example: []
+  syntax:
+    content: public bool IsCorrect()
+    return:
+      type: System.Boolean
+    content.vb: Public Function IsCorrect() As Boolean
+  overload: GameDataObjects.QuizAnswer.IsCorrect*
+references:
+- uid: GameDataObjects
+  commentId: N:GameDataObjects
+  href: GameDataObjects.html
+  name: GameDataObjects
+  nameWithType: GameDataObjects
+  fullName: GameDataObjects
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: GameDataObjects.QuizQuestion
+  commentId: T:GameDataObjects.QuizQuestion
+  parent: GameDataObjects
+  href: GameDataObjects.QuizQuestion.html
+  name: QuizQuestion
+  nameWithType: QuizQuestion
+  fullName: GameDataObjects.QuizQuestion
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: System.Single
+  commentId: T:System.Single
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.single
+  name: float
+  nameWithType: float
+  fullName: float
+  nameWithType.vb: Single
+  fullName.vb: Single
+  name.vb: Single
+- uid: GameDataObjects.QuizAnswer.IsCorrect*
+  commentId: Overload:GameDataObjects.QuizAnswer.IsCorrect
+  href: GameDataObjects.QuizAnswer.html#GameDataObjects_QuizAnswer_IsCorrect
+  name: IsCorrect
+  nameWithType: QuizAnswer.IsCorrect
+  fullName: GameDataObjects.QuizAnswer.IsCorrect
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean

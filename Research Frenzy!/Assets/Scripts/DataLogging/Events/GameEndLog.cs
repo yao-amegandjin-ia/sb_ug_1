@@ -1,16 +1,18 @@
-// GameEndLog - the events for how a game ends: a game over (and what the player picked after it), winning,
-// and the buttons on the final screen. Called from FirmController (game over, restart, win) and UIInitializer
-// (final screen). Each one is listed in the Data Logging Guide (DATA_LOGGING.md).
-//
-// A failed day logs, in order:
-//   day_result (game_over true)  ->  client_interrupted for anyone still in the lab (interrupted_by "day_failed")
-//   -> day_end (reason "failed")  ->  game_over  ->  game_saved  ->  later: game_over_choice
-
 using System.Collections.Generic;
 using GameLogic;
 
 namespace DataLogging
 {
+    /// <summary>
+    /// The events for how a game ends: a game over (and what the player picked after it), winning,
+    /// and the buttons on the final screen. Called from FirmController (game over, restart, win) and UIInitializer
+    /// (final screen). Each one is listed in the Data Logging Guide (DATA_LOGGING.md).
+    /// </summary>
+    /// <remarks>
+    /// A failed day logs, in order:
+    ///   day_result (game_over true)  -&gt;  client_interrupted for anyone still in the lab (interrupted_by "day_failed")
+    ///   -&gt; day_end (reason "failed")  -&gt;  game_over  -&gt;  game_saved  -&gt;  later: game_over_choice
+    /// </remarks>
     public static class GameEndLog
     {
         /// <summary>

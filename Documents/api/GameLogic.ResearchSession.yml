@@ -1,0 +1,793 @@
+### YamlMime:ManagedReference
+items:
+- uid: GameLogic.ResearchSession
+  commentId: T:GameLogic.ResearchSession
+  id: ResearchSession
+  parent: GameLogic
+  children:
+  - GameLogic.ResearchSession.Approach
+  - GameLogic.ResearchSession.BaseReward
+  - GameLogic.ResearchSession.Client
+  - GameLogic.ResearchSession.Duration
+  - GameLogic.ResearchSession.DurationFor(Researchers.ResearcherData,System.Single)
+  - GameLogic.ResearchSession.Experience
+  - GameLogic.ResearchSession.Grade
+  - GameLogic.ResearchSession.MethodologyId
+  - GameLogic.ResearchSession.QualityMultiplier(Researchers.ResearcherData,System.Single)
+  - GameLogic.ResearchSession.Researcher
+  - GameLogic.ResearchSession.ResearcherData
+  - GameLogic.ResearchSession.Reward
+  - GameLogic.ResearchSession.RewardFor(System.Int32,System.Single)
+  langs:
+  - csharp
+  - vb
+  name: ResearchSession
+  nameWithType: ResearchSession
+  fullName: GameLogic.ResearchSession
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/ResearchSession.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ResearchSession
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/ResearchSession.cs
+    startLine: 22
+  namespace: GameLogic
+  summary: >-
+    One research session: who, what was picked, how it was graded and what it will pay.
+
+    A plain class (not a MonoBehaviour), it's only data that the ResearchController holds on to.
+  remarks: >-
+    ResearchSession - one client working with one researcher, from MATCH until the player collects the result.
+
+    ResearchController keeps one of these per client that is with a researcher (or waiting to be collected).
+
+    The grade and the money are worked out when MATCH is pressed and kept here, so collecting later just pays
+
+    what was already decided. The timer itself lives in ClientData (like the patience timer) and is ticked by Client.
+      speed   -&gt; Duration: higher speed = shorter session
+      quality -&gt; Reward:   higher quality = more money
+    Speed uses ResearcherData.GetAdjustedDuration.
+
+    Quality is NOT a straight multiplier: each level above 1 adds a bonus,
+
+    set on FirmController as "Quality Bonus Per Level" (0.25): quality 1 = x1, 2 = x1.25, 3 = x1.5.
+  example: []
+  syntax:
+    content: public class ResearchSession
+    content.vb: Public Class ResearchSession
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: GameLogic.ResearchSession.Client
+  commentId: F:GameLogic.ResearchSession.Client
+  id: Client
+  parent: GameLogic.ResearchSession
+  langs:
+  - csharp
+  - vb
+  name: Client
+  nameWithType: ResearchSession.Client
+  fullName: GameLogic.ResearchSession.Client
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/ResearchSession.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Client
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/ResearchSession.cs
+    startLine: 27
+  namespace: GameLogic
+  summary: the body in the lab (the client stands next to the researcher)
+  example: []
+  syntax:
+    content: public Client Client
+    return:
+      type: Clients.Client
+    content.vb: Public Client As Client
+- uid: GameLogic.ResearchSession.Researcher
+  commentId: F:GameLogic.ResearchSession.Researcher
+  id: Researcher
+  parent: GameLogic.ResearchSession
+  langs:
+  - csharp
+  - vb
+  name: Researcher
+  nameWithType: ResearchSession.Researcher
+  fullName: GameLogic.ResearchSession.Researcher
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/ResearchSession.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Researcher
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/ResearchSession.cs
+    startLine: 31
+  namespace: GameLogic
+  summary: the researcher's body. Can become null if they're removed
+  example: []
+  syntax:
+    content: public Researcher Researcher
+    return:
+      type: Researchers.Researcher
+    content.vb: Public Researcher As Researcher
+- uid: GameLogic.ResearchSession.ResearcherData
+  commentId: F:GameLogic.ResearchSession.ResearcherData
+  id: ResearcherData
+  parent: GameLogic.ResearchSession
+  langs:
+  - csharp
+  - vb
+  name: ResearcherData
+  nameWithType: ResearchSession.ResearcherData
+  fullName: GameLogic.ResearchSession.ResearcherData
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/ResearchSession.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ResearcherData
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/ResearchSession.cs
+    startLine: 35
+  namespace: GameLogic
+  summary: kept separately so the data is still there if the body is gone
+  example: []
+  syntax:
+    content: public ResearcherData ResearcherData
+    return:
+      type: Researchers.ResearcherData
+    content.vb: Public ResearcherData As ResearcherData
+- uid: GameLogic.ResearchSession.Approach
+  commentId: F:GameLogic.ResearchSession.Approach
+  id: Approach
+  parent: GameLogic.ResearchSession
+  langs:
+  - csharp
+  - vb
+  name: Approach
+  nameWithType: ResearchSession.Approach
+  fullName: GameLogic.ResearchSession.Approach
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/ResearchSession.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Approach
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/ResearchSession.cs
+    startLine: 39
+  namespace: GameLogic
+  summary: step one pick
+  example: []
+  syntax:
+    content: public ResearchApproach Approach
+    return:
+      type: GameDataObjects.ResearchApproach
+    content.vb: Public Approach As ResearchApproach
+- uid: GameLogic.ResearchSession.MethodologyId
+  commentId: F:GameLogic.ResearchSession.MethodologyId
+  id: MethodologyId
+  parent: GameLogic.ResearchSession
+  langs:
+  - csharp
+  - vb
+  name: MethodologyId
+  nameWithType: ResearchSession.MethodologyId
+  fullName: GameLogic.ResearchSession.MethodologyId
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/ResearchSession.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: MethodologyId
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/ResearchSession.cs
+    startLine: 43
+  namespace: GameLogic
+  summary: step two pick
+  example: []
+  syntax:
+    content: public int MethodologyId
+    return:
+      type: System.Int32
+    content.vb: Public MethodologyId As Integer
+- uid: GameLogic.ResearchSession.Grade
+  commentId: F:GameLogic.ResearchSession.Grade
+  id: Grade
+  parent: GameLogic.ResearchSession
+  langs:
+  - csharp
+  - vb
+  name: Grade
+  nameWithType: ResearchSession.Grade
+  fullName: GameLogic.ResearchSession.Grade
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/ResearchSession.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Grade
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/ResearchSession.cs
+    startLine: 47
+  namespace: GameLogic
+  summary: graded at MATCH time
+  example: []
+  syntax:
+    content: public MatchGrade Grade
+    return:
+      type: GameLogic.MatchGrade
+    content.vb: Public Grade As MatchGrade
+- uid: GameLogic.ResearchSession.BaseReward
+  commentId: F:GameLogic.ResearchSession.BaseReward
+  id: BaseReward
+  parent: GameLogic.ResearchSession
+  langs:
+  - csharp
+  - vb
+  name: BaseReward
+  nameWithType: ResearchSession.BaseReward
+  fullName: GameLogic.ResearchSession.BaseReward
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/ResearchSession.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: BaseReward
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/ResearchSession.cs
+    startLine: 51
+  namespace: GameLogic
+  summary: from the Match Rewards table, before quality
+  example: []
+  syntax:
+    content: public int BaseReward
+    return:
+      type: System.Int32
+    content.vb: Public BaseReward As Integer
+- uid: GameLogic.ResearchSession.Reward
+  commentId: F:GameLogic.ResearchSession.Reward
+  id: Reward
+  parent: GameLogic.ResearchSession
+  langs:
+  - csharp
+  - vb
+  name: Reward
+  nameWithType: ResearchSession.Reward
+  fullName: GameLogic.ResearchSession.Reward
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/ResearchSession.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Reward
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/ResearchSession.cs
+    startLine: 55
+  namespace: GameLogic
+  summary: after quality. 0 stays 0, so a wrong match still pays nothing
+  example: []
+  syntax:
+    content: public int Reward
+    return:
+      type: System.Int32
+    content.vb: Public Reward As Integer
+- uid: GameLogic.ResearchSession.Duration
+  commentId: F:GameLogic.ResearchSession.Duration
+  id: Duration
+  parent: GameLogic.ResearchSession
+  langs:
+  - csharp
+  - vb
+  name: Duration
+  nameWithType: ResearchSession.Duration
+  fullName: GameLogic.ResearchSession.Duration
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/ResearchSession.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Duration
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/ResearchSession.cs
+    startLine: 59
+  namespace: GameLogic
+  summary: seconds, after speed
+  example: []
+  syntax:
+    content: public float Duration
+    return:
+      type: System.Single
+    content.vb: Public Duration As Single
+- uid: GameLogic.ResearchSession.Experience
+  commentId: F:GameLogic.ResearchSession.Experience
+  id: Experience
+  parent: GameLogic.ResearchSession
+  langs:
+  - csharp
+  - vb
+  name: Experience
+  nameWithType: ResearchSession.Experience
+  fullName: GameLogic.ResearchSession.Experience
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/ResearchSession.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Experience
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/ResearchSession.cs
+    startLine: 61
+  namespace: GameLogic
+  summary: XP the researcher gets when it's collected.
+  example: []
+  syntax:
+    content: public int Experience
+    return:
+      type: System.Int32
+    content.vb: Public Experience As Integer
+- uid: GameLogic.ResearchSession.DurationFor(Researchers.ResearcherData,System.Single)
+  commentId: M:GameLogic.ResearchSession.DurationFor(Researchers.ResearcherData,System.Single)
+  id: DurationFor(Researchers.ResearcherData,System.Single)
+  parent: GameLogic.ResearchSession
+  langs:
+  - csharp
+  - vb
+  name: DurationFor(ResearcherData, float)
+  nameWithType: ResearchSession.DurationFor(ResearcherData, float)
+  fullName: GameLogic.ResearchSession.DurationFor(Researchers.ResearcherData, float)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/ResearchSession.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: DurationFor
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/ResearchSession.cs
+    startLine: 67
+  namespace: GameLogic
+  summary: >-
+    How long a session with this researcher lasts. baseSeconds is FirmController's "Base Research Seconds" (20).
+
+    ResearcherData.GetAdjustedDuration divides by speed: speed 1 = 20s, speed 2 = 10s, speed 3 = about 6.7s.
+  example: []
+  syntax:
+    content: public static float DurationFor(ResearcherData researcher, float baseSeconds)
+    parameters:
+    - id: researcher
+      type: Researchers.ResearcherData
+    - id: baseSeconds
+      type: System.Single
+    return:
+      type: System.Single
+    content.vb: Public Shared Function DurationFor(researcher As ResearcherData, baseSeconds As Single) As Single
+  overload: GameLogic.ResearchSession.DurationFor*
+  nameWithType.vb: ResearchSession.DurationFor(ResearcherData, Single)
+  fullName.vb: GameLogic.ResearchSession.DurationFor(Researchers.ResearcherData, Single)
+  name.vb: DurationFor(ResearcherData, Single)
+- uid: GameLogic.ResearchSession.QualityMultiplier(Researchers.ResearcherData,System.Single)
+  commentId: M:GameLogic.ResearchSession.QualityMultiplier(Researchers.ResearcherData,System.Single)
+  id: QualityMultiplier(Researchers.ResearcherData,System.Single)
+  parent: GameLogic.ResearchSession
+  langs:
+  - csharp
+  - vb
+  name: QualityMultiplier(ResearcherData, float)
+  nameWithType: ResearchSession.QualityMultiplier(ResearcherData, float)
+  fullName: GameLogic.ResearchSession.QualityMultiplier(Researchers.ResearcherData, float)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/ResearchSession.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: QualityMultiplier
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/ResearchSession.cs
+    startLine: 76
+  namespace: GameLogic
+  summary: >-
+    How much the researcher's quality multiplies the money: 1 + bonusPerLevel for every level above 1.
+
+    With bonusPerLevel 0.25: quality 1 = 1, quality 2 = 1.25, quality 3 = 1.5.
+  example: []
+  syntax:
+    content: public static float QualityMultiplier(ResearcherData researcher, float bonusPerLevel)
+    parameters:
+    - id: researcher
+      type: Researchers.ResearcherData
+    - id: bonusPerLevel
+      type: System.Single
+    return:
+      type: System.Single
+    content.vb: Public Shared Function QualityMultiplier(researcher As ResearcherData, bonusPerLevel As Single) As Single
+  overload: GameLogic.ResearchSession.QualityMultiplier*
+  nameWithType.vb: ResearchSession.QualityMultiplier(ResearcherData, Single)
+  fullName.vb: GameLogic.ResearchSession.QualityMultiplier(Researchers.ResearcherData, Single)
+  name.vb: QualityMultiplier(ResearcherData, Single)
+- uid: GameLogic.ResearchSession.RewardFor(System.Int32,System.Single)
+  commentId: M:GameLogic.ResearchSession.RewardFor(System.Int32,System.Single)
+  id: RewardFor(System.Int32,System.Single)
+  parent: GameLogic.ResearchSession
+  langs:
+  - csharp
+  - vb
+  name: RewardFor(int, float)
+  nameWithType: ResearchSession.RewardFor(int, float)
+  fullName: GameLogic.ResearchSession.RewardFor(int, float)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/ResearchSession.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: RewardFor
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/ResearchSession.cs
+    startLine: 86
+  namespace: GameLogic
+  summary: >-
+    The money for a match after quality, rounded to whole dollars. $100 at quality 2 = $125, at quality 3 = $150.
+
+    0 stays 0, so a wrong match still pays nothing.
+  example: []
+  syntax:
+    content: public static int RewardFor(int baseReward, float qualityMultiplier)
+    parameters:
+    - id: baseReward
+      type: System.Int32
+    - id: qualityMultiplier
+      type: System.Single
+    return:
+      type: System.Int32
+    content.vb: Public Shared Function RewardFor(baseReward As Integer, qualityMultiplier As Single) As Integer
+  overload: GameLogic.ResearchSession.RewardFor*
+  nameWithType.vb: ResearchSession.RewardFor(Integer, Single)
+  fullName.vb: GameLogic.ResearchSession.RewardFor(Integer, Single)
+  name.vb: RewardFor(Integer, Single)
+references:
+- uid: GameLogic
+  commentId: N:GameLogic
+  href: GameLogic.html
+  name: GameLogic
+  nameWithType: GameLogic
+  fullName: GameLogic
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Clients.Client
+  commentId: T:Clients.Client
+  parent: Clients
+  href: Clients.Client.html
+  name: Client
+  nameWithType: Client
+  fullName: Clients.Client
+- uid: Clients
+  commentId: N:Clients
+  href: Clients.html
+  name: Clients
+  nameWithType: Clients
+  fullName: Clients
+- uid: Researchers.Researcher
+  commentId: T:Researchers.Researcher
+  parent: Researchers
+  href: Researchers.Researcher.html
+  name: Researcher
+  nameWithType: Researcher
+  fullName: Researchers.Researcher
+- uid: Researchers
+  commentId: N:Researchers
+  href: Researchers.html
+  name: Researchers
+  nameWithType: Researchers
+  fullName: Researchers
+- uid: Researchers.ResearcherData
+  commentId: T:Researchers.ResearcherData
+  parent: Researchers
+  href: Researchers.ResearcherData.html
+  name: ResearcherData
+  nameWithType: ResearcherData
+  fullName: Researchers.ResearcherData
+- uid: GameDataObjects.ResearchApproach
+  commentId: T:GameDataObjects.ResearchApproach
+  parent: GameDataObjects
+  href: GameDataObjects.ResearchApproach.html
+  name: ResearchApproach
+  nameWithType: ResearchApproach
+  fullName: GameDataObjects.ResearchApproach
+- uid: GameDataObjects
+  commentId: N:GameDataObjects
+  href: GameDataObjects.html
+  name: GameDataObjects
+  nameWithType: GameDataObjects
+  fullName: GameDataObjects
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: GameLogic.MatchGrade
+  commentId: T:GameLogic.MatchGrade
+  parent: GameLogic
+  href: GameLogic.MatchGrade.html
+  name: MatchGrade
+  nameWithType: MatchGrade
+  fullName: GameLogic.MatchGrade
+- uid: System.Single
+  commentId: T:System.Single
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.single
+  name: float
+  nameWithType: float
+  fullName: float
+  nameWithType.vb: Single
+  fullName.vb: Single
+  name.vb: Single
+- uid: GameLogic.ResearchSession.DurationFor*
+  commentId: Overload:GameLogic.ResearchSession.DurationFor
+  href: GameLogic.ResearchSession.html#GameLogic_ResearchSession_DurationFor_Researchers_ResearcherData_System_Single_
+  name: DurationFor
+  nameWithType: ResearchSession.DurationFor
+  fullName: GameLogic.ResearchSession.DurationFor
+- uid: GameLogic.ResearchSession.QualityMultiplier*
+  commentId: Overload:GameLogic.ResearchSession.QualityMultiplier
+  href: GameLogic.ResearchSession.html#GameLogic_ResearchSession_QualityMultiplier_Researchers_ResearcherData_System_Single_
+  name: QualityMultiplier
+  nameWithType: ResearchSession.QualityMultiplier
+  fullName: GameLogic.ResearchSession.QualityMultiplier
+- uid: GameLogic.ResearchSession.RewardFor*
+  commentId: Overload:GameLogic.ResearchSession.RewardFor
+  href: GameLogic.ResearchSession.html#GameLogic_ResearchSession_RewardFor_System_Int32_System_Single_
+  name: RewardFor
+  nameWithType: ResearchSession.RewardFor
+  fullName: GameLogic.ResearchSession.RewardFor

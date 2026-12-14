@@ -1,0 +1,1526 @@
+### YamlMime:ManagedReference
+items:
+- uid: GameLogic.Controllers.ClientController
+  commentId: T:GameLogic.Controllers.ClientController
+  id: ClientController
+  parent: GameLogic.Controllers
+  children:
+  - GameLogic.Controllers.ClientController.#ctor(Bootstrap.DataManager,Clients.ClientSpawner,GameLogic.Controllers.ClientController.Settings,System.Func{System.Int32},System.Action{GameLogic.ClientResult})
+  - GameLogic.Controllers.ClientController.AnyoneInLab
+  - GameLogic.Controllers.ClientController.CanSendToWaitingRoom(Clients.Client)
+  - GameLogic.Controllers.ClientController.CanTakeOn(Clients.Client)
+  - GameLogic.Controllers.ClientController.ClearForDayEnd
+  - GameLogic.Controllers.ClientController.ConnectResearch(System.Action{Clients.Client},System.Action{Clients.Client})
+  - GameLogic.Controllers.ClientController.CountUnhelped
+  - GameLogic.Controllers.ClientController.EntranceTaken
+  - GameLogic.Controllers.ClientController.FollowingClient
+  - GameLogic.Controllers.ClientController.InLabCount
+  - GameLogic.Controllers.ClientController.LetEveryoneIn
+  - GameLogic.Controllers.ClientController.LetNextClientIn
+  - GameLogic.Controllers.ClientController.ReadyForNextClient(System.Single)
+  - GameLogic.Controllers.ClientController.RejectRequest(Clients.Client)
+  - GameLogic.Controllers.ClientController.SendAway(Clients.Client)
+  - GameLogic.Controllers.ClientController.SendHomeUntilTomorrow(Clients.Client)
+  - GameLogic.Controllers.ClientController.SendToWaitingRoom(Clients.Client)
+  - GameLogic.Controllers.ClientController.StartDay
+  - GameLogic.Controllers.ClientController.StopFollowing(Clients.Client)
+  - GameLogic.Controllers.ClientController.TakeOnClient(Clients.Client)
+  - GameLogic.Controllers.ClientController.UntrackAll
+  - GameLogic.Controllers.ClientController.WaitingCount
+  - GameLogic.Controllers.ClientController.WaitingSeats
+  langs:
+  - csharp
+  - vb
+  name: ClientController
+  nameWithType: ClientController
+  fullName: GameLogic.Controllers.ClientController
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ClientController
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+    startLine: 26
+  namespace: GameLogic.Controllers
+  summary: The rules for clients who haven't been matched with a researcher yet. A plain class, FirmController owns it.
+  remarks: >-
+    ClientController - everything about clients before they reach a researcher: letting the next one in through the
+
+    entrance, the waiting room, the one client who follows the player, "We can't help", "Come back tomorrow",
+
+    and clients who leave dissatisfied.
+
+    FirmController makes one and the screens reach it as FirmController.Clients (ReferralScreen, RequestScreen).
+
+
+    It is also the ONE place that listens to a client's events. Every client that comes in is tracked here
+
+    (Track), and the client body (Client.cs) no longer calls the firm back: it only walks, animates and handles clicks.
+      patience ran out / no seat     -&gt; HandleLeftDissatisfied (here)
+      nobody greeted them in time    -&gt; HandleEntranceWaitOver (here)
+      research timer ran out         -&gt; passed on to the ResearchController
+      the player clicked to collect  -&gt; passed on to the ResearchController
+      told to come back tomorrow     -&gt; remembered in the save (DataManager.AddReturningClient)
+  example: []
+  syntax:
+    content: public class ClientController
+    content.vb: Public Class ClientController
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: GameLogic.Controllers.ClientController.#ctor(Bootstrap.DataManager,Clients.ClientSpawner,GameLogic.Controllers.ClientController.Settings,System.Func{System.Int32},System.Action{GameLogic.ClientResult})
+  commentId: M:GameLogic.Controllers.ClientController.#ctor(Bootstrap.DataManager,Clients.ClientSpawner,GameLogic.Controllers.ClientController.Settings,System.Func{System.Int32},System.Action{GameLogic.ClientResult})
+  id: '#ctor(Bootstrap.DataManager,Clients.ClientSpawner,GameLogic.Controllers.ClientController.Settings,System.Func{System.Int32},System.Action{GameLogic.ClientResult})'
+  parent: GameLogic.Controllers.ClientController
+  langs:
+  - csharp
+  - vb
+  name: ClientController(DataManager, ClientSpawner, Settings, Func<int>, Action<ClientResult>)
+  nameWithType: ClientController.ClientController(DataManager, ClientSpawner, ClientController.Settings, Func<int>, Action<ClientResult>)
+  fullName: GameLogic.Controllers.ClientController.ClientController(Bootstrap.DataManager, Clients.ClientSpawner, GameLogic.Controllers.ClientController.Settings, System.Func<int>, System.Action<GameLogic.ClientResult>)
+  type: Constructor
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: .ctor
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+    startLine: 57
+  namespace: GameLogic.Controllers
+  summary: Built by FirmController.InitializeScene.
+  example: []
+  syntax:
+    content: public ClientController(DataManager dataManager, ClientSpawner spawner, ClientController.Settings settings, Func<int> waitingSeats, Action<ClientResult> finishClient)
+    parameters:
+    - id: dataManager
+      type: Bootstrap.DataManager
+    - id: spawner
+      type: Clients.ClientSpawner
+    - id: settings
+      type: GameLogic.Controllers.ClientController.Settings
+    - id: waitingSeats
+      type: System.Func{System.Int32}
+    - id: finishClient
+      type: System.Action{GameLogic.ClientResult}
+    content.vb: Public Sub New(dataManager As DataManager, spawner As ClientSpawner, settings As ClientController.Settings, waitingSeats As Func(Of Integer), finishClient As Action(Of ClientResult))
+  overload: GameLogic.Controllers.ClientController.#ctor*
+  nameWithType.vb: ClientController.New(DataManager, ClientSpawner, ClientController.Settings, Func(Of Integer), Action(Of ClientResult))
+  fullName.vb: GameLogic.Controllers.ClientController.New(Bootstrap.DataManager, Clients.ClientSpawner, GameLogic.Controllers.ClientController.Settings, System.Func(Of Integer), System.Action(Of GameLogic.ClientResult))
+  name.vb: New(DataManager, ClientSpawner, Settings, Func(Of Integer), Action(Of ClientResult))
+- uid: GameLogic.Controllers.ClientController.ConnectResearch(System.Action{Clients.Client},System.Action{Clients.Client})
+  commentId: M:GameLogic.Controllers.ClientController.ConnectResearch(System.Action{Clients.Client},System.Action{Clients.Client})
+  id: ConnectResearch(System.Action{Clients.Client},System.Action{Clients.Client})
+  parent: GameLogic.Controllers.ClientController
+  langs:
+  - csharp
+  - vb
+  name: ConnectResearch(Action<Client>, Action<Client>)
+  nameWithType: ClientController.ConnectResearch(Action<Client>, Action<Client>)
+  fullName: GameLogic.Controllers.ClientController.ConnectResearch(System.Action<Clients.Client>, System.Action<Clients.Client>)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ConnectResearch
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+    startLine: 68
+  namespace: GameLogic.Controllers
+  summary: Where a finished research timer and a "collect" click go (the ResearchController). Called once by FirmController.
+  example: []
+  syntax:
+    content: public void ConnectResearch(Action<Client> onResearchFinished, Action<Client> onCollectClicked)
+    parameters:
+    - id: onResearchFinished
+      type: System.Action{Clients.Client}
+    - id: onCollectClicked
+      type: System.Action{Clients.Client}
+    content.vb: Public Sub ConnectResearch(onResearchFinished As Action(Of Client), onCollectClicked As Action(Of Client))
+  overload: GameLogic.Controllers.ClientController.ConnectResearch*
+  nameWithType.vb: ClientController.ConnectResearch(Action(Of Client), Action(Of Client))
+  fullName.vb: GameLogic.Controllers.ClientController.ConnectResearch(System.Action(Of Clients.Client), System.Action(Of Clients.Client))
+  name.vb: ConnectResearch(Action(Of Client), Action(Of Client))
+- uid: GameLogic.Controllers.ClientController.StartDay
+  commentId: M:GameLogic.Controllers.ClientController.StartDay
+  id: StartDay
+  parent: GameLogic.Controllers.ClientController
+  langs:
+  - csharp
+  - vb
+  name: StartDay()
+  nameWithType: ClientController.StartDay()
+  fullName: GameLogic.Controllers.ClientController.StartDay()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: StartDay
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+    startLine: 77
+  namespace: GameLogic.Controllers
+  summary: 'A new day: the entrance is free, and the first client comes in straight away.'
+  example: []
+  syntax:
+    content: public void StartDay()
+    content.vb: Public Sub StartDay()
+  overload: GameLogic.Controllers.ClientController.StartDay*
+- uid: GameLogic.Controllers.ClientController.ReadyForNextClient(System.Single)
+  commentId: M:GameLogic.Controllers.ClientController.ReadyForNextClient(System.Single)
+  id: ReadyForNextClient(System.Single)
+  parent: GameLogic.Controllers.ClientController
+  langs:
+  - csharp
+  - vb
+  name: ReadyForNextClient(float)
+  nameWithType: ClientController.ReadyForNextClient(float)
+  fullName: GameLogic.Controllers.ClientController.ReadyForNextClient(float)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ReadyForNextClient
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+    startLine: 87
+  namespace: GameLogic.Controllers
+  summary: >-
+    Counts the time since the last client came in. True when the next one may come in: Seconds Between
+
+    Clients have passed and the entrance is free. FirmController's Update calls this while the doors are open.
+  example: []
+  syntax:
+    content: public bool ReadyForNextClient(float deltaTime)
+    parameters:
+    - id: deltaTime
+      type: System.Single
+    return:
+      type: System.Boolean
+    content.vb: Public Function ReadyForNextClient(deltaTime As Single) As Boolean
+  overload: GameLogic.Controllers.ClientController.ReadyForNextClient*
+  nameWithType.vb: ClientController.ReadyForNextClient(Single)
+  fullName.vb: GameLogic.Controllers.ClientController.ReadyForNextClient(Single)
+  name.vb: ReadyForNextClient(Single)
+- uid: GameLogic.Controllers.ClientController.EntranceTaken
+  commentId: P:GameLogic.Controllers.ClientController.EntranceTaken
+  id: EntranceTaken
+  parent: GameLogic.Controllers.ClientController
+  langs:
+  - csharp
+  - vb
+  name: EntranceTaken
+  nameWithType: ClientController.EntranceTaken
+  fullName: GameLogic.Controllers.ClientController.EntranceTaken
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: EntranceTaken
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+    startLine: 94
+  namespace: GameLogic.Controllers
+  summary: True while a client stands at the entrance waiting to be greeted.
+  example: []
+  syntax:
+    content: public bool EntranceTaken { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property EntranceTaken As Boolean
+  overload: GameLogic.Controllers.ClientController.EntranceTaken*
+- uid: GameLogic.Controllers.ClientController.LetNextClientIn
+  commentId: M:GameLogic.Controllers.ClientController.LetNextClientIn
+  id: LetNextClientIn
+  parent: GameLogic.Controllers.ClientController
+  langs:
+  - csharp
+  - vb
+  name: LetNextClientIn()
+  nameWithType: ClientController.LetNextClientIn()
+  fullName: GameLogic.Controllers.ClientController.LetNextClientIn()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: LetNextClientIn
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+    startLine: 109
+  namespace: GameLogic.Controllers
+  summary: >-
+    Sends the next client of the day in through the entrance, if there is one and the entrance is free.
+
+    FirmController.SpawnNextClient checks the doors are open first.
+  example: []
+  syntax:
+    content: public void LetNextClientIn()
+    content.vb: Public Sub LetNextClientIn()
+  overload: GameLogic.Controllers.ClientController.LetNextClientIn*
+- uid: GameLogic.Controllers.ClientController.LetEveryoneIn
+  commentId: M:GameLogic.Controllers.ClientController.LetEveryoneIn
+  id: LetEveryoneIn
+  parent: GameLogic.Controllers.ClientController
+  langs:
+  - csharp
+  - vb
+  name: LetEveryoneIn()
+  nameWithType: ClientController.LetEveryoneIn()
+  fullName: GameLogic.Controllers.ClientController.LetEveryoneIn()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: LetEveryoneIn
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+    startLine: 124
+  namespace: GameLogic.Controllers
+  summary: >-
+    Debug only (DebugSkipDay): brings everyone still waiting outside into the lab at once,
+
+    and returns every client in the lab.
+  example: []
+  syntax:
+    content: public List<Client> LetEveryoneIn()
+    return:
+      type: System.Collections.Generic.List{Clients.Client}
+    content.vb: Public Function LetEveryoneIn() As List(Of Client)
+  overload: GameLogic.Controllers.ClientController.LetEveryoneIn*
+- uid: GameLogic.Controllers.ClientController.UntrackAll
+  commentId: M:GameLogic.Controllers.ClientController.UntrackAll
+  id: UntrackAll
+  parent: GameLogic.Controllers.ClientController
+  langs:
+  - csharp
+  - vb
+  name: UntrackAll()
+  nameWithType: ClientController.UntrackAll()
+  fullName: GameLogic.Controllers.ClientController.UntrackAll()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: UntrackAll
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+    startLine: 179
+  namespace: GameLogic.Controllers
+  summary: Stops listening to every client (the day ended, or the lab is being destroyed).
+  example: []
+  syntax:
+    content: public void UntrackAll()
+    content.vb: Public Sub UntrackAll()
+  overload: GameLogic.Controllers.ClientController.UntrackAll*
+- uid: GameLogic.Controllers.ClientController.SendAway(Clients.Client)
+  commentId: M:GameLogic.Controllers.ClientController.SendAway(Clients.Client)
+  id: SendAway(Clients.Client)
+  parent: GameLogic.Controllers.ClientController
+  langs:
+  - csharp
+  - vb
+  name: SendAway(Client)
+  nameWithType: ClientController.SendAway(Client)
+  fullName: GameLogic.Controllers.ClientController.SendAway(Clients.Client)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: SendAway
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+    startLine: 189
+  namespace: GameLogic.Controllers
+  summary: >-
+    The client is done here: stop listening to them and remove their body from the lab.
+
+    Set their state first (Complete, AskToReturnTomorrow...), because that's what gets saved.
+  example: []
+  syntax:
+    content: public void SendAway(Client client)
+    parameters:
+    - id: client
+      type: Clients.Client
+    content.vb: Public Sub SendAway(client As Client)
+  overload: GameLogic.Controllers.ClientController.SendAway*
+- uid: GameLogic.Controllers.ClientController.RejectRequest(Clients.Client)
+  commentId: M:GameLogic.Controllers.ClientController.RejectRequest(Clients.Client)
+  id: RejectRequest(Clients.Client)
+  parent: GameLogic.Controllers.ClientController
+  langs:
+  - csharp
+  - vb
+  name: RejectRequest(Client)
+  nameWithType: ClientController.RejectRequest(Client)
+  fullName: GameLogic.Controllers.ClientController.RejectRequest(Clients.Client)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: RejectRequest
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+    startLine: 230
+  namespace: GameLogic.Controllers
+  summary: "\"We can't help\". Pays Correct Reject Reward if the request really can't be researched,\r\nsaves the request with methodology 0 (None) and sends the client away."
+  example: []
+  syntax:
+    content: public bool RejectRequest(Client client)
+    parameters:
+    - id: client
+      type: Clients.Client
+    return:
+      type: System.Boolean
+      description: True if turning it down was correct.
+    content.vb: Public Function RejectRequest(client As Client) As Boolean
+  overload: GameLogic.Controllers.ClientController.RejectRequest*
+- uid: GameLogic.Controllers.ClientController.FollowingClient
+  commentId: P:GameLogic.Controllers.ClientController.FollowingClient
+  id: FollowingClient
+  parent: GameLogic.Controllers.ClientController
+  langs:
+  - csharp
+  - vb
+  name: FollowingClient
+  nameWithType: ClientController.FollowingClient
+  fullName: GameLogic.Controllers.ClientController.FollowingClient
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: FollowingClient
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+    startLine: 258
+  namespace: GameLogic.Controllers
+  summary: The client following the player, or null. Only one at a time.
+  example: []
+  syntax:
+    content: public Client FollowingClient { get; }
+    parameters: []
+    return:
+      type: Clients.Client
+    content.vb: Public ReadOnly Property FollowingClient As Client
+  overload: GameLogic.Controllers.ClientController.FollowingClient*
+- uid: GameLogic.Controllers.ClientController.CanTakeOn(Clients.Client)
+  commentId: M:GameLogic.Controllers.ClientController.CanTakeOn(Clients.Client)
+  id: CanTakeOn(Clients.Client)
+  parent: GameLogic.Controllers.ClientController
+  langs:
+  - csharp
+  - vb
+  name: CanTakeOn(Client)
+  nameWithType: ClientController.CanTakeOn(Client)
+  fullName: GameLogic.Controllers.ClientController.CanTakeOn(Clients.Client)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: CanTakeOn
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+    startLine: 261
+  namespace: GameLogic.Controllers
+  summary: "True if the player can take this client on: nobody else is following, or it's this client already."
+  example: []
+  syntax:
+    content: public bool CanTakeOn(Client client)
+    parameters:
+    - id: client
+      type: Clients.Client
+    return:
+      type: System.Boolean
+    content.vb: Public Function CanTakeOn(client As Client) As Boolean
+  overload: GameLogic.Controllers.ClientController.CanTakeOn*
+- uid: GameLogic.Controllers.ClientController.TakeOnClient(Clients.Client)
+  commentId: M:GameLogic.Controllers.ClientController.TakeOnClient(Clients.Client)
+  id: TakeOnClient(Clients.Client)
+  parent: GameLogic.Controllers.ClientController
+  langs:
+  - csharp
+  - vb
+  name: TakeOnClient(Client)
+  nameWithType: ClientController.TakeOnClient(Client)
+  fullName: GameLogic.Controllers.ClientController.TakeOnClient(Clients.Client)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: TakeOnClient
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+    startLine: 271
+  namespace: GameLogic.Controllers
+  summary: "\"We can help with that\". The client follows the player until they're matched with a researcher.\r\nOnly one client can follow at a time."
+  example: []
+  syntax:
+    content: public bool TakeOnClient(Client client)
+    parameters:
+    - id: client
+      type: Clients.Client
+    return:
+      type: System.Boolean
+      description: False if someone else is already following.
+    content.vb: Public Function TakeOnClient(client As Client) As Boolean
+  overload: GameLogic.Controllers.ClientController.TakeOnClient*
+- uid: GameLogic.Controllers.ClientController.StopFollowing(Clients.Client)
+  commentId: M:GameLogic.Controllers.ClientController.StopFollowing(Clients.Client)
+  id: StopFollowing(Clients.Client)
+  parent: GameLogic.Controllers.ClientController
+  langs:
+  - csharp
+  - vb
+  name: StopFollowing(Client)
+  nameWithType: ClientController.StopFollowing(Client)
+  fullName: GameLogic.Controllers.ClientController.StopFollowing(Clients.Client)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: StopFollowing
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+    startLine: 290
+  namespace: GameLogic.Controllers
+  summary: Frees the "one client at a time" slot if this was the client following.
+  example: []
+  syntax:
+    content: public void StopFollowing(Client client)
+    parameters:
+    - id: client
+      type: Clients.Client
+    content.vb: Public Sub StopFollowing(client As Client)
+  overload: GameLogic.Controllers.ClientController.StopFollowing*
+- uid: GameLogic.Controllers.ClientController.WaitingSeats
+  commentId: P:GameLogic.Controllers.ClientController.WaitingSeats
+  id: WaitingSeats
+  parent: GameLogic.Controllers.ClientController
+  langs:
+  - csharp
+  - vb
+  name: WaitingSeats
+  nameWithType: ClientController.WaitingSeats
+  fullName: GameLogic.Controllers.ClientController.WaitingSeats
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: WaitingSeats
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+    startLine: 298
+  namespace: GameLogic.Controllers
+  summary: 'Seats in the waiting area: the base amount plus one per Couch level.'
+  example: []
+  syntax:
+    content: public int WaitingSeats { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property WaitingSeats As Integer
+  overload: GameLogic.Controllers.ClientController.WaitingSeats*
+- uid: GameLogic.Controllers.ClientController.WaitingCount
+  commentId: P:GameLogic.Controllers.ClientController.WaitingCount
+  id: WaitingCount
+  parent: GameLogic.Controllers.ClientController
+  langs:
+  - csharp
+  - vb
+  name: WaitingCount
+  nameWithType: ClientController.WaitingCount
+  fullName: GameLogic.Controllers.ClientController.WaitingCount
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: WaitingCount
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+    startLine: 301
+  namespace: GameLogic.Controllers
+  summary: Clients sitting in the waiting area right now.
+  example: []
+  syntax:
+    content: public int WaitingCount { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property WaitingCount As Integer
+  overload: GameLogic.Controllers.ClientController.WaitingCount*
+- uid: GameLogic.Controllers.ClientController.CanSendToWaitingRoom(Clients.Client)
+  commentId: M:GameLogic.Controllers.ClientController.CanSendToWaitingRoom(Clients.Client)
+  id: CanSendToWaitingRoom(Clients.Client)
+  parent: GameLogic.Controllers.ClientController
+  langs:
+  - csharp
+  - vb
+  name: CanSendToWaitingRoom(Client)
+  nameWithType: ClientController.CanSendToWaitingRoom(Client)
+  fullName: GameLogic.Controllers.ClientController.CanSendToWaitingRoom(Clients.Client)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: CanSendToWaitingRoom
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+    startLine: 304
+  namespace: GameLogic.Controllers
+  summary: True if there's a free seat, or this client is already sitting down.
+  example: []
+  syntax:
+    content: public bool CanSendToWaitingRoom(Client client)
+    parameters:
+    - id: client
+      type: Clients.Client
+    return:
+      type: System.Boolean
+    content.vb: Public Function CanSendToWaitingRoom(client As Client) As Boolean
+  overload: GameLogic.Controllers.ClientController.CanSendToWaitingRoom*
+- uid: GameLogic.Controllers.ClientController.SendToWaitingRoom(Clients.Client)
+  commentId: M:GameLogic.Controllers.ClientController.SendToWaitingRoom(Clients.Client)
+  id: SendToWaitingRoom(Clients.Client)
+  parent: GameLogic.Controllers.ClientController
+  langs:
+  - csharp
+  - vb
+  name: SendToWaitingRoom(Client)
+  nameWithType: ClientController.SendToWaitingRoom(Client)
+  fullName: GameLogic.Controllers.ClientController.SendToWaitingRoom(Clients.Client)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: SendToWaitingRoom
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+    startLine: 315
+  namespace: GameLogic.Controllers
+  summary: "\"Please wait\". The client goes to the waiting room, and stops following if they were.\r\nIf every seat is taken, it counts as their patience running out: they leave dissatisfied."
+  example: []
+  syntax:
+    content: public bool SendToWaitingRoom(Client client)
+    parameters:
+    - id: client
+      type: Clients.Client
+    return:
+      type: System.Boolean
+      description: True if they sat down, false if they left because the waiting area was full.
+    content.vb: Public Function SendToWaitingRoom(client As Client) As Boolean
+  overload: GameLogic.Controllers.ClientController.SendToWaitingRoom*
+- uid: GameLogic.Controllers.ClientController.SendHomeUntilTomorrow(Clients.Client)
+  commentId: M:GameLogic.Controllers.ClientController.SendHomeUntilTomorrow(Clients.Client)
+  id: SendHomeUntilTomorrow(Clients.Client)
+  parent: GameLogic.Controllers.ClientController
+  langs:
+  - csharp
+  - vb
+  name: SendHomeUntilTomorrow(Client)
+  nameWithType: ClientController.SendHomeUntilTomorrow(Client)
+  fullName: GameLogic.Controllers.ClientController.SendHomeUntilTomorrow(Clients.Client)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: SendHomeUntilTomorrow
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+    startLine: 337
+  namespace: GameLogic.Controllers
+  summary: "\"Come back tomorrow\". The client leaves and returns the next day."
+  example: []
+  syntax:
+    content: public void SendHomeUntilTomorrow(Client client)
+    parameters:
+    - id: client
+      type: Clients.Client
+    content.vb: Public Sub SendHomeUntilTomorrow(client As Client)
+  overload: GameLogic.Controllers.ClientController.SendHomeUntilTomorrow*
+- uid: GameLogic.Controllers.ClientController.AnyoneInLab
+  commentId: P:GameLogic.Controllers.ClientController.AnyoneInLab
+  id: AnyoneInLab
+  parent: GameLogic.Controllers.ClientController
+  langs:
+  - csharp
+  - vb
+  name: AnyoneInLab
+  nameWithType: ClientController.AnyoneInLab
+  fullName: GameLogic.Controllers.ClientController.AnyoneInLab
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: AnyoneInLab
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+    startLine: 372
+  namespace: GameLogic.Controllers
+  summary: True if any client body is still in the lab (at the entrance, waiting, following, with a researcher...).
+  example: []
+  syntax:
+    content: public bool AnyoneInLab { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property AnyoneInLab As Boolean
+  overload: GameLogic.Controllers.ClientController.AnyoneInLab*
+- uid: GameLogic.Controllers.ClientController.InLabCount
+  commentId: P:GameLogic.Controllers.ClientController.InLabCount
+  id: InLabCount
+  parent: GameLogic.Controllers.ClientController
+  langs:
+  - csharp
+  - vb
+  name: InLabCount
+  nameWithType: ClientController.InLabCount
+  fullName: GameLogic.Controllers.ClientController.InLabCount
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: InLabCount
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+    startLine: 375
+  namespace: GameLogic.Controllers
+  summary: How many client bodies are in the lab.
+  example: []
+  syntax:
+    content: public int InLabCount { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property InLabCount As Integer
+  overload: GameLogic.Controllers.ClientController.InLabCount*
+- uid: GameLogic.Controllers.ClientController.CountUnhelped
+  commentId: M:GameLogic.Controllers.ClientController.CountUnhelped
+  id: CountUnhelped
+  parent: GameLogic.Controllers.ClientController
+  langs:
+  - csharp
+  - vb
+  name: CountUnhelped()
+  nameWithType: ClientController.CountUnhelped()
+  fullName: GameLogic.Controllers.ClientController.CountUnhelped()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: CountUnhelped
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+    startLine: 381
+  namespace: GameLogic.Controllers
+  summary: >-
+    Clients nobody finished helping: still in the lab (at the entrance, waiting or following; EndDay already
+
+    collected the ones with a researcher) or still in today's queue outside.
+  example: []
+  syntax:
+    content: public int CountUnhelped()
+    return:
+      type: System.Int32
+    content.vb: Public Function CountUnhelped() As Integer
+  overload: GameLogic.Controllers.ClientController.CountUnhelped*
+- uid: GameLogic.Controllers.ClientController.ClearForDayEnd
+  commentId: M:GameLogic.Controllers.ClientController.ClearForDayEnd
+  id: ClearForDayEnd
+  parent: GameLogic.Controllers.ClientController
+  langs:
+  - csharp
+  - vb
+  name: ClearForDayEnd()
+  nameWithType: ClientController.ClearForDayEnd()
+  fullName: GameLogic.Controllers.ClientController.ClearForDayEnd()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ClearForDayEnd
+    path: ../Research Frenzy!/Assets/Scripts/GameLogic/Controllers/ClientController.cs
+    startLine: 395
+  namespace: GameLogic.Controllers
+  summary: 'The day is over: everyone left in the lab goes, and nobody is followed or at the entrance any more.'
+  example: []
+  syntax:
+    content: public void ClearForDayEnd()
+    content.vb: Public Sub ClearForDayEnd()
+  overload: GameLogic.Controllers.ClientController.ClearForDayEnd*
+references:
+- uid: GameLogic.Controllers
+  commentId: N:GameLogic.Controllers
+  href: GameLogic.html
+  name: GameLogic.Controllers
+  nameWithType: GameLogic.Controllers
+  fullName: GameLogic.Controllers
+  spec.csharp:
+  - uid: GameLogic
+    name: GameLogic
+    href: GameLogic.html
+  - name: .
+  - uid: GameLogic.Controllers
+    name: Controllers
+    href: GameLogic.Controllers.html
+  spec.vb:
+  - uid: GameLogic
+    name: GameLogic
+    href: GameLogic.html
+  - name: .
+  - uid: GameLogic.Controllers
+    name: Controllers
+    href: GameLogic.Controllers.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: GameLogic.Controllers.ClientController.#ctor*
+  commentId: Overload:GameLogic.Controllers.ClientController.#ctor
+  href: GameLogic.Controllers.ClientController.html#GameLogic_Controllers_ClientController__ctor_Bootstrap_DataManager_Clients_ClientSpawner_GameLogic_Controllers_ClientController_Settings_System_Func_System_Int32__System_Action_GameLogic_ClientResult__
+  name: ClientController
+  nameWithType: ClientController.ClientController
+  fullName: GameLogic.Controllers.ClientController.ClientController
+  nameWithType.vb: ClientController.New
+  fullName.vb: GameLogic.Controllers.ClientController.New
+  name.vb: New
+- uid: Bootstrap.DataManager
+  commentId: T:Bootstrap.DataManager
+  parent: Bootstrap
+  href: Bootstrap.DataManager.html
+  name: DataManager
+  nameWithType: DataManager
+  fullName: Bootstrap.DataManager
+- uid: Clients.ClientSpawner
+  commentId: T:Clients.ClientSpawner
+  parent: Clients
+  href: Clients.ClientSpawner.html
+  name: ClientSpawner
+  nameWithType: ClientSpawner
+  fullName: Clients.ClientSpawner
+- uid: GameLogic.Controllers.ClientController.Settings
+  commentId: T:GameLogic.Controllers.ClientController.Settings
+  parent: GameLogic.Controllers
+  href: GameLogic.Controllers.ClientController.html
+  name: ClientController.Settings
+  nameWithType: ClientController.Settings
+  fullName: GameLogic.Controllers.ClientController.Settings
+  spec.csharp:
+  - uid: GameLogic.Controllers.ClientController
+    name: ClientController
+    href: GameLogic.Controllers.ClientController.html
+  - name: .
+  - uid: GameLogic.Controllers.ClientController.Settings
+    name: Settings
+    href: GameLogic.Controllers.ClientController.Settings.html
+  spec.vb:
+  - uid: GameLogic.Controllers.ClientController
+    name: ClientController
+    href: GameLogic.Controllers.ClientController.html
+  - name: .
+  - uid: GameLogic.Controllers.ClientController.Settings
+    name: Settings
+    href: GameLogic.Controllers.ClientController.Settings.html
+- uid: System.Func{System.Int32}
+  commentId: T:System.Func{System.Int32}
+  parent: System
+  definition: System.Func`1
+  href: https://learn.microsoft.com/dotnet/api/system.func-1
+  name: Func<int>
+  nameWithType: Func<int>
+  fullName: System.Func<int>
+  nameWithType.vb: Func(Of Integer)
+  fullName.vb: System.Func(Of Integer)
+  name.vb: Func(Of Integer)
+  spec.csharp:
+  - uid: System.Func`1
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-1
+  - name: <
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: '>'
+  spec.vb:
+  - uid: System.Func`1
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: System.Action{GameLogic.ClientResult}
+  commentId: T:System.Action{GameLogic.ClientResult}
+  parent: System
+  definition: System.Action`1
+  href: https://learn.microsoft.com/dotnet/api/system.action-1
+  name: Action<ClientResult>
+  nameWithType: Action<ClientResult>
+  fullName: System.Action<GameLogic.ClientResult>
+  nameWithType.vb: Action(Of ClientResult)
+  fullName.vb: System.Action(Of GameLogic.ClientResult)
+  name.vb: Action(Of ClientResult)
+  spec.csharp:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - uid: GameLogic.ClientResult
+    name: ClientResult
+    href: GameLogic.ClientResult.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: GameLogic.ClientResult
+    name: ClientResult
+    href: GameLogic.ClientResult.html
+  - name: )
+- uid: Bootstrap
+  commentId: N:Bootstrap
+  href: Bootstrap.html
+  name: Bootstrap
+  nameWithType: Bootstrap
+  fullName: Bootstrap
+- uid: Clients
+  commentId: N:Clients
+  href: Clients.html
+  name: Clients
+  nameWithType: Clients
+  fullName: Clients
+- uid: System.Func`1
+  commentId: T:System.Func`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.func-1
+  name: Func<TResult>
+  nameWithType: Func<TResult>
+  fullName: System.Func<TResult>
+  nameWithType.vb: Func(Of TResult)
+  fullName.vb: System.Func(Of TResult)
+  name.vb: Func(Of TResult)
+  spec.csharp:
+  - uid: System.Func`1
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-1
+  - name: <
+  - name: TResult
+  - name: '>'
+  spec.vb:
+  - uid: System.Func`1
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TResult
+  - name: )
+- uid: System.Action`1
+  commentId: T:System.Action`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.action-1
+  name: Action<T>
+  nameWithType: Action<T>
+  fullName: System.Action<T>
+  nameWithType.vb: Action(Of T)
+  fullName.vb: System.Action(Of T)
+  name.vb: Action(Of T)
+  spec.csharp:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: GameLogic.Controllers.ClientController.ConnectResearch*
+  commentId: Overload:GameLogic.Controllers.ClientController.ConnectResearch
+  href: GameLogic.Controllers.ClientController.html#GameLogic_Controllers_ClientController_ConnectResearch_System_Action_Clients_Client__System_Action_Clients_Client__
+  name: ConnectResearch
+  nameWithType: ClientController.ConnectResearch
+  fullName: GameLogic.Controllers.ClientController.ConnectResearch
+- uid: System.Action{Clients.Client}
+  commentId: T:System.Action{Clients.Client}
+  parent: System
+  definition: System.Action`1
+  href: https://learn.microsoft.com/dotnet/api/system.action-1
+  name: Action<Client>
+  nameWithType: Action<Client>
+  fullName: System.Action<Clients.Client>
+  nameWithType.vb: Action(Of Client)
+  fullName.vb: System.Action(Of Clients.Client)
+  name.vb: Action(Of Client)
+  spec.csharp:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - uid: Clients.Client
+    name: Client
+    href: Clients.Client.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Clients.Client
+    name: Client
+    href: Clients.Client.html
+  - name: )
+- uid: GameLogic.Controllers.ClientController.StartDay*
+  commentId: Overload:GameLogic.Controllers.ClientController.StartDay
+  href: GameLogic.Controllers.ClientController.html#GameLogic_Controllers_ClientController_StartDay
+  name: StartDay
+  nameWithType: ClientController.StartDay
+  fullName: GameLogic.Controllers.ClientController.StartDay
+- uid: GameLogic.Controllers.ClientController.ReadyForNextClient*
+  commentId: Overload:GameLogic.Controllers.ClientController.ReadyForNextClient
+  href: GameLogic.Controllers.ClientController.html#GameLogic_Controllers_ClientController_ReadyForNextClient_System_Single_
+  name: ReadyForNextClient
+  nameWithType: ClientController.ReadyForNextClient
+  fullName: GameLogic.Controllers.ClientController.ReadyForNextClient
+- uid: System.Single
+  commentId: T:System.Single
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.single
+  name: float
+  nameWithType: float
+  fullName: float
+  nameWithType.vb: Single
+  fullName.vb: Single
+  name.vb: Single
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: GameLogic.Controllers.ClientController.EntranceTaken*
+  commentId: Overload:GameLogic.Controllers.ClientController.EntranceTaken
+  href: GameLogic.Controllers.ClientController.html#GameLogic_Controllers_ClientController_EntranceTaken
+  name: EntranceTaken
+  nameWithType: ClientController.EntranceTaken
+  fullName: GameLogic.Controllers.ClientController.EntranceTaken
+- uid: GameLogic.Controllers.ClientController.LetNextClientIn*
+  commentId: Overload:GameLogic.Controllers.ClientController.LetNextClientIn
+  href: GameLogic.Controllers.ClientController.html#GameLogic_Controllers_ClientController_LetNextClientIn
+  name: LetNextClientIn
+  nameWithType: ClientController.LetNextClientIn
+  fullName: GameLogic.Controllers.ClientController.LetNextClientIn
+- uid: GameLogic.Controllers.ClientController.LetEveryoneIn*
+  commentId: Overload:GameLogic.Controllers.ClientController.LetEveryoneIn
+  href: GameLogic.Controllers.ClientController.html#GameLogic_Controllers_ClientController_LetEveryoneIn
+  name: LetEveryoneIn
+  nameWithType: ClientController.LetEveryoneIn
+  fullName: GameLogic.Controllers.ClientController.LetEveryoneIn
+- uid: System.Collections.Generic.List{Clients.Client}
+  commentId: T:System.Collections.Generic.List{Clients.Client}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<Client>
+  nameWithType: List<Client>
+  fullName: System.Collections.Generic.List<Clients.Client>
+  nameWithType.vb: List(Of Client)
+  fullName.vb: System.Collections.Generic.List(Of Clients.Client)
+  name.vb: List(Of Client)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: Clients.Client
+    name: Client
+    href: Clients.Client.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Clients.Client
+    name: Client
+    href: Clients.Client.html
+  - name: )
+- uid: System.Collections.Generic.List`1
+  commentId: T:System.Collections.Generic.List`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<T>
+  nameWithType: List<T>
+  fullName: System.Collections.Generic.List<T>
+  nameWithType.vb: List(Of T)
+  fullName.vb: System.Collections.Generic.List(Of T)
+  name.vb: List(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: GameLogic.Controllers.ClientController.UntrackAll*
+  commentId: Overload:GameLogic.Controllers.ClientController.UntrackAll
+  href: GameLogic.Controllers.ClientController.html#GameLogic_Controllers_ClientController_UntrackAll
+  name: UntrackAll
+  nameWithType: ClientController.UntrackAll
+  fullName: GameLogic.Controllers.ClientController.UntrackAll
+- uid: GameLogic.Controllers.ClientController.SendAway*
+  commentId: Overload:GameLogic.Controllers.ClientController.SendAway
+  href: GameLogic.Controllers.ClientController.html#GameLogic_Controllers_ClientController_SendAway_Clients_Client_
+  name: SendAway
+  nameWithType: ClientController.SendAway
+  fullName: GameLogic.Controllers.ClientController.SendAway
+- uid: Clients.Client
+  commentId: T:Clients.Client
+  parent: Clients
+  href: Clients.Client.html
+  name: Client
+  nameWithType: Client
+  fullName: Clients.Client
+- uid: GameLogic.Controllers.ClientController.RejectRequest*
+  commentId: Overload:GameLogic.Controllers.ClientController.RejectRequest
+  href: GameLogic.Controllers.ClientController.html#GameLogic_Controllers_ClientController_RejectRequest_Clients_Client_
+  name: RejectRequest
+  nameWithType: ClientController.RejectRequest
+  fullName: GameLogic.Controllers.ClientController.RejectRequest
+- uid: GameLogic.Controllers.ClientController.FollowingClient*
+  commentId: Overload:GameLogic.Controllers.ClientController.FollowingClient
+  href: GameLogic.Controllers.ClientController.html#GameLogic_Controllers_ClientController_FollowingClient
+  name: FollowingClient
+  nameWithType: ClientController.FollowingClient
+  fullName: GameLogic.Controllers.ClientController.FollowingClient
+- uid: GameLogic.Controllers.ClientController.CanTakeOn*
+  commentId: Overload:GameLogic.Controllers.ClientController.CanTakeOn
+  href: GameLogic.Controllers.ClientController.html#GameLogic_Controllers_ClientController_CanTakeOn_Clients_Client_
+  name: CanTakeOn
+  nameWithType: ClientController.CanTakeOn
+  fullName: GameLogic.Controllers.ClientController.CanTakeOn
+- uid: GameLogic.Controllers.ClientController.TakeOnClient*
+  commentId: Overload:GameLogic.Controllers.ClientController.TakeOnClient
+  href: GameLogic.Controllers.ClientController.html#GameLogic_Controllers_ClientController_TakeOnClient_Clients_Client_
+  name: TakeOnClient
+  nameWithType: ClientController.TakeOnClient
+  fullName: GameLogic.Controllers.ClientController.TakeOnClient
+- uid: GameLogic.Controllers.ClientController.StopFollowing*
+  commentId: Overload:GameLogic.Controllers.ClientController.StopFollowing
+  href: GameLogic.Controllers.ClientController.html#GameLogic_Controllers_ClientController_StopFollowing_Clients_Client_
+  name: StopFollowing
+  nameWithType: ClientController.StopFollowing
+  fullName: GameLogic.Controllers.ClientController.StopFollowing
+- uid: GameLogic.Controllers.ClientController.WaitingSeats*
+  commentId: Overload:GameLogic.Controllers.ClientController.WaitingSeats
+  href: GameLogic.Controllers.ClientController.html#GameLogic_Controllers_ClientController_WaitingSeats
+  name: WaitingSeats
+  nameWithType: ClientController.WaitingSeats
+  fullName: GameLogic.Controllers.ClientController.WaitingSeats
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: GameLogic.Controllers.ClientController.WaitingCount*
+  commentId: Overload:GameLogic.Controllers.ClientController.WaitingCount
+  href: GameLogic.Controllers.ClientController.html#GameLogic_Controllers_ClientController_WaitingCount
+  name: WaitingCount
+  nameWithType: ClientController.WaitingCount
+  fullName: GameLogic.Controllers.ClientController.WaitingCount
+- uid: GameLogic.Controllers.ClientController.CanSendToWaitingRoom*
+  commentId: Overload:GameLogic.Controllers.ClientController.CanSendToWaitingRoom
+  href: GameLogic.Controllers.ClientController.html#GameLogic_Controllers_ClientController_CanSendToWaitingRoom_Clients_Client_
+  name: CanSendToWaitingRoom
+  nameWithType: ClientController.CanSendToWaitingRoom
+  fullName: GameLogic.Controllers.ClientController.CanSendToWaitingRoom
+- uid: GameLogic.Controllers.ClientController.SendToWaitingRoom*
+  commentId: Overload:GameLogic.Controllers.ClientController.SendToWaitingRoom
+  href: GameLogic.Controllers.ClientController.html#GameLogic_Controllers_ClientController_SendToWaitingRoom_Clients_Client_
+  name: SendToWaitingRoom
+  nameWithType: ClientController.SendToWaitingRoom
+  fullName: GameLogic.Controllers.ClientController.SendToWaitingRoom
+- uid: GameLogic.Controllers.ClientController.SendHomeUntilTomorrow*
+  commentId: Overload:GameLogic.Controllers.ClientController.SendHomeUntilTomorrow
+  href: GameLogic.Controllers.ClientController.html#GameLogic_Controllers_ClientController_SendHomeUntilTomorrow_Clients_Client_
+  name: SendHomeUntilTomorrow
+  nameWithType: ClientController.SendHomeUntilTomorrow
+  fullName: GameLogic.Controllers.ClientController.SendHomeUntilTomorrow
+- uid: GameLogic.Controllers.ClientController.AnyoneInLab*
+  commentId: Overload:GameLogic.Controllers.ClientController.AnyoneInLab
+  href: GameLogic.Controllers.ClientController.html#GameLogic_Controllers_ClientController_AnyoneInLab
+  name: AnyoneInLab
+  nameWithType: ClientController.AnyoneInLab
+  fullName: GameLogic.Controllers.ClientController.AnyoneInLab
+- uid: GameLogic.Controllers.ClientController.InLabCount*
+  commentId: Overload:GameLogic.Controllers.ClientController.InLabCount
+  href: GameLogic.Controllers.ClientController.html#GameLogic_Controllers_ClientController_InLabCount
+  name: InLabCount
+  nameWithType: ClientController.InLabCount
+  fullName: GameLogic.Controllers.ClientController.InLabCount
+- uid: GameLogic.Controllers.ClientController.CountUnhelped*
+  commentId: Overload:GameLogic.Controllers.ClientController.CountUnhelped
+  href: GameLogic.Controllers.ClientController.html#GameLogic_Controllers_ClientController_CountUnhelped
+  name: CountUnhelped
+  nameWithType: ClientController.CountUnhelped
+  fullName: GameLogic.Controllers.ClientController.CountUnhelped
+- uid: GameLogic.Controllers.ClientController.ClearForDayEnd*
+  commentId: Overload:GameLogic.Controllers.ClientController.ClearForDayEnd
+  href: GameLogic.Controllers.ClientController.html#GameLogic_Controllers_ClientController_ClearForDayEnd
+  name: ClearForDayEnd
+  nameWithType: ClientController.ClearForDayEnd
+  fullName: GameLogic.Controllers.ClientController.ClearForDayEnd

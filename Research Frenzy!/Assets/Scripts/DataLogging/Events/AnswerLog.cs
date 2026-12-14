@@ -1,14 +1,3 @@
-// AnswerLog - the LEARNING / PERFORMANCE events: what the player answered about each client, what the right
-// answer was, whether they got it right, and how long it took. The "question" is the client's request, and
-// question_id is the request ID from the requests spreadsheet.
-//
-//   question posted            -> QuestionPosted    (question_posted)
-//   "can we help?" answered    -> QuestionAnswered  (question_answered: correct answer, player response, accuracy, time)
-//   step 1 approach picked     -> ApproachChosen    (approach_chosen)
-//   MATCH                      -> MatchAnswered     (match_answered: possible correct researchers, actual pick, accuracy)
-//
-// These sit in between ClientLog's process events in the log (same visit_id).
-
 using System.Collections.Generic;
 using System.Linq;
 using Clients;
@@ -18,6 +7,19 @@ using Researchers;
 
 namespace DataLogging
 {
+    /// <summary>
+    /// The LEARNING / PERFORMANCE events: what the player answered about each client, what the right
+    /// answer was, whether they got it right, and how long it took. The "question" is the client's request, and
+    /// question_id is the request ID from the requests spreadsheet.
+    /// </summary>
+    /// <remarks>
+    ///   question posted            -&gt; QuestionPosted    (question_posted)
+    ///   "can we help?" answered    -&gt; QuestionAnswered  (question_answered: correct answer, player response, accuracy, time)
+    ///   step 1 approach picked     -&gt; ApproachChosen    (approach_chosen)
+    ///   MATCH                      -&gt; MatchAnswered     (match_answered: possible correct researchers, actual pick, accuracy)
+    ///
+    /// These sit in between ClientLog's process events in the log (same visit_id).
+    /// </remarks>
     public static class AnswerLog
     {
         /// <summary>The client's question is shown to the player. RequestScreen.Open, right after ClientLog.Greeted.</summary>

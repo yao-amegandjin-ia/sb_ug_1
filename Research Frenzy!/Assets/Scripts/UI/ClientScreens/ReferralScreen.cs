@@ -17,6 +17,7 @@ namespace UI.ClientScreens
         private Label waitDesc;
         private string waitDescDefault;
 
+        /// <inheritdoc/>
         protected override void BindUI(VisualElement root)
         {
             base.BindUI(root);   // client name + problem text
@@ -33,8 +34,10 @@ namespace UI.ClientScreens
             if (waitDesc != null) waitDescDefault = waitDesc.text;
         }
 
+        /// <summary>Opens the referral screen for this client.</summary>
         public void Open(Client client) => OpenFor(client);
 
+        /// <inheritdoc/>
         protected override void OnShown()
         {
             base.OnShown();

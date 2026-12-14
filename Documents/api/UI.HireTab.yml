@@ -1,0 +1,306 @@
+### YamlMime:ManagedReference
+items:
+- uid: UI.HireTab
+  commentId: T:UI.HireTab
+  id: HireTab
+  parent: UI
+  children:
+  - UI.HireTab.Fill(VisualElement)
+  langs:
+  - csharp
+  - vb
+  name: HireTab
+  nameWithType: HireTab
+  fullName: UI.HireTab
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/ShopScreens/HireTab.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: HireTab
+    path: ../Research Frenzy!/Assets/Scripts/UI/ShopScreens/HireTab.cs
+    startLine: 11
+  namespace: UI
+  summary: >-
+    The shop's hire tab. goes on the ShopUI object next to the ShopScreen.
+
+    one ResearcherCard.uxml per researcher the FirmController says can be hired.
+
+    HIRE asks the FirmController to put them in a cubicle. the screen stays open and the list rebuilds without them.
+  example: []
+  syntax:
+    content: 'public class HireTab : ShopTab'
+    content.vb: Public Class HireTab Inherits ShopTab
+  inheritance:
+  - System.Object
+  - UI.ShopTab
+  inheritedMembers:
+  - UI.ShopTab.Title
+  - UI.ShopTab.Refresh
+  - UI.ShopTab.Connect(GameLogic.Controllers.FirmController)
+  - UI.ShopTab.Firm
+  - UI.ShopTab.Upgrades
+  - UI.ShopTab.SetText(VisualElement,System.String,System.String)
+  - UI.ShopTab.AddEmptyMessage(VisualElement,System.String)
+- uid: UI.HireTab.Fill(VisualElement)
+  commentId: M:UI.HireTab.Fill(VisualElement)
+  id: Fill(VisualElement)
+  parent: UI.HireTab
+  langs:
+  - csharp
+  - vb
+  name: Fill(VisualElement)
+  nameWithType: HireTab.Fill(VisualElement)
+  fullName: UI.HireTab.Fill(VisualElement)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/ShopScreens/HireTab.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Fill
+    path: ../Research Frenzy!/Assets/Scripts/UI/ShopScreens/HireTab.cs
+    startLine: 17
+  namespace: UI
+  summary: >-
+    Add this tab's cards to the list. The list is already empty. Runs when the tab is picked
+
+    and again after every Refresh(), so just build from the current game state each time.
+  example: []
+  syntax:
+    content: public override void Fill(VisualElement list)
+    parameters:
+    - id: list
+      type: VisualElement
+    content.vb: Public Overrides Sub Fill(list As VisualElement)
+  overridden: UI.ShopTab.Fill(VisualElement)
+  overload: UI.HireTab.Fill*
+references:
+- uid: UI
+  commentId: N:UI
+  href: UI.html
+  name: UI
+  nameWithType: UI
+  fullName: UI
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: UI.ShopTab
+  commentId: T:UI.ShopTab
+  parent: UI
+  href: UI.ShopTab.html
+  name: ShopTab
+  nameWithType: ShopTab
+  fullName: UI.ShopTab
+- uid: UI.ShopTab.Title
+  commentId: P:UI.ShopTab.Title
+  parent: UI.ShopTab
+  href: UI.ShopTab.html#UI_ShopTab_Title
+  name: Title
+  nameWithType: ShopTab.Title
+  fullName: UI.ShopTab.Title
+- uid: UI.ShopTab.Refresh
+  commentId: M:UI.ShopTab.Refresh
+  parent: UI.ShopTab
+  href: UI.ShopTab.html#UI_ShopTab_Refresh
+  name: Refresh()
+  nameWithType: ShopTab.Refresh()
+  fullName: UI.ShopTab.Refresh()
+  spec.csharp:
+  - uid: UI.ShopTab.Refresh
+    name: Refresh
+    href: UI.ShopTab.html#UI_ShopTab_Refresh
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: UI.ShopTab.Refresh
+    name: Refresh
+    href: UI.ShopTab.html#UI_ShopTab_Refresh
+  - name: (
+  - name: )
+- uid: UI.ShopTab.Connect(GameLogic.Controllers.FirmController)
+  commentId: M:UI.ShopTab.Connect(GameLogic.Controllers.FirmController)
+  parent: UI.ShopTab
+  href: UI.ShopTab.html#UI_ShopTab_Connect_GameLogic_Controllers_FirmController_
+  name: Connect(FirmController)
+  nameWithType: ShopTab.Connect(FirmController)
+  fullName: UI.ShopTab.Connect(GameLogic.Controllers.FirmController)
+  spec.csharp:
+  - uid: UI.ShopTab.Connect(GameLogic.Controllers.FirmController)
+    name: Connect
+    href: UI.ShopTab.html#UI_ShopTab_Connect_GameLogic_Controllers_FirmController_
+  - name: (
+  - uid: GameLogic.Controllers.FirmController
+    name: FirmController
+    href: GameLogic.Controllers.FirmController.html
+  - name: )
+  spec.vb:
+  - uid: UI.ShopTab.Connect(GameLogic.Controllers.FirmController)
+    name: Connect
+    href: UI.ShopTab.html#UI_ShopTab_Connect_GameLogic_Controllers_FirmController_
+  - name: (
+  - uid: GameLogic.Controllers.FirmController
+    name: FirmController
+    href: GameLogic.Controllers.FirmController.html
+  - name: )
+- uid: UI.ShopTab.Firm
+  commentId: P:UI.ShopTab.Firm
+  parent: UI.ShopTab
+  href: UI.ShopTab.html#UI_ShopTab_Firm
+  name: Firm
+  nameWithType: ShopTab.Firm
+  fullName: UI.ShopTab.Firm
+- uid: UI.ShopTab.Upgrades
+  commentId: P:UI.ShopTab.Upgrades
+  parent: UI.ShopTab
+  href: UI.ShopTab.html#UI_ShopTab_Upgrades
+  name: Upgrades
+  nameWithType: ShopTab.Upgrades
+  fullName: UI.ShopTab.Upgrades
+- uid: UI.ShopTab.SetText(VisualElement,System.String,System.String)
+  commentId: M:UI.ShopTab.SetText(VisualElement,System.String,System.String)
+  parent: UI.ShopTab
+  isExternal: true
+  href: UI.ShopTab.html#UI_ShopTab_SetText_VisualElement_System_String_System_String_
+  name: SetText(VisualElement, string, string)
+  nameWithType: ShopTab.SetText(VisualElement, string, string)
+  fullName: UI.ShopTab.SetText(VisualElement, string, string)
+  nameWithType.vb: ShopTab.SetText(VisualElement, String, String)
+  fullName.vb: UI.ShopTab.SetText(VisualElement, String, String)
+  name.vb: SetText(VisualElement, String, String)
+  spec.csharp:
+  - uid: UI.ShopTab.SetText(VisualElement,System.String,System.String)
+    name: SetText
+    href: UI.ShopTab.html#UI_ShopTab_SetText_VisualElement_System_String_System_String_
+  - name: (
+  - uid: VisualElement
+    name: VisualElement
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: UI.ShopTab.SetText(VisualElement,System.String,System.String)
+    name: SetText
+    href: UI.ShopTab.html#UI_ShopTab_SetText_VisualElement_System_String_System_String_
+  - name: (
+  - uid: VisualElement
+    name: VisualElement
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: UI.ShopTab.AddEmptyMessage(VisualElement,System.String)
+  commentId: M:UI.ShopTab.AddEmptyMessage(VisualElement,System.String)
+  parent: UI.ShopTab
+  isExternal: true
+  href: UI.ShopTab.html#UI_ShopTab_AddEmptyMessage_VisualElement_System_String_
+  name: AddEmptyMessage(VisualElement, string)
+  nameWithType: ShopTab.AddEmptyMessage(VisualElement, string)
+  fullName: UI.ShopTab.AddEmptyMessage(VisualElement, string)
+  nameWithType.vb: ShopTab.AddEmptyMessage(VisualElement, String)
+  fullName.vb: UI.ShopTab.AddEmptyMessage(VisualElement, String)
+  name.vb: AddEmptyMessage(VisualElement, String)
+  spec.csharp:
+  - uid: UI.ShopTab.AddEmptyMessage(VisualElement,System.String)
+    name: AddEmptyMessage
+    href: UI.ShopTab.html#UI_ShopTab_AddEmptyMessage_VisualElement_System_String_
+  - name: (
+  - uid: VisualElement
+    name: VisualElement
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: UI.ShopTab.AddEmptyMessage(VisualElement,System.String)
+    name: AddEmptyMessage
+    href: UI.ShopTab.html#UI_ShopTab_AddEmptyMessage_VisualElement_System_String_
+  - name: (
+  - uid: VisualElement
+    name: VisualElement
+    isExternal: true
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: UI.ShopTab.Fill(VisualElement)
+  commentId: M:UI.ShopTab.Fill(VisualElement)
+  parent: UI.ShopTab
+  isExternal: true
+  href: UI.ShopTab.html#UI_ShopTab_Fill_VisualElement_
+  name: Fill(VisualElement)
+  nameWithType: ShopTab.Fill(VisualElement)
+  fullName: UI.ShopTab.Fill(VisualElement)
+  spec.csharp:
+  - uid: UI.ShopTab.Fill(VisualElement)
+    name: Fill
+    href: UI.ShopTab.html#UI_ShopTab_Fill_VisualElement_
+  - name: (
+  - uid: VisualElement
+    name: VisualElement
+    isExternal: true
+  - name: )
+  spec.vb:
+  - uid: UI.ShopTab.Fill(VisualElement)
+    name: Fill
+    href: UI.ShopTab.html#UI_ShopTab_Fill_VisualElement_
+  - name: (
+  - uid: VisualElement
+    name: VisualElement
+    isExternal: true
+  - name: )
+- uid: UI.HireTab.Fill*
+  commentId: Overload:UI.HireTab.Fill
+  href: UI.HireTab.html#UI_HireTab_Fill_VisualElement_
+  name: Fill
+  nameWithType: HireTab.Fill
+  fullName: UI.HireTab.Fill
+- uid: VisualElement
+  isExternal: true
+  name: VisualElement
+  nameWithType: VisualElement
+  fullName: VisualElement

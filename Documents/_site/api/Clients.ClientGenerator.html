@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class ClientGenerator | Research Frenzy </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class ClientGenerator | Research Frenzy ">
+      
+      <meta name="description" content="This generates the clients for the day. It generates ClientData, which is solely data. The game object is created with the ClientSpawner. Results depend on game seed, day number and upgrade bonus. We track used requests, which are requests that have been answered or ones that are returning. This is done by shuffling requestIds using the game seed in a &#39;deck&#39;. The start of a round deals the first N requests in the deck that aren&#39;t in the used list. Looks come from the seed and request ID, so returning clients can be built off of those.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Research Frenzy">
+            Research Frenzy
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Clients.ClientGenerator">
+
+
+
+  <h1 id="Clients_ClientGenerator" data-uid="Clients.ClientGenerator" class="text-break">
+Class ClientGenerator  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="Clients.html">Clients</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>This generates the clients for the day. It generates ClientData, which is solely data.
+The game object is created with the ClientSpawner.
+Results depend on game seed, day number and upgrade bonus.
+We track used requests, which are requests that have been answered or ones that are returning.</p>
+<p>This is done by shuffling requestIds using the game seed in a 'deck'.
+The start of a round deals the first N requests in the deck that aren't in the used list.
+Looks come from the seed and request ID, so returning clients can be built off of those.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class ClientGenerator : MonoBehaviour</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">ClientGenerator</span></div>
+    </dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Clients_ClientGenerator_ExtraPatience_" data-uid="Clients.ClientGenerator.ExtraPatience*"></a>
+
+  <h3 id="Clients_ClientGenerator_ExtraPatience" data-uid="Clients.ClientGenerator.ExtraPatience">
+  ExtraPatience
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Seconds added to every new client's patience.
+FirmController sets this from the UpgradeController, so this script doesn't need to know about upgrades.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float ExtraPatience { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Clients_ClientGenerator_CalculateClientCount_" data-uid="Clients.ClientGenerator.CalculateClientCount*"></a>
+
+  <h3 id="Clients_ClientGenerator_CalculateClientCount_System_Int32_System_Int32_" data-uid="Clients.ClientGenerator.CalculateClientCount(System.Int32,System.Int32)">
+  CalculateClientCount(int, int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Calculates the client count for a day.
+upgrade bonus comes from upgrades.
+This does not include returning clients, these are done separately.
+Day 3 with 1 upgrade bonus client and 2 returning clients is 7 + 1 + 2 = 10 in total.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int CalculateClientCount(int day, int upgradeBonus = 0)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>day</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>upgradeBonus</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Clients_ClientGenerator_CreateClientForRequest_" data-uid="Clients.ClientGenerator.CreateClientForRequest*"></a>
+
+  <h3 id="Clients_ClientGenerator_CreateClientForRequest_System_Int32_" data-uid="Clients.ClientGenerator.CreateClientForRequest(System.Int32)">
+  CreateClientForRequest(int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Builds the client for one request. Always the same result for the same seed and request,
+whatever the day. Use this to bring back a returning client, or to rebuild any client
+from just their request ID. Returns null if the request doesn't exist.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ClientData CreateClientForRequest(int requestId)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>requestId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Clients.ClientData.html">ClientData</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Clients_ClientGenerator_Initialize_" data-uid="Clients.ClientGenerator.Initialize*"></a>
+
+  <h3 id="Clients_ClientGenerator_Initialize_System_Collections_Generic_IEnumerable_GameDataObjects_RequestData__" data-uid="Clients.ClientGenerator.Initialize(System.Collections.Generic.IEnumerable{GameDataObjects.RequestData})">
+  Initialize(IEnumerable&lt;RequestData&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Call once at startup with the requests from the DataManager (RequestList.Requests).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Initialize(IEnumerable&lt;RequestData&gt; requests)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>requests</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="GameDataObjects.RequestData.html">RequestData</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Clients_ClientGenerator_PlanDay_" data-uid="Clients.ClientGenerator.PlanDay*"></a>
+
+  <h3 id="Clients_ClientGenerator_PlanDay_System_Int32_System_Int32_System_Collections_Generic_IEnumerable_System_Int32__System_Collections_Generic_IEnumerable_Clients_ClientData__Researchers_ResearcherData_" data-uid="Clients.ClientGenerator.PlanDay(System.Int32,System.Int32,System.Collections.Generic.IEnumerable{System.Int32},System.Collections.Generic.IEnumerable{Clients.ClientData},Researchers.ResearcherData)">
+  PlanDay(int, int, IEnumerable&lt;int&gt;, IEnumerable&lt;ClientData&gt;, ResearcherData)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Everyone who comes in on a day: the new clients, then the returning clients (from day 2), rebuilt from their
+request so they look the same as before. FirmController calls this at the start of each day.
+extraClients      more new clients from upgrades
+usedRequestIds    requests that won't show again (answered, or coming back as a returning client).
+To get the same clients when a save loads, pass the list from the START of that day
+scriptedStarter   day 1 only: the starter researcher to build the scripted first day around (GenerateFirstDay).
+Null gives a normal random day 1</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public List&lt;ClientData&gt; PlanDay(int day, int extraClients, IEnumerable&lt;int&gt; usedRequestIds, IEnumerable&lt;ClientData&gt; returningClients, ResearcherData scriptedStarter = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>day</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>extraClients</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>usedRequestIds</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>returningClients</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="Clients.ClientData.html">ClientData</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>scriptedStarter</code> <a class="xref" href="Researchers.ResearcherData.html">ResearcherData</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="Clients.ClientData.html">ClientData</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

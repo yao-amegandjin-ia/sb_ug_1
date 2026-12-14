@@ -1,11 +1,3 @@
-// ResearchController - everything from MATCH until the client leaves with their result:
-// grading the match, the research session and its timer, collecting the result, and the researcher's XP and levels.
-// FirmController makes one, and the match screen reaches it as FirmController.Research.
-//   MATCH            -> StartResearch: grade both steps, work out the money and XP, start the session
-//   timer runs out   -> HandleResearchFinished (ClientController passes the client's event on): the client waits to be collected
-//   player clicks    -> CollectResearch: pay (through FirmController.FinishClient), give the XP, the client leaves
-//   the day ends     -> WrapUpForDayEnd: every session still going is finished and collected for the player
-
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -18,14 +10,27 @@ using UnityEngine;
 namespace GameLogic.Controllers
 {
     /// <summary>Research sessions and researcher XP. A plain class, FirmController owns it.</summary>
+    /// <remarks>
+    /// ResearchController - everything from MATCH until the client leaves with their result:
+    /// grading the match, the research session and its timer, collecting the result, and the researcher's XP and levels.
+    /// FirmController makes one, and the match screen reaches it as FirmController.Research.
+    ///   MATCH            -&gt; StartResearch: grade both steps, work out the money and XP, start the session
+    ///   timer runs out   -&gt; HandleResearchFinished (ClientController passes the client's event on): the client waits to be collected
+    ///   player clicks    -&gt; CollectResearch: pay (through FirmController.FinishClient), give the XP, the client leaves
+    ///   the day ends     -&gt; WrapUpForDayEnd: every session still going is finished and collected for the player
+    /// </remarks>
     public class ResearchController
     {
         /// <summary>The numbers ResearchController needs from FirmController's Inspector.</summary>
         public struct Settings
         {
+            /// <summary>Money for each match grade.</summary>
             public MatchTable Rewards;
+            /// <summary>XP for each match grade.</summary>
             public MatchTable Experience;
+            /// <summary>Research time at speed level 0.</summary>
             public float BaseResearchSeconds;
+            /// <summary>Extra reward share per quality level.</summary>
             public float QualityBonusPerLevel;
         }
 
@@ -45,6 +50,7 @@ namespace GameLogic.Controllers
         /// <summary>MATCH was pressed and a research session started (the HUD's ONGOING goes up).</summary>
         public event Action<ResearchSession> ResearchStarted;
 
+        /// <summary>Built by FirmController.InitializeScene.</summary>
         public ResearchController(Settings settings, ClientController clients, ResearcherGenerator researcherGenerator,
                             Action<ClientResult> finishClient, Action<ResearcherLevelUp> leveledUp)
         {

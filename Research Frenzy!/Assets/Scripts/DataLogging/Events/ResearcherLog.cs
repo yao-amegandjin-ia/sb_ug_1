@@ -1,19 +1,21 @@
-// ResearcherLog - the FIRM events about researchers: hiring one, a researcher getting XP, and a level up.
-// Same pattern as DayLog / ClientLog: each function wraps GameLog.Emit in GameLog.Safe, so a logging problem
-// can never break the game.
-//
-//   HIRE in the shop (not the free starter) -> Hired            (researcher_hired)
-//   a study is collected                    -> ExperienceGained (researcher_xp)
-//   that XP reached a new level             -> LeveledUp        (researcher_level_up, once per level)
-//
-// Called from FirmController.Hire and ResearchController (GiveExperience, inside CollectResearch).
-
 using System.Collections.Generic;
 using Clients;
 using Researchers;
 
 namespace DataLogging
 {
+    /// <summary>
+    /// The FIRM events about researchers: hiring one, a researcher getting XP, and a level up.
+    /// Same pattern as DayLog / ClientLog: each function wraps GameLog.Emit in GameLog.Safe, so a logging problem
+    /// can never break the game.
+    /// </summary>
+    /// <remarks>
+    ///   HIRE in the shop (not the free starter) -&gt; Hired            (researcher_hired)
+    ///   a study is collected                    -&gt; ExperienceGained (researcher_xp)
+    ///   that XP reached a new level             -&gt; LeveledUp        (researcher_level_up, once per level)
+    ///
+    /// Called from FirmController.Hire and ResearchController (GiveExperience, inside CollectResearch).
+    /// </remarks>
     public static class ResearcherLog
     {
         /// <summary>A researcher was hired from the shop and paid for. FirmController.Hire.</summary>

@@ -1,11 +1,3 @@
-// HUD - goes on the GameUI object. bottom bar: codex, manage firm, studies, money, day, timer.
-// adding this script also adds the other UI scripts it needs (RequireComponent).
-// the HUD keeps no counts of its own. best / good / wrong are read from FirmController.Today (the one record of the
-// day), and ongoing from FirmController.Research.ActiveCount. The events only say WHEN to re-read them.
-// the day timer lives in FirmController.Clock. the HUD only shows it: Update reads Clock.TimeLeft.
-// the labels are looked up in Bind (called by GameUIPanel when the PanelRenderer has built the UI),
-// the FirmController is handed in by UIInitializer.SendFirm. either one can come first.
-
 using Bootstrap;
 using GameLogic;
 using GameLogic.Controllers;
@@ -14,22 +6,42 @@ using UnityEngine.UIElements;
 
 namespace UI.HUDScreens
 {
+    /// <summary>
+    /// Goes on the GameUI object. bottom bar: codex, manage firm, studies, money, day, timer.
+    /// adding this script also adds the other UI scripts it needs (RequireComponent).
+    /// the HUD keeps no counts of its own. best / good / wrong are read from FirmController.Today (the one record of the
+    /// day), and ongoing from FirmController.Research.ActiveCount. The events only say WHEN to re-read them.
+    /// the day timer lives in FirmController.Clock. the HUD only shows it: Update reads Clock.TimeLeft.
+    /// the labels are looked up in Bind (called by GameUIPanel when the PanelRenderer has built the UI),
+    /// the FirmController is handed in by UIInitializer.SendFirm. either one can come first.
+    /// </summary>
     [RequireComponent(typeof(GameUIPanel), typeof(StartScreen), typeof(DaySummary))]
     [RequireComponent(typeof(CodexPanel), typeof(ManageFirmPanel), typeof(SoundPanel))]
     public class HUD : GameUIPart
     {
-        // read straight from DataManager, so there is only one money value. DaySummary and ManageFirmPanel still use hud.money
+        /// <summary>
+        /// read straight from DataManager, so there is only one money value. DaySummary and ManageFirmPanel still use hud.money
+        /// </summary>
         public int money => dataManager != null ? dataManager.PlayerData.CurrentMoney : 0;
-        // read from FirmController, which owns the day. ManageFirmPanel still uses hud.day / hud.totalDays
+        /// <summary>
+        /// read from FirmController, which owns the day. ManageFirmPanel still uses hud.day / hud.totalDays
+        /// </summary>
         public int day => firmRules != null ? firmRules.CurrentDay : 1;
+        /// <summary>Days in a full game.</summary>
         public int totalDays => firmRules != null ? firmRules.TotalDays : 7;
 
-        // today's studies, read from FirmController.Today. ManageFirmPanel shows these too.
-        // wrong counts a wrong methodology and turning away a request that could be researched (like the day summary)
+        /// <summary>
+        /// today's studies, read from FirmController.Today. ManageFirmPanel shows these too.
+        /// wrong counts a wrong methodology and turning away a request that could be researched (like the day summary)
+        /// </summary>
         public int best => Today != null ? Today.Best : 0;
+        /// <summary>Good matches today.</summary>
         public int good => Today != null ? Today.Good : 0;
+        /// <summary>Wrong matches and wrong rejections today.</summary>
         public int wrong => Today != null ? Today.Wrong + Today.WrongRejects : 0;
-        // clients with a researcher right now, or waiting to be collected
+        /// <summary>
+        /// clients with a researcher right now, or waiting to be collected
+        /// </summary>
         public int ongoing => firmRules != null && firmRules.Research != null ? firmRules.Research.ActiveCount : 0;
 
         DayResult Today => firmRules != null ? firmRules.Today : null;
@@ -50,6 +62,7 @@ namespace UI.HUDScreens
             firm = GetComponent<ManageFirmPanel>();
         }
 
+        /// <inheritdoc/>
         protected override void OnBind(VisualElement root)
         {
             moneyText = Find<Label>("money-text");
@@ -90,11 +103,13 @@ namespace UI.HUDScreens
             timerText.text = text;
         }
 
+        /// <summary>Called by UIInitializer with the game systems.</summary>
         public void Initialize(GameSystems systems)
         {
             dataManager = systems.DataManager;
         }
 
+        /// <summary>Called once the lab scene is up. Also connects the DaySummary.</summary>
         public void Initialize(FirmController firm)
         {
             Connect(firm);

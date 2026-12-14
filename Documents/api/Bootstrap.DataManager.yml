@@ -1,0 +1,1912 @@
+### YamlMime:ManagedReference
+items:
+- uid: Bootstrap.DataManager
+  commentId: T:Bootstrap.DataManager
+  id: DataManager
+  parent: Bootstrap
+  children:
+  - Bootstrap.DataManager.AddMoney(System.Int32)
+  - Bootstrap.DataManager.AddReturningClient(Clients.ClientData)
+  - Bootstrap.DataManager.AdvanceDay
+  - Bootstrap.DataManager.CaptureDayStart
+  - Bootstrap.DataManager.ClearDailyClients
+  - Bootstrap.DataManager.Clients
+  - Bootstrap.DataManager.ConfigReport
+  - Bootstrap.DataManager.CreateAsync(Bootstrap.BaseSaveSystem)
+  - Bootstrap.DataManager.DeleteSave
+  - Bootstrap.DataManager.GetRequests
+  - Bootstrap.DataManager.GetUsedRequestIds
+  - Bootstrap.DataManager.HasSavedGame
+  - Bootstrap.DataManager.PlayerData
+  - Bootstrap.DataManager.RecordGameOver
+  - Bootstrap.DataManager.RecordQuizResults(System.Int32,System.Int32)
+  - Bootstrap.DataManager.RecordRequestResult(System.Boolean)
+  - Bootstrap.DataManager.RecordStudy(System.Int32,GameDataObjects.ResearchApproach,System.Int32)
+  - Bootstrap.DataManager.RemoveDailyClient(System.Int32)
+  - Bootstrap.DataManager.Researchers
+  - Bootstrap.DataManager.RestoreDayStart(Bootstrap.DayStartSnapshot)
+  - Bootstrap.DataManager.ReturningClients
+  - Bootstrap.DataManager.SaveGame
+  - Bootstrap.DataManager.SaveLocation
+  - Bootstrap.DataManager.Seed
+  - Bootstrap.DataManager.SetGameOverPending(System.Boolean)
+  - Bootstrap.DataManager.SetMidGameQuizTaken(System.Boolean)
+  - Bootstrap.DataManager.SetUpgradeLevel(System.String,System.Int32)
+  - Bootstrap.DataManager.SpendMoney(System.Int32)
+  - Bootstrap.DataManager.StartNewGame(System.Int32,System.Boolean)
+  - Bootstrap.DataManager.UpdateDailyClients(System.Collections.Generic.List{Clients.ClientData},System.Boolean)
+  - Bootstrap.DataManager.UpdateResearchers(System.Collections.Generic.List{Researchers.ResearcherData})
+  langs:
+  - csharp
+  - vb
+  name: DataManager
+  nameWithType: DataManager
+  fullName: Bootstrap.DataManager
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: DataManager
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 17
+  namespace: Bootstrap
+  summary: This class handles the creation of data objects on game startup.
+  example: []
+  syntax:
+    content: public class DataManager
+    content.vb: Public Class DataManager
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: Bootstrap.DataManager.Seed
+  commentId: P:Bootstrap.DataManager.Seed
+  id: Seed
+  parent: Bootstrap.DataManager
+  langs:
+  - csharp
+  - vb
+  name: Seed
+  nameWithType: DataManager.Seed
+  fullName: Bootstrap.DataManager.Seed
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Seed
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 20
+  namespace: Bootstrap
+  summary: The seed for this playthrough. It comes from the save, so a loaded game replays the same random choices.
+  example: []
+  syntax:
+    content: public int Seed { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property Seed As Integer
+  overload: Bootstrap.DataManager.Seed*
+- uid: Bootstrap.DataManager.PlayerData
+  commentId: P:Bootstrap.DataManager.PlayerData
+  id: PlayerData
+  parent: Bootstrap.DataManager
+  langs:
+  - csharp
+  - vb
+  name: PlayerData
+  nameWithType: DataManager.PlayerData
+  fullName: Bootstrap.DataManager.PlayerData
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: PlayerData
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 31
+  namespace: Bootstrap
+  summary: Read-only view of the player's money, day, studies, upgrades and quiz counts. Change them through the DataManager methods.
+  example: []
+  syntax:
+    content: public PlayerDataReadonly PlayerData { get; }
+    parameters: []
+    return:
+      type: Bootstrap.PlayerDataReadonly
+    content.vb: Public Property PlayerData As PlayerDataReadonly
+  overload: Bootstrap.DataManager.PlayerData*
+- uid: Bootstrap.DataManager.Researchers
+  commentId: P:Bootstrap.DataManager.Researchers
+  id: Researchers
+  parent: Bootstrap.DataManager
+  langs:
+  - csharp
+  - vb
+  name: Researchers
+  nameWithType: DataManager.Researchers
+  fullName: Bootstrap.DataManager.Researchers
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Researchers
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 36
+  namespace: Bootstrap
+  summary: Arrows make so cannot change reference!
+  example: []
+  syntax:
+    content: public IReadOnlyList<ResearcherData> Researchers { get; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyList{Researchers.ResearcherData}
+    content.vb: Public ReadOnly Property Researchers As IReadOnlyList(Of ResearcherData)
+  overload: Bootstrap.DataManager.Researchers*
+- uid: Bootstrap.DataManager.Clients
+  commentId: P:Bootstrap.DataManager.Clients
+  id: Clients
+  parent: Bootstrap.DataManager
+  langs:
+  - csharp
+  - vb
+  name: Clients
+  nameWithType: DataManager.Clients
+  fullName: Bootstrap.DataManager.Clients
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Clients
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 38
+  namespace: Bootstrap
+  summary: Today's clients that haven't walked in yet. ClientController takes them from the front of this list.
+  example: []
+  syntax:
+    content: public IReadOnlyList<ClientData> Clients { get; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyList{Clients.ClientData}
+    content.vb: Public ReadOnly Property Clients As IReadOnlyList(Of ClientData)
+  overload: Bootstrap.DataManager.Clients*
+- uid: Bootstrap.DataManager.ReturningClients
+  commentId: P:Bootstrap.DataManager.ReturningClients
+  id: ReturningClients
+  parent: Bootstrap.DataManager
+  langs:
+  - csharp
+  - vb
+  name: ReturningClients
+  nameWithType: DataManager.ReturningClients
+  fullName: Bootstrap.DataManager.ReturningClients
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ReturningClients
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 40
+  namespace: Bootstrap
+  summary: Clients sent away with "come back tomorrow". They are added to the front of the next day's list and saved with the game.
+  example: []
+  syntax:
+    content: public IReadOnlyList<ClientData> ReturningClients { get; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyList{Clients.ClientData}
+    content.vb: Public ReadOnly Property ReturningClients As IReadOnlyList(Of ClientData)
+  overload: Bootstrap.DataManager.ReturningClients*
+- uid: Bootstrap.DataManager.HasSavedGame
+  commentId: P:Bootstrap.DataManager.HasSavedGame
+  id: HasSavedGame
+  parent: Bootstrap.DataManager
+  langs:
+  - csharp
+  - vb
+  name: HasSavedGame
+  nameWithType: DataManager.HasSavedGame
+  fullName: Bootstrap.DataManager.HasSavedGame
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: HasSavedGame
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 48
+  namespace: Bootstrap
+  summary: >-
+    True when there's a save to carry on: one was loaded at startup, or the game has been saved since.
+
+    False after a new game deletes it, until the next save. The start screen shows CONTINUE when it's true.
+  example: []
+  syntax:
+    content: public bool HasSavedGame { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public Property HasSavedGame As Boolean
+  overload: Bootstrap.DataManager.HasSavedGame*
+- uid: Bootstrap.DataManager.SaveLocation
+  commentId: P:Bootstrap.DataManager.SaveLocation
+  id: SaveLocation
+  parent: Bootstrap.DataManager
+  langs:
+  - csharp
+  - vb
+  name: SaveLocation
+  nameWithType: DataManager.SaveLocation
+  fullName: Bootstrap.DataManager.SaveLocation
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: SaveLocation
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 51
+  namespace: Bootstrap
+  summary: Where saves go, for the Console and the data log ("browser localStorage", a folder, the API...).
+  example: []
+  syntax:
+    content: public string SaveLocation { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public ReadOnly Property SaveLocation As String
+  overload: Bootstrap.DataManager.SaveLocation*
+- uid: Bootstrap.DataManager.GetUsedRequestIds
+  commentId: M:Bootstrap.DataManager.GetUsedRequestIds
+  id: GetUsedRequestIds
+  parent: Bootstrap.DataManager
+  langs:
+  - csharp
+  - vb
+  name: GetUsedRequestIds()
+  nameWithType: DataManager.GetUsedRequestIds()
+  fullName: Bootstrap.DataManager.GetUsedRequestIds()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: GetUsedRequestIds
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 56
+  namespace: Bootstrap
+  summary: Includes request ids of study results and ids of any returning clients!
+  example: []
+  syntax:
+    content: public List<int> GetUsedRequestIds()
+    return:
+      type: System.Collections.Generic.List{System.Int32}
+    content.vb: Public Function GetUsedRequestIds() As List(Of Integer)
+  overload: Bootstrap.DataManager.GetUsedRequestIds*
+- uid: Bootstrap.DataManager.CreateAsync(Bootstrap.BaseSaveSystem)
+  commentId: M:Bootstrap.DataManager.CreateAsync(Bootstrap.BaseSaveSystem)
+  id: CreateAsync(Bootstrap.BaseSaveSystem)
+  parent: Bootstrap.DataManager
+  langs:
+  - csharp
+  - vb
+  name: CreateAsync(BaseSaveSystem)
+  nameWithType: DataManager.CreateAsync(BaseSaveSystem)
+  fullName: Bootstrap.DataManager.CreateAsync(Bootstrap.BaseSaveSystem)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: CreateAsync
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 77
+  namespace: Bootstrap
+  summary: Loads the save (or a new game) through the given save system and returns a ready DataManager. The config CSVs are read in the constructor. A day below 1 is corrected to 1.
+  example: []
+  syntax:
+    content: public static Awaitable<DataManager> CreateAsync(BaseSaveSystem saveSystem)
+    parameters:
+    - id: saveSystem
+      type: Bootstrap.BaseSaveSystem
+    return:
+      type: Awaitable{Bootstrap.DataManager}
+    content.vb: Public Shared Function CreateAsync(saveSystem As BaseSaveSystem) As Awaitable(Of DataManager)
+  overload: Bootstrap.DataManager.CreateAsync*
+- uid: Bootstrap.DataManager.AddReturningClient(Clients.ClientData)
+  commentId: M:Bootstrap.DataManager.AddReturningClient(Clients.ClientData)
+  id: AddReturningClient(Clients.ClientData)
+  parent: Bootstrap.DataManager
+  langs:
+  - csharp
+  - vb
+  name: AddReturningClient(ClientData)
+  nameWithType: DataManager.AddReturningClient(ClientData)
+  fullName: Bootstrap.DataManager.AddReturningClient(Clients.ClientData)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: AddReturningClient
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 95
+  namespace: Bootstrap
+  summary: Marks a client to come back tomorrow. Does nothing if that client is already on the list.
+  example: []
+  syntax:
+    content: public void AddReturningClient(ClientData client)
+    parameters:
+    - id: client
+      type: Clients.ClientData
+    content.vb: Public Sub AddReturningClient(client As ClientData)
+  overload: Bootstrap.DataManager.AddReturningClient*
+- uid: Bootstrap.DataManager.UpdateResearchers(System.Collections.Generic.List{Researchers.ResearcherData})
+  commentId: M:Bootstrap.DataManager.UpdateResearchers(System.Collections.Generic.List{Researchers.ResearcherData})
+  id: UpdateResearchers(System.Collections.Generic.List{Researchers.ResearcherData})
+  parent: Bootstrap.DataManager
+  langs:
+  - csharp
+  - vb
+  name: UpdateResearchers(List<ResearcherData>)
+  nameWithType: DataManager.UpdateResearchers(List<ResearcherData>)
+  fullName: Bootstrap.DataManager.UpdateResearchers(System.Collections.Generic.List<Researchers.ResearcherData>)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: UpdateResearchers
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 107
+  namespace: Bootstrap
+  summary: Clears and updates the researchers from the new list.
+  example: []
+  syntax:
+    content: public void UpdateResearchers(List<ResearcherData> researchers)
+    parameters:
+    - id: researchers
+      type: System.Collections.Generic.List{Researchers.ResearcherData}
+    content.vb: Public Sub UpdateResearchers(researchers As List(Of ResearcherData))
+  overload: Bootstrap.DataManager.UpdateResearchers*
+  nameWithType.vb: DataManager.UpdateResearchers(List(Of ResearcherData))
+  fullName.vb: Bootstrap.DataManager.UpdateResearchers(System.Collections.Generic.List(Of Researchers.ResearcherData))
+  name.vb: UpdateResearchers(List(Of ResearcherData))
+- uid: Bootstrap.DataManager.UpdateDailyClients(System.Collections.Generic.List{Clients.ClientData},System.Boolean)
+  commentId: M:Bootstrap.DataManager.UpdateDailyClients(System.Collections.Generic.List{Clients.ClientData},System.Boolean)
+  id: UpdateDailyClients(System.Collections.Generic.List{Clients.ClientData},System.Boolean)
+  parent: Bootstrap.DataManager
+  langs:
+  - csharp
+  - vb
+  name: UpdateDailyClients(List<ClientData>, bool)
+  nameWithType: DataManager.UpdateDailyClients(List<ClientData>, bool)
+  fullName: Bootstrap.DataManager.UpdateDailyClients(System.Collections.Generic.List<Clients.ClientData>, bool)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: UpdateDailyClients
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 121
+  namespace: Bootstrap
+  summary: Clears and updates the daily clients from the new list.
+  example: []
+  syntax:
+    content: public void UpdateDailyClients(List<ClientData> clients, bool includesReturning)
+    parameters:
+    - id: clients
+      type: System.Collections.Generic.List{Clients.ClientData}
+    - id: includesReturning
+      type: System.Boolean
+    content.vb: Public Sub UpdateDailyClients(clients As List(Of ClientData), includesReturning As Boolean)
+  overload: Bootstrap.DataManager.UpdateDailyClients*
+  nameWithType.vb: DataManager.UpdateDailyClients(List(Of ClientData), Boolean)
+  fullName.vb: Bootstrap.DataManager.UpdateDailyClients(System.Collections.Generic.List(Of Clients.ClientData), Boolean)
+  name.vb: UpdateDailyClients(List(Of ClientData), Boolean)
+- uid: Bootstrap.DataManager.ClearDailyClients
+  commentId: M:Bootstrap.DataManager.ClearDailyClients
+  id: ClearDailyClients
+  parent: Bootstrap.DataManager
+  langs:
+  - csharp
+  - vb
+  name: ClearDailyClients()
+  nameWithType: DataManager.ClearDailyClients()
+  fullName: Bootstrap.DataManager.ClearDailyClients()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ClearDailyClients
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 140
+  namespace: Bootstrap
+  summary: Empties today's client list.
+  example: []
+  syntax:
+    content: public void ClearDailyClients()
+    content.vb: Public Sub ClearDailyClients()
+  overload: Bootstrap.DataManager.ClearDailyClients*
+- uid: Bootstrap.DataManager.RemoveDailyClient(System.Int32)
+  commentId: M:Bootstrap.DataManager.RemoveDailyClient(System.Int32)
+  id: RemoveDailyClient(System.Int32)
+  parent: Bootstrap.DataManager
+  langs:
+  - csharp
+  - vb
+  name: RemoveDailyClient(int)
+  nameWithType: DataManager.RemoveDailyClient(int)
+  fullName: Bootstrap.DataManager.RemoveDailyClient(int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: RemoveDailyClient
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 145
+  namespace: Bootstrap
+  summary: Removes one client from today's list by its index.
+  example: []
+  syntax:
+    content: public void RemoveDailyClient(int index)
+    parameters:
+    - id: index
+      type: System.Int32
+    content.vb: Public Sub RemoveDailyClient(index As Integer)
+  overload: Bootstrap.DataManager.RemoveDailyClient*
+  nameWithType.vb: DataManager.RemoveDailyClient(Integer)
+  fullName.vb: Bootstrap.DataManager.RemoveDailyClient(Integer)
+  name.vb: RemoveDailyClient(Integer)
+- uid: Bootstrap.DataManager.AdvanceDay
+  commentId: M:Bootstrap.DataManager.AdvanceDay
+  id: AdvanceDay
+  parent: Bootstrap.DataManager
+  langs:
+  - csharp
+  - vb
+  name: AdvanceDay()
+  nameWithType: DataManager.AdvanceDay()
+  fullName: Bootstrap.DataManager.AdvanceDay()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: AdvanceDay
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 151
+  namespace: Bootstrap
+  summary: Adds one to the current day. Called when a day ends without a game over.
+  example: []
+  syntax:
+    content: public void AdvanceDay()
+    content.vb: Public Sub AdvanceDay()
+  overload: Bootstrap.DataManager.AdvanceDay*
+- uid: Bootstrap.DataManager.SaveGame
+  commentId: M:Bootstrap.DataManager.SaveGame
+  id: SaveGame
+  parent: Bootstrap.DataManager
+  langs:
+  - csharp
+  - vb
+  name: SaveGame()
+  nameWithType: DataManager.SaveGame()
+  fullName: Bootstrap.DataManager.SaveGame()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: SaveGame
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 159
+  namespace: Bootstrap
+  summary: Saves the DataManager's SaveData object.
+  example: []
+  syntax:
+    content: public Awaitable SaveGame()
+    return:
+      type: Awaitable
+    content.vb: Public Function SaveGame() As Awaitable
+  overload: Bootstrap.DataManager.SaveGame*
+- uid: Bootstrap.DataManager.StartNewGame(System.Int32,System.Boolean)
+  commentId: M:Bootstrap.DataManager.StartNewGame(System.Int32,System.Boolean)
+  id: StartNewGame(System.Int32,System.Boolean)
+  parent: Bootstrap.DataManager
+  langs:
+  - csharp
+  - vb
+  name: StartNewGame(int, bool)
+  nameWithType: DataManager.StartNewGame(int, bool)
+  fullName: Bootstrap.DataManager.StartNewGame(int, bool)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: StartNewGame
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 171
+  namespace: Bootstrap
+  summary: >-
+    Wipes the game back to a fresh day 1 with a new seed (NEW GAME on the start screen).
+
+    The player gets a brand new PlayerData, so every stat starts from its default without listing them here.
+
+    The researcher and client lists are cleared IN PLACE instead, because ResearcherGenerator holds a read-only
+
+    view of that exact list. Doesn't touch the save on disk: FirmController deletes that.
+  example: []
+  syntax:
+    content: public void StartNewGame(int seed, bool keepGameOverCount = false)
+    parameters:
+    - id: seed
+      type: System.Int32
+    - id: keepGameOverCount
+      type: System.Boolean
+    content.vb: Public Sub StartNewGame(seed As Integer, keepGameOverCount As Boolean = False)
+  overload: Bootstrap.DataManager.StartNewGame*
+  nameWithType.vb: DataManager.StartNewGame(Integer, Boolean)
+  fullName.vb: Bootstrap.DataManager.StartNewGame(Integer, Boolean)
+  name.vb: StartNewGame(Integer, Boolean)
+- uid: Bootstrap.DataManager.SetUpgradeLevel(System.String,System.Int32)
+  commentId: M:Bootstrap.DataManager.SetUpgradeLevel(System.String,System.Int32)
+  id: SetUpgradeLevel(System.String,System.Int32)
+  parent: Bootstrap.DataManager
+  langs:
+  - csharp
+  - vb
+  name: SetUpgradeLevel(string, int)
+  nameWithType: DataManager.SetUpgradeLevel(string, int)
+  fullName: Bootstrap.DataManager.SetUpgradeLevel(string, int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: SetUpgradeLevel
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 197
+  namespace: Bootstrap
+  summary: >-
+    Sets one upgrade's level (upgrade id -&gt; level). Level 0 removes it, so the save only lists upgrades
+
+    that were bought. UpgradeController calls this when an upgrade is bought.
+  example: []
+  syntax:
+    content: public void SetUpgradeLevel(string upgradeId, int level)
+    parameters:
+    - id: upgradeId
+      type: System.String
+    - id: level
+      type: System.Int32
+    content.vb: Public Sub SetUpgradeLevel(upgradeId As String, level As Integer)
+  overload: Bootstrap.DataManager.SetUpgradeLevel*
+  nameWithType.vb: DataManager.SetUpgradeLevel(String, Integer)
+  fullName.vb: Bootstrap.DataManager.SetUpgradeLevel(String, Integer)
+  name.vb: SetUpgradeLevel(String, Integer)
+- uid: Bootstrap.DataManager.SetMidGameQuizTaken(System.Boolean)
+  commentId: M:Bootstrap.DataManager.SetMidGameQuizTaken(System.Boolean)
+  id: SetMidGameQuizTaken(System.Boolean)
+  parent: Bootstrap.DataManager
+  langs:
+  - csharp
+  - vb
+  name: SetMidGameQuizTaken(bool)
+  nameWithType: DataManager.SetMidGameQuizTaken(bool)
+  fullName: Bootstrap.DataManager.SetMidGameQuizTaken(bool)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: SetMidGameQuizTaken
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 205
+  namespace: Bootstrap
+  summary: The day 4 quiz was finished (or not). Saved with the game.
+  example: []
+  syntax:
+    content: public void SetMidGameQuizTaken(bool taken)
+    parameters:
+    - id: taken
+      type: System.Boolean
+    content.vb: Public Sub SetMidGameQuizTaken(taken As Boolean)
+  overload: Bootstrap.DataManager.SetMidGameQuizTaken*
+  nameWithType.vb: DataManager.SetMidGameQuizTaken(Boolean)
+  fullName.vb: Bootstrap.DataManager.SetMidGameQuizTaken(Boolean)
+  name.vb: SetMidGameQuizTaken(Boolean)
+- uid: Bootstrap.DataManager.RecordRequestResult(System.Boolean)
+  commentId: M:Bootstrap.DataManager.RecordRequestResult(System.Boolean)
+  id: RecordRequestResult(System.Boolean)
+  parent: Bootstrap.DataManager
+  langs:
+  - csharp
+  - vb
+  name: RecordRequestResult(bool)
+  nameWithType: DataManager.RecordRequestResult(bool)
+  fullName: Bootstrap.DataManager.RecordRequestResult(bool)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: RecordRequestResult
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 211
+  namespace: Bootstrap
+  summary: One client request finished. Counted for the game summary (DayResult.IsFailure decides which way).
+  example: []
+  syntax:
+    content: public void RecordRequestResult(bool correct)
+    parameters:
+    - id: correct
+      type: System.Boolean
+    content.vb: Public Sub RecordRequestResult(correct As Boolean)
+  overload: Bootstrap.DataManager.RecordRequestResult*
+  nameWithType.vb: DataManager.RecordRequestResult(Boolean)
+  fullName.vb: Bootstrap.DataManager.RecordRequestResult(Boolean)
+  name.vb: RecordRequestResult(Boolean)
+- uid: Bootstrap.DataManager.RecordQuizResults(System.Int32,System.Int32)
+  commentId: M:Bootstrap.DataManager.RecordQuizResults(System.Int32,System.Int32)
+  id: RecordQuizResults(System.Int32,System.Int32)
+  parent: Bootstrap.DataManager
+  langs:
+  - csharp
+  - vb
+  name: RecordQuizResults(int, int)
+  nameWithType: DataManager.RecordQuizResults(int, int)
+  fullName: Bootstrap.DataManager.RecordQuizResults(int, int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: RecordQuizResults
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 218
+  namespace: Bootstrap
+  summary: "A quiz was finished: adds its right and wrong answers to the game summary's totals."
+  example: []
+  syntax:
+    content: public void RecordQuizResults(int correct, int incorrect)
+    parameters:
+    - id: correct
+      type: System.Int32
+    - id: incorrect
+      type: System.Int32
+    content.vb: Public Sub RecordQuizResults(correct As Integer, incorrect As Integer)
+  overload: Bootstrap.DataManager.RecordQuizResults*
+  nameWithType.vb: DataManager.RecordQuizResults(Integer, Integer)
+  fullName.vb: Bootstrap.DataManager.RecordQuizResults(Integer, Integer)
+  name.vb: RecordQuizResults(Integer, Integer)
+- uid: Bootstrap.DataManager.RecordGameOver
+  commentId: M:Bootstrap.DataManager.RecordGameOver
+  id: RecordGameOver
+  parent: Bootstrap.DataManager
+  langs:
+  - csharp
+  - vb
+  name: RecordGameOver()
+  nameWithType: DataManager.RecordGameOver()
+  fullName: Bootstrap.DataManager.RecordGameOver()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: RecordGameOver
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 225
+  namespace: Bootstrap
+  summary: A day ended in a game over. Adds one to the count (a restore never takes it back).
+  example: []
+  syntax:
+    content: public void RecordGameOver()
+    content.vb: Public Sub RecordGameOver()
+  overload: Bootstrap.DataManager.RecordGameOver*
+- uid: Bootstrap.DataManager.SetGameOverPending(System.Boolean)
+  commentId: M:Bootstrap.DataManager.SetGameOverPending(System.Boolean)
+  id: SetGameOverPending(System.Boolean)
+  parent: Bootstrap.DataManager
+  langs:
+  - csharp
+  - vb
+  name: SetGameOverPending(bool)
+  nameWithType: DataManager.SetGameOverPending(bool)
+  fullName: Bootstrap.DataManager.SetGameOverPending(bool)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: SetGameOverPending
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 231
+  namespace: Bootstrap
+  summary: True while the game over screen is waiting for Restart Day / Restart Game. Saved with the game.
+  example: []
+  syntax:
+    content: public void SetGameOverPending(bool pending)
+    parameters:
+    - id: pending
+      type: System.Boolean
+    content.vb: Public Sub SetGameOverPending(pending As Boolean)
+  overload: Bootstrap.DataManager.SetGameOverPending*
+  nameWithType.vb: DataManager.SetGameOverPending(Boolean)
+  fullName.vb: Bootstrap.DataManager.SetGameOverPending(Boolean)
+  name.vb: SetGameOverPending(Boolean)
+- uid: Bootstrap.DataManager.CaptureDayStart
+  commentId: M:Bootstrap.DataManager.CaptureDayStart
+  id: CaptureDayStart
+  parent: Bootstrap.DataManager
+  langs:
+  - csharp
+  - vb
+  name: CaptureDayStart()
+  nameWithType: DataManager.CaptureDayStart()
+  fullName: Bootstrap.DataManager.CaptureDayStart()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: CaptureDayStart
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 242
+  namespace: Bootstrap
+  summary: >-
+    Remembers everything a day can change, the moment the day starts (FirmController.StartDay calls this).
+
+    The snapshot IS a save, kept in memory as JSON: the same mapper and the same JSON the save file uses.
+
+    So anything that gets saved is also restored by Restart Day, with no list of fields to keep up to date.
+
+    Turning it into JSON text also makes it a true copy: nothing the day changes can reach it.
+  example: []
+  syntax:
+    content: public DayStartSnapshot CaptureDayStart()
+    return:
+      type: Bootstrap.DayStartSnapshot
+    content.vb: Public Function CaptureDayStart() As DayStartSnapshot
+  overload: Bootstrap.DataManager.CaptureDayStart*
+- uid: Bootstrap.DataManager.RestoreDayStart(Bootstrap.DayStartSnapshot)
+  commentId: M:Bootstrap.DataManager.RestoreDayStart(Bootstrap.DayStartSnapshot)
+  id: RestoreDayStart(Bootstrap.DayStartSnapshot)
+  parent: Bootstrap.DataManager
+  langs:
+  - csharp
+  - vb
+  name: RestoreDayStart(DayStartSnapshot)
+  nameWithType: DataManager.RestoreDayStart(DayStartSnapshot)
+  fullName: Bootstrap.DataManager.RestoreDayStart(Bootstrap.DayStartSnapshot)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: RestoreDayStart
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 258
+  namespace: Bootstrap
+  summary: >-
+    Puts the game back to how it was when the day started (a game over), by loading the snapshot like a save.
+
+    The game over count and GameOverPending are kept as they are now, so the game over itself isn't undone.
+
+    Researchers and returning clients are copied back IN PLACE (ResearcherGenerator holds a view of that list).
+
+    After this, FirmController respawns the researchers (their data objects are new) and refreshes the upgrades.
+  example: []
+  syntax:
+    content: public void RestoreDayStart(DayStartSnapshot snapshot)
+    parameters:
+    - id: snapshot
+      type: Bootstrap.DayStartSnapshot
+    content.vb: Public Sub RestoreDayStart(snapshot As DayStartSnapshot)
+  overload: Bootstrap.DataManager.RestoreDayStart*
+- uid: Bootstrap.DataManager.DeleteSave
+  commentId: M:Bootstrap.DataManager.DeleteSave
+  id: DeleteSave
+  parent: Bootstrap.DataManager
+  langs:
+  - csharp
+  - vb
+  name: DeleteSave()
+  nameWithType: DataManager.DeleteSave()
+  fullName: Bootstrap.DataManager.DeleteSave()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: DeleteSave
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 277
+  namespace: Bootstrap
+  summary: Deletes the save. There's nothing to CONTINUE afterwards.
+  example: []
+  syntax:
+    content: public Awaitable DeleteSave()
+    return:
+      type: Awaitable
+    content.vb: Public Function DeleteSave() As Awaitable
+  overload: Bootstrap.DataManager.DeleteSave*
+- uid: Bootstrap.DataManager.GetRequests
+  commentId: M:Bootstrap.DataManager.GetRequests
+  id: GetRequests
+  parent: Bootstrap.DataManager
+  langs:
+  - csharp
+  - vb
+  name: GetRequests()
+  nameWithType: DataManager.GetRequests()
+  fullName: Bootstrap.DataManager.GetRequests()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: GetRequests
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 284
+  namespace: Bootstrap
+  summary: Every request from ResearchFrenzyRequests.csv.
+  example: []
+  syntax:
+    content: public IReadOnlyList<RequestData> GetRequests()
+    return:
+      type: System.Collections.Generic.IReadOnlyList{GameDataObjects.RequestData}
+    content.vb: Public Function GetRequests() As IReadOnlyList(Of RequestData)
+  overload: Bootstrap.DataManager.GetRequests*
+- uid: Bootstrap.DataManager.AddMoney(System.Int32)
+  commentId: M:Bootstrap.DataManager.AddMoney(System.Int32)
+  id: AddMoney(System.Int32)
+  parent: Bootstrap.DataManager
+  langs:
+  - csharp
+  - vb
+  name: AddMoney(int)
+  nameWithType: DataManager.AddMoney(int)
+  fullName: Bootstrap.DataManager.AddMoney(int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: AddMoney
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 289
+  namespace: Bootstrap
+  summary: Adds earned money. It counts toward the total earned (the score) too.
+  example: []
+  syntax:
+    content: public void AddMoney(int amount)
+    parameters:
+    - id: amount
+      type: System.Int32
+    content.vb: Public Sub AddMoney(amount As Integer)
+  overload: Bootstrap.DataManager.AddMoney*
+  nameWithType.vb: DataManager.AddMoney(Integer)
+  fullName.vb: Bootstrap.DataManager.AddMoney(Integer)
+  name.vb: AddMoney(Integer)
+- uid: Bootstrap.DataManager.SpendMoney(System.Int32)
+  commentId: M:Bootstrap.DataManager.SpendMoney(System.Int32)
+  id: SpendMoney(System.Int32)
+  parent: Bootstrap.DataManager
+  langs:
+  - csharp
+  - vb
+  name: SpendMoney(int)
+  nameWithType: DataManager.SpendMoney(int)
+  fullName: Bootstrap.DataManager.SpendMoney(int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: SpendMoney
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 297
+  namespace: Bootstrap
+  summary: Takes money for a purchase. MoneyController.TrySpend has already checked there's enough.
+  example: []
+  syntax:
+    content: public void SpendMoney(int amount)
+    parameters:
+    - id: amount
+      type: System.Int32
+    content.vb: Public Sub SpendMoney(amount As Integer)
+  overload: Bootstrap.DataManager.SpendMoney*
+  nameWithType.vb: DataManager.SpendMoney(Integer)
+  fullName.vb: Bootstrap.DataManager.SpendMoney(Integer)
+  name.vb: SpendMoney(Integer)
+- uid: Bootstrap.DataManager.RecordStudy(System.Int32,GameDataObjects.ResearchApproach,System.Int32)
+  commentId: M:Bootstrap.DataManager.RecordStudy(System.Int32,GameDataObjects.ResearchApproach,System.Int32)
+  id: RecordStudy(System.Int32,GameDataObjects.ResearchApproach,System.Int32)
+  parent: Bootstrap.DataManager
+  langs:
+  - csharp
+  - vb
+  name: RecordStudy(int, ResearchApproach, int)
+  nameWithType: DataManager.RecordStudy(int, ResearchApproach, int)
+  fullName: Bootstrap.DataManager.RecordStudy(int, GameDataObjects.ResearchApproach, int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: RecordStudy
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 309
+  namespace: Bootstrap
+  summary: >-
+    Saves the player's answer for a request: the methodology (step two) and the approach (step one).
+
+    The request won't come back as a returning client after this. Pays nothing: the caller decides that.
+  example: []
+  syntax:
+    content: public bool RecordStudy(int requestId, ResearchApproach approach, int methodologyId)
+    parameters:
+    - id: requestId
+      type: System.Int32
+    - id: approach
+      type: GameDataObjects.ResearchApproach
+    - id: methodologyId
+      type: System.Int32
+    return:
+      type: System.Boolean
+      description: True the first time this request is answered (so it's worth paying for), false if it was answered before.
+    content.vb: Public Function RecordStudy(requestId As Integer, approach As ResearchApproach, methodologyId As Integer) As Boolean
+  overload: Bootstrap.DataManager.RecordStudy*
+  nameWithType.vb: DataManager.RecordStudy(Integer, ResearchApproach, Integer)
+  fullName.vb: Bootstrap.DataManager.RecordStudy(Integer, GameDataObjects.ResearchApproach, Integer)
+  name.vb: RecordStudy(Integer, ResearchApproach, Integer)
+- uid: Bootstrap.DataManager.ConfigReport
+  commentId: P:Bootstrap.DataManager.ConfigReport
+  id: ConfigReport
+  parent: Bootstrap.DataManager
+  langs:
+  - csharp
+  - vb
+  name: ConfigReport
+  nameWithType: DataManager.ConfigReport
+  fullName: Bootstrap.DataManager.ConfigReport
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ConfigReport
+    path: ../Research Frenzy!/Assets/Scripts/Bootstrap/DataManager.cs
+    startLine: 322
+  namespace: Bootstrap
+  summary: Everything that was wrong in the config spreadsheets this time (empty if all good).
+  example: []
+  syntax:
+    content: public ConfigReport ConfigReport { get; }
+    parameters: []
+    return:
+      type: Config.ConfigReport
+    content.vb: Public Property ConfigReport As ConfigReport
+  overload: Bootstrap.DataManager.ConfigReport*
+references:
+- uid: Bootstrap
+  commentId: N:Bootstrap
+  href: Bootstrap.html
+  name: Bootstrap
+  nameWithType: Bootstrap
+  fullName: Bootstrap
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Bootstrap.DataManager.Seed*
+  commentId: Overload:Bootstrap.DataManager.Seed
+  href: Bootstrap.DataManager.html#Bootstrap_DataManager_Seed
+  name: Seed
+  nameWithType: DataManager.Seed
+  fullName: Bootstrap.DataManager.Seed
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: Bootstrap.DataManager.PlayerData*
+  commentId: Overload:Bootstrap.DataManager.PlayerData
+  href: Bootstrap.DataManager.html#Bootstrap_DataManager_PlayerData
+  name: PlayerData
+  nameWithType: DataManager.PlayerData
+  fullName: Bootstrap.DataManager.PlayerData
+- uid: Bootstrap.PlayerDataReadonly
+  commentId: T:Bootstrap.PlayerDataReadonly
+  parent: Bootstrap
+  href: Bootstrap.PlayerDataReadonly.html
+  name: PlayerDataReadonly
+  nameWithType: PlayerDataReadonly
+  fullName: Bootstrap.PlayerDataReadonly
+- uid: Bootstrap.DataManager.Researchers*
+  commentId: Overload:Bootstrap.DataManager.Researchers
+  href: Bootstrap.DataManager.html#Bootstrap_DataManager_Researchers
+  name: Researchers
+  nameWithType: DataManager.Researchers
+  fullName: Bootstrap.DataManager.Researchers
+- uid: System.Collections.Generic.IReadOnlyList{Researchers.ResearcherData}
+  commentId: T:System.Collections.Generic.IReadOnlyList{Researchers.ResearcherData}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<ResearcherData>
+  nameWithType: IReadOnlyList<ResearcherData>
+  fullName: System.Collections.Generic.IReadOnlyList<Researchers.ResearcherData>
+  nameWithType.vb: IReadOnlyList(Of ResearcherData)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of Researchers.ResearcherData)
+  name.vb: IReadOnlyList(Of ResearcherData)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: Researchers.ResearcherData
+    name: ResearcherData
+    href: Researchers.ResearcherData.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Researchers.ResearcherData
+    name: ResearcherData
+    href: Researchers.ResearcherData.html
+  - name: )
+- uid: System.Collections.Generic.IReadOnlyList`1
+  commentId: T:System.Collections.Generic.IReadOnlyList`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<T>
+  nameWithType: IReadOnlyList<T>
+  fullName: System.Collections.Generic.IReadOnlyList<T>
+  nameWithType.vb: IReadOnlyList(Of T)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of T)
+  name.vb: IReadOnlyList(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: Bootstrap.DataManager.Clients*
+  commentId: Overload:Bootstrap.DataManager.Clients
+  href: Bootstrap.DataManager.html#Bootstrap_DataManager_Clients
+  name: Clients
+  nameWithType: DataManager.Clients
+  fullName: Bootstrap.DataManager.Clients
+- uid: System.Collections.Generic.IReadOnlyList{Clients.ClientData}
+  commentId: T:System.Collections.Generic.IReadOnlyList{Clients.ClientData}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<ClientData>
+  nameWithType: IReadOnlyList<ClientData>
+  fullName: System.Collections.Generic.IReadOnlyList<Clients.ClientData>
+  nameWithType.vb: IReadOnlyList(Of ClientData)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of Clients.ClientData)
+  name.vb: IReadOnlyList(Of ClientData)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: Clients.ClientData
+    name: ClientData
+    href: Clients.ClientData.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Clients.ClientData
+    name: ClientData
+    href: Clients.ClientData.html
+  - name: )
+- uid: Bootstrap.DataManager.ReturningClients*
+  commentId: Overload:Bootstrap.DataManager.ReturningClients
+  href: Bootstrap.DataManager.html#Bootstrap_DataManager_ReturningClients
+  name: ReturningClients
+  nameWithType: DataManager.ReturningClients
+  fullName: Bootstrap.DataManager.ReturningClients
+- uid: Bootstrap.DataManager.HasSavedGame*
+  commentId: Overload:Bootstrap.DataManager.HasSavedGame
+  href: Bootstrap.DataManager.html#Bootstrap_DataManager_HasSavedGame
+  name: HasSavedGame
+  nameWithType: DataManager.HasSavedGame
+  fullName: Bootstrap.DataManager.HasSavedGame
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: Bootstrap.DataManager.SaveLocation*
+  commentId: Overload:Bootstrap.DataManager.SaveLocation
+  href: Bootstrap.DataManager.html#Bootstrap_DataManager_SaveLocation
+  name: SaveLocation
+  nameWithType: DataManager.SaveLocation
+  fullName: Bootstrap.DataManager.SaveLocation
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: Bootstrap.DataManager.GetUsedRequestIds*
+  commentId: Overload:Bootstrap.DataManager.GetUsedRequestIds
+  href: Bootstrap.DataManager.html#Bootstrap_DataManager_GetUsedRequestIds
+  name: GetUsedRequestIds
+  nameWithType: DataManager.GetUsedRequestIds
+  fullName: Bootstrap.DataManager.GetUsedRequestIds
+- uid: System.Collections.Generic.List{System.Int32}
+  commentId: T:System.Collections.Generic.List{System.Int32}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<int>
+  nameWithType: List<int>
+  fullName: System.Collections.Generic.List<int>
+  nameWithType.vb: List(Of Integer)
+  fullName.vb: System.Collections.Generic.List(Of Integer)
+  name.vb: List(Of Integer)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: System.Collections.Generic.List`1
+  commentId: T:System.Collections.Generic.List`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<T>
+  nameWithType: List<T>
+  fullName: System.Collections.Generic.List<T>
+  nameWithType.vb: List(Of T)
+  fullName.vb: System.Collections.Generic.List(Of T)
+  name.vb: List(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: Bootstrap.DataManager.CreateAsync*
+  commentId: Overload:Bootstrap.DataManager.CreateAsync
+  href: Bootstrap.DataManager.html#Bootstrap_DataManager_CreateAsync_Bootstrap_BaseSaveSystem_
+  name: CreateAsync
+  nameWithType: DataManager.CreateAsync
+  fullName: Bootstrap.DataManager.CreateAsync
+- uid: Bootstrap.BaseSaveSystem
+  commentId: T:Bootstrap.BaseSaveSystem
+  parent: Bootstrap
+  href: Bootstrap.BaseSaveSystem.html
+  name: BaseSaveSystem
+  nameWithType: BaseSaveSystem
+  fullName: Bootstrap.BaseSaveSystem
+- uid: Awaitable{Bootstrap.DataManager}
+  commentId: '!:Awaitable{Bootstrap.DataManager}'
+  definition: Awaitable`1
+  href: Bootstrap.DataManager.html
+  name: Awaitable<DataManager>
+  nameWithType: Awaitable<DataManager>
+  fullName: Awaitable<Bootstrap.DataManager>
+  nameWithType.vb: Awaitable(Of DataManager)
+  fullName.vb: Awaitable(Of Bootstrap.DataManager)
+  name.vb: Awaitable(Of DataManager)
+  spec.csharp:
+  - uid: Awaitable`1
+    name: Awaitable
+    isExternal: true
+  - name: <
+  - uid: Bootstrap.DataManager
+    name: DataManager
+    href: Bootstrap.DataManager.html
+  - name: '>'
+  spec.vb:
+  - uid: Awaitable`1
+    name: Awaitable
+    isExternal: true
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Bootstrap.DataManager
+    name: DataManager
+    href: Bootstrap.DataManager.html
+  - name: )
+- uid: Awaitable`1
+  isExternal: true
+  name: Awaitable<>
+  nameWithType: Awaitable<>
+  fullName: Awaitable<>
+  nameWithType.vb: Awaitable(Of )
+  fullName.vb: Awaitable(Of )
+  name.vb: Awaitable(Of )
+  spec.csharp:
+  - uid: Awaitable`1
+    name: Awaitable
+    isExternal: true
+  - name: <
+  - name: ''
+  - name: '>'
+  spec.vb:
+  - uid: Awaitable`1
+    name: Awaitable
+    isExternal: true
+  - name: (
+  - name: Of
+  - name: " "
+  - name: ''
+  - name: )
+- uid: Bootstrap.DataManager.AddReturningClient*
+  commentId: Overload:Bootstrap.DataManager.AddReturningClient
+  href: Bootstrap.DataManager.html#Bootstrap_DataManager_AddReturningClient_Clients_ClientData_
+  name: AddReturningClient
+  nameWithType: DataManager.AddReturningClient
+  fullName: Bootstrap.DataManager.AddReturningClient
+- uid: Clients.ClientData
+  commentId: T:Clients.ClientData
+  parent: Clients
+  href: Clients.ClientData.html
+  name: ClientData
+  nameWithType: ClientData
+  fullName: Clients.ClientData
+- uid: Clients
+  commentId: N:Clients
+  href: Clients.html
+  name: Clients
+  nameWithType: Clients
+  fullName: Clients
+- uid: Bootstrap.DataManager.UpdateResearchers*
+  commentId: Overload:Bootstrap.DataManager.UpdateResearchers
+  href: Bootstrap.DataManager.html#Bootstrap_DataManager_UpdateResearchers_System_Collections_Generic_List_Researchers_ResearcherData__
+  name: UpdateResearchers
+  nameWithType: DataManager.UpdateResearchers
+  fullName: Bootstrap.DataManager.UpdateResearchers
+- uid: System.Collections.Generic.List{Researchers.ResearcherData}
+  commentId: T:System.Collections.Generic.List{Researchers.ResearcherData}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<ResearcherData>
+  nameWithType: List<ResearcherData>
+  fullName: System.Collections.Generic.List<Researchers.ResearcherData>
+  nameWithType.vb: List(Of ResearcherData)
+  fullName.vb: System.Collections.Generic.List(Of Researchers.ResearcherData)
+  name.vb: List(Of ResearcherData)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: Researchers.ResearcherData
+    name: ResearcherData
+    href: Researchers.ResearcherData.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Researchers.ResearcherData
+    name: ResearcherData
+    href: Researchers.ResearcherData.html
+  - name: )
+- uid: Bootstrap.DataManager.UpdateDailyClients*
+  commentId: Overload:Bootstrap.DataManager.UpdateDailyClients
+  href: Bootstrap.DataManager.html#Bootstrap_DataManager_UpdateDailyClients_System_Collections_Generic_List_Clients_ClientData__System_Boolean_
+  name: UpdateDailyClients
+  nameWithType: DataManager.UpdateDailyClients
+  fullName: Bootstrap.DataManager.UpdateDailyClients
+- uid: System.Collections.Generic.List{Clients.ClientData}
+  commentId: T:System.Collections.Generic.List{Clients.ClientData}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.List`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  name: List<ClientData>
+  nameWithType: List<ClientData>
+  fullName: System.Collections.Generic.List<Clients.ClientData>
+  nameWithType.vb: List(Of ClientData)
+  fullName.vb: System.Collections.Generic.List(Of Clients.ClientData)
+  name.vb: List(Of ClientData)
+  spec.csharp:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: <
+  - uid: Clients.ClientData
+    name: ClientData
+    href: Clients.ClientData.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.List`1
+    name: List
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Clients.ClientData
+    name: ClientData
+    href: Clients.ClientData.html
+  - name: )
+- uid: Bootstrap.DataManager.ClearDailyClients*
+  commentId: Overload:Bootstrap.DataManager.ClearDailyClients
+  href: Bootstrap.DataManager.html#Bootstrap_DataManager_ClearDailyClients
+  name: ClearDailyClients
+  nameWithType: DataManager.ClearDailyClients
+  fullName: Bootstrap.DataManager.ClearDailyClients
+- uid: Bootstrap.DataManager.RemoveDailyClient*
+  commentId: Overload:Bootstrap.DataManager.RemoveDailyClient
+  href: Bootstrap.DataManager.html#Bootstrap_DataManager_RemoveDailyClient_System_Int32_
+  name: RemoveDailyClient
+  nameWithType: DataManager.RemoveDailyClient
+  fullName: Bootstrap.DataManager.RemoveDailyClient
+- uid: Bootstrap.DataManager.AdvanceDay*
+  commentId: Overload:Bootstrap.DataManager.AdvanceDay
+  href: Bootstrap.DataManager.html#Bootstrap_DataManager_AdvanceDay
+  name: AdvanceDay
+  nameWithType: DataManager.AdvanceDay
+  fullName: Bootstrap.DataManager.AdvanceDay
+- uid: Bootstrap.DataManager.SaveGame*
+  commentId: Overload:Bootstrap.DataManager.SaveGame
+  href: Bootstrap.DataManager.html#Bootstrap_DataManager_SaveGame
+  name: SaveGame
+  nameWithType: DataManager.SaveGame
+  fullName: Bootstrap.DataManager.SaveGame
+- uid: Awaitable
+  isExternal: true
+  name: Awaitable
+  nameWithType: Awaitable
+  fullName: Awaitable
+- uid: Bootstrap.DataManager.StartNewGame*
+  commentId: Overload:Bootstrap.DataManager.StartNewGame
+  href: Bootstrap.DataManager.html#Bootstrap_DataManager_StartNewGame_System_Int32_System_Boolean_
+  name: StartNewGame
+  nameWithType: DataManager.StartNewGame
+  fullName: Bootstrap.DataManager.StartNewGame
+- uid: Bootstrap.DataManager.SetUpgradeLevel*
+  commentId: Overload:Bootstrap.DataManager.SetUpgradeLevel
+  href: Bootstrap.DataManager.html#Bootstrap_DataManager_SetUpgradeLevel_System_String_System_Int32_
+  name: SetUpgradeLevel
+  nameWithType: DataManager.SetUpgradeLevel
+  fullName: Bootstrap.DataManager.SetUpgradeLevel
+- uid: Bootstrap.DataManager.SetMidGameQuizTaken*
+  commentId: Overload:Bootstrap.DataManager.SetMidGameQuizTaken
+  href: Bootstrap.DataManager.html#Bootstrap_DataManager_SetMidGameQuizTaken_System_Boolean_
+  name: SetMidGameQuizTaken
+  nameWithType: DataManager.SetMidGameQuizTaken
+  fullName: Bootstrap.DataManager.SetMidGameQuizTaken
+- uid: Bootstrap.DataManager.RecordRequestResult*
+  commentId: Overload:Bootstrap.DataManager.RecordRequestResult
+  href: Bootstrap.DataManager.html#Bootstrap_DataManager_RecordRequestResult_System_Boolean_
+  name: RecordRequestResult
+  nameWithType: DataManager.RecordRequestResult
+  fullName: Bootstrap.DataManager.RecordRequestResult
+- uid: Bootstrap.DataManager.RecordQuizResults*
+  commentId: Overload:Bootstrap.DataManager.RecordQuizResults
+  href: Bootstrap.DataManager.html#Bootstrap_DataManager_RecordQuizResults_System_Int32_System_Int32_
+  name: RecordQuizResults
+  nameWithType: DataManager.RecordQuizResults
+  fullName: Bootstrap.DataManager.RecordQuizResults
+- uid: Bootstrap.DataManager.RecordGameOver*
+  commentId: Overload:Bootstrap.DataManager.RecordGameOver
+  href: Bootstrap.DataManager.html#Bootstrap_DataManager_RecordGameOver
+  name: RecordGameOver
+  nameWithType: DataManager.RecordGameOver
+  fullName: Bootstrap.DataManager.RecordGameOver
+- uid: Bootstrap.DataManager.SetGameOverPending*
+  commentId: Overload:Bootstrap.DataManager.SetGameOverPending
+  href: Bootstrap.DataManager.html#Bootstrap_DataManager_SetGameOverPending_System_Boolean_
+  name: SetGameOverPending
+  nameWithType: DataManager.SetGameOverPending
+  fullName: Bootstrap.DataManager.SetGameOverPending
+- uid: Bootstrap.DataManager.CaptureDayStart*
+  commentId: Overload:Bootstrap.DataManager.CaptureDayStart
+  href: Bootstrap.DataManager.html#Bootstrap_DataManager_CaptureDayStart
+  name: CaptureDayStart
+  nameWithType: DataManager.CaptureDayStart
+  fullName: Bootstrap.DataManager.CaptureDayStart
+- uid: Bootstrap.DayStartSnapshot
+  commentId: T:Bootstrap.DayStartSnapshot
+  parent: Bootstrap
+  href: Bootstrap.DayStartSnapshot.html
+  name: DayStartSnapshot
+  nameWithType: DayStartSnapshot
+  fullName: Bootstrap.DayStartSnapshot
+- uid: Bootstrap.DataManager.RestoreDayStart*
+  commentId: Overload:Bootstrap.DataManager.RestoreDayStart
+  href: Bootstrap.DataManager.html#Bootstrap_DataManager_RestoreDayStart_Bootstrap_DayStartSnapshot_
+  name: RestoreDayStart
+  nameWithType: DataManager.RestoreDayStart
+  fullName: Bootstrap.DataManager.RestoreDayStart
+- uid: Bootstrap.DataManager.DeleteSave*
+  commentId: Overload:Bootstrap.DataManager.DeleteSave
+  href: Bootstrap.DataManager.html#Bootstrap_DataManager_DeleteSave
+  name: DeleteSave
+  nameWithType: DataManager.DeleteSave
+  fullName: Bootstrap.DataManager.DeleteSave
+- uid: Bootstrap.DataManager.GetRequests*
+  commentId: Overload:Bootstrap.DataManager.GetRequests
+  href: Bootstrap.DataManager.html#Bootstrap_DataManager_GetRequests
+  name: GetRequests
+  nameWithType: DataManager.GetRequests
+  fullName: Bootstrap.DataManager.GetRequests
+- uid: System.Collections.Generic.IReadOnlyList{GameDataObjects.RequestData}
+  commentId: T:System.Collections.Generic.IReadOnlyList{GameDataObjects.RequestData}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<RequestData>
+  nameWithType: IReadOnlyList<RequestData>
+  fullName: System.Collections.Generic.IReadOnlyList<GameDataObjects.RequestData>
+  nameWithType.vb: IReadOnlyList(Of RequestData)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of GameDataObjects.RequestData)
+  name.vb: IReadOnlyList(Of RequestData)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: GameDataObjects.RequestData
+    name: RequestData
+    href: GameDataObjects.RequestData.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: GameDataObjects.RequestData
+    name: RequestData
+    href: GameDataObjects.RequestData.html
+  - name: )
+- uid: Bootstrap.DataManager.AddMoney*
+  commentId: Overload:Bootstrap.DataManager.AddMoney
+  href: Bootstrap.DataManager.html#Bootstrap_DataManager_AddMoney_System_Int32_
+  name: AddMoney
+  nameWithType: DataManager.AddMoney
+  fullName: Bootstrap.DataManager.AddMoney
+- uid: Bootstrap.DataManager.SpendMoney*
+  commentId: Overload:Bootstrap.DataManager.SpendMoney
+  href: Bootstrap.DataManager.html#Bootstrap_DataManager_SpendMoney_System_Int32_
+  name: SpendMoney
+  nameWithType: DataManager.SpendMoney
+  fullName: Bootstrap.DataManager.SpendMoney
+- uid: Bootstrap.DataManager.RecordStudy*
+  commentId: Overload:Bootstrap.DataManager.RecordStudy
+  href: Bootstrap.DataManager.html#Bootstrap_DataManager_RecordStudy_System_Int32_GameDataObjects_ResearchApproach_System_Int32_
+  name: RecordStudy
+  nameWithType: DataManager.RecordStudy
+  fullName: Bootstrap.DataManager.RecordStudy
+- uid: GameDataObjects.ResearchApproach
+  commentId: T:GameDataObjects.ResearchApproach
+  parent: GameDataObjects
+  href: GameDataObjects.ResearchApproach.html
+  name: ResearchApproach
+  nameWithType: ResearchApproach
+  fullName: GameDataObjects.ResearchApproach
+- uid: GameDataObjects
+  commentId: N:GameDataObjects
+  href: GameDataObjects.html
+  name: GameDataObjects
+  nameWithType: GameDataObjects
+  fullName: GameDataObjects
+- uid: Bootstrap.DataManager.ConfigReport*
+  commentId: Overload:Bootstrap.DataManager.ConfigReport
+  href: Bootstrap.DataManager.html#Bootstrap_DataManager_ConfigReport
+  name: ConfigReport
+  nameWithType: DataManager.ConfigReport
+  fullName: Bootstrap.DataManager.ConfigReport
+- uid: Config.ConfigReport
+  commentId: T:Config.ConfigReport
+  parent: Config
+  href: Config.ConfigReport.html
+  name: ConfigReport
+  nameWithType: ConfigReport
+  fullName: Config.ConfigReport
+- uid: Config
+  commentId: N:Config
+  href: Config.html
+  name: Config
+  nameWithType: Config
+  fullName: Config

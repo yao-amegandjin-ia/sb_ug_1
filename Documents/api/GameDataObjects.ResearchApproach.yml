@@ -1,0 +1,145 @@
+### YamlMime:ManagedReference
+items:
+- uid: GameDataObjects.ResearchApproach
+  commentId: T:GameDataObjects.ResearchApproach
+  id: ResearchApproach
+  parent: GameDataObjects
+  children:
+  - GameDataObjects.ResearchApproach.Mixed
+  - GameDataObjects.ResearchApproach.None
+  - GameDataObjects.ResearchApproach.Qualitative
+  - GameDataObjects.ResearchApproach.Quantitative
+  langs:
+  - csharp
+  - vb
+  name: ResearchApproach
+  nameWithType: ResearchApproach
+  fullName: GameDataObjects.ResearchApproach
+  type: Enum
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameDataObjects/RequestData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ResearchApproach
+    path: ../Research Frenzy!/Assets/Scripts/GameDataObjects/RequestData.cs
+    startLine: 9
+  namespace: GameDataObjects
+  summary: >-
+    Step one of a match: the broad kind of research.
+
+    None means "no answer", which is what requests that can't be researched have.
+  example: []
+  syntax:
+    content: public enum ResearchApproach
+    content.vb: Public Enum ResearchApproach
+- uid: GameDataObjects.ResearchApproach.None
+  commentId: F:GameDataObjects.ResearchApproach.None
+  id: None
+  parent: GameDataObjects.ResearchApproach
+  langs:
+  - csharp
+  - vb
+  name: None
+  nameWithType: ResearchApproach.None
+  fullName: GameDataObjects.ResearchApproach.None
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameDataObjects/RequestData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: None
+    path: ../Research Frenzy!/Assets/Scripts/GameDataObjects/RequestData.cs
+    startLine: 11
+  namespace: GameDataObjects
+  syntax:
+    content: None = 0
+    return:
+      type: GameDataObjects.ResearchApproach
+- uid: GameDataObjects.ResearchApproach.Quantitative
+  commentId: F:GameDataObjects.ResearchApproach.Quantitative
+  id: Quantitative
+  parent: GameDataObjects.ResearchApproach
+  langs:
+  - csharp
+  - vb
+  name: Quantitative
+  nameWithType: ResearchApproach.Quantitative
+  fullName: GameDataObjects.ResearchApproach.Quantitative
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameDataObjects/RequestData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Quantitative
+    path: ../Research Frenzy!/Assets/Scripts/GameDataObjects/RequestData.cs
+    startLine: 12
+  namespace: GameDataObjects
+  syntax:
+    content: Quantitative = 1
+    return:
+      type: GameDataObjects.ResearchApproach
+- uid: GameDataObjects.ResearchApproach.Qualitative
+  commentId: F:GameDataObjects.ResearchApproach.Qualitative
+  id: Qualitative
+  parent: GameDataObjects.ResearchApproach
+  langs:
+  - csharp
+  - vb
+  name: Qualitative
+  nameWithType: ResearchApproach.Qualitative
+  fullName: GameDataObjects.ResearchApproach.Qualitative
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameDataObjects/RequestData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Qualitative
+    path: ../Research Frenzy!/Assets/Scripts/GameDataObjects/RequestData.cs
+    startLine: 13
+  namespace: GameDataObjects
+  syntax:
+    content: Qualitative = 2
+    return:
+      type: GameDataObjects.ResearchApproach
+- uid: GameDataObjects.ResearchApproach.Mixed
+  commentId: F:GameDataObjects.ResearchApproach.Mixed
+  id: Mixed
+  parent: GameDataObjects.ResearchApproach
+  langs:
+  - csharp
+  - vb
+  name: Mixed
+  nameWithType: ResearchApproach.Mixed
+  fullName: GameDataObjects.ResearchApproach.Mixed
+  type: Field
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/GameDataObjects/RequestData.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Mixed
+    path: ../Research Frenzy!/Assets/Scripts/GameDataObjects/RequestData.cs
+    startLine: 14
+  namespace: GameDataObjects
+  syntax:
+    content: Mixed = 3
+    return:
+      type: GameDataObjects.ResearchApproach
+references:
+- uid: GameDataObjects
+  commentId: N:GameDataObjects
+  href: GameDataObjects.html
+  name: GameDataObjects
+  nameWithType: GameDataObjects
+  fullName: GameDataObjects
+- uid: GameDataObjects.ResearchApproach
+  commentId: T:GameDataObjects.ResearchApproach
+  parent: GameDataObjects
+  href: GameDataObjects.ResearchApproach.html
+  name: ResearchApproach
+  nameWithType: ResearchApproach
+  fullName: GameDataObjects.ResearchApproach

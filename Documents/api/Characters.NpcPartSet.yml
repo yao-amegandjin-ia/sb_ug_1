@@ -1,0 +1,342 @@
+### YamlMime:ManagedReference
+items:
+- uid: Characters.NpcPartSet
+  commentId: T:Characters.NpcPartSet
+  id: NpcPartSet
+  parent: Characters
+  children:
+  - Characters.NpcPartSet.DisplayName
+  - Characters.NpcPartSet.FrameCount(Characters.NpcAnimState)
+  - Characters.NpcPartSet.FramesFor(Characters.NpcAnimState,System.Boolean@)
+  - Characters.NpcPartSet.GetFrame(Characters.NpcAnimState,System.Int32,System.Int32)
+  - Characters.NpcPartSet.Tint
+  langs:
+  - csharp
+  - vb
+  name: NpcPartSet
+  nameWithType: NpcPartSet
+  fullName: Characters.NpcPartSet
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/NpcPartSet.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: NpcPartSet
+    path: ../Research Frenzy!/Assets/Scripts/Characters/NpcPartSet.cs
+    startLine: 17
+  namespace: Characters
+  summary: >-
+    ONE variant of ONE layer, e.g. "Black hair", "Dark brown body", "Red shirt".
+
+    It holds that variant's animation frames: the sliced sprites from its walk / idle / talk strips.
+  remarks: >-
+    Make one with: Project window &gt; right click &gt; Create &gt; Research Frenzy &gt; NPC Part Set.
+
+    Then drag the sliced sprites into Walk Frames (and Idle / Talk Frames once you have those strips).
+
+
+    Every layer of the same animation must have the same frame size, the same pivot and (ideally) the same number
+
+    of frames, so frame 5 of the hair sits exactly on frame 5 of the body.
+  example: []
+  syntax:
+    content: 'public class NpcPartSet : ScriptableObject'
+    content.vb: Public Class NpcPartSet Inherits ScriptableObject
+  inheritance:
+  - System.Object
+- uid: Characters.NpcPartSet.DisplayName
+  commentId: P:Characters.NpcPartSet.DisplayName
+  id: DisplayName
+  parent: Characters.NpcPartSet
+  langs:
+  - csharp
+  - vb
+  name: DisplayName
+  nameWithType: NpcPartSet.DisplayName
+  fullName: Characters.NpcPartSet.DisplayName
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/NpcPartSet.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: DisplayName
+    path: ../Research Frenzy!/Assets/Scripts/Characters/NpcPartSet.cs
+    startLine: 39
+  namespace: Characters
+  summary: The display name, or the asset name if none is set.
+  example: []
+  syntax:
+    content: public string DisplayName { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public ReadOnly Property DisplayName As String
+  overload: Characters.NpcPartSet.DisplayName*
+- uid: Characters.NpcPartSet.Tint
+  commentId: P:Characters.NpcPartSet.Tint
+  id: Tint
+  parent: Characters.NpcPartSet
+  langs:
+  - csharp
+  - vb
+  name: Tint
+  nameWithType: NpcPartSet.Tint
+  fullName: Characters.NpcPartSet.Tint
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/NpcPartSet.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Tint
+    path: ../Research Frenzy!/Assets/Scripts/Characters/NpcPartSet.cs
+    startLine: 41
+  namespace: Characters
+  summary: Color multiplied over the frames.
+  example: []
+  syntax:
+    content: public Color Tint { get; }
+    parameters: []
+    return:
+      type: Color
+    content.vb: Public ReadOnly Property Tint As Color
+  overload: Characters.NpcPartSet.Tint*
+- uid: Characters.NpcPartSet.FramesFor(Characters.NpcAnimState,System.Boolean@)
+  commentId: M:Characters.NpcPartSet.FramesFor(Characters.NpcAnimState,System.Boolean@)
+  id: FramesFor(Characters.NpcAnimState,System.Boolean@)
+  parent: Characters.NpcPartSet
+  langs:
+  - csharp
+  - vb
+  name: FramesFor(NpcAnimState, out bool)
+  nameWithType: NpcPartSet.FramesFor(NpcAnimState, out bool)
+  fullName: Characters.NpcPartSet.FramesFor(Characters.NpcAnimState, out bool)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/NpcPartSet.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: FramesFor
+    path: ../Research Frenzy!/Assets/Scripts/Characters/NpcPartSet.cs
+    startLine: 47
+  namespace: Characters
+  summary: >-
+    The frames that are really used for a state, after falling back:
+
+    Talk with no frames -&gt; Idle, Idle with no frames -&gt; Walk (but held still, see IsHeld).
+  example: []
+  syntax:
+    content: public Sprite[] FramesFor(NpcAnimState state, out bool isHeld)
+    parameters:
+    - id: state
+      type: Characters.NpcAnimState
+    - id: isHeld
+      type: System.Boolean
+    return:
+      type: Sprite[]
+    content.vb: Public Function FramesFor(state As NpcAnimState, isHeld As Boolean) As Sprite()
+  overload: Characters.NpcPartSet.FramesFor*
+  nameWithType.vb: NpcPartSet.FramesFor(NpcAnimState, Boolean)
+  fullName.vb: Characters.NpcPartSet.FramesFor(Characters.NpcAnimState, Boolean)
+  name.vb: FramesFor(NpcAnimState, Boolean)
+- uid: Characters.NpcPartSet.FrameCount(Characters.NpcAnimState)
+  commentId: M:Characters.NpcPartSet.FrameCount(Characters.NpcAnimState)
+  id: FrameCount(Characters.NpcAnimState)
+  parent: Characters.NpcPartSet
+  langs:
+  - csharp
+  - vb
+  name: FrameCount(NpcAnimState)
+  nameWithType: NpcPartSet.FrameCount(NpcAnimState)
+  fullName: Characters.NpcPartSet.FrameCount(Characters.NpcAnimState)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/NpcPartSet.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: FrameCount
+    path: ../Research Frenzy!/Assets/Scripts/Characters/NpcPartSet.cs
+    startLine: 60
+  namespace: Characters
+  summary: How many frames this state has (after the fallback). 1 when held still.
+  example: []
+  syntax:
+    content: public int FrameCount(NpcAnimState state)
+    parameters:
+    - id: state
+      type: Characters.NpcAnimState
+    return:
+      type: System.Int32
+    content.vb: Public Function FrameCount(state As NpcAnimState) As Integer
+  overload: Characters.NpcPartSet.FrameCount*
+- uid: Characters.NpcPartSet.GetFrame(Characters.NpcAnimState,System.Int32,System.Int32)
+  commentId: M:Characters.NpcPartSet.GetFrame(Characters.NpcAnimState,System.Int32,System.Int32)
+  id: GetFrame(Characters.NpcAnimState,System.Int32,System.Int32)
+  parent: Characters.NpcPartSet
+  langs:
+  - csharp
+  - vb
+  name: GetFrame(NpcAnimState, int, int)
+  nameWithType: NpcPartSet.GetFrame(NpcAnimState, int, int)
+  fullName: Characters.NpcPartSet.GetFrame(Characters.NpcAnimState, int, int)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Characters/NpcPartSet.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: GetFrame
+    path: ../Research Frenzy!/Assets/Scripts/Characters/NpcPartSet.cs
+    startLine: 71
+  namespace: Characters
+  summary: >-
+    The sprite to show. "frame" can be any number, it wraps around (so a 12 frame hair strip still
+
+    works on an 18 frame body). standingFrame is which walk frame to hold when there's no idle/talk strip.
+  example: []
+  syntax:
+    content: public Sprite GetFrame(NpcAnimState state, int frame, int standingFrame)
+    parameters:
+    - id: state
+      type: Characters.NpcAnimState
+    - id: frame
+      type: System.Int32
+    - id: standingFrame
+      type: System.Int32
+    return:
+      type: Sprite
+    content.vb: Public Function GetFrame(state As NpcAnimState, frame As Integer, standingFrame As Integer) As Sprite
+  overload: Characters.NpcPartSet.GetFrame*
+  nameWithType.vb: NpcPartSet.GetFrame(NpcAnimState, Integer, Integer)
+  fullName.vb: Characters.NpcPartSet.GetFrame(Characters.NpcAnimState, Integer, Integer)
+  name.vb: GetFrame(NpcAnimState, Integer, Integer)
+references:
+- uid: Characters
+  commentId: N:Characters
+  href: Characters.html
+  name: Characters
+  nameWithType: Characters
+  fullName: Characters
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Characters.NpcPartSet.DisplayName*
+  commentId: Overload:Characters.NpcPartSet.DisplayName
+  href: Characters.NpcPartSet.html#Characters_NpcPartSet_DisplayName
+  name: DisplayName
+  nameWithType: NpcPartSet.DisplayName
+  fullName: Characters.NpcPartSet.DisplayName
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: Characters.NpcPartSet.Tint*
+  commentId: Overload:Characters.NpcPartSet.Tint
+  href: Characters.NpcPartSet.html#Characters_NpcPartSet_Tint
+  name: Tint
+  nameWithType: NpcPartSet.Tint
+  fullName: Characters.NpcPartSet.Tint
+- uid: Color
+  commentId: '!:Color'
+  isExternal: true
+  name: Color
+  nameWithType: Color
+  fullName: Color
+- uid: Characters.NpcPartSet.FramesFor*
+  commentId: Overload:Characters.NpcPartSet.FramesFor
+  href: Characters.NpcPartSet.html#Characters_NpcPartSet_FramesFor_Characters_NpcAnimState_System_Boolean__
+  name: FramesFor
+  nameWithType: NpcPartSet.FramesFor
+  fullName: Characters.NpcPartSet.FramesFor
+- uid: Characters.NpcAnimState
+  commentId: T:Characters.NpcAnimState
+  parent: Characters
+  href: Characters.NpcAnimState.html
+  name: NpcAnimState
+  nameWithType: NpcAnimState
+  fullName: Characters.NpcAnimState
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: Sprite[]
+  isExternal: true
+  name: Sprite[]
+  nameWithType: Sprite[]
+  fullName: Sprite[]
+  nameWithType.vb: Sprite()
+  fullName.vb: Sprite()
+  name.vb: Sprite()
+  spec.csharp:
+  - uid: Sprite
+    name: Sprite
+    isExternal: true
+  - name: '['
+  - name: ']'
+  spec.vb:
+  - uid: Sprite
+    name: Sprite
+    isExternal: true
+  - name: (
+  - name: )
+- uid: Characters.NpcPartSet.FrameCount*
+  commentId: Overload:Characters.NpcPartSet.FrameCount
+  href: Characters.NpcPartSet.html#Characters_NpcPartSet_FrameCount_Characters_NpcAnimState_
+  name: FrameCount
+  nameWithType: NpcPartSet.FrameCount
+  fullName: Characters.NpcPartSet.FrameCount
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: Characters.NpcPartSet.GetFrame*
+  commentId: Overload:Characters.NpcPartSet.GetFrame
+  href: Characters.NpcPartSet.html#Characters_NpcPartSet_GetFrame_Characters_NpcAnimState_System_Int32_System_Int32_
+  name: GetFrame
+  nameWithType: NpcPartSet.GetFrame
+  fullName: Characters.NpcPartSet.GetFrame
+- uid: Sprite
+  isExternal: true
+  name: Sprite
+  nameWithType: Sprite
+  fullName: Sprite

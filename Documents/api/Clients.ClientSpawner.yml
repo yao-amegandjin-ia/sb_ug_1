@@ -1,0 +1,488 @@
+### YamlMime:ManagedReference
+items:
+- uid: Clients.ClientSpawner
+  commentId: T:Clients.ClientSpawner
+  id: ClientSpawner
+  parent: Clients
+  children:
+  - Clients.ClientSpawner.ActiveClients
+  - Clients.ClientSpawner.Clear
+  - Clients.ClientSpawner.FreeSeat(Clients.Client)
+  - Clients.ClientSpawner.Remove(Clients.Client)
+  - Clients.ClientSpawner.Spawn(Clients.ClientData)
+  - Clients.ClientSpawner.TakeSeat(Clients.Client)
+  - Clients.ClientSpawner.WalkSpeed
+  langs:
+  - csharp
+  - vb
+  name: ClientSpawner
+  nameWithType: ClientSpawner
+  fullName: Clients.ClientSpawner
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientSpawner.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ClientSpawner
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientSpawner.cs
+    startLine: 11
+  namespace: Clients
+  summary: >-
+    Puts clients into the world. Client data comes from the ClientGenerator; this creates the
+
+    GameObject for each one (new clients each morning, returning clients, or clients restored from a save).
+
+    Also knows where the entrance and the waiting room seats are. Clients appear at the
+
+    entrance one at a time, and TakeSeat / FreeSeat hand out waiting room seats so two clients never sit on the same one.
+  example: []
+  syntax:
+    content: 'public class ClientSpawner : MonoBehaviour'
+    content.vb: Public Class ClientSpawner Inherits MonoBehaviour
+  inheritance:
+  - System.Object
+- uid: Clients.ClientSpawner.WalkSpeed
+  commentId: P:Clients.ClientSpawner.WalkSpeed
+  id: WalkSpeed
+  parent: Clients.ClientSpawner
+  langs:
+  - csharp
+  - vb
+  name: WalkSpeed
+  nameWithType: ClientSpawner.WalkSpeed
+  fullName: Clients.ClientSpawner.WalkSpeed
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientSpawner.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: WalkSpeed
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientSpawner.cs
+    startLine: 41
+  namespace: Clients
+  summary: How fast clients walk to their seat (Client reads this).
+  example: []
+  syntax:
+    content: public float WalkSpeed { get; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public ReadOnly Property WalkSpeed As Single
+  overload: Clients.ClientSpawner.WalkSpeed*
+- uid: Clients.ClientSpawner.ActiveClients
+  commentId: P:Clients.ClientSpawner.ActiveClients
+  id: ActiveClients
+  parent: Clients.ClientSpawner
+  langs:
+  - csharp
+  - vb
+  name: ActiveClients
+  nameWithType: ClientSpawner.ActiveClients
+  fullName: Clients.ClientSpawner.ActiveClients
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientSpawner.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ActiveClients
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientSpawner.cs
+    startLine: 44
+  namespace: Clients
+  summary: Client bodies currently in the world.
+  example: []
+  syntax:
+    content: public IReadOnlyList<Client> ActiveClients { get; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyList{Clients.Client}
+    content.vb: Public ReadOnly Property ActiveClients As IReadOnlyList(Of Client)
+  overload: Clients.ClientSpawner.ActiveClients*
+- uid: Clients.ClientSpawner.Spawn(Clients.ClientData)
+  commentId: M:Clients.ClientSpawner.Spawn(Clients.ClientData)
+  id: Spawn(Clients.ClientData)
+  parent: Clients.ClientSpawner
+  langs:
+  - csharp
+  - vb
+  name: Spawn(ClientData)
+  nameWithType: ClientSpawner.Spawn(ClientData)
+  fullName: Clients.ClientSpawner.Spawn(Clients.ClientData)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientSpawner.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Spawn
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientSpawner.cs
+    startLine: 47
+  namespace: Clients
+  summary: Creates a body for one client (null if the data is null).
+  example: []
+  syntax:
+    content: public Client Spawn(ClientData data)
+    parameters:
+    - id: data
+      type: Clients.ClientData
+    return:
+      type: Clients.Client
+    content.vb: Public Function Spawn(data As ClientData) As Client
+  overload: Clients.ClientSpawner.Spawn*
+- uid: Clients.ClientSpawner.Remove(Clients.Client)
+  commentId: M:Clients.ClientSpawner.Remove(Clients.Client)
+  id: Remove(Clients.Client)
+  parent: Clients.ClientSpawner
+  langs:
+  - csharp
+  - vb
+  name: Remove(Client)
+  nameWithType: ClientSpawner.Remove(Client)
+  fullName: Clients.ClientSpawner.Remove(Clients.Client)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientSpawner.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Remove
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientSpawner.cs
+    startLine: 76
+  namespace: Clients
+  summary: Removes one client's body (their data is untouched).
+  example: []
+  syntax:
+    content: public void Remove(Client client)
+    parameters:
+    - id: client
+      type: Clients.Client
+    content.vb: Public Sub Remove(client As Client)
+  overload: Clients.ClientSpawner.Remove*
+- uid: Clients.ClientSpawner.Clear
+  commentId: M:Clients.ClientSpawner.Clear
+  id: Clear
+  parent: Clients.ClientSpawner
+  langs:
+  - csharp
+  - vb
+  name: Clear()
+  nameWithType: ClientSpawner.Clear()
+  fullName: Clients.ClientSpawner.Clear()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientSpawner.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Clear
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientSpawner.cs
+    startLine: 85
+  namespace: Clients
+  summary: Destroys all client bodies, e.g. at the end of the day or before loading a save.
+  example: []
+  syntax:
+    content: public void Clear()
+    content.vb: Public Sub Clear()
+  overload: Clients.ClientSpawner.Clear*
+- uid: Clients.ClientSpawner.TakeSeat(Clients.Client)
+  commentId: M:Clients.ClientSpawner.TakeSeat(Clients.Client)
+  id: TakeSeat(Clients.Client)
+  parent: Clients.ClientSpawner
+  langs:
+  - csharp
+  - vb
+  name: TakeSeat(Client)
+  nameWithType: ClientSpawner.TakeSeat(Client)
+  fullName: Clients.ClientSpawner.TakeSeat(Clients.Client)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientSpawner.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: TakeSeat
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientSpawner.cs
+    startLine: 98
+  namespace: Clients
+  summary: >-
+    Gives this client the first free seat and returns where it is. A client who already has a seat keeps it.
+
+    Returns null when there's nowhere set up for them to go (no seats and no overflow spot): they stay put.
+
+    FirmController decides IF they may sit (WaitingSeats, the Couch upgrade). This only decides WHERE.
+  example: []
+  syntax:
+    content: public Vector3? TakeSeat(Client client)
+    parameters:
+    - id: client
+      type: Clients.Client
+    return:
+      type: System.Nullable{Vector3}
+    content.vb: Public Function TakeSeat(client As Client) As Vector3?
+  overload: Clients.ClientSpawner.TakeSeat*
+- uid: Clients.ClientSpawner.FreeSeat(Clients.Client)
+  commentId: M:Clients.ClientSpawner.FreeSeat(Clients.Client)
+  id: FreeSeat(Clients.Client)
+  parent: Clients.ClientSpawner
+  langs:
+  - csharp
+  - vb
+  name: FreeSeat(Client)
+  nameWithType: ClientSpawner.FreeSeat(Client)
+  fullName: Clients.ClientSpawner.FreeSeat(Clients.Client)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/Clients/ClientSpawner.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: FreeSeat
+    path: ../Research Frenzy!/Assets/Scripts/Clients/ClientSpawner.cs
+    startLine: 111
+  namespace: Clients
+  summary: The client got up (helped, sent home, left). Their seat is free for the next one.
+  example: []
+  syntax:
+    content: public void FreeSeat(Client client)
+    parameters:
+    - id: client
+      type: Clients.Client
+    content.vb: Public Sub FreeSeat(client As Client)
+  overload: Clients.ClientSpawner.FreeSeat*
+references:
+- uid: Clients
+  commentId: N:Clients
+  href: Clients.html
+  name: Clients
+  nameWithType: Clients
+  fullName: Clients
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Clients.ClientSpawner.WalkSpeed*
+  commentId: Overload:Clients.ClientSpawner.WalkSpeed
+  href: Clients.ClientSpawner.html#Clients_ClientSpawner_WalkSpeed
+  name: WalkSpeed
+  nameWithType: ClientSpawner.WalkSpeed
+  fullName: Clients.ClientSpawner.WalkSpeed
+- uid: System.Single
+  commentId: T:System.Single
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.single
+  name: float
+  nameWithType: float
+  fullName: float
+  nameWithType.vb: Single
+  fullName.vb: Single
+  name.vb: Single
+- uid: Clients.ClientSpawner.ActiveClients*
+  commentId: Overload:Clients.ClientSpawner.ActiveClients
+  href: Clients.ClientSpawner.html#Clients_ClientSpawner_ActiveClients
+  name: ActiveClients
+  nameWithType: ClientSpawner.ActiveClients
+  fullName: Clients.ClientSpawner.ActiveClients
+- uid: System.Collections.Generic.IReadOnlyList{Clients.Client}
+  commentId: T:System.Collections.Generic.IReadOnlyList{Clients.Client}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<Client>
+  nameWithType: IReadOnlyList<Client>
+  fullName: System.Collections.Generic.IReadOnlyList<Clients.Client>
+  nameWithType.vb: IReadOnlyList(Of Client)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of Clients.Client)
+  name.vb: IReadOnlyList(Of Client)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: Clients.Client
+    name: Client
+    href: Clients.Client.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Clients.Client
+    name: Client
+    href: Clients.Client.html
+  - name: )
+- uid: System.Collections.Generic.IReadOnlyList`1
+  commentId: T:System.Collections.Generic.IReadOnlyList`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<T>
+  nameWithType: IReadOnlyList<T>
+  fullName: System.Collections.Generic.IReadOnlyList<T>
+  nameWithType.vb: IReadOnlyList(Of T)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of T)
+  name.vb: IReadOnlyList(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: Clients.ClientSpawner.Spawn*
+  commentId: Overload:Clients.ClientSpawner.Spawn
+  href: Clients.ClientSpawner.html#Clients_ClientSpawner_Spawn_Clients_ClientData_
+  name: Spawn
+  nameWithType: ClientSpawner.Spawn
+  fullName: Clients.ClientSpawner.Spawn
+- uid: Clients.ClientData
+  commentId: T:Clients.ClientData
+  parent: Clients
+  href: Clients.ClientData.html
+  name: ClientData
+  nameWithType: ClientData
+  fullName: Clients.ClientData
+- uid: Clients.Client
+  commentId: T:Clients.Client
+  parent: Clients
+  href: Clients.Client.html
+  name: Client
+  nameWithType: Client
+  fullName: Clients.Client
+- uid: Clients.ClientSpawner.Remove*
+  commentId: Overload:Clients.ClientSpawner.Remove
+  href: Clients.ClientSpawner.html#Clients_ClientSpawner_Remove_Clients_Client_
+  name: Remove
+  nameWithType: ClientSpawner.Remove
+  fullName: Clients.ClientSpawner.Remove
+- uid: Clients.ClientSpawner.Clear*
+  commentId: Overload:Clients.ClientSpawner.Clear
+  href: Clients.ClientSpawner.html#Clients_ClientSpawner_Clear
+  name: Clear
+  nameWithType: ClientSpawner.Clear
+  fullName: Clients.ClientSpawner.Clear
+- uid: Clients.ClientSpawner.TakeSeat*
+  commentId: Overload:Clients.ClientSpawner.TakeSeat
+  href: Clients.ClientSpawner.html#Clients_ClientSpawner_TakeSeat_Clients_Client_
+  name: TakeSeat
+  nameWithType: ClientSpawner.TakeSeat
+  fullName: Clients.ClientSpawner.TakeSeat
+- uid: System.Nullable{Vector3}
+  commentId: T:System.Nullable{Vector3}
+  parent: System
+  definition: System.Nullable`1
+  name: Vector3?
+  nameWithType: Vector3?
+  fullName: Vector3?
+  spec.csharp:
+  - uid: Vector3
+    name: Vector3
+    isExternal: true
+  - name: '?'
+  spec.vb:
+  - uid: Vector3
+    name: Vector3
+    isExternal: true
+  - name: '?'
+- uid: System.Nullable`1
+  commentId: T:System.Nullable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  name: Nullable<T>
+  nameWithType: Nullable<T>
+  fullName: System.Nullable<T>
+  nameWithType.vb: Nullable(Of T)
+  fullName.vb: System.Nullable(Of T)
+  name.vb: Nullable(Of T)
+  spec.csharp:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: Clients.ClientSpawner.FreeSeat*
+  commentId: Overload:Clients.ClientSpawner.FreeSeat
+  href: Clients.ClientSpawner.html#Clients_ClientSpawner_FreeSeat_Clients_Client_
+  name: FreeSeat
+  nameWithType: ClientSpawner.FreeSeat
+  fullName: Clients.ClientSpawner.FreeSeat

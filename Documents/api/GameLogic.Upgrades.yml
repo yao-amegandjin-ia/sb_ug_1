@@ -1,0 +1,67 @@
+### YamlMime:ManagedReference
+items:
+- uid: GameLogic.Upgrades
+  commentId: N:GameLogic.Upgrades
+  id: GameLogic.Upgrades
+  children:
+  - GameLogic.Upgrades.UpgradeController
+  - GameLogic.Upgrades.UpgradeDefinition
+  - GameLogic.Upgrades.UpgradeEffect
+  - GameLogic.Upgrades.UpgradeVisual
+  langs:
+  - csharp
+  - vb
+  name: GameLogic.Upgrades
+  nameWithType: GameLogic.Upgrades
+  fullName: GameLogic.Upgrades
+  type: Namespace
+references:
+- uid: GameLogic.Upgrades.UpgradeController
+  commentId: T:GameLogic.Upgrades.UpgradeController
+  parent: GameLogic.Upgrades
+  href: GameLogic.Upgrades.UpgradeController.html
+  name: UpgradeController
+  nameWithType: UpgradeController
+  fullName: GameLogic.Upgrades.UpgradeController
+- uid: GameLogic.Upgrades.UpgradeDefinition
+  commentId: T:GameLogic.Upgrades.UpgradeDefinition
+  parent: GameLogic.Upgrades
+  href: GameLogic.Upgrades.UpgradeDefinition.html
+  name: UpgradeDefinition
+  nameWithType: UpgradeDefinition
+  fullName: GameLogic.Upgrades.UpgradeDefinition
+- uid: GameLogic.Upgrades.UpgradeEffect
+  commentId: T:GameLogic.Upgrades.UpgradeEffect
+  parent: GameLogic.Upgrades
+  href: GameLogic.Upgrades.UpgradeEffect.html
+  name: UpgradeEffect
+  nameWithType: UpgradeEffect
+  fullName: GameLogic.Upgrades.UpgradeEffect
+- uid: GameLogic.Upgrades.UpgradeVisual
+  commentId: T:GameLogic.Upgrades.UpgradeVisual
+  href: GameLogic.Upgrades.UpgradeVisual.html
+  name: UpgradeVisual
+  nameWithType: UpgradeVisual
+  fullName: GameLogic.Upgrades.UpgradeVisual
+- uid: GameLogic.Upgrades
+  commentId: N:GameLogic.Upgrades
+  href: GameLogic.html
+  name: GameLogic.Upgrades
+  nameWithType: GameLogic.Upgrades
+  fullName: GameLogic.Upgrades
+  spec.csharp:
+  - uid: GameLogic
+    name: GameLogic
+    href: GameLogic.html
+  - name: .
+  - uid: GameLogic.Upgrades
+    name: Upgrades
+    href: GameLogic.Upgrades.html
+  spec.vb:
+  - uid: GameLogic
+    name: GameLogic
+    href: GameLogic.html
+  - name: .
+  - uid: GameLogic.Upgrades
+    name: Upgrades
+    href: GameLogic.Upgrades.html

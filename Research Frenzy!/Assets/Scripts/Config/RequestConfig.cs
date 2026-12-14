@@ -1,24 +1,27 @@
-// RequestConfig - turns requests.csv into the RequestData list the ClientGenerator deals clients from.
-//
-// Columns (any order, extra columns like "Notes" are ignored):
-//   ID            a whole number, 1 or more, never reused. Saves remember requests by this number.
-//   Client Name   who brings the request
-//   Problem       what the client says
-//   Researchable  yes / no. Leave it blank and it's worked out: a request with a Best Method is researchable
-//   Approach      Quantitative, Qualitative or Mixed (step one of matching)
-//   Best Method   the methodology name from methodologies.csv that scores best (step two)
-//   Good Methods  other methodology names that get partial credit, separated by ; or ,
-//   Rationale     why the best method is the best one. Shown in the day summary
-//
-// Needs the methodologies already loaded, because the names are turned into methodology IDs here.
-
 using System.Collections.Generic;
 using GameDataObjects;
 
 namespace Config
 {
+    /// <summary>
+    /// Turns requests.csv into the RequestData list the ClientGenerator deals clients from.
+    /// </summary>
+    /// <remarks>
+    /// Columns (any order, extra columns like "Notes" are ignored):
+    ///   ID            a whole number, 1 or more, never reused. Saves remember requests by this number.
+    ///   Client Name   who brings the request
+    ///   Problem       what the client says
+    ///   Researchable  yes / no. Leave it blank and it's worked out: a request with a Best Method is researchable
+    ///   Approach      Quantitative, Qualitative or Mixed (step one of matching)
+    ///   Best Method   the methodology name from methodologies.csv that scores best (step two)
+    ///   Good Methods  other methodology names that get partial credit, separated by ; or ,
+    ///   Rationale     why the best method is the best one. Shown in the day summary
+    ///
+    /// Needs the methodologies already loaded, because the names are turned into methodology IDs here.
+    /// </remarks>
     public static class RequestConfig
     {
+        /// <summary>The CSV file name in Resources/Config.</summary>
         public const string FileName = "ResearchFrenzyRequests.csv";
 
         static readonly string[] IdColumn = { "ID", "Request ID", "Number" };

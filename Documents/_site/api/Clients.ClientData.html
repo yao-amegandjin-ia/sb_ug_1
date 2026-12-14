@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class ClientData | Research Frenzy </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class ClientData | Research Frenzy ">
+      
+      <meta name="description" content="The central data and logic of a client. Plain data, no GameObject, so a client can exist (be generated, be returning tomorrow, be saved) without anyone standing in the lab. The Client component is the in-world body that displays one of these and calls Tick().">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Research Frenzy">
+            Research Frenzy
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Clients.ClientData">
+
+
+
+  <h1 id="Clients_ClientData" data-uid="Clients.ClientData" class="text-break">
+Class ClientData  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="Clients.html">Clients</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>The central data and logic of a client. Plain data, no GameObject, so a client can exist
+(be generated, be returning tomorrow, be saved) without anyone standing in the lab.
+The Client component is the in-world body that displays one of these and calls Tick().</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Serializable]
+public class ClientData</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">ClientData</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+  <h2 id="Clients_ClientData_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>ClientData - one customer that walks into the lab.
+keeps their request info, patience timer and current state.
+the panel buttons call the public functions below to change what happens to them.</p>
+</div>
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Clients_ClientData_Appearance_" data-uid="Clients.ClientData.Appearance*"></a>
+
+  <h3 id="Clients_ClientData_Appearance" data-uid="Clients.ClientData.Appearance">
+  Appearance
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>How they look.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public NpcLook Appearance { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Characters.NpcLook.html">NpcLook</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Clients_ClientData_AssignedMethodologyId_" data-uid="Clients.ClientData.AssignedMethodologyId*"></a>
+
+  <h3 id="Clients_ClientData_AssignedMethodologyId" data-uid="Clients.ClientData.AssignedMethodologyId">
+  AssignedMethodologyId
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The methodology picked for their request, or -1.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int AssignedMethodologyId { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Clients_ClientData_AssignedResearcherId_" data-uid="Clients.ClientData.AssignedResearcherId*"></a>
+
+  <h3 id="Clients_ClientData_AssignedResearcherId" data-uid="Clients.ClientData.AssignedResearcherId">
+  AssignedResearcherId
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The researcher working on their request, or -1.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int AssignedResearcherId { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Clients_ClientData_EntranceTimeLeft_" data-uid="Clients.ClientData.EntranceTimeLeft*"></a>
+
+  <h3 id="Clients_ClientData_EntranceTimeLeft" data-uid="Clients.ClientData.EntranceTimeLeft">
+  EntranceTimeLeft
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Seconds left before they give up waiting at the entrance and go to the waiting room.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float EntranceTimeLeft { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Clients_ClientData_Id_" data-uid="Clients.ClientData.Id*"></a>
+
+  <h3 id="Clients_ClientData_Id" data-uid="Clients.ClientData.Id">
+  Id
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Unique id of this client.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Id { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Clients_ClientData_IsAtEntrance_" data-uid="Clients.ClientData.IsAtEntrance*"></a>
+
+  <h3 id="Clients_ClientData_IsAtEntrance" data-uid="Clients.ClientData.IsAtEntrance">
+  IsAtEntrance
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True while they stand at the entrance (walked in, not helped, not sent anywhere yet).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsAtEntrance { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Clients_ClientData_IsBeingGreeted_" data-uid="Clients.ClientData.IsBeingGreeted*"></a>
+
+  <h3 id="Clients_ClientData_IsBeingGreeted" data-uid="Clients.ClientData.IsBeingGreeted">
+  IsBeingGreeted
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True while one of this client's screens is open. The Client body plays Talk while it's true.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsBeingGreeted { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Clients_ClientData_IsInResearch_" data-uid="Clients.ClientData.IsInResearch*"></a>
+
+  <h3 id="Clients_ClientData_IsInResearch" data-uid="Clients.ClientData.IsInResearch">
+  IsInResearch
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True while the client is with a researcher. They can't be clicked or helped by anyone else.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsInResearch { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Clients_ClientData_IsReadyToCollect_" data-uid="Clients.ClientData.IsReadyToCollect*"></a>
+
+  <h3 id="Clients_ClientData_IsReadyToCollect" data-uid="Clients.ClientData.IsReadyToCollect">
+  IsReadyToCollect
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True when the session is over and the player can collect the result.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsReadyToCollect { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Clients_ClientData_MaxPatience_" data-uid="Clients.ClientData.MaxPatience*"></a>
+
+  <h3 id="Clients_ClientData_MaxPatience" data-uid="Clients.ClientData.MaxPatience">
+  MaxPatience
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Seconds of patience they start with.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float MaxPatience { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Clients_ClientData_Name_" data-uid="Clients.ClientData.Name*"></a>
+
+  <h3 id="Clients_ClientData_Name" data-uid="Clients.ClientData.Name">
+  Name
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The client's name comes from the request.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Name { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Clients_ClientData_Patience_" data-uid="Clients.ClientData.Patience*"></a>
+
+  <h3 id="Clients_ClientData_Patience" data-uid="Clients.ClientData.Patience">
+  Patience
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Seconds of patience left.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float Patience { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Clients_ClientData_Request_" data-uid="Clients.ClientData.Request*"></a>
+
+  <h3 id="Clients_ClientData_Request" data-uid="Clients.ClientData.Request">
+  Request
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The request they bring.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public RequestData Request { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="GameDataObjects.RequestData.html">RequestData</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Clients_ClientData_RequestId_" data-uid="Clients.ClientData.RequestId*"></a>
+
+  <h3 id="Clients_ClientData_RequestId" data-uid="Clients.ClientData.RequestId">
+  RequestId
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Id of the request they bring.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int RequestId { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Clients_ClientData_RequestText_" data-uid="Clients.ClientData.RequestText*"></a>
+
+  <h3 id="Clients_ClientData_RequestText" data-uid="Clients.ClientData.RequestText">
+  RequestText
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The problem text of their request, or empty.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string RequestText { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Clients_ClientData_ResearchDuration_" data-uid="Clients.ClientData.ResearchDuration*"></a>
+
+  <h3 id="Clients_ClientData_ResearchDuration" data-uid="Clients.ClientData.ResearchDuration">
+  ResearchDuration
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Length of the research session, after the researcher's speed was applied.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float ResearchDuration { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Clients_ClientData_ResearchProgress_" data-uid="Clients.ClientData.ResearchProgress*"></a>
+
+  <h3 id="Clients_ClientData_ResearchProgress" data-uid="Clients.ClientData.ResearchProgress">
+  ResearchProgress
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>0 when the session just started, 1 when it's done. For a progress bar.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float ResearchProgress { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Clients_ClientData_ResearchTimeLeft_" data-uid="Clients.ClientData.ResearchTimeLeft*"></a>
+
+  <h3 id="Clients_ClientData_ResearchTimeLeft" data-uid="Clients.ClientData.ResearchTimeLeft">
+  ResearchTimeLeft
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Seconds left in the research session (0 when there's no session or it's over).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float ResearchTimeLeft { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Clients_ClientData_State_" data-uid="Clients.ClientData.State*"></a>
+
+  <h3 id="Clients_ClientData_State" data-uid="Clients.ClientData.State">
+  State
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Where they are in their visit.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ClientState State { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Clients.ClientState.html">ClientState</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Clients_ClientData_AskToReturnTomorrow_" data-uid="Clients.ClientData.AskToReturnTomorrow*"></a>
+
+  <h3 id="Clients_ClientData_AskToReturnTomorrow" data-uid="Clients.ClientData.AskToReturnTomorrow">
+  AskToReturnTomorrow()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>&quot;Ask them to come back tomorrow&quot;</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void AskToReturnTomorrow()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Clients_ClientData_AssignTo_" data-uid="Clients.ClientData.AssignTo*"></a>
+
+  <h3 id="Clients_ClientData_AssignTo_System_Int32_System_Int32_" data-uid="Clients.ClientData.AssignTo(System.Int32,System.Int32)">
+  AssignTo(int, int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>&quot;Assign&quot; - researcher + methodology picked on the request screen</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void AssignTo(int researcherId, int methodologyId)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>researcherId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>methodologyId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Clients_ClientData_Clone_" data-uid="Clients.ClientData.Clone*"></a>
+
+  <h3 id="Clients_ClientData_Clone" data-uid="Clients.ClientData.Clone">
+  Clone()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Independent copy with no event subscribers (the Request is shared, it's read-only data).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ClientData Clone()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Clients.ClientData.html">ClientData</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Clients_ClientData_Complete_" data-uid="Clients.ClientData.Complete*"></a>
+
+  <h3 id="Clients_ClientData_Complete" data-uid="Clients.ClientData.Complete">
+  Complete()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>consultation finished, or the request was rejected</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Complete()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Clients_ClientData_FinishResearch_" data-uid="Clients.ClientData.FinishResearch*"></a>
+
+  <h3 id="Clients_ClientData_FinishResearch" data-uid="Clients.ClientData.FinishResearch">
+  FinishResearch()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Ends the session: the timer ran out, or FirmController ends it early (the day ended).
+The client now waits for the player to collect the result.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void FinishResearch()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Clients_ClientData_GetPatiencePercent_" data-uid="Clients.ClientData.GetPatiencePercent*"></a>
+
+  <h3 id="Clients_ClientData_GetPatiencePercent" data-uid="Clients.ClientData.GetPatiencePercent">
+  GetPatiencePercent()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>for the patience bar UI (0 to 1)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float GetPatiencePercent()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Clients_ClientData_Init_" data-uid="Clients.ClientData.Init*"></a>
+
+  <h3 id="Clients_ClientData_Init_System_Int32_GameDataObjects_RequestData_System_Single_Characters_NpcLook_" data-uid="Clients.ClientData.Init(System.Int32,GameDataObjects.RequestData,System.Single,Characters.NpcLook)">
+  Init(int, RequestData, float, NpcLook)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>called when the client is created (by the ClientGenerator). Also stores the Request itself.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Init(int id, RequestData request, float patience, NpcLook appearance)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>id</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>request</code> <a class="xref" href="GameDataObjects.RequestData.html">RequestData</a></dt>
+    <dd></dd>
+    <dt><code>patience</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>appearance</code> <a class="xref" href="Characters.NpcLook.html">NpcLook</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Clients_ClientData_Init_" data-uid="Clients.ClientData.Init*"></a>
+
+  <h3 id="Clients_ClientData_Init_System_Int32_System_Int32_Characters_NpcLook_System_Single_" data-uid="Clients.ClientData.Init(System.Int32,System.Int32,Characters.NpcLook,System.Single)">
+  Init(int, int, NpcLook, float)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Same as above, when you only have the request's ID (Request stays null). Remember if max patience changes
+the default value here needs to change as well.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Init(int id, int requestId, NpcLook appearance, float patience = 30)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>id</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>requestId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>appearance</code> <a class="xref" href="Characters.NpcLook.html">NpcLook</a></dt>
+    <dd></dd>
+    <dt><code>patience</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Clients_ClientData_Reenter_" data-uid="Clients.ClientData.Reenter*"></a>
+
+  <h3 id="Clients_ClientData_Reenter" data-uid="Clients.ClientData.Reenter">
+  Reenter()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>returning client walks back in the next day (keeps same skin + request)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Reenter()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Clients_ClientData_RunOutOfPatience_" data-uid="Clients.ClientData.RunOutOfPatience*"></a>
+
+  <h3 id="Clients_ClientData_RunOutOfPatience" data-uid="Clients.ClientData.RunOutOfPatience">
+  RunOutOfPatience()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The client gives up and leaves dissatisfied. Called when the patience timer hits 0,
+and by FirmController when they're asked to wait but there's no free seat.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void RunOutOfPatience()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Clients_ClientData_SendToWaitingRoom_" data-uid="Clients.ClientData.SendToWaitingRoom*"></a>
+
+  <h3 id="Clients_ClientData_SendToWaitingRoom" data-uid="Clients.ClientData.SendToWaitingRoom">
+  SendToWaitingRoom()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>&quot;Ask them to wait&quot;. also works on a client who was following, if the player changes their mind</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SendToWaitingRoom()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Clients_ClientData_SetBeingGreeted_" data-uid="Clients.ClientData.SetBeingGreeted*"></a>
+
+  <h3 id="Clients_ClientData_SetBeingGreeted_System_Boolean_" data-uid="Clients.ClientData.SetBeingGreeted(System.Boolean)">
+  SetBeingGreeted(bool)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True while the player has one of this client's screens open (ClientScreen calls it on open and close).
+The entrance timer is paused while it's true, so a client doesn't walk off mid-conversation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetBeingGreeted(bool greeted)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>greeted</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Clients_ClientData_StartEntranceWait_" data-uid="Clients.ClientData.StartEntranceWait*"></a>
+
+  <h3 id="Clients_ClientData_StartEntranceWait_System_Single_" data-uid="Clients.ClientData.StartEntranceWait(System.Single)">
+  StartEntranceWait(float)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Starts the entrance timer. FirmController calls this when the client walks in.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void StartEntranceWait(float seconds)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>seconds</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Clients_ClientData_StartFollowing_" data-uid="Clients.ClientData.StartFollowing*"></a>
+
+  <h3 id="Clients_ClientData_StartFollowing" data-uid="Clients.ClientData.StartFollowing">
+  StartFollowing()
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>&quot;We can help with that&quot; - follows the player for now</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void StartFollowing()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Clients_ClientData_StartResearch_" data-uid="Clients.ClientData.StartResearch*"></a>
+
+  <h3 id="Clients_ClientData_StartResearch_System_Int32_System_Int32_System_Single_" data-uid="Clients.ClientData.StartResearch(System.Int32,System.Int32,System.Single)">
+  StartResearch(int, int, float)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Starts the research session: same as AssignTo, plus a timer of the given length (already shortened
+by the researcher's speed). ResearchController.StartResearch calls this when MATCH is pressed.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void StartResearch(int researcherId, int methodologyId, float duration)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>researcherId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>methodologyId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>duration</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Clients_ClientData_Tick_" data-uid="Clients.ClientData.Tick*"></a>
+
+  <h3 id="Clients_ClientData_Tick_System_Single_" data-uid="Clients.ClientData.Tick(System.Single)">
+  Tick(float)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The Client component calls this every frame with Time.deltaTime.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Tick(float deltaTime)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>deltaTime</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="events">Events
+</h2>
+
+
+
+  <h3 id="Clients_ClientData_OnEntranceWaitOver" data-uid="Clients.ClientData.OnEntranceWaitOver">
+  OnEntranceWaitOver
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Nobody greeted them at the entrance in time.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event Action&lt;ClientData&gt; OnEntranceWaitOver</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="Clients.ClientData.html">ClientData</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="Clients_ClientData_OnLeftDissatisfied" data-uid="Clients.ClientData.OnLeftDissatisfied">
+  OnLeftDissatisfied
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Patience ran out and the client left.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event Action&lt;ClientData&gt; OnLeftDissatisfied</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="Clients.ClientData.html">ClientData</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="Clients_ClientData_OnResearchFinished" data-uid="Clients.ClientData.OnResearchFinished">
+  OnResearchFinished
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The researcher finished their study.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event Action&lt;ClientData&gt; OnResearchFinished</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="Clients.ClientData.html">ClientData</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="Clients_ClientData_OnStateChanged" data-uid="Clients.ClientData.OnStateChanged">
+  OnStateChanged
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Events
+the game manager can listen to these</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event Action&lt;ClientData&gt; OnStateChanged</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="Clients.ClientData.html">ClientData</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

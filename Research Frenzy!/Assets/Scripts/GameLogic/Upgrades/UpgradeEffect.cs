@@ -11,9 +11,21 @@ namespace GameLogic.Upgrades
     /// </summary>
     public enum UpgradeEffect
     {
-        DayLengthUpgrade = 0,          // Clock: seconds added to the day timer (FirmController.DayLength)
-        DailyClientsUpgrade = 1,       // Advertisements: extra new clients each day (ClientGenerator)
-        WaitingRoomSeatsUpgrade = 2,   // Couch: extra clients allowed in the waiting area (FirmController)
-        PatienceUpgrade = 3            // Magazines: seconds added to every new client's patience (ClientGenerator)
+        /// <summary>
+        /// Clock: seconds added to the day timer (FirmController.DayLength)
+        /// </summary>
+        DayLengthUpgrade = 0,
+        /// <summary>
+        /// Advertisements: extra new clients each day (ClientGenerator)
+        /// </summary>
+        DailyClientsUpgrade = 1,
+        /// <summary>
+        /// Couch: extra clients allowed in the waiting area (FirmController)
+        /// </summary>
+        WaitingRoomSeatsUpgrade = 2,
+        /// <summary>
+        /// Magazines: seconds added to every new client's patience (ClientGenerator)
+        /// </summary>
+        PatienceUpgrade = 3
     }
 }

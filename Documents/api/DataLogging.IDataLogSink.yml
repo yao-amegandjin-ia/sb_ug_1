@@ -1,0 +1,213 @@
+### YamlMime:ManagedReference
+items:
+- uid: DataLogging.IDataLogSink
+  commentId: T:DataLogging.IDataLogSink
+  id: IDataLogSink
+  parent: DataLogging
+  children:
+  - DataLogging.IDataLogSink.Describe
+  - DataLogging.IDataLogSink.Flush(System.Boolean)
+  - DataLogging.IDataLogSink.Write(DataLogging.LogEvent)
+  langs:
+  - csharp
+  - vb
+  name: IDataLogSink
+  nameWithType: IDataLogSink
+  fullName: DataLogging.IDataLogSink
+  type: Interface
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Storage/IDataLogSink.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: IDataLogSink
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Storage/IDataLogSink.cs
+    startLine: 28
+  namespace: DataLogging
+  summary: >-
+    Where logged events GO. GameLog builds the events, a sink stores them.
+
+    Right now the only sink is JsonFileLogSink (one JSON Lines file per play session, in a DataLogs folder).
+  remarks: >-
+    ===== SWAPPING IN AN API OR A DATABASE LATER =====
+
+    Nothing else in the game needs to change. Write a new class that implements this interface, for example:
+
+        public class ApiLogSink : IDataLogSink
+        {
+            // Write(): add the event to a List<LogEvent> buffer (don't send one web request per event)
+            // Flush(): POST the buffer as a JSON array with UnityWebRequest to e.g. /sessions/{session_id}/events,
+            //          and only clear the buffer once the server says 200. Keep a JsonFileLogSink as a backup
+            //          so nothing is lost when the server can't be reached.
+            // event_id is unique, so the server can ignore an event it already has if a batch is sent twice.
+        }
+
+    or a database sink that does INSERT INTO events (event_id, session_id, seq, ts_utc, type, data_json ...).
+
+    Then change the ONE line in GameLog.CreateSink() to return your new sink. CompositeLogSink (below) lets
+
+    you use two at once, e.g. the file AND the API.
+
+
+    A sink should never throw into the game: catch and Debug.LogWarning instead. Losing a log line is bad,
+
+    but crashing the player's game because the log failed is worse.
+  example: []
+  syntax:
+    content: public interface IDataLogSink
+    content.vb: Public Interface IDataLogSink
+- uid: DataLogging.IDataLogSink.Write(DataLogging.LogEvent)
+  commentId: M:DataLogging.IDataLogSink.Write(DataLogging.LogEvent)
+  id: Write(DataLogging.LogEvent)
+  parent: DataLogging.IDataLogSink
+  langs:
+  - csharp
+  - vb
+  name: Write(LogEvent)
+  nameWithType: IDataLogSink.Write(LogEvent)
+  fullName: DataLogging.IDataLogSink.Write(DataLogging.LogEvent)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Storage/IDataLogSink.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Write
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Storage/IDataLogSink.cs
+    startLine: 31
+  namespace: DataLogging
+  summary: Stores one event. Called on the main thread. Should be quick (buffer it, don't block).
+  example: []
+  syntax:
+    content: void Write(LogEvent logEvent)
+    parameters:
+    - id: logEvent
+      type: DataLogging.LogEvent
+    content.vb: Sub Write(logEvent As LogEvent)
+  overload: DataLogging.IDataLogSink.Write*
+- uid: DataLogging.IDataLogSink.Flush(System.Boolean)
+  commentId: M:DataLogging.IDataLogSink.Flush(System.Boolean)
+  id: Flush(System.Boolean)
+  parent: DataLogging.IDataLogSink
+  langs:
+  - csharp
+  - vb
+  name: Flush(bool)
+  nameWithType: IDataLogSink.Flush(bool)
+  fullName: DataLogging.IDataLogSink.Flush(bool)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Storage/IDataLogSink.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Flush
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Storage/IDataLogSink.cs
+    startLine: 38
+  namespace: DataLogging
+  summary: >-
+    Makes sure everything written so far is actually saved (to disk / IndexedDB / the server).
+
+    force = true for important moments (end of session, end of a quiz, tab hidden), where it must happen now.
+
+    force = false is the regular timer, and a sink may skip it if it saved very recently.
+  example: []
+  syntax:
+    content: void Flush(bool force)
+    parameters:
+    - id: force
+      type: System.Boolean
+    content.vb: Sub Flush(force As Boolean)
+  overload: DataLogging.IDataLogSink.Flush*
+  nameWithType.vb: IDataLogSink.Flush(Boolean)
+  fullName.vb: DataLogging.IDataLogSink.Flush(Boolean)
+  name.vb: Flush(Boolean)
+- uid: DataLogging.IDataLogSink.Describe
+  commentId: M:DataLogging.IDataLogSink.Describe
+  id: Describe
+  parent: DataLogging.IDataLogSink
+  langs:
+  - csharp
+  - vb
+  name: Describe()
+  nameWithType: IDataLogSink.Describe()
+  fullName: DataLogging.IDataLogSink.Describe()
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/DataLogging/Storage/IDataLogSink.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Describe
+    path: ../Research Frenzy!/Assets/Scripts/DataLogging/Storage/IDataLogSink.cs
+    startLine: 41
+  namespace: DataLogging
+  summary: Where the data ends up, for the Console message at startup (a folder path, a URL...).
+  example: []
+  syntax:
+    content: string Describe()
+    return:
+      type: System.String
+    content.vb: Function Describe() As String
+  overload: DataLogging.IDataLogSink.Describe*
+references:
+- uid: DataLogging
+  commentId: N:DataLogging
+  href: DataLogging.html
+  name: DataLogging
+  nameWithType: DataLogging
+  fullName: DataLogging
+- uid: DataLogging.IDataLogSink.Write*
+  commentId: Overload:DataLogging.IDataLogSink.Write
+  href: DataLogging.IDataLogSink.html#DataLogging_IDataLogSink_Write_DataLogging_LogEvent_
+  name: Write
+  nameWithType: IDataLogSink.Write
+  fullName: DataLogging.IDataLogSink.Write
+- uid: DataLogging.LogEvent
+  commentId: T:DataLogging.LogEvent
+  parent: DataLogging
+  href: DataLogging.LogEvent.html
+  name: LogEvent
+  nameWithType: LogEvent
+  fullName: DataLogging.LogEvent
+- uid: DataLogging.IDataLogSink.Flush*
+  commentId: Overload:DataLogging.IDataLogSink.Flush
+  href: DataLogging.IDataLogSink.html#DataLogging_IDataLogSink_Flush_System_Boolean_
+  name: Flush
+  nameWithType: IDataLogSink.Flush
+  fullName: DataLogging.IDataLogSink.Flush
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: DataLogging.IDataLogSink.Describe*
+  commentId: Overload:DataLogging.IDataLogSink.Describe
+  href: DataLogging.IDataLogSink.html#DataLogging_IDataLogSink_Describe
+  name: Describe
+  nameWithType: IDataLogSink.Describe
+  fullName: DataLogging.IDataLogSink.Describe
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String

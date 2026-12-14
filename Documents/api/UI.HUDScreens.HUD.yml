@@ -1,0 +1,663 @@
+### YamlMime:ManagedReference
+items:
+- uid: UI.HUDScreens.HUD
+  commentId: T:UI.HUDScreens.HUD
+  id: HUD
+  parent: UI.HUDScreens
+  children:
+  - UI.HUDScreens.HUD.Initialize(Bootstrap.GameSystems)
+  - UI.HUDScreens.HUD.Initialize(GameLogic.Controllers.FirmController)
+  - UI.HUDScreens.HUD.OnBind(VisualElement)
+  - UI.HUDScreens.HUD.best
+  - UI.HUDScreens.HUD.day
+  - UI.HUDScreens.HUD.good
+  - UI.HUDScreens.HUD.money
+  - UI.HUDScreens.HUD.ongoing
+  - UI.HUDScreens.HUD.totalDays
+  - UI.HUDScreens.HUD.wrong
+  langs:
+  - csharp
+  - vb
+  name: HUD
+  nameWithType: HUD
+  fullName: UI.HUDScreens.HUD
+  type: Class
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/HUD.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: HUD
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/HUD.cs
+    startLine: 17
+  namespace: UI.HUDScreens
+  summary: >-
+    Goes on the GameUI object. bottom bar: codex, manage firm, studies, money, day, timer.
+
+    adding this script also adds the other UI scripts it needs (RequireComponent).
+
+    the HUD keeps no counts of its own. best / good / wrong are read from FirmController.Today (the one record of the
+
+    day), and ongoing from FirmController.Research.ActiveCount. The events only say WHEN to re-read them.
+
+    the day timer lives in FirmController.Clock. the HUD only shows it: Update reads Clock.TimeLeft.
+
+    the labels are looked up in Bind (called by GameUIPanel when the PanelRenderer has built the UI),
+
+    the FirmController is handed in by UIInitializer.SendFirm. either one can come first.
+  example: []
+  syntax:
+    content: 'public class HUD : GameUIPart, IGameUIPart'
+    content.vb: Public Class HUD Inherits GameUIPart Implements IGameUIPart
+  inheritance:
+  - System.Object
+  - UI.HUDScreens.GameUIPart
+  implements:
+  - UI.HUDScreens.IGameUIPart
+  inheritedMembers:
+  - UI.HUDScreens.GameUIPart.Root
+  - UI.HUDScreens.GameUIPart.Bind(VisualElement)
+  - UI.HUDScreens.GameUIPart.Find``1(System.String)
+  - UI.HUDScreens.GameUIPart.HookButton(System.String,System.Action)
+- uid: UI.HUDScreens.HUD.money
+  commentId: P:UI.HUDScreens.HUD.money
+  id: money
+  parent: UI.HUDScreens.HUD
+  langs:
+  - csharp
+  - vb
+  name: money
+  nameWithType: HUD.money
+  fullName: UI.HUDScreens.HUD.money
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/HUD.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: money
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/HUD.cs
+    startLine: 24
+  namespace: UI.HUDScreens
+  summary: read straight from DataManager, so there is only one money value. DaySummary and ManageFirmPanel still use hud.money
+  example: []
+  syntax:
+    content: public int money { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property money As Integer
+  overload: UI.HUDScreens.HUD.money*
+- uid: UI.HUDScreens.HUD.day
+  commentId: P:UI.HUDScreens.HUD.day
+  id: day
+  parent: UI.HUDScreens.HUD
+  langs:
+  - csharp
+  - vb
+  name: day
+  nameWithType: HUD.day
+  fullName: UI.HUDScreens.HUD.day
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/HUD.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: day
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/HUD.cs
+    startLine: 28
+  namespace: UI.HUDScreens
+  summary: read from FirmController, which owns the day. ManageFirmPanel still uses hud.day / hud.totalDays
+  example: []
+  syntax:
+    content: public int day { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property day As Integer
+  overload: UI.HUDScreens.HUD.day*
+- uid: UI.HUDScreens.HUD.totalDays
+  commentId: P:UI.HUDScreens.HUD.totalDays
+  id: totalDays
+  parent: UI.HUDScreens.HUD
+  langs:
+  - csharp
+  - vb
+  name: totalDays
+  nameWithType: HUD.totalDays
+  fullName: UI.HUDScreens.HUD.totalDays
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/HUD.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: totalDays
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/HUD.cs
+    startLine: 30
+  namespace: UI.HUDScreens
+  summary: Days in a full game.
+  example: []
+  syntax:
+    content: public int totalDays { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property totalDays As Integer
+  overload: UI.HUDScreens.HUD.totalDays*
+- uid: UI.HUDScreens.HUD.best
+  commentId: P:UI.HUDScreens.HUD.best
+  id: best
+  parent: UI.HUDScreens.HUD
+  langs:
+  - csharp
+  - vb
+  name: best
+  nameWithType: HUD.best
+  fullName: UI.HUDScreens.HUD.best
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/HUD.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: best
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/HUD.cs
+    startLine: 36
+  namespace: UI.HUDScreens
+  summary: >-
+    today's studies, read from FirmController.Today. ManageFirmPanel shows these too.
+
+    wrong counts a wrong methodology and turning away a request that could be researched (like the day summary)
+  example: []
+  syntax:
+    content: public int best { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property best As Integer
+  overload: UI.HUDScreens.HUD.best*
+- uid: UI.HUDScreens.HUD.good
+  commentId: P:UI.HUDScreens.HUD.good
+  id: good
+  parent: UI.HUDScreens.HUD
+  langs:
+  - csharp
+  - vb
+  name: good
+  nameWithType: HUD.good
+  fullName: UI.HUDScreens.HUD.good
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/HUD.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: good
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/HUD.cs
+    startLine: 38
+  namespace: UI.HUDScreens
+  summary: Good matches today.
+  example: []
+  syntax:
+    content: public int good { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property good As Integer
+  overload: UI.HUDScreens.HUD.good*
+- uid: UI.HUDScreens.HUD.wrong
+  commentId: P:UI.HUDScreens.HUD.wrong
+  id: wrong
+  parent: UI.HUDScreens.HUD
+  langs:
+  - csharp
+  - vb
+  name: wrong
+  nameWithType: HUD.wrong
+  fullName: UI.HUDScreens.HUD.wrong
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/HUD.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: wrong
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/HUD.cs
+    startLine: 40
+  namespace: UI.HUDScreens
+  summary: Wrong matches and wrong rejections today.
+  example: []
+  syntax:
+    content: public int wrong { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property wrong As Integer
+  overload: UI.HUDScreens.HUD.wrong*
+- uid: UI.HUDScreens.HUD.ongoing
+  commentId: P:UI.HUDScreens.HUD.ongoing
+  id: ongoing
+  parent: UI.HUDScreens.HUD
+  langs:
+  - csharp
+  - vb
+  name: ongoing
+  nameWithType: HUD.ongoing
+  fullName: UI.HUDScreens.HUD.ongoing
+  type: Property
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/HUD.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: ongoing
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/HUD.cs
+    startLine: 44
+  namespace: UI.HUDScreens
+  summary: clients with a researcher right now, or waiting to be collected
+  example: []
+  syntax:
+    content: public int ongoing { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property ongoing As Integer
+  overload: UI.HUDScreens.HUD.ongoing*
+- uid: UI.HUDScreens.HUD.OnBind(VisualElement)
+  commentId: M:UI.HUDScreens.HUD.OnBind(VisualElement)
+  id: OnBind(VisualElement)
+  parent: UI.HUDScreens.HUD
+  langs:
+  - csharp
+  - vb
+  name: OnBind(VisualElement)
+  nameWithType: HUD.OnBind(VisualElement)
+  fullName: UI.HUDScreens.HUD.OnBind(VisualElement)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/HUD.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: OnBind
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/HUD.cs
+    startLine: 65
+  namespace: UI.HUDScreens
+  summary: Look up elements and hook up buttons here. Root is already set.
+  example: []
+  syntax:
+    content: protected override void OnBind(VisualElement root)
+    parameters:
+    - id: root
+      type: VisualElement
+    content.vb: Protected Overrides Sub OnBind(root As VisualElement)
+  overridden: UI.HUDScreens.GameUIPart.OnBind(VisualElement)
+  overload: UI.HUDScreens.HUD.OnBind*
+- uid: UI.HUDScreens.HUD.Initialize(Bootstrap.GameSystems)
+  commentId: M:UI.HUDScreens.HUD.Initialize(Bootstrap.GameSystems)
+  id: Initialize(Bootstrap.GameSystems)
+  parent: UI.HUDScreens.HUD
+  langs:
+  - csharp
+  - vb
+  name: Initialize(GameSystems)
+  nameWithType: HUD.Initialize(GameSystems)
+  fullName: UI.HUDScreens.HUD.Initialize(Bootstrap.GameSystems)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/HUD.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Initialize
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/HUD.cs
+    startLine: 106
+  namespace: UI.HUDScreens
+  summary: Called by UIInitializer with the game systems.
+  example: []
+  syntax:
+    content: public void Initialize(GameSystems systems)
+    parameters:
+    - id: systems
+      type: Bootstrap.GameSystems
+    content.vb: Public Sub Initialize(systems As GameSystems)
+  overload: UI.HUDScreens.HUD.Initialize*
+- uid: UI.HUDScreens.HUD.Initialize(GameLogic.Controllers.FirmController)
+  commentId: M:UI.HUDScreens.HUD.Initialize(GameLogic.Controllers.FirmController)
+  id: Initialize(GameLogic.Controllers.FirmController)
+  parent: UI.HUDScreens.HUD
+  langs:
+  - csharp
+  - vb
+  name: Initialize(FirmController)
+  nameWithType: HUD.Initialize(FirmController)
+  fullName: UI.HUDScreens.HUD.Initialize(GameLogic.Controllers.FirmController)
+  type: Method
+  source:
+    remote:
+      path: Research Frenzy!/Assets/Scripts/UI/HUDScreens/HUD.cs
+      branch: documentation
+      repo: https://git.las.iastate.edu/SeniorDesignComS/2026fall/402c/sb_ug_1
+    id: Initialize
+    path: ../Research Frenzy!/Assets/Scripts/UI/HUDScreens/HUD.cs
+    startLine: 112
+  namespace: UI.HUDScreens
+  summary: Called once the lab scene is up. Also connects the DaySummary.
+  example: []
+  syntax:
+    content: public void Initialize(FirmController firm)
+    parameters:
+    - id: firm
+      type: GameLogic.Controllers.FirmController
+    content.vb: Public Sub Initialize(firm As FirmController)
+  overload: UI.HUDScreens.HUD.Initialize*
+references:
+- uid: UI.HUDScreens
+  commentId: N:UI.HUDScreens
+  href: UI.html
+  name: UI.HUDScreens
+  nameWithType: UI.HUDScreens
+  fullName: UI.HUDScreens
+  spec.csharp:
+  - uid: UI
+    name: UI
+    href: UI.html
+  - name: .
+  - uid: UI.HUDScreens
+    name: HUDScreens
+    href: UI.HUDScreens.html
+  spec.vb:
+  - uid: UI
+    name: UI
+    href: UI.html
+  - name: .
+  - uid: UI.HUDScreens
+    name: HUDScreens
+    href: UI.HUDScreens.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: UI.HUDScreens.GameUIPart
+  commentId: T:UI.HUDScreens.GameUIPart
+  parent: UI.HUDScreens
+  href: UI.HUDScreens.GameUIPart.html
+  name: GameUIPart
+  nameWithType: GameUIPart
+  fullName: UI.HUDScreens.GameUIPart
+- uid: UI.HUDScreens.IGameUIPart
+  commentId: T:UI.HUDScreens.IGameUIPart
+  parent: UI.HUDScreens
+  href: UI.HUDScreens.IGameUIPart.html
+  name: IGameUIPart
+  nameWithType: IGameUIPart
+  fullName: UI.HUDScreens.IGameUIPart
+- uid: UI.HUDScreens.GameUIPart.Root
+  commentId: P:UI.HUDScreens.GameUIPart.Root
+  parent: UI.HUDScreens.GameUIPart
+  href: UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_Root
+  name: Root
+  nameWithType: GameUIPart.Root
+  fullName: UI.HUDScreens.GameUIPart.Root
+- uid: UI.HUDScreens.GameUIPart.Bind(VisualElement)
+  commentId: M:UI.HUDScreens.GameUIPart.Bind(VisualElement)
+  parent: UI.HUDScreens.GameUIPart
+  isExternal: true
+  href: UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_Bind_VisualElement_
+  name: Bind(VisualElement)
+  nameWithType: GameUIPart.Bind(VisualElement)
+  fullName: UI.HUDScreens.GameUIPart.Bind(VisualElement)
+  spec.csharp:
+  - uid: UI.HUDScreens.GameUIPart.Bind(VisualElement)
+    name: Bind
+    href: UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_Bind_VisualElement_
+  - name: (
+  - uid: VisualElement
+    name: VisualElement
+    isExternal: true
+  - name: )
+  spec.vb:
+  - uid: UI.HUDScreens.GameUIPart.Bind(VisualElement)
+    name: Bind
+    href: UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_Bind_VisualElement_
+  - name: (
+  - uid: VisualElement
+    name: VisualElement
+    isExternal: true
+  - name: )
+- uid: UI.HUDScreens.GameUIPart.Find``1(System.String)
+  commentId: M:UI.HUDScreens.GameUIPart.Find``1(System.String)
+  parent: UI.HUDScreens.GameUIPart
+  isExternal: true
+  href: UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_Find__1_System_String_
+  name: Find<T>(string)
+  nameWithType: GameUIPart.Find<T>(string)
+  fullName: UI.HUDScreens.GameUIPart.Find<T>(string)
+  nameWithType.vb: GameUIPart.Find(Of T)(String)
+  fullName.vb: UI.HUDScreens.GameUIPart.Find(Of T)(String)
+  name.vb: Find(Of T)(String)
+  spec.csharp:
+  - uid: UI.HUDScreens.GameUIPart.Find``1(System.String)
+    name: Find
+    href: UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_Find__1_System_String_
+  - name: <
+  - name: T
+  - name: '>'
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: UI.HUDScreens.GameUIPart.Find``1(System.String)
+    name: Find
+    href: UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_Find__1_System_String_
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: UI.HUDScreens.GameUIPart.HookButton(System.String,System.Action)
+  commentId: M:UI.HUDScreens.GameUIPart.HookButton(System.String,System.Action)
+  parent: UI.HUDScreens.GameUIPart
+  isExternal: true
+  href: UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_HookButton_System_String_System_Action_
+  name: HookButton(string, Action)
+  nameWithType: GameUIPart.HookButton(string, Action)
+  fullName: UI.HUDScreens.GameUIPart.HookButton(string, System.Action)
+  nameWithType.vb: GameUIPart.HookButton(String, Action)
+  fullName.vb: UI.HUDScreens.GameUIPart.HookButton(String, System.Action)
+  name.vb: HookButton(String, Action)
+  spec.csharp:
+  - uid: UI.HUDScreens.GameUIPart.HookButton(System.String,System.Action)
+    name: HookButton
+    href: UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_HookButton_System_String_System_Action_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Action
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action
+  - name: )
+  spec.vb:
+  - uid: UI.HUDScreens.GameUIPart.HookButton(System.String,System.Action)
+    name: HookButton
+    href: UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_HookButton_System_String_System_Action_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Action
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: UI.HUDScreens.HUD.money*
+  commentId: Overload:UI.HUDScreens.HUD.money
+  href: UI.HUDScreens.HUD.html#UI_HUDScreens_HUD_money
+  name: money
+  nameWithType: HUD.money
+  fullName: UI.HUDScreens.HUD.money
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: UI.HUDScreens.HUD.day*
+  commentId: Overload:UI.HUDScreens.HUD.day
+  href: UI.HUDScreens.HUD.html#UI_HUDScreens_HUD_day
+  name: day
+  nameWithType: HUD.day
+  fullName: UI.HUDScreens.HUD.day
+- uid: UI.HUDScreens.HUD.totalDays*
+  commentId: Overload:UI.HUDScreens.HUD.totalDays
+  href: UI.HUDScreens.HUD.html#UI_HUDScreens_HUD_totalDays
+  name: totalDays
+  nameWithType: HUD.totalDays
+  fullName: UI.HUDScreens.HUD.totalDays
+- uid: UI.HUDScreens.HUD.best*
+  commentId: Overload:UI.HUDScreens.HUD.best
+  href: UI.HUDScreens.HUD.html#UI_HUDScreens_HUD_best
+  name: best
+  nameWithType: HUD.best
+  fullName: UI.HUDScreens.HUD.best
+- uid: UI.HUDScreens.HUD.good*
+  commentId: Overload:UI.HUDScreens.HUD.good
+  href: UI.HUDScreens.HUD.html#UI_HUDScreens_HUD_good
+  name: good
+  nameWithType: HUD.good
+  fullName: UI.HUDScreens.HUD.good
+- uid: UI.HUDScreens.HUD.wrong*
+  commentId: Overload:UI.HUDScreens.HUD.wrong
+  href: UI.HUDScreens.HUD.html#UI_HUDScreens_HUD_wrong
+  name: wrong
+  nameWithType: HUD.wrong
+  fullName: UI.HUDScreens.HUD.wrong
+- uid: UI.HUDScreens.HUD.ongoing*
+  commentId: Overload:UI.HUDScreens.HUD.ongoing
+  href: UI.HUDScreens.HUD.html#UI_HUDScreens_HUD_ongoing
+  name: ongoing
+  nameWithType: HUD.ongoing
+  fullName: UI.HUDScreens.HUD.ongoing
+- uid: UI.HUDScreens.GameUIPart.OnBind(VisualElement)
+  commentId: M:UI.HUDScreens.GameUIPart.OnBind(VisualElement)
+  parent: UI.HUDScreens.GameUIPart
+  isExternal: true
+  href: UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_OnBind_VisualElement_
+  name: OnBind(VisualElement)
+  nameWithType: GameUIPart.OnBind(VisualElement)
+  fullName: UI.HUDScreens.GameUIPart.OnBind(VisualElement)
+  spec.csharp:
+  - uid: UI.HUDScreens.GameUIPart.OnBind(VisualElement)
+    name: OnBind
+    href: UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_OnBind_VisualElement_
+  - name: (
+  - uid: VisualElement
+    name: VisualElement
+    isExternal: true
+  - name: )
+  spec.vb:
+  - uid: UI.HUDScreens.GameUIPart.OnBind(VisualElement)
+    name: OnBind
+    href: UI.HUDScreens.GameUIPart.html#UI_HUDScreens_GameUIPart_OnBind_VisualElement_
+  - name: (
+  - uid: VisualElement
+    name: VisualElement
+    isExternal: true
+  - name: )
+- uid: UI.HUDScreens.HUD.OnBind*
+  commentId: Overload:UI.HUDScreens.HUD.OnBind
+  href: UI.HUDScreens.HUD.html#UI_HUDScreens_HUD_OnBind_VisualElement_
+  name: OnBind
+  nameWithType: HUD.OnBind
+  fullName: UI.HUDScreens.HUD.OnBind
+- uid: VisualElement
+  isExternal: true
+  name: VisualElement
+  nameWithType: VisualElement
+  fullName: VisualElement
+- uid: UI.HUDScreens.HUD.Initialize*
+  commentId: Overload:UI.HUDScreens.HUD.Initialize
+  href: UI.HUDScreens.HUD.html#UI_HUDScreens_HUD_Initialize_Bootstrap_GameSystems_
+  name: Initialize
+  nameWithType: HUD.Initialize
+  fullName: UI.HUDScreens.HUD.Initialize
+- uid: Bootstrap.GameSystems
+  commentId: T:Bootstrap.GameSystems
+  parent: Bootstrap
+  href: Bootstrap.GameSystems.html
+  name: GameSystems
+  nameWithType: GameSystems
+  fullName: Bootstrap.GameSystems
+- uid: Bootstrap
+  commentId: N:Bootstrap
+  href: Bootstrap.html
+  name: Bootstrap
+  nameWithType: Bootstrap
+  fullName: Bootstrap
+- uid: GameLogic.Controllers.FirmController
+  commentId: T:GameLogic.Controllers.FirmController
+  parent: GameLogic.Controllers
+  href: GameLogic.Controllers.FirmController.html
+  name: FirmController
+  nameWithType: FirmController
+  fullName: GameLogic.Controllers.FirmController
+- uid: GameLogic.Controllers
+  commentId: N:GameLogic.Controllers
+  href: GameLogic.html
+  name: GameLogic.Controllers
+  nameWithType: GameLogic.Controllers
+  fullName: GameLogic.Controllers
+  spec.csharp:
+  - uid: GameLogic
+    name: GameLogic
+    href: GameLogic.html
+  - name: .
+  - uid: GameLogic.Controllers
+    name: Controllers
+    href: GameLogic.Controllers.html
+  spec.vb:
+  - uid: GameLogic
+    name: GameLogic
+    href: GameLogic.html
+  - name: .
+  - uid: GameLogic.Controllers
+    name: Controllers
+    href: GameLogic.Controllers.html

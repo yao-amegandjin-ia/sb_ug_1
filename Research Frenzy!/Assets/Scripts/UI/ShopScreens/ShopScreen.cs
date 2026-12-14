@@ -1,10 +1,3 @@
-// ShopScreen - goes on the ShopUI object in the UI scene (PanelRenderer with ShopScreen.uxml).
-// one window with a tab button for every ShopTab component on this same GameObject (Upgrades, Hire, ...).
-// it always opens on the first tab. buying or hiring doesn't close it, the tab just rebuilds.
-// the player leaves with the CLOSE button. for now the HUD's Upgrades button opens it.
-// Opens when a day ends (OpenAtDayEnd), before the day summary. Then the close button
-// says "DAY SUMMARY" and closing the shop fires ClosedAtDayEnd, which UIInitializer turns into the day summary.
-
 using GameLogic;
 using System;
 using System.Collections.Generic;
@@ -16,6 +9,14 @@ using UnityEngine.UIElements;
 
 namespace UI
 {
+    /// <summary>
+    /// Goes on the ShopUI object in the UI scene (PanelRenderer with ShopScreen.uxml).
+    /// one window with a tab button for every ShopTab component on this same GameObject (Upgrades, Hire, ...).
+    /// it always opens on the first tab. buying or hiring doesn't close it, the tab just rebuilds.
+    /// the player leaves with the CLOSE button. for now the HUD's Upgrades button opens it.
+    /// Opens when a day ends (OpenAtDayEnd), before the day summary. Then the close button
+    /// says "DAY SUMMARY" and closing the shop fires ClosedAtDayEnd, which UIInitializer turns into the day summary.
+    /// </summary>
     public class ShopScreen : ModalScreen
     {
         private readonly List<Button> tabButtons = new List<Button>();
@@ -42,6 +43,7 @@ namespace UI
         private Label titleText;           // optional "shop-title" label in the UXML
         private string titleTextDefault;
 
+        /// <inheritdoc/>
         protected override void Awake()
         {
             // before base.Awake, because the PanelRenderer can call BindUI straight away and that needs the tabs
@@ -51,6 +53,7 @@ namespace UI
             base.Awake();
         }
 
+        /// <summary>Called by UIInitializer with the game systems.</summary>
         public void Initialize(GameSystems systems)
         {
             dataManager = systems.DataManager;
@@ -69,12 +72,14 @@ namespace UI
             if (firmController != null) firmController.MoneyController.MoneyChanged += OnMoneyChanged;
         }
 
+        /// <inheritdoc/>
         protected override void OnDestroy()
         {
             base.OnDestroy();
             if (firmController != null) firmController.MoneyController.MoneyChanged -= OnMoneyChanged;
         }
 
+        /// <inheritdoc/>
         protected override void BindUI(VisualElement root)
         {
             tabBar = Find<VisualElement>("tab-bar");
@@ -125,6 +130,7 @@ namespace UI
             Open<UpgradesTab>();
         }
 
+        /// <inheritdoc/>
         protected override void OnHidden()
         {
             base.OnHidden();
@@ -157,13 +163,16 @@ namespace UI
             Open(index < 0 ? 0 : index);
         }
 
-        // the HUD's Upgrades button calls this
+        /// <summary>
+        /// the HUD's Upgrades button calls this
+        /// </summary>
         public void Toggle()
         {
             if (IsOpen) Close();
             else Open();
         }
 
+        /// <inheritdoc/>
         protected override void OnShown()
         {
             SelectTab(currentTab);

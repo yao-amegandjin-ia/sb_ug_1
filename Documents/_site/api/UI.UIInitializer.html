@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class UIInitializer | Research Frenzy </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class UIInitializer | Research Frenzy ">
+      
+      <meta name="description" content="Goes on the UIRoot object in the UI scene. the bootstrap SceneLoader looks for one ISceneInitializable per scene and calls InitializeScene on it, so this is where the UI gets access to the game systems (data manager etc). day ends -&amp;gt; shop (upgrades + hire) -&amp;gt; DAY SUMMARY button -&amp;gt; day summary -&amp;gt; Continue -&amp;gt; (day 4: mid-game quiz) -&amp;gt; next day. The shop&#39;s close button opens the summary (ShopScreen.ClosedAtDayEnd -&amp;gt; OnShopClosedAtDayEnd). After the last day there&#39;s no shop: the summary opens straight away, then the final quiz. the summary&#39;s SAVE &amp;amp; CONTINUE / SAVE &amp;amp; QUIT save the game first. A save is made AT the day summary, so CONTINUE on the start screen carries on from that point: AfterDaySummary below, the same as pressing SAVE &amp;amp; CONTINUE. SAVE &amp;amp; QUIT reloads the game, which brings back the start screen. GAME OVER: a failed day (FirmController.DayFailed) opens the game over screen instead of the shop and summary. RESTART DAY -&amp;gt; FirmController.RestartDay. RESTART GAME -&amp;gt; the start screen&#39;s researcher pick -&amp;gt; a new game. CONTINUE on the start screen goes back to the game over screen if the save was made there.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Research Frenzy">
+            Research Frenzy
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="UI.UIInitializer">
+
+
+
+  <h1 id="UI_UIInitializer" data-uid="UI.UIInitializer" class="text-break">
+Class UIInitializer  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="UI.html">UI</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>Goes on the UIRoot object in the UI scene.
+the bootstrap SceneLoader looks for one ISceneInitializable per scene and calls InitializeScene on it,
+so this is where the UI gets access to the game systems (data manager etc).
+day ends -&gt; shop (upgrades + hire) -&gt; DAY SUMMARY button -&gt; day summary -&gt; Continue -&gt; (day 4: mid-game quiz) -&gt; next day.
+The shop's close button opens the summary (ShopScreen.ClosedAtDayEnd -&gt; OnShopClosedAtDayEnd).
+After the last day there's no shop: the summary opens straight away, then the final quiz.
+the summary's SAVE &amp; CONTINUE / SAVE &amp; QUIT save the game first. A save is made AT the day summary,
+so CONTINUE on the start screen carries on from that point: AfterDaySummary below, the same as pressing
+SAVE &amp; CONTINUE. SAVE &amp; QUIT reloads the game, which brings back the start screen.
+GAME OVER: a failed day (FirmController.DayFailed) opens the game over screen instead of the shop and summary.
+RESTART DAY -&gt; FirmController.RestartDay. RESTART GAME -&gt; the start screen's researcher pick -&gt; a new game.
+CONTINUE on the start screen goes back to the game over screen if the save was made there.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class UIInitializer : MonoBehaviour, ISceneInitializable</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">UIInitializer</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="Interfaces.ISceneInitializable.html">ISceneInitializable</a></div>
+    </dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="fields">Fields
+</h2>
+
+
+
+  <h3 id="UI_UIInitializer_UI" data-uid="UI.UIInitializer.UI">
+  UI
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The GameUI object.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public GameObject UI</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">GameObject</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="UI_UIInitializer_shopUI" data-uid="UI.UIInitializer.shopUI">
+  shopUI
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The shop object.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public GameObject shopUI</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">GameObject</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="UI_UIInitializer_Systems_" data-uid="UI.UIInitializer.Systems*"></a>
+
+  <h3 id="UI_UIInitializer_Systems" data-uid="UI.UIInitializer.Systems">
+  Systems
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>the persistent systems, once the bootstrap has handed them over. null before that</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public GameSystems Systems { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Bootstrap.GameSystems.html">GameSystems</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="UI_UIInitializer_InitializeScene_" data-uid="UI.UIInitializer.InitializeScene*"></a>
+
+  <h3 id="UI_UIInitializer_InitializeScene_Bootstrap_GameSystems_" data-uid="UI.UIInitializer.InitializeScene(Bootstrap.GameSystems)">
+  InitializeScene(GameSystems)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>This method should handle the initialization of dependencies for any systems you create on the scene level. Provided is the GameSystems object for accessing persistent systems.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void InitializeScene(GameSystems gameSystems)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>gameSystems</code> <a class="xref" href="Bootstrap.GameSystems.html">GameSystems</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="UI_UIInitializer_SendFirm_" data-uid="UI.UIInitializer.SendFirm*"></a>
+
+  <h3 id="UI_UIInitializer_SendFirm_GameLogic_Controllers_FirmController_" data-uid="UI.UIInitializer.SendFirm(GameLogic.Controllers.FirmController)">
+  SendFirm(FirmController)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>the lab scene's FirmController, once it's loaded. All the UI events are subscribed here</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SendFirm(FirmController firm)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>firm</code> <a class="xref" href="GameLogic.Controllers.FirmController.html">FirmController</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
